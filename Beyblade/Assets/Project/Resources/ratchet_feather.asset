@@ -1,0 +1,32 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: fe796c44985e3fb4693a8a0f21737489, type: 3}
+  m_Name: ratchet_feather
+  m_EditorClassIdentifier: Assembly-CSharp::BeybladeCombat.TopPart
+  Id: ratchet_feather
+  DisplayName: Feather 70
+  Description: Lightweight endurance assembly.
+  Kind: 1
+  Price: 160
+  RequiredLevel: 1
+  Mass: 0.01
+  Radius: 0.023
+  Height: 0.007
+  Grip: 1
+  Attack: 1.05
+  Defense: 0.95
+  Stamina: 1.15
+  Balance: 0.95
+  BurstResistance: 0.9
+  Model: {fileID: 919132149155446097, guid: 995e5738b8e190d4a87a242b209cda3b, type: 3}
+  AuthoredVisualRadius: 0.023095671
+  Accent: {r: 0.5, g: 0.5, b: 0.5, a: 1}

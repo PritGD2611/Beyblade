@@ -1,0 +1,279 @@
+﻿{
+  "status": "completed",
+  "duration": 11.75,
+  "summary": {
+    "total": 38,
+    "passed": 38,
+    "failed": 0,
+    "skipped": 0,
+    "inconclusive": 0
+  },
+  "results": [
+    {
+      "fullName": "BeybladeCombat.Tests.ArenaEnergyVfxTests.SlotArcs_UseAuthoritativePoseRpmStabilityAndMotion_AndClearHistory",
+      "status": "Passed",
+      "duration": 0.1341414,
+      "message": null,
+      "stackTrace": null
+    },
+    {
+      "fullName": "BeybladeCombat.Tests.ArenaEnergyVfxTests.Transients_AreStrengthScaledBoundedAndExpire_WithReducedMotionSuppression",
+      "status": "Passed",
+      "duration": 0.8941927,
+      "message": null,
+      "stackTrace": null
+    },
+    {
+      "fullName": "BeybladeCombat.Tests.ArenaRuntimeSmokeTests.Cinematics_BurstPartsRestoreAndReducedMotionStopsCameraAndEffects",
+      "status": "Passed",
+      "duration": 1.5945873,
+      "message": null,
+      "stackTrace": null
+    },
+    {
+      "fullName": "BeybladeCombat.Tests.ArenaRuntimeSmokeTests.PracticePresentation_RealBattleContactsResultsAndReplayReset",
+      "status": "Passed",
+      "duration": 1.037961,
+      "message": null,
+      "stackTrace": null
+    },
+    {
+      "fullName": "BeybladeCombat.Tests.ArenaRuntimeSmokeTests.SceneAndCatalog_OriginalModelsBuildInEveryArena",
+      "status": "Passed",
+      "duration": 0.0432383,
+      "message": null,
+      "stackTrace": null
+    },
+    {
+      "fullName": "BeybladeCombat.Tests.EighthPassHudNavigationTests.EncounterDisabledActionsDoNotStrandFocusAndRemainReachableForReading",
+      "status": "Passed",
+      "duration": 0.199047,
+      "message": null,
+      "stackTrace": null
+    },
+    {
+      "fullName": "BeybladeCombat.Tests.EighthPassHudNavigationTests.LongResultAndComparisonTextCanBePagedWithPinnedActionsAndInspectionRestoresScroll",
+      "status": "Passed",
+      "duration": 0.129507,
+      "message": null,
+      "stackTrace": null
+    },
+    {
+      "fullName": "BeybladeCombat.Tests.EighthPassLabAudioTests.LabPause_CutsPriorCombatTails_AndSingleStepsObserveOnlyNewLanding",
+      "status": "Passed",
+      "duration": 0.3209571,
+      "message": null,
+      "stackTrace": null
+    },
+    {
+      "fullName": "BeybladeCombat.Tests.EighthPassLabAudioTests.LabResume_PreservesFirstActualPostResumeLanding_AndAbandonmentResetsMode",
+      "status": "Passed",
+      "duration": 0.211841,
+      "message": null,
+      "stackTrace": null
+    },
+    {
+      "fullName": "BeybladeCombat.Tests.FifthPassArenaArtTests.AuthoritativeHeight_RendersAboveBowlAndReturnsToGround_IncludingReplay",
+      "status": "Passed",
+      "duration": 0.0364841,
+      "message": null,
+      "stackTrace": null
+    },
+    {
+      "fullName": "BeybladeCombat.Tests.FifthPassArenaArtTests.CosmeticDefinitions_RouteToDistinctPools_AndRespectReducedMotion",
+      "status": "Passed",
+      "duration": 0.8511458,
+      "message": null,
+      "stackTrace": null
+    },
+    {
+      "fullName": "BeybladeCombat.Tests.FifthPassArenaArtTests.ImportedStadiumIdentity_OneCorrectPropAtAuthoredScaleAndPivot",
+      "status": "Passed",
+      "duration": 0.0429818,
+      "message": null,
+      "stackTrace": null
+    },
+    {
+      "fullName": "BeybladeCombat.Tests.HudAccessibilityRuntimeTests.FocusIsVisibleIndependentOfEventSystemAndDispatchesCurrentPooledLabel",
+      "status": "Passed",
+      "duration": 0.0325677,
+      "message": null,
+      "stackTrace": null
+    },
+    {
+      "fullName": "BeybladeCombat.Tests.HudAccessibilityRuntimeTests.RebuiltSetupRetainsSelectorFocusAndPointerReachAtBothScales",
+      "status": "Passed",
+      "duration": 0.3229276,
+      "message": null,
+      "stackTrace": null
+    },
+    {
+      "fullName": "BeybladeCombat.Tests.HudAccessibilityRuntimeTests.ReservedKeyboardChordNeverUsesGameplaySubmitOrMovementKeys",
+      "status": "Passed",
+      "duration": 0.024167,
+      "message": null,
+      "stackTrace": null
+    },
+    {
+      "fullName": "BeybladeCombat.Tests.HudAccessibilityRuntimeTests.ScaledHighContrastAndTacticalFeedbackRemainReadableAndDoNotLeakIntoReplay",
+      "status": "Passed",
+      "duration": 0.028061,
+      "message": null,
+      "stackTrace": null
+    },
+    {
+      "fullName": "BeybladeCombat.Tests.HudAccessibilityRuntimeTests.SetupDirectionalNavigationScrollsEveryActionIntoPointerReachAtBothScales",
+      "status": "Passed",
+      "duration": 0.1470165,
+      "message": null,
+      "stackTrace": null
+    },
+    {
+      "fullName": "BeybladeCombat.Tests.HudAccessibilityRuntimeTests.SetupPrimaryActionsStayOutsideScrollAtHighContrastAndResetOnMenu",
+      "status": "Passed",
+      "duration": 0.0403387,
+      "message": null,
+      "stackTrace": null
+    },
+    {
+      "fullName": "BeybladeCombat.Tests.HudArenaContextRuntimeTests.ArenaInspectionRemovesDimmerAndPanelAndRestoresResultsWithoutDispatch",
+      "status": "Passed",
+      "duration": 0.0800163,
+      "message": null,
+      "stackTrace": null
+    },
+    {
+      "fullName": "BeybladeCombat.Tests.HudArenaContextRuntimeTests.EightReplayButtonsStayReachableInTwoRowsAtBothScales",
+      "status": "Passed",
+      "duration": 0.0424643,
+      "message": null,
+      "stackTrace": null
+    },
+    {
+      "fullName": "BeybladeCombat.Tests.HudArenaContextRuntimeTests.LabGroupShortcutsExposeControlsAndKeepDisabledReasonsAcrossRebuilds",
+      "status": "Passed",
+      "duration": 0.4187258,
+      "message": null,
+      "stackTrace": null
+    },
+    {
+      "fullName": "BeybladeCombat.Tests.HudAvailabilityRuntimeTests.DisabledMenuActionsRetainLabelReasonSkipFocusAndRejectDispatchAtBothScales",
+      "status": "Passed",
+      "duration": 0.0746079,
+      "message": null,
+      "stackTrace": null
+    },
+    {
+      "fullName": "BeybladeCombat.Tests.HudAvailabilityRuntimeTests.SixLiveControlsAndFourLineLabMeasurementsHaveSeparateBoundsAtBothScales",
+      "status": "Passed",
+      "duration": 0.029584,
+      "message": null,
+      "stackTrace": null
+    },
+    {
+      "fullName": "BeybladeCombat.Tests.NinthPassCinematicAudioTests.GeneratedCues_HaveDistinctPartialStructureAndHeadroom",
+      "status": "Passed",
+      "duration": 0.4628451,
+      "message": null,
+      "stackTrace": null
+    },
+    {
+      "fullName": "BeybladeCombat.Tests.NinthPassCinematicAudioTests.WhooshRespondsToMotionWithinGainBudget_AndRespectsExistingLifecycle",
+      "status": "Passed",
+      "duration": 0.2102448,
+      "message": null,
+      "stackTrace": null
+    },
+    {
+      "fullName": "BeybladeCombat.Tests.NinthPassHomeHudTests.LiveHomePreservesExactActionsAndNavigableRaycastableControlsAtBothScales",
+      "status": "Passed",
+      "duration": 0.0959968,
+      "message": null,
+      "stackTrace": null
+    },
+    {
+      "fullName": "BeybladeCombat.Tests.NinthPassHomeHudTests.ShopPricesAndFirstInspectionAreVisibleWithPinnedReturnAtBothScales",
+      "status": "Passed",
+      "duration": 0.0804344,
+      "message": null,
+      "stackTrace": null
+    },
+    {
+      "fullName": "BeybladeCombat.Tests.NinthPassVenueTests.NaturalLabTerminalBurstAnimatesOnceButExplicitPauseClearsIt",
+      "status": "Passed",
+      "duration": 0.1042197,
+      "message": null,
+      "stackTrace": null
+    },
+    {
+      "fullName": "BeybladeCombat.Tests.NinthPassVenueTests.VenueDoesNotMoveRecordedTopsOrResultInspection",
+      "status": "Passed",
+      "duration": 0.0390609,
+      "message": null,
+      "stackTrace": null
+    },
+    {
+      "fullName": "BeybladeCombat.Tests.NinthPassVenueTests.VenueIsStaticBatchedOutsidePlayfieldAndScopedToStage",
+      "status": "Passed",
+      "duration": 0.0551245,
+      "message": null,
+      "stackTrace": null
+    },
+    {
+      "fullName": "BeybladeCombat.Tests.PrestigePreviewTests.AssemblyShowcaseKeepsRealMeshHierarchyAndFramesDifferentAspects",
+      "status": "Passed",
+      "duration": 0.0753315,
+      "message": null,
+      "stackTrace": null
+    },
+    {
+      "fullName": "BeybladeCombat.Tests.PrestigePreviewTests.OrdinaryPreviewAndFallbackDoNotLeakSceneComponentsOrCameraSettings",
+      "status": "Passed",
+      "duration": 0.0398677,
+      "message": null,
+      "stackTrace": null
+    },
+    {
+      "fullName": "BeybladeCombat.Tests.SeventhPassInspectionTests.FinalInspection_FramesActualBurstAndRingOutGeometry_AndResets",
+      "status": "Passed",
+      "duration": 0.4014146,
+      "message": null,
+      "stackTrace": null
+    },
+    {
+      "fullName": "BeybladeCombat.Tests.SeventhPassInspectionTests.ReplayAndReducedMotion_AreIndependentOfSeekHistoryAndWallClock",
+      "status": "Passed",
+      "duration": 0.3896632,
+      "message": null,
+      "stackTrace": null
+    },
+    {
+      "fullName": "BeybladeCombat.Tests.SeventhPassInspectionTests.ReplayAudio_ClearsLiveTails_PausesCollisionOnly_AndRestartsLive",
+      "status": "Passed",
+      "duration": 0.2140047,
+      "message": null,
+      "stackTrace": null
+    },
+    {
+      "fullName": "BeybladeCombat.Tests.SixthPassPresentationAudioTests.BaselineCues_LaunchLandingAndResults_AreBoundedAndReplaySafe",
+      "status": "Passed",
+      "duration": 2.1889267,
+      "message": null,
+      "stackTrace": null
+    },
+    {
+      "fullName": "BeybladeCombat.Tests.SixthPassPresentationAudioTests.ProceduralClips_RealPcmAndMixerRouting_AndBoundedAudioEvents",
+      "status": "Passed",
+      "duration": 0.3505006,
+      "message": null,
+      "stackTrace": null
+    },
+    {
+      "fullName": "BeybladeCombat.Tests.SixthPassPresentationAudioTests.SlotMarkers_ConformToBank_AndDistinguishSlotsWithoutColor",
+      "status": "Passed",
+      "duration": 0.2427066,
+      "message": null,
+      "stackTrace": null
+    }
+  ]
+}

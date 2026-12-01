@@ -1,0 +1,23 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: b39d1605bcb604a44a5976cced50a2b2, type: 3}
+  m_Name: cosmetic_launch
+  m_EditorClassIdentifier: Assembly-CSharp::BeybladeCombat.CosmeticDefinition
+  Id: cosmetic_launch
+  DisplayName: Nova ignition
+  Description: Violet launch flash.
+  Kind: 1
+  Price: 150
+  RequiredLevel: 1
+  Tint: {r: 0.7, g: 0.25, b: 1, a: 1}
+  Model: {fileID: 919132149155446097, guid: 49f27fe2687c30b4891854a42eefd03f, type: 3}
+  Visual: 0

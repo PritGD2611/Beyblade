@@ -1,0 +1,117 @@
+﻿{
+    "Status":  "PASS",
+    "Root":  "C:\\Users\\Prit\\AppData\\LocalLow\\DefaultCompany\\Beyblade\\OfflineQA\\b32b87ba6e8e4a81b78b868677dfd743",
+    "Balance":  8635,
+    "Experience":  6383,
+    "Wins":  24,
+    "Losses":  2,
+    "CareerWins":  23,
+    "CareerLosses":  1,
+    "Transactions":  64,
+    "ProcessedMatches":  26,
+    "Claims":  17,
+    "Achievements":  5,
+    "Titles":  [
+                   {
+                       "RunId":  "aa80555122524d37becb289f91cc69e2",
+                       "TournamentId":  "rookie_cup"
+                   },
+                   {
+                       "RunId":  "5af0dec0ad2c4dab855109a721d59390",
+                       "TournamentId":  "rift_cup"
+                   },
+                   {
+                       "RunId":  "4d6345fc604f46078b41ded6c344d76e",
+                       "TournamentId":  "elite_cup"
+                   },
+                   {
+                       "RunId":  "79b0efa57bb44df480584d400a27801f",
+                       "TournamentId":  "endurance_cup"
+                   },
+                   {
+                       "RunId":  "c3435a2a3b6c4b019fc504547fe1a6f6",
+                       "TournamentId":  "masters_cup"
+                   },
+                   {
+                       "RunId":  "26902ce4e2094349b154159988d58f5a",
+                       "TournamentId":  "rookie_cup"
+                   }
+               ],
+    "EncounterClears":  [
+                            {
+                                "EncounterId":  "circuit_guard",
+                                "MatchId":  "df2795db496a4f6f912a2232169e54a0"
+                            },
+                            {
+                                "EncounterId":  "rift_pursuit",
+                                "MatchId":  "df6a557408da42b39b39bad10ca9b527"
+                            },
+                            {
+                                "EncounterId":  "vortex_reserve",
+                                "MatchId":  "cef3167d53ba4bf2a40f78b2b269eb25"
+                            },
+                            {
+                                "EncounterId":  "prism_trial",
+                                "MatchId":  "f43608f0b0a34f7aa6569f0746c31a56"
+                            }
+                        ],
+    "LabSlots":  3,
+    "Replays":  20,
+    "ReplayBytes":  4312745,
+    "EncounterReplays":  [
+                             {
+                                 "EncounterId":  "vortex_reserve",
+                                 "MatchId":  "cef3167d53ba4bf2a40f78b2b269eb25",
+                                 "Winner":  0,
+                                 "Reason":  1,
+                                 "Duration":  12.325000762939454,
+                                 "Quality":  0.9878587126731873
+                             },
+                             {
+                                 "EncounterId":  "circuit_guard",
+                                 "MatchId":  "df2795db496a4f6f912a2232169e54a0",
+                                 "Winner":  0,
+                                 "Reason":  1,
+                                 "Duration":  33.25833511352539,
+                                 "Quality":  0.9878206849098206
+                             },
+                             {
+                                 "EncounterId":  "rift_pursuit",
+                                 "MatchId":  "df6a557408da42b39b39bad10ca9b527",
+                                 "Winner":  0,
+                                 "Reason":  1,
+                                 "Duration":  12.029167175292969,
+                                 "Quality":  0.9876082539558411
+                             },
+                             {
+                                 "EncounterId":  "rift_pursuit",
+                                 "MatchId":  "ecfa5210e0054072a0393a1ef9c63994",
+                                 "Winner":  1,
+                                 "Reason":  1,
+                                 "Duration":  24.604167938232423,
+                                 "Quality":  0.23880280554294587
+                             },
+                             {
+                                 "EncounterId":  "prism_trial",
+                                 "MatchId":  "f43608f0b0a34f7aa6569f0746c31a56",
+                                 "Winner":  0,
+                                 "Reason":  1,
+                                 "Duration":  20.64166831970215,
+                                 "Quality":  0.9875673651695252
+                             },
+                             {
+                                 "EncounterId":  "rift_pursuit",
+                                 "MatchId":  "ffed8d0b5c0b48cc9b58168923a19fb6",
+                                 "Winner":  0,
+                                 "Reason":  1,
+                                 "Duration":  12.029167175292969,
+                                 "Quality":  0.9882616996765137
+                             }
+                         ],
+    "MigratedFixtures":  [
+                             "v1",
+                             "v2",
+                             "v3"
+                         ],
+    "FutureFixtureVersion":  99
+}

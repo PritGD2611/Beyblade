@@ -1,0 +1,32 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: fe796c44985e3fb4693a8a0f21737489, type: 3}
+  m_Name: tip_needle
+  m_EditorClassIdentifier: Assembly-CSharp::BeybladeCombat.TopPart
+  Id: tip_needle
+  DisplayName: Glide Needle
+  Description: Low contact loss; limited mobility.
+  Kind: 2
+  Price: 0
+  RequiredLevel: 1
+  Mass: 0.004
+  Radius: 0.008
+  Height: 0.01
+  Grip: 0.48
+  Attack: 1
+  Defense: 1
+  Stamina: 1.23
+  Balance: 0.95
+  BurstResistance: 1
+  Model: {fileID: 919132149155446097, guid: 4e2c21f54eff92847b700aa0b382db6f, type: 3}
+  AuthoredVisualRadius: 0.008300001
+  Accent: {r: 1, g: 1, b: 1, a: 1}

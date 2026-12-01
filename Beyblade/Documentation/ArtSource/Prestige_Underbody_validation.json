@@ -1,0 +1,269 @@
+[
+  {
+    "name": "Ratchet_Core",
+    "source_bounds_m": {
+      "radius": 0.02336942400282027,
+      "z_min": 0.0,
+      "z_max": 0.0062500000931322575,
+      "x_min": -0.02329999953508377,
+      "x_max": 0.02329999953508377,
+      "y_min": -0.02329999953508377,
+      "y_max": 0.02329999953508377
+    },
+    "vertices": 6528,
+    "faces": 6060,
+    "materials": [
+      "Prestige_DarkSteel",
+      "Prestige_Steel",
+      "Prestige_Titanium",
+      "Prestige_Blue"
+    ],
+    "fbx_bytes": 191388,
+    "sha256": "0d59b170cd64b5da1fa15214e10cb4d310b68a99d6e5c7d09050d954d3719ac8",
+    "reimport_bounds_m": {
+      "radius": 0.02336942405662073,
+      "z_min": -2.906097806842922e-09,
+      "z_max": 0.006250001490116119,
+      "x_min": -0.02329999953508377,
+      "x_max": 0.02329999953508377,
+      "y_min": -0.02329999953508377,
+      "y_max": 0.02329999953508377
+    },
+    "reimport_materials": [
+      "Prestige_Blue",
+      "Prestige_DarkSteel",
+      "Prestige_Steel",
+      "Prestige_Titanium"
+    ]
+  },
+  {
+    "name": "Ratchet_Anchor",
+    "source_bounds_m": {
+      "radius": 0.02385372142816974,
+      "z_min": 0.0,
+      "z_max": 0.007000000216066837,
+      "x_min": -0.023800000548362732,
+      "x_max": 0.023800000548362732,
+      "y_min": -0.021411404013633728,
+      "y_max": 0.021411404013633728
+    },
+    "vertices": 7176,
+    "faces": 6616,
+    "materials": [
+      "Prestige_DarkSteel",
+      "Prestige_Steel",
+      "Prestige_Titanium",
+      "Prestige_Gold"
+    ],
+    "fbx_bytes": 207852,
+    "sha256": "7f022bfab8c085e249b9e1ea3a4730fb01e22cd90781b8f37ab266f071be37d6",
+    "reimport_bounds_m": {
+      "radius": 0.023853721482830055,
+      "z_min": -2.7440933969558046e-09,
+      "z_max": 0.007000001613050699,
+      "x_min": -0.023800000548362732,
+      "x_max": 0.023800000548362732,
+      "y_min": -0.021411404013633728,
+      "y_max": 0.021411404013633728
+    },
+    "reimport_materials": [
+      "Prestige_DarkSteel",
+      "Prestige_Gold",
+      "Prestige_Steel",
+      "Prestige_Titanium"
+    ]
+  },
+  {
+    "name": "Ratchet_Feather",
+    "source_bounds_m": {
+      "radius": 0.023095670714506678,
+      "z_min": 0.0,
+      "z_max": 0.00570000009611249,
+      "x_min": -0.01964999921619892,
+      "x_max": 0.023000000044703484,
+      "y_min": -0.02042217366397381,
+      "y_max": 0.020968584343791008
+    },
+    "vertices": 6204,
+    "faces": 5782,
+    "materials": [
+      "Prestige_DarkSteel",
+      "Prestige_Steel",
+      "Prestige_Titanium",
+      "Prestige_Teal"
+    ],
+    "fbx_bytes": 204076,
+    "sha256": "92503e435d7358581c6dee7c35bdb0ba85be7ad646a44bb75f4dea9aadf9c16f",
+    "reimport_bounds_m": {
+      "radius": 0.023095670714506678,
+      "z_min": -2.728196335510802e-09,
+      "z_max": 0.005700001493096352,
+      "x_min": -0.01964999921619892,
+      "x_max": 0.023000000044703484,
+      "y_min": -0.02042217366397381,
+      "y_max": 0.020968584343791008
+    },
+    "reimport_materials": [
+      "Prestige_DarkSteel",
+      "Prestige_Steel",
+      "Prestige_Teal",
+      "Prestige_Titanium"
+    ]
+  },
+  {
+    "name": "Tip_Rush",
+    "source_bounds_m": {
+      "radius": 0.00890000045163891,
+      "z_min": 0.0,
+      "z_max": 0.009399999864399433,
+      "x_min": -0.008899999782443047,
+      "x_max": 0.008899999782443047,
+      "y_min": -0.008899999782443047,
+      "y_max": 0.008899999782443047
+    },
+    "vertices": 3952,
+    "faces": 3740,
+    "materials": [
+      "Prestige_Steel",
+      "Prestige_Titanium",
+      "Prestige_DarkSteel",
+      "Prestige_Red",
+      "Prestige_Gold"
+    ],
+    "fbx_bytes": 125644,
+    "sha256": "f4e361c06102002b968fc4e672316960080b642e6a88e29e9f95d2f0666132ed",
+    "reimport_bounds_m": {
+      "radius": 0.008900001333536325,
+      "z_min": -5.132001490437688e-10,
+      "z_max": 0.009400000795722008,
+      "x_min": -0.008899999782443047,
+      "x_max": 0.008899999782443047,
+      "y_min": -0.008899998851120472,
+      "y_max": 0.008900000713765621
+    },
+    "reimport_materials": [
+      "Prestige_DarkSteel",
+      "Prestige_Gold",
+      "Prestige_Red",
+      "Prestige_Steel",
+      "Prestige_Titanium"
+    ]
+  },
+  {
+    "name": "Tip_Orbit",
+    "source_bounds_m": {
+      "radius": 0.008600000451439452,
+      "z_min": 0.0,
+      "z_max": 0.009800000116229057,
+      "x_min": -0.00860000029206276,
+      "x_max": 0.00860000029206276,
+      "y_min": -0.00860000029206276,
+      "y_max": 0.00860000029206276
+    },
+    "vertices": 4800,
+    "faces": 4396,
+    "materials": [
+      "Prestige_Steel",
+      "Prestige_Titanium",
+      "Prestige_DarkSteel",
+      "Prestige_Violet"
+    ],
+    "fbx_bytes": 144684,
+    "sha256": "fc5db50a14670cf3122e1e727f6d3c623c208d250348a1f903f338e972d939bb",
+    "reimport_bounds_m": {
+      "radius": 0.008600001364866928,
+      "z_min": -1.1078606781955713e-10,
+      "z_max": 0.009800001047551632,
+      "x_min": -0.00860000029206276,
+      "x_max": 0.00860000029206276,
+      "y_min": -0.008599999360740185,
+      "y_max": 0.008600001223385334
+    },
+    "reimport_materials": [
+      "Prestige_DarkSteel",
+      "Prestige_Steel",
+      "Prestige_Titanium",
+      "Prestige_Violet"
+    ]
+  },
+  {
+    "name": "Tip_Glide",
+    "source_bounds_m": {
+      "radius": 0.008300000241691025,
+      "z_min": 0.0,
+      "z_max": 0.009999999776482582,
+      "x_min": -0.008299999870359898,
+      "x_max": 0.008299999870359898,
+      "y_min": -0.008299999870359898,
+      "y_max": 0.008299999870359898
+    },
+    "vertices": 3852,
+    "faces": 3649,
+    "materials": [
+      "Prestige_White",
+      "Prestige_DarkSteel",
+      "Prestige_Steel",
+      "Prestige_Titanium",
+      "Prestige_Cyan"
+    ],
+    "fbx_bytes": 125340,
+    "sha256": "058291f13b83bd70060fae3bc15acea504114085474f7a9c7cceee9643c47410",
+    "reimport_bounds_m": {
+      "radius": 0.008300001171019566,
+      "z_min": -8.960637787325254e-11,
+      "z_max": 0.010000000707805157,
+      "x_min": -0.008299999870359898,
+      "x_max": 0.008299999870359898,
+      "y_min": -0.008299998939037323,
+      "y_max": 0.008300000801682472
+    },
+    "reimport_materials": [
+      "Prestige_Cyan",
+      "Prestige_DarkSteel",
+      "Prestige_Steel",
+      "Prestige_Titanium",
+      "Prestige_White"
+    ]
+  },
+  {
+    "name": "Showcase_Pedestal",
+    "source_bounds_m": {
+      "radius": 0.058000001637535985,
+      "z_min": 0.0,
+      "z_max": 0.014999999664723873,
+      "x_min": -0.057999998331069946,
+      "x_max": 0.057999998331069946,
+      "y_min": -0.057999998331069946,
+      "y_max": 0.057999998331069946
+    },
+    "vertices": 13568,
+    "faces": 12440,
+    "materials": [
+      "Prestige_DarkSteel",
+      "Prestige_Titanium",
+      "Prestige_Steel",
+      "Prestige_Cyan",
+      "Prestige_Teal",
+      "Prestige_White"
+    ],
+    "fbx_bytes": 380172,
+    "sha256": "8bc1d47badfc36b817a7edd49f9d2ebbb918a1cdf2e44dffb7f56e28736c04fc",
+    "reimport_bounds_m": {
+      "radius": 0.058000001637535985,
+      "z_min": -8.797717221398216e-09,
+      "z_max": 0.01500000525265932,
+      "x_min": -0.057999998331069946,
+      "x_max": 0.057999998331069946,
+      "y_min": -0.057999998331069946,
+      "y_max": 0.057999998331069946
+    },
+    "reimport_materials": [
+      "Prestige_Cyan",
+      "Prestige_DarkSteel",
+      "Prestige_Steel",
+      "Prestige_Teal",
+      "Prestige_Titanium",
+      "Prestige_White"
+    ]
+  }
+]

@@ -1,0 +1,32 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: fe796c44985e3fb4693a8a0f21737489, type: 3}
+  m_Name: blade_zephyr
+  m_EditorClassIdentifier: Assembly-CSharp::BeybladeCombat.TopPart
+  Id: blade_zephyr
+  DisplayName: Zephyr Halo
+  Description: Balanced mass distribution for endurance.
+  Kind: 0
+  Price: 0
+  RequiredLevel: 1
+  Mass: 0.02
+  Radius: 0.036
+  Height: 0.009
+  Grip: 1
+  Attack: 0.83
+  Defense: 0.92
+  Stamina: 1.25
+  Balance: 1.14
+  BurstResistance: 1
+  Model: {fileID: 919132149155446097, guid: 82c58d8acb71b664f83b977609460ab6, type: 3}
+  AuthoredVisualRadius: 0.037
+  Accent: {r: 0.16, g: 0.82, b: 0.58, a: 1}

@@ -1,0 +1,26 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: e1a45d511ad9d40458d01ab8527a9fda, type: 3}
+  m_Name: RewardRules
+  m_EditorClassIdentifier: Assembly-CSharp::BeybladeCombat.RewardRules
+  StartingBalance: 500
+  WinCoins: 90
+  LossCoins: 25
+  QualityCoins: 30
+  BurstCoins: 25
+  WinExperience: 75
+  LossExperience: 30
+  QualityExperience: 20
+  BurstExperience: 15
+  ExperiencePerLevel: 250
+  CareerWinsPerTier: 3
+  CareerTierBonus: 100

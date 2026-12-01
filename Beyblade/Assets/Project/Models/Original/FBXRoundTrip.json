@@ -1,0 +1,237 @@
+[
+  {
+    "name": "Blade_Striker",
+    "max_bounds_delta_m": 3.391170501701457e-07,
+    "origin_m": [
+      0.0,
+      0.0,
+      0.0
+    ],
+    "materials": [
+      "BCS_Crimson",
+      "BCS_DarkGraphite",
+      "BCS_SatinAlloy"
+    ]
+  },
+  {
+    "name": "Blade_Guardian",
+    "max_bounds_delta_m": 3.6606025696078737e-07,
+    "origin_m": [
+      0.0,
+      0.0,
+      0.0
+    ],
+    "materials": [
+      "BCS_Cobalt",
+      "BCS_DarkGraphite",
+      "BCS_SatinAlloy"
+    ]
+  },
+  {
+    "name": "Blade_Endurance",
+    "max_bounds_delta_m": 1.8743515017849433e-08,
+    "origin_m": [
+      0.0,
+      0.0,
+      0.0
+    ],
+    "materials": [
+      "BCS_Amber",
+      "BCS_DarkGraphite",
+      "BCS_SatinAlloy"
+    ]
+  },
+  {
+    "name": "Blade_Cyclone",
+    "max_bounds_delta_m": 4.774680137653586e-07,
+    "origin_m": [
+      0.0,
+      0.0,
+      0.0
+    ],
+    "materials": [
+      "BCS_DarkGraphite",
+      "BCS_GlassTeal",
+      "BCS_SatinAlloy"
+    ]
+  },
+  {
+    "name": "Ratchet_Assault",
+    "max_bounds_delta_m": 4.918626546855653e-07,
+    "origin_m": [
+      0.0,
+      0.0,
+      0.0
+    ],
+    "materials": [
+      "BCS_Crimson",
+      "BCS_DarkGraphite",
+      "BCS_SatinAlloy"
+    ]
+  },
+  {
+    "name": "Ratchet_Bastion",
+    "max_bounds_delta_m": 5.009890794750727e-07,
+    "origin_m": [
+      0.0,
+      0.0,
+      0.0
+    ],
+    "materials": [
+      "BCS_Cobalt",
+      "BCS_DarkGraphite",
+      "BCS_SatinAlloy"
+    ]
+  },
+  {
+    "name": "Ratchet_Balance",
+    "max_bounds_delta_m": 4.523992538224553e-09,
+    "origin_m": [
+      0.0,
+      0.0,
+      0.0
+    ],
+    "materials": [
+      "BCS_Amber",
+      "BCS_DarkGraphite",
+      "BCS_SatinAlloy"
+    ]
+  },
+  {
+    "name": "Tip_Rush",
+    "max_bounds_delta_m": 1.8849968912160175e-09,
+    "origin_m": [
+      0.0,
+      0.0,
+      0.0
+    ],
+    "materials": [
+      "BCS_Crimson",
+      "BCS_DarkGraphite",
+      "BCS_PaleCeramic",
+      "BCS_SatinAlloy"
+    ]
+  },
+  {
+    "name": "Tip_Anchor",
+    "max_bounds_delta_m": 1.8849968912160175e-09,
+    "origin_m": [
+      0.0,
+      0.0,
+      0.0
+    ],
+    "materials": [
+      "BCS_Cobalt",
+      "BCS_DarkGraphite",
+      "BCS_PaleCeramic",
+      "BCS_SatinAlloy"
+    ]
+  },
+  {
+    "name": "Tip_Drift",
+    "max_bounds_delta_m": 1.8849968912160175e-09,
+    "origin_m": [
+      0.0,
+      0.0,
+      0.0
+    ],
+    "materials": [
+      "BCS_Amber",
+      "BCS_DarkGraphite",
+      "BCS_PaleCeramic",
+      "BCS_SatinAlloy"
+    ]
+  },
+  {
+    "name": "Stadium_Classic",
+    "max_bounds_delta_m": 7.468461990511877e-08,
+    "origin_m": [
+      0.0,
+      0.0,
+      0.0
+    ],
+    "materials": [
+      "BCS_Cobalt",
+      "BCS_DarkGraphite",
+      "BCS_StadiumFloor",
+      "BCS_StadiumRim"
+    ]
+  },
+  {
+    "name": "Stadium_Vortex",
+    "max_bounds_delta_m": 4.600906372553837e-07,
+    "origin_m": [
+      0.0,
+      0.0,
+      0.0
+    ],
+    "materials": [
+      "BCS_DarkGraphite",
+      "BCS_GlassTeal",
+      "BCS_StadiumFloor",
+      "BCS_StadiumRim"
+    ]
+  },
+  {
+    "name": "Stadium_Apex",
+    "max_bounds_delta_m": 2.809753417709615e-07,
+    "origin_m": [
+      0.0,
+      0.0,
+      0.0
+    ],
+    "materials": [
+      "BCS_Amber",
+      "BCS_DarkGraphite",
+      "BCS_StadiumFloor",
+      "BCS_StadiumRim"
+    ]
+  },
+  {
+    "name": "Launcher_Ripcord",
+    "max_bounds_delta_m": 9.16421413407753e-09,
+    "origin_m": [
+      0.0,
+      0.0,
+      0.0
+    ],
+    "materials": [
+      "BCS_Cobalt",
+      "BCS_Crimson",
+      "BCS_DarkGraphite",
+      "BCS_GlassTeal",
+      "BCS_SatinAlloy"
+    ]
+  },
+  {
+    "name": "Arena_Podium",
+    "max_bounds_delta_m": 1.0192394256369752e-07,
+    "origin_m": [
+      0.0,
+      0.0,
+      0.0
+    ],
+    "materials": [
+      "BCS_DarkGraphite",
+      "BCS_GlassTeal",
+      "BCS_SatinAlloy",
+      "BCS_StadiumRim"
+    ]
+  },
+  {
+    "name": "Arena_Environment",
+    "max_bounds_delta_m": 2.2888183592861822e-07,
+    "origin_m": [
+      0.0,
+      0.0,
+      0.0
+    ],
+    "materials": [
+      "BCS_Cobalt",
+      "BCS_DarkGraphite",
+      "BCS_GlassTeal",
+      "BCS_SatinAlloy",
+      "BCS_StadiumRim"
+    ]
+  }
+]

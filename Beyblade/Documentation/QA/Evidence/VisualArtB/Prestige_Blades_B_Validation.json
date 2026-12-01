@@ -1,0 +1,107 @@
+[
+  {
+    "name": "Tempest",
+    "sha256": "360f5bf769775219adb702c374ddca13c4b22ab4988e9b4b82a92227a54a927f",
+    "bytes": 628956,
+    "meshes": 1,
+    "vertices": 19688,
+    "triangles": 39048,
+    "triangle_delta": 1960,
+    "materials": [
+      "Prestige_DarkSteel",
+      "Prestige_Titanium",
+      "Prestige_Steel",
+      "Prestige_Blue",
+      "Prestige_Cyan"
+    ],
+    "radius_m": 0.03700000061936546,
+    "z_min_m": -2.8654749684164926e-09,
+    "z_max_m": 0.009000001475214958,
+    "center_surface_m": 0.008939999155700207,
+    "zero_area_triangles": 0
+  },
+  {
+    "name": "Obsidian",
+    "sha256": "34b7a29dc17a414a184589e5a1aba44df3995109284d67dffaa37114556cca2c",
+    "bytes": 582428,
+    "meshes": 1,
+    "vertices": 18392,
+    "triangles": 36488,
+    "triangle_delta": 1048,
+    "materials": [
+      "Prestige_DarkSteel",
+      "Prestige_Titanium",
+      "Prestige_Steel",
+      "Prestige_Violet"
+    ],
+    "radius_m": 0.037000000632756026,
+    "z_min_m": -2.8666156115519925e-09,
+    "z_max_m": 0.009000001475214958,
+    "center_surface_m": 0.008989999070763588,
+    "zero_area_triangles": 0
+  },
+  {
+    "name": "Solaris",
+    "sha256": "ff40d8ce950aab4c355f7bc1d2ad22b5bb3e60d08057cef83fcd3699ebcec475",
+    "bytes": 667308,
+    "meshes": 1,
+    "vertices": 21116,
+    "triangles": 41820,
+    "triangle_delta": 2268,
+    "materials": [
+      "Prestige_DarkSteel",
+      "Prestige_Titanium",
+      "Prestige_Gold",
+      "Prestige_Red",
+      "Prestige_Orange",
+      "Prestige_Steel"
+    ],
+    "radius_m": 0.03700000011804627,
+    "z_min_m": -2.8678743824173125e-09,
+    "z_max_m": 0.009000001475214958,
+    "center_surface_m": 0.008979999460279942,
+    "zero_area_triangles": 0
+  },
+  {
+    "name": "Frostbite",
+    "sha256": "72f43a3b47cf207c94c20737c42da53cd930692cc3c6101995b01f2746793fa2",
+    "bytes": 702220,
+    "meshes": 1,
+    "vertices": 22344,
+    "triangles": 44260,
+    "triangle_delta": 2956,
+    "materials": [
+      "Prestige_DarkSteel",
+      "Prestige_Titanium",
+      "Prestige_Steel",
+      "Prestige_Cyan",
+      "Prestige_White"
+    ],
+    "radius_m": 0.037000000022579846,
+    "z_min_m": -2.871513027358219e-09,
+    "z_max_m": 0.009000001475214958,
+    "center_surface_m": 0.008989999070763588,
+    "zero_area_triangles": 0
+  },
+  {
+    "name": "Venom",
+    "sha256": "18752a689a8d2a58742af549a84a7d6f75f26a0a6b83b16a8200a086bd12d092",
+    "bytes": 631756,
+    "meshes": 1,
+    "vertices": 19832,
+    "triangles": 39344,
+    "triangle_delta": 1792,
+    "materials": [
+      "Prestige_DarkSteel",
+      "Prestige_Titanium",
+      "Prestige_Teal",
+      "Prestige_Violet",
+      "Prestige_Steel"
+    ],
+    "radius_m": 0.03700000013388538,
+    "z_min_m": -2.8637345828030902e-09,
+    "z_max_m": 0.009000001475214958,
+    "center_surface_m": 0.008980000391602516,
+    "zero_area_triangles": 0
+  }
+]

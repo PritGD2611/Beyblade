@@ -1,0 +1,248 @@
+using System;
+using System.Collections;
+using System.Linq;
+using System.Reflection;
+using NUnit.Framework;
+using UnityEngine;
+using UnityEngine.SceneManagement;
+using UnityEngine.TestTools;
+using Object = UnityEngine.Object;
+
+namespace BeybladeCombat.Tests
+{
+    public sealed class NinthPassVenueTests
+    {
+        Scene previous, scene;
+        GameObject[] mainCameras;
+        Camera camera, preview;
+        Component cameraData, previewData, arena;
+        Object catalog;
+        Color ambient;
+        static Type GameType(string name) => Type.GetType("BeybladeCombat."+name+", Assembly-CSharp",true);
+        static object Get(object obj,string name)
+        {
+            var t=obj.GetType();
+            const BindingFlags flags=BindingFlags.Instance|BindingFlags.Public|BindingFlags.NonPublic;
+            var p=t.GetProperty(name,flags);
+            return p!=null?p.GetValue(obj):t.GetField(name,flags).GetValue(obj);
+        }
+        static object Call(object obj,string name,params object[] args)
+        {
+            var m=obj.GetType().GetMethods(BindingFlags.Instance|BindingFlags.Public|BindingFlags.NonPublic)
+                .Single(x=>x.Name==name&&x.GetParameters().Length==args.Length&&
+                    x.GetParameters().Select((p,i)=>args[i]==null||p.ParameterType.IsInstanceOfType(args[i])).All(v=>v));
+            return m.Invoke(obj,args);
+        }
+        static int VolumeMask(Component data) => ((LayerMask)Get(data,"volumeLayerMask")).value;
+        static void VolumeMask(Component data,int mask) =>
+            data.GetType().GetProperty("volumeLayerMask").SetValue(data,(LayerMask)mask);
+
+        [UnitySetUp]
+        public IEnumerator SetUp()
+        {
+            previous=SceneManager.GetActiveScene();
+            scene=SceneManager.CreateScene("Venue isolated "+Guid.NewGuid().ToString("N"));
+            Assert.IsTrue(SceneManager.SetActiveScene(scene));
+            ambient=RenderSettings.ambientLight;
+            mainCameras=GameObject.FindGameObjectsWithTag("MainCamera");
+            foreach(var old in mainCameras)old.tag="Untagged";
+            camera=new GameObject("Venue test camera",typeof(Camera)).GetComponent<Camera>();
+            camera.tag="MainCamera";
+            camera.allowHDR=true;camera.aspect=5f/3f;
+            if(!Object.FindAnyObjectByType<AudioListener>())camera.gameObject.AddComponent<AudioListener>();
+            preview=new GameObject("Unrendered test equipment preview",typeof(Camera)).GetComponent<Camera>();
+            preview.enabled=false;preview.cullingMask=1<<31;
+            var dataType=AppDomain.CurrentDomain.GetAssemblies()
+                .Select(a=>a.GetType("UnityEngine.Rendering.Universal.UniversalAdditionalCameraData"))
+                .FirstOrDefault(t=>t!=null);
+            Assert.NotNull(dataType,"This project requires the installed URP camera data type");
+            cameraData=camera.gameObject.GetComponent(dataType)??camera.gameObject.AddComponent(dataType);
+            previewData=preview.gameObject.GetComponent(dataType)??preview.gameObject.AddComponent(dataType);
+            dataType.GetProperty("renderPostProcessing").SetValue(cameraData,true);
+            VolumeMask(cameraData,1);VolumeMask(previewData,1<<31);
+            catalog=Resources.Load("CombatCatalog",GameType("CombatCatalog"));
+            Assert.NotNull(catalog);
+            arena=new GameObject("Venue test presentation").AddComponent(GameType("ArenaPresentation"));
+            Call(arena,"Initialize",catalog);
+            yield return null;
+        }
+
+        [UnityTearDown]
+        public IEnumerator TearDown()
+        {
+            if(previous.IsValid()&&previous.isLoaded)SceneManager.SetActiveScene(previous);
+            if(mainCameras!=null)foreach(var old in mainCameras)if(old)old.tag="MainCamera";
+            if(scene.IsValid()&&scene.isLoaded)
+            {
+                var op=SceneManager.UnloadSceneAsync(scene);
+                if(op!=null)yield return op;
+            }
+        }
+
+        object Definition(string collection,string id)=>((Array)Get(catalog,collection)).Cast<object>()
+            .Single(x=>(string)Get(x,"Id")==id);
+        Array Parts(params string[] ids)
+        {
+            var a=Array.CreateInstance(GameType("TopPart"),ids.Length);
+            for(int i=0;i<ids.Length;i++)a.SetValue(Definition("Parts",ids[i]),i);
+            return a;
+        }
+        float Build(string id)
+        {
+            var stadium=Definition("Stadiums",id);
+            Call(arena,"Build",stadium,Parts("blade_ember","ratchet_standard","tip_ball"),
+                Parts("blade_aegis","ratchet_anchor","tip_flat"));
+            return (float)Get(Get(stadium,"Spec"),"Radius")*10f;
+        }
+        Transform Stage=>arena.transform.Find("Arena Presentation");
+        Transform Venue=>Stage.Find("Arena Venue");
+        object State(Vector2 p,float height)
+        {
+            var state=Activator.CreateInstance(GameType("TopState"));
+            var t=state.GetType();
+            t.GetField("Position").SetValue(state,p);
+            t.GetField("Height").SetValue(state,height);
+            t.GetField("Rpm").SetValue(state,900f);
+            t.GetField("Stability").SetValue(state,.9f);
+            return state;
+        }
+        void Phase(string phase,int winner=-1)=>Call(arena,"SetCameraPhase",Enum.Parse(GameType("ArenaCameraPhase"),phase),winner);
+
+        [UnityTest]
+        public IEnumerator VenueIsStaticBatchedOutsidePlayfieldAndScopedToStage()
+        {
+            cameraData.GetType().GetProperty("renderPostProcessing").SetValue(cameraData,false);
+            float radius=Build("bank");
+            yield return null;
+            var venue=Venue;
+            Assert.NotNull(venue);
+            Assert.That(venue.GetComponentsInChildren<Collider>(true),Is.Empty);
+            var filters=venue.GetComponentsInChildren<MeshFilter>(true);
+            Assert.That(filters.Length,Is.EqualTo(4),"Venue should be batched by material, not per LED or seat");
+            foreach(var f in filters)
+            {
+                Assert.NotNull(f.sharedMesh);
+                Assert.That(f.sharedMesh.vertexCount,Is.GreaterThan(0).And.LessThan(16000));
+                Assert.That(f.gameObject.layer,Is.Zero);
+                foreach(var p in f.sharedMesh.vertices)
+                {
+                    float r=new Vector2(p.x,p.z).magnitude;
+                    Assert.That(r,Is.GreaterThan(radius+1f),"Venue may not intrude into the solver bowl");
+                    if(p.y>=0)
+                    {
+                        Assert.That(r,Is.GreaterThan(10f));
+                        Assert.That(p.z,Is.GreaterThan(0f),"Tall scenery must be behind the playfield");
+                    }
+                }
+            }
+            var lights=venue.GetComponentsInChildren<Light>(true);
+            Assert.That(lights.Length,Is.EqualTo(3));
+            foreach(var light in lights)
+            {
+                Assert.That(light.type,Is.EqualTo(LightType.Spot));
+                Assert.That(light.cullingMask,Is.EqualTo(1));
+                Assert.That(light.range,Is.GreaterThan(radius).And.LessThan(30f));
+                Assert.That(light.shadows,Is.EqualTo(LightShadows.None));
+                Assert.IsTrue(light.isActiveAndEnabled);
+            }
+            Assert.That(RenderSettings.ambientLight,Is.EqualTo(ambient));
+            var probe=venue.GetComponentInChildren<ReflectionProbe>(true);
+            Assert.NotNull(probe);
+            Assert.That(probe.mode,Is.EqualTo(UnityEngine.Rendering.ReflectionProbeMode.Custom));
+            Assert.That(probe.cullingMask,Is.EqualTo(1));
+            Assert.That(probe.size.x,Is.LessThan(20f));
+            var reflection=probe.customBakedTexture;
+            Assert.That(reflection,Is.TypeOf<Cubemap>());
+            Assert.That(VolumeMask(previewData),Is.EqualTo(1<<31));
+            bool scopedBloom=venue.Cast<Transform>().Any(t=>t.gameObject.layer==30);
+            if(scopedBloom)
+            {
+                Assert.That(VolumeMask(cameraData),Is.EqualTo(1|(1<<30)));
+                Assert.That((bool)Get(cameraData,"renderPostProcessing"),Is.True);
+            }
+            else Assert.That(VolumeMask(cameraData),Is.EqualTo(1));
+            Call(arena,"SetVisible",false);
+            Assert.IsFalse(venue.gameObject.activeInHierarchy);
+            Assert.That(lights.Any(l=>l.isActiveAndEnabled),Is.False);
+            Assert.IsFalse(probe.isActiveAndEnabled);
+            Assert.That(VolumeMask(cameraData),Is.EqualTo(1));
+            Assert.That((bool)Get(cameraData,"renderPostProcessing"),Is.False);
+            Call(arena,"SetVisible",true);
+            Assert.That(lights.All(l=>l.isActiveAndEnabled),Is.True);
+            if(scopedBloom)Assert.That(VolumeMask(cameraData),Is.EqualTo(1|(1<<30)));
+            var oldMeshes=filters.Select(f=>f.sharedMesh).ToArray();
+            var oldMaterials=filters.Select(f=>f.GetComponent<MeshRenderer>().sharedMaterial).ToArray();
+            Build("attack");
+            yield return null;
+            yield return null;
+            Assert.That(venue==null,Is.True);
+            Assert.That(oldMeshes.All(m=>m==null),Is.True);
+            Assert.That(oldMaterials.All(m=>m==null),Is.True);
+            Assert.That(reflection==null,Is.True);
+            Assert.That(arena.transform.Cast<Transform>().Count(t=>t.name=="Arena Presentation"),Is.EqualTo(1));
+            Assert.That(VolumeMask(previewData),Is.EqualTo(1<<31));
+            Call(arena,"SetVisible",false);
+            Assert.That(VolumeMask(cameraData),Is.EqualTo(1));
+            LogAssert.NoUnexpectedReceived();
+        }
+
+        [UnityTest]
+        public IEnumerator VenueDoesNotMoveRecordedTopsOrResultInspection()
+        {
+            Build("standard");yield return null;
+            var a=new Vector2(-.21f,.08f);var b=new Vector2(.18f,-.07f);
+            var player=Stage.Find("Player");var opponent=Stage.Find("Opponent");
+            Phase("Battle");
+            Call(arena,"Render",State(a,.02f),State(b,0));
+            var expectedA=new Vector3(a.x*10f,(float)Call(arena,"DebugSurfaceHeight",a.magnitude*10f)+.225f,a.y*10f);
+            var expectedB=new Vector3(b.x*10f,(float)Call(arena,"DebugSurfaceHeight",b.magnitude*10f)+.025f,b.y*10f);
+            Assert.That(Vector3.Distance(expectedA,player.position),Is.LessThan(.001f));
+            Assert.That(Vector3.Distance(expectedB,opponent.position),Is.LessThan(.001f));
+            Assert.That(player.childCount,Is.EqualTo(3));
+            Assert.That(opponent.childCount,Is.EqualTo(3));
+            Phase("Results",0);
+            Call(arena,"SetResultInspection",true,-1);
+            var pos=camera.transform.position;var rot=camera.transform.rotation;
+            Call(arena,"SetReducedMotion",true);
+            yield return null;yield return null;
+            Assert.That(Vector3.Distance(expectedA,player.position),Is.LessThan(.001f));
+            Assert.That(Vector3.Distance(expectedB,opponent.position),Is.LessThan(.001f));
+            Assert.That(Vector3.Distance(pos,camera.transform.position),Is.LessThan(.001f));
+            Assert.That(Quaternion.Angle(rot,camera.transform.rotation),Is.LessThan(.01f));
+            foreach(var top in new[]{player,opponent})
+            {
+                var view=camera.WorldToViewportPoint(top.position);
+                Assert.That(view.z,Is.GreaterThan(0));
+                Assert.That(view.x,Is.InRange(0f,1f));
+                Assert.That(view.y,Is.InRange(0f,1f));
+            }
+            LogAssert.NoUnexpectedReceived();
+        }
+
+        [UnityTest]
+        public IEnumerator NaturalLabTerminalBurstAnimatesOnceButExplicitPauseClearsIt()
+        {
+            Build("standard");yield return null;
+            Phase("Battle");
+            var a=State(new Vector2(-.02f,0),0);
+            var b=State(new Vector2(.02f,0),0);
+            Call(arena,"Render",a,b);
+            a.GetType().GetField("Burst").SetValue(a,true);
+            a.GetType().GetField("Rpm").SetValue(a,0f);
+            Call(arena,"SetLabTerminal",true);
+            Call(arena,"Render",a,b);
+            var effects=(Component)Get(arena,"_effects");
+            var ribbons=effects.GetComponentsInChildren<LineRenderer>(true);
+            Assert.That(ribbons.Any(r=>r.name.StartsWith("Energy transient ")&&r.gameObject.activeSelf),Is.True,
+                "Actual terminal burst should emit once rather than freeze immediately");
+            Assert.That(ribbons.Any(r=>r.name.StartsWith("Energy slot ")&&r.gameObject.activeSelf),Is.False);
+            yield return new WaitForSecondsRealtime(.07f);
+            Assert.That((float)Get(arena,"_burstAgeA"),Is.GreaterThan(0));
+            Call(arena,"SetPresentationPaused",true);
+            Call(arena,"Render",a,b);
+            Assert.That(ribbons.Any(r=>r.name.StartsWith("Energy ")&&r.gameObject.activeSelf),Is.False);
+            yield return null;
+            LogAssert.NoUnexpectedReceived();
+        }
+    }
+}

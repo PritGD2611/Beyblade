@@ -1,0 +1,172 @@
+{
+  "generator": "BlendRelay MCP / Blender 5.3",
+  "units": "metres; Blender Z-up, FBX Y-up",
+  "original_scene_preserved": true,
+  "assets": [
+    {
+      "name": "VFX_ImpactRing",
+      "vertices": 576,
+      "triangles": 1120,
+      "bounds_min_blender": [
+        -0.05000000074505806,
+        -0.05000000074505806,
+        -0.000699999975040555
+      ],
+      "bounds_max_blender": [
+        0.05000000074505806,
+        0.05000000074505806,
+        0.000699999975040555
+      ],
+      "pivot_m": [
+        0,
+        0,
+        0
+      ],
+      "materials": [
+        "VFX_AmberGlow",
+        "VFX_HotCore"
+      ],
+      "nonmanifold_edges": 0,
+      "degenerate_faces": 0,
+      "bytes": 26972,
+      "roundtrip_bounds_delta_m": 7.159542292356491e-09,
+      "roundtrip_materials": [
+        "VFX_AmberGlow",
+        "VFX_HotCore"
+      ],
+      "roundtrip_triangles": 1120
+    },
+    {
+      "name": "VFX_Spark",
+      "vertices": 32,
+      "triangles": 56,
+      "bounds_min_blender": [
+        -0.003000000026077032,
+        -0.003000000026077032,
+        0.0
+      ],
+      "bounds_max_blender": [
+        0.003000000026077032,
+        0.003000000026077032,
+        0.024500001221895218
+      ],
+      "pivot_m": [
+        0,
+        0,
+        0
+      ],
+      "materials": [
+        "VFX_AmberGlow",
+        "VFX_HotCore"
+      ],
+      "nonmanifold_edges": 0,
+      "degenerate_faces": 0,
+      "bytes": 16828,
+      "roundtrip_bounds_delta_m": 6.984919309616089e-10,
+      "roundtrip_materials": [
+        "VFX_AmberGlow",
+        "VFX_HotCore"
+      ],
+      "roundtrip_triangles": 56
+    },
+    {
+      "name": "VFX_SparkBurst",
+      "vertices": 272,
+      "triangles": 476,
+      "bounds_min_blender": [
+        -0.03304653614759445,
+        -0.028796851634979248,
+        -0.0009010183857753873
+      ],
+      "bounds_max_blender": [
+        0.030317693948745728,
+        0.037959370762109756,
+        0.019433587789535522
+      ],
+      "pivot_m": [
+        0,
+        0,
+        0
+      ],
+      "materials": [
+        "VFX_AmberGlow",
+        "VFX_HotCore"
+      ],
+      "nonmanifold_edges": 0,
+      "degenerate_faces": 0,
+      "bytes": 25260,
+      "roundtrip_bounds_delta_m": 1.862645149230957e-09,
+      "roundtrip_materials": [
+        "VFX_AmberGlow",
+        "VFX_HotCore"
+      ],
+      "roundtrip_triangles": 476
+    },
+    {
+      "name": "VFX_EnergyTrail",
+      "vertices": 332,
+      "triangles": 652,
+      "bounds_min_blender": [
+        -0.022564809769392014,
+        -0.04244847968220711,
+        -0.0010000000474974513
+      ],
+      "bounds_max_blender": [
+        0.041287340223789215,
+        0.0,
+        0.0010000000474974513
+      ],
+      "pivot_m": [
+        0,
+        0,
+        0
+      ],
+      "materials": [
+        "VFX_CyanCore",
+        "VFX_CyanGlow"
+      ],
+      "nonmanifold_edges": 0,
+      "degenerate_faces": 0,
+      "bytes": 24124,
+      "roundtrip_bounds_delta_m": 5.820766091346741e-09,
+      "roundtrip_materials": [
+        "VFX_CyanCore",
+        "VFX_CyanGlow"
+      ],
+      "roundtrip_triangles": 652
+    },
+    {
+      "name": "VFX_ImpactFlash",
+      "vertices": 128,
+      "triangles": 224,
+      "bounds_min_blender": [
+        -0.01568000018596649,
+        -0.01568000018596649,
+        -0.0017500000540167093
+      ],
+      "bounds_max_blender": [
+        0.01568000018596649,
+        0.01568000018596649,
+        0.0017500000540167093
+      ],
+      "pivot_m": [
+        0,
+        0,
+        0
+      ],
+      "materials": [
+        "VFX_AmberGlow",
+        "VFX_HotCore"
+      ],
+      "nonmanifold_edges": 0,
+      "degenerate_faces": 0,
+      "bytes": 18572,
+      "roundtrip_bounds_delta_m": 4.656612873077393e-10,
+      "roundtrip_materials": [
+        "VFX_AmberGlow",
+        "VFX_HotCore"
+      ],
+      "roundtrip_triangles": 224
+    }
+  ]
+}

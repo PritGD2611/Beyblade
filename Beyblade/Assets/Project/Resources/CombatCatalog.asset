@@ -1,0 +1,65 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 039e70634558e1c41bad5ff82aee028a, type: 3}
+  m_Name: CombatCatalog
+  m_EditorClassIdentifier: Assembly-CSharp::BeybladeCombat.CombatCatalog
+  Parts:
+  - {fileID: 11400000, guid: 0bf5cc20c4e265945af87a6cec7df494, type: 2}
+  - {fileID: 11400000, guid: acadd695fed52af4495e3b29a0127851, type: 2}
+  - {fileID: 11400000, guid: 4c6983a97a92dd74993c4fdde6273661, type: 2}
+  - {fileID: 11400000, guid: 7e17eb375496b7444aa9d1c0459b6467, type: 2}
+  - {fileID: 11400000, guid: 4bf31be31a6d51b42aec56393ee10ba4, type: 2}
+  - {fileID: 11400000, guid: be28c65dc53a2e843829e298e9e700da, type: 2}
+  - {fileID: 11400000, guid: 8168c85d2f057c143b00269bf766da3d, type: 2}
+  - {fileID: 11400000, guid: 6d6fcdfe4c2b5ae40971f17ffa0b9731, type: 2}
+  - {fileID: 11400000, guid: ecd2f5f47a7bc8e43b15be7decfbbb1c, type: 2}
+  - {fileID: 11400000, guid: bc2ef6e27703079499cce5ad016e36dc, type: 2}
+  - {fileID: 11400000, guid: df1ee57782024534c93444ea96c2670d, type: 2}
+  - {fileID: 11400000, guid: 93ade22f908c5694aadb199be5a28429, type: 2}
+  - {fileID: 11400000, guid: 8099dd54953efce408c33b985cac07dd, type: 2}
+  - {fileID: 11400000, guid: e5151d5310a4ddc42a5580fddd94be09, type: 2}
+  - {fileID: 11400000, guid: 366af16ca5b54c1458d5672d0afcfd09, type: 2}
+  - {fileID: 11400000, guid: 7b81750dd27e7964e96e8c41240aa216, type: 2}
+  Stadiums:
+  - {fileID: 11400000, guid: a6779cc3c21173747970f36941655a0d, type: 2}
+  - {fileID: 11400000, guid: 29f916f33edd88f40a9f1e922539cf93, type: 2}
+  - {fileID: 11400000, guid: 6be0c99bd3e265d49973037647ba15fb, type: 2}
+  Launcher: {fileID: 919132149155446097, guid: 82f87225c567d2745b7dd7adcc944ef2, type: 3}
+  ArenaEnvironment: {fileID: 919132149155446097, guid: be5c4de914035294281b43393c172693, type: 3}
+  ArenaPodium: {fileID: 919132149155446097, guid: abb6aa0bcf6c60c4b8ec763db68f47d2, type: 3}
+  ImpactRing: {fileID: 919132149155446097, guid: 5df9c98891f1e8243ad102315e9af096, type: 3}
+  SparkBurst: {fileID: 919132149155446097, guid: d9129b2dd060d67468335a3b0ba4d310, type: 3}
+  ImpactFlash: {fileID: 919132149155446097, guid: 36b66082e63c3804781433002d61392c, type: 3}
+  EnergyTrail: {fileID: 919132149155446097, guid: d5ba83b5f2a612b459090cc5c13a0d4b, type: 3}
+  ArenaLightTower: {fileID: 919132149155446097, guid: 3abd37384c01fbc4f9c038897653d321, type: 3}
+  ArenaBannerPanel: {fileID: 919132149155446097, guid: c3a6aa2a4e2cfe8408ecfb694f76233a, type: 3}
+  ArenaConsole: {fileID: 919132149155446097, guid: 7a603cda721034146804acea0eab5077, type: 3}
+  ArenaFloorAccents: {fileID: 919132149155446097, guid: 0026bf3b3dba86a478c3b8d9dc6c2dc3, type: 3}
+  ArenaRimBeacon: {fileID: 919132149155446097, guid: 6968cedc0fb4d2646b6614430691b8c1, type: 3}
+  LaunchPulse: {fileID: 919132149155446097, guid: 49f27fe2687c30b4891854a42eefd03f, type: 3}
+  VictoryCrown: {fileID: 919132149155446097, guid: 237c7d19949ee5548a4149ba72440963, type: 3}
+  SpinHalo: {fileID: 919132149155446097, guid: add6af458d0ffb64dba02783015971c0, type: 3}
+  CircuitRail: {fileID: 919132149155446097, guid: 1594b1ab0143c5d4b9ad0ccd23c241c9, type: 3}
+  RiftPylon: {fileID: 919132149155446097, guid: acf0cee3521b01349b919cf36e655060, type: 3}
+  VortexFin: {fileID: 919132149155446097, guid: d6fe3df18889f614799fa1a2aececf40, type: 3}
+  CometWake: {fileID: 919132149155446097, guid: dd05cff475931f34f947c0189e03be03, type: 3}
+  PrismIgnition: {fileID: 919132149155446097, guid: 44f91e68f96658144971d8cb6d462388, type: 3}
+  AuroraCoronation: {fileID: 919132149155446097, guid: 08f0313de74ef984a87e31373801836c, type: 3}
+  ShowcasePedestal: {fileID: 919132149155446097, guid: f8b43b69e1d68604b9bacc4b84e6d926, type: 3}
+  Cosmetics:
+  - {fileID: 11400000, guid: 78e76182676b5cc4a8a505f88515bff9, type: 2}
+  - {fileID: 11400000, guid: 21a0f6e41e61f4d4b809a8622cc212d7, type: 2}
+  - {fileID: 11400000, guid: 8277f713d351c8f4aafc8b42cf660b3b, type: 2}
+  - {fileID: 11400000, guid: fc6d7523704ceb04d999d7a02cef9f2e, type: 2}
+  - {fileID: 11400000, guid: 0b6476287ccb5144ab5fd21a996459d5, type: 2}
+  - {fileID: 11400000, guid: c2c8d666aec862446896b277ecff3adb, type: 2}
+  - {fileID: 11400000, guid: f201a42b8b707f54eb586b1322a08af6, type: 2}

@@ -1,0 +1,751 @@
+[
+    {
+        "name":  "Blade_Ember",
+        "sha256":  "222efeb96a45a9e25372299d48230331b536901f8b7567caa7639d27b24deee3",
+        "bytes":  256300,
+        "objects":  7,
+        "meshes":  7,
+        "vertices":  7622,
+        "polygons":  7707,
+        "triangles":  14840,
+        "material_slots":  7,
+        "used_slots":  7,
+        "materials":  [
+                          "Prestige_Blue",
+                          "Prestige_DarkSteel",
+                          "Prestige_Gold",
+                          "Prestige_Red",
+                          "Prestige_Steel",
+                          "Prestige_Titanium",
+                          "Prestige_White"
+                      ],
+        "degenerate_triangles":  37,
+        "radial_mm":  37.00000021867467,
+        "min_mm":  [
+                       -35.61524301767349,
+                       -36.962371319532394,
+                       -4.118301699662652E-06
+                   ],
+        "max_mm":  [
+                       31.250331550836563,
+                       30.101854354143143,
+                       9.000000543892384
+                   ],
+        "aabb_center_mm":  [
+                               -2.1824557334184647,
+                               -3.430258482694626,
+                               4.499998212795342
+                           ],
+        "aabb_extent_mm":  33.53211283683777,
+        "arena_oversize_pct":  10.341988883048092,
+        "preview_recenter_oversize_pct":  21.442974768609126,
+        "max_origin_mm":  0.0,
+        "nonmesh":  [
+
+                    ],
+        "prior_underbody_hash_match":  null
+    },
+    {
+        "name":  "Blade_Aegis",
+        "sha256":  "ff56c2a434f008b598d6c7fe0cc368bd102bb5d64c9799645d00f2aa94c9ff00",
+        "bytes":  365996,
+        "objects":  5,
+        "meshes":  5,
+        "vertices":  12350,
+        "polygons":  12472,
+        "triangles":  23940,
+        "material_slots":  5,
+        "used_slots":  5,
+        "materials":  [
+                          "Prestige_Blue",
+                          "Prestige_Cyan",
+                          "Prestige_DarkSteel",
+                          "Prestige_Steel",
+                          "Prestige_Titanium"
+                      ],
+        "degenerate_triangles":  88,
+        "radial_mm":  36.99999954009483,
+        "min_mm":  [
+                       -36.321982741355896,
+                       -36.59956157207489,
+                       -5.1383186594478047E-06
+                   ],
+        "max_mm":  [
+                       36.321982741355896,
+                       36.59956157207489,
+                       9.000000543892384
+                   ],
+        "aabb_center_mm":  [
+                               0.0,
+                               0.0,
+                               4.499997702786862
+                           ],
+        "aabb_extent_mm":  36.59956157207489,
+        "arena_oversize_pct":  1.0941059149885302,
+        "preview_recenter_oversize_pct":  1.0941059149885302,
+        "max_origin_mm":  0.0,
+        "nonmesh":  [
+
+                    ],
+        "prior_underbody_hash_match":  null
+    },
+    {
+        "name":  "Blade_Zephyr",
+        "sha256":  "882a8fc9fa314ddd1a06f69a19fa9688ed6885fa5171c2fd5cbb2d3bd8152f2d",
+        "bytes":  301052,
+        "objects":  6,
+        "meshes":  6,
+        "vertices":  10054,
+        "polygons":  10209,
+        "triangles":  19536,
+        "material_slots":  6,
+        "used_slots":  6,
+        "materials":  [
+                          "Prestige_Blue",
+                          "Prestige_Cyan",
+                          "Prestige_DarkSteel",
+                          "Prestige_Steel",
+                          "Prestige_Titanium",
+                          "Prestige_Violet"
+                      ],
+        "degenerate_triangles":  32,
+        "radial_mm":  37.0000002274468,
+        "min_mm":  [
+                       -32.14060887694359,
+                       -32.14060887694359,
+                       -4.5085650768328378E-06
+                   ],
+        "max_mm":  [
+                       32.14060887694359,
+                       32.14060887694359,
+                       9.000000543892384
+                   ],
+        "aabb_center_mm":  [
+                               0.0,
+                               0.0,
+                               4.499998017663653
+                           ],
+        "aabb_extent_mm":  32.14060887694359,
+        "arena_oversize_pct":  15.119163949595071,
+        "preview_recenter_oversize_pct":  15.119163949595071,
+        "max_origin_mm":  0.0,
+        "nonmesh":  [
+
+                    ],
+        "prior_underbody_hash_match":  null
+    },
+    {
+        "name":  "Blade_Nova",
+        "sha256":  "e2c7927d142155f8a756938f56bd98e102de8df60db6d9b92441b763ff707bcf",
+        "bytes":  271724,
+        "objects":  5,
+        "meshes":  5,
+        "vertices":  9240,
+        "polygons":  9400,
+        "triangles":  17904,
+        "material_slots":  5,
+        "used_slots":  5,
+        "materials":  [
+                          "Prestige_DarkSteel",
+                          "Prestige_Steel",
+                          "Prestige_Titanium",
+                          "Prestige_Violet",
+                          "Prestige_White"
+                      ],
+        "degenerate_triangles":  64,
+        "radial_mm":  36.99999858261927,
+        "min_mm":  [
+                       -36.97779402136803,
+                       -36.97779402136803,
+                       -5.1889470498167611E-06
+                   ],
+        "max_mm":  [
+                       36.97779402136803,
+                       36.97779402136803,
+                       9.000000543892384
+                   ],
+        "aabb_center_mm":  [
+                               0.0,
+                               0.0,
+                               4.499997677472667
+                           ],
+        "aabb_extent_mm":  36.97779402136803,
+        "arena_oversize_pct":  0.06004836642881095,
+        "preview_recenter_oversize_pct":  0.06004836642881095,
+        "max_origin_mm":  0.0,
+        "nonmesh":  [
+
+                    ],
+        "prior_underbody_hash_match":  null
+    },
+    {
+        "name":  "Blade_Inferno",
+        "sha256":  "05d7a17341c59bd4ddd6c56e230f6052c172a2cef0bcd5f70ec29f30061d7e12",
+        "bytes":  360892,
+        "objects":  6,
+        "meshes":  6,
+        "vertices":  11250,
+        "polygons":  11422,
+        "triangles":  21792,
+        "material_slots":  6,
+        "used_slots":  6,
+        "materials":  [
+                          "Prestige_DarkSteel",
+                          "Prestige_Gold",
+                          "Prestige_Orange",
+                          "Prestige_Red",
+                          "Prestige_Steel",
+                          "Prestige_Titanium"
+                      ],
+        "degenerate_triangles":  64,
+        "radial_mm":  37.00000179272672,
+        "min_mm":  [
+                       -36.17217019200325,
+                       -32.010335475206375,
+                       -5.1504249753975273E-06
+                   ],
+        "max_mm":  [
+                       34.37986224889755,
+                       36.824021488428116,
+                       9.000000543892384
+                   ],
+        "aabb_center_mm":  [
+                               -0.8961539715528488,
+                               2.4068430066108704,
+                               4.499997696733704
+                           ],
+        "aabb_extent_mm":  35.2760162204504,
+        "arena_oversize_pct":  4.88713226998938,
+        "preview_recenter_oversize_pct":  11.707296524971845,
+        "max_origin_mm":  0.0,
+        "nonmesh":  [
+
+                    ],
+        "prior_underbody_hash_match":  null
+    },
+    {
+        "name":  "Blade_Tempest",
+        "sha256":  "360f5bf769775219adb702c374ddca13c4b22ab4988e9b4b82a92227a54a927f",
+        "bytes":  628956,
+        "objects":  1,
+        "meshes":  1,
+        "vertices":  19688,
+        "polygons":  19280,
+        "triangles":  39048,
+        "material_slots":  5,
+        "used_slots":  5,
+        "materials":  [
+                          "Prestige_Blue",
+                          "Prestige_Cyan",
+                          "Prestige_DarkSteel",
+                          "Prestige_Steel",
+                          "Prestige_Titanium"
+                      ],
+        "degenerate_triangles":  0,
+        "radial_mm":  37.00000061936546,
+        "min_mm":  [
+                       -36.85881942510605,
+                       -36.85881942510605,
+                       -2.8654749684164926E-06
+                   ],
+        "max_mm":  [
+                       36.85881942510605,
+                       36.85881942510605,
+                       9.000001475214958
+                   ],
+        "aabb_center_mm":  [
+                               0.0,
+                               0.0,
+                               4.499999304869995
+                           ],
+        "aabb_extent_mm":  36.85881942510605,
+        "arena_oversize_pct":  0.38303232838554635,
+        "preview_recenter_oversize_pct":  0.38303232838554635,
+        "max_origin_mm":  0.0,
+        "nonmesh":  [
+
+                    ],
+        "prior_underbody_hash_match":  null
+    },
+    {
+        "name":  "Blade_Obsidian",
+        "sha256":  "34b7a29dc17a414a184589e5a1aba44df3995109284d67dffaa37114556cca2c",
+        "bytes":  582428,
+        "objects":  1,
+        "meshes":  1,
+        "vertices":  18392,
+        "polygons":  18072,
+        "triangles":  36488,
+        "material_slots":  4,
+        "used_slots":  4,
+        "materials":  [
+                          "Prestige_DarkSteel",
+                          "Prestige_Steel",
+                          "Prestige_Titanium",
+                          "Prestige_Violet"
+                      ],
+        "degenerate_triangles":  0,
+        "radial_mm":  37.00000063275603,
+        "min_mm":  [
+                       -32.90051966905594,
+                       -32.90051966905594,
+                       -2.8666156115519925E-06
+                   ],
+        "max_mm":  [
+                       32.90051966905594,
+                       32.90051966905594,
+                       9.000001475214958
+                   ],
+        "aabb_center_mm":  [
+                               0.0,
+                               0.0,
+                               4.499999304299673
+                           ],
+        "aabb_extent_mm":  32.90051966905594,
+        "arena_oversize_pct":  12.460231646601594,
+        "preview_recenter_oversize_pct":  12.460231646601594,
+        "max_origin_mm":  0.0,
+        "nonmesh":  [
+
+                    ],
+        "prior_underbody_hash_match":  null
+    },
+    {
+        "name":  "Blade_Solaris",
+        "sha256":  "ff40d8ce950aab4c355f7bc1d2ad22b5bb3e60d08057cef83fcd3699ebcec475",
+        "bytes":  667308,
+        "objects":  1,
+        "meshes":  1,
+        "vertices":  21116,
+        "polygons":  20640,
+        "triangles":  41820,
+        "material_slots":  6,
+        "used_slots":  6,
+        "materials":  [
+                          "Prestige_DarkSteel",
+                          "Prestige_Gold",
+                          "Prestige_Orange",
+                          "Prestige_Red",
+                          "Prestige_Steel",
+                          "Prestige_Titanium"
+                      ],
+        "degenerate_triangles":  0,
+        "radial_mm":  37.00000011804627,
+        "min_mm":  [
+                       -36.99999675154686,
+                       -33.67622569203377,
+                       -2.8678743824173125E-06
+                   ],
+        "max_mm":  [
+                       36.99999675154686,
+                       33.67622569203377,
+                       9.000001475214958
+                   ],
+        "aabb_center_mm":  [
+                               0.0,
+                               0.0,
+                               4.499999303670288
+                           ],
+        "aabb_extent_mm":  36.99999675154686,
+        "arena_oversize_pct":  9.0986478573640284E-06,
+        "preview_recenter_oversize_pct":  9.0986478573640284E-06,
+        "max_origin_mm":  0.0,
+        "nonmesh":  [
+
+                    ],
+        "prior_underbody_hash_match":  null
+    },
+    {
+        "name":  "Blade_Frostbite",
+        "sha256":  "72f43a3b47cf207c94c20737c42da53cd930692cc3c6101995b01f2746793fa2",
+        "bytes":  702220,
+        "objects":  1,
+        "meshes":  1,
+        "vertices":  22344,
+        "polygons":  21810,
+        "triangles":  44260,
+        "material_slots":  5,
+        "used_slots":  5,
+        "materials":  [
+                          "Prestige_Cyan",
+                          "Prestige_DarkSteel",
+                          "Prestige_Steel",
+                          "Prestige_Titanium",
+                          "Prestige_White"
+                      ],
+        "degenerate_triangles":  0,
+        "radial_mm":  37.00000002257985,
+        "min_mm":  [
+                       -34.760694950819016,
+                       -36.90968453884125,
+                       -2.871513027358219E-06
+                   ],
+        "max_mm":  [
+                       34.760694950819016,
+                       36.90968453884125,
+                       9.000001475214958
+                   ],
+        "aabb_center_mm":  [
+                               0.0,
+                               0.0,
+                               4.499999301850965
+                           ],
+        "aabb_extent_mm":  36.90968453884125,
+        "arena_oversize_pct":  0.2446931878909986,
+        "preview_recenter_oversize_pct":  0.2446931878909986,
+        "max_origin_mm":  0.0,
+        "nonmesh":  [
+
+                    ],
+        "prior_underbody_hash_match":  null
+    },
+    {
+        "name":  "Blade_Venom",
+        "sha256":  "18752a689a8d2a58742af549a84a7d6f75f26a0a6b83b16a8200a086bd12d092",
+        "bytes":  631756,
+        "objects":  1,
+        "meshes":  1,
+        "vertices":  19832,
+        "polygons":  19428,
+        "triangles":  39344,
+        "material_slots":  5,
+        "used_slots":  5,
+        "materials":  [
+                          "Prestige_DarkSteel",
+                          "Prestige_Steel",
+                          "Prestige_Teal",
+                          "Prestige_Titanium",
+                          "Prestige_Violet"
+                      ],
+        "degenerate_triangles":  0,
+        "radial_mm":  37.00000013388538,
+        "min_mm":  [
+                       -33.50940719246864,
+                       -33.50940719246864,
+                       -2.8637345828030902E-06
+                   ],
+        "max_mm":  [
+                       33.50940719246864,
+                       33.50940719246864,
+                       9.000001475214958
+                   ],
+        "aabb_center_mm":  [
+                               0.0,
+                               0.0,
+                               4.499999305740188
+                           ],
+        "aabb_extent_mm":  33.50940719246864,
+        "arena_oversize_pct":  10.416755275220924,
+        "preview_recenter_oversize_pct":  10.416755275220924,
+        "max_origin_mm":  0.0,
+        "nonmesh":  [
+
+                    ],
+        "prior_underbody_hash_match":  null
+    },
+    {
+        "name":  "Ratchet_Core",
+        "sha256":  "0d59b170cd64b5da1fa15214e10cb4d310b68a99d6e5c7d09050d954d3719ac8",
+        "bytes":  191388,
+        "objects":  1,
+        "meshes":  1,
+        "vertices":  6528,
+        "polygons":  6060,
+        "triangles":  12936,
+        "material_slots":  4,
+        "used_slots":  4,
+        "materials":  [
+                          "Prestige_Blue",
+                          "Prestige_DarkSteel",
+                          "Prestige_Steel",
+                          "Prestige_Titanium"
+                      ],
+        "degenerate_triangles":  0,
+        "radial_mm":  23.36942405662073,
+        "min_mm":  [
+                       -23.29999953508377,
+                       -23.29999953508377,
+                       -2.9060978068429222E-06
+                   ],
+        "max_mm":  [
+                       23.29999953508377,
+                       23.29999953508377,
+                       6.250001490116119
+                   ],
+        "aabb_center_mm":  [
+                               0.0,
+                               0.0,
+                               3.1249992920091563
+                           ],
+        "aabb_extent_mm":  23.29999953508377,
+        "arena_oversize_pct":  0.2979593258464419,
+        "preview_recenter_oversize_pct":  0.2979593258464419,
+        "max_origin_mm":  0.0,
+        "nonmesh":  [
+
+                    ],
+        "prior_underbody_hash_match":  true
+    },
+    {
+        "name":  "Ratchet_Anchor",
+        "sha256":  "7f022bfab8c085e249b9e1ea3a4730fb01e22cd90781b8f37ab266f071be37d6",
+        "bytes":  207852,
+        "objects":  1,
+        "meshes":  1,
+        "vertices":  7176,
+        "polygons":  6616,
+        "triangles":  14176,
+        "material_slots":  4,
+        "used_slots":  4,
+        "materials":  [
+                          "Prestige_DarkSteel",
+                          "Prestige_Gold",
+                          "Prestige_Steel",
+                          "Prestige_Titanium"
+                      ],
+        "degenerate_triangles":  0,
+        "radial_mm":  23.853721482830053,
+        "min_mm":  [
+                       -23.800000548362732,
+                       -21.411404013633728,
+                       -2.7440933969558046E-06
+                   ],
+        "max_mm":  [
+                       23.800000548362732,
+                       21.411404013633728,
+                       7.000001613050699
+                   ],
+        "aabb_center_mm":  [
+                               0.0,
+                               0.0,
+                               3.499999434478651
+                           ],
+        "aabb_extent_mm":  23.800000548362732,
+        "arena_oversize_pct":  0.22571820684693655,
+        "preview_recenter_oversize_pct":  0.22571820684693655,
+        "max_origin_mm":  0.0,
+        "nonmesh":  [
+
+                    ],
+        "prior_underbody_hash_match":  true
+    },
+    {
+        "name":  "Ratchet_Feather",
+        "sha256":  "92503e435d7358581c6dee7c35bdb0ba85be7ad646a44bb75f4dea9aadf9c16f",
+        "bytes":  204076,
+        "objects":  1,
+        "meshes":  1,
+        "vertices":  6204,
+        "polygons":  5782,
+        "triangles":  12316,
+        "material_slots":  4,
+        "used_slots":  4,
+        "materials":  [
+                          "Prestige_DarkSteel",
+                          "Prestige_Steel",
+                          "Prestige_Teal",
+                          "Prestige_Titanium"
+                      ],
+        "degenerate_triangles":  0,
+        "radial_mm":  23.095670714506678,
+        "min_mm":  [
+                       -19.64999921619892,
+                       -20.42217366397381,
+                       -2.7281963355108019E-06
+                   ],
+        "max_mm":  [
+                       23.000000044703484,
+                       20.968584343791008,
+                       5.700001493096352
+                   ],
+        "aabb_center_mm":  [
+                               1.6750004142522812,
+                               0.27320533990859985,
+                               2.849999382450008
+                           ],
+        "aabb_extent_mm":  21.324999630451202,
+        "arena_oversize_pct":  8.30326431296642,
+        "preview_recenter_oversize_pct":  14.02096226721181,
+        "max_origin_mm":  0.0,
+        "nonmesh":  [
+
+                    ],
+        "prior_underbody_hash_match":  true
+    },
+    {
+        "name":  "Tip_Rush",
+        "sha256":  "f4e361c06102002b968fc4e672316960080b642e6a88e29e9f95d2f0666132ed",
+        "bytes":  125644,
+        "objects":  1,
+        "meshes":  1,
+        "vertices":  3952,
+        "polygons":  3740,
+        "triangles":  7848,
+        "material_slots":  5,
+        "used_slots":  5,
+        "materials":  [
+                          "Prestige_DarkSteel",
+                          "Prestige_Gold",
+                          "Prestige_Red",
+                          "Prestige_Steel",
+                          "Prestige_Titanium"
+                      ],
+        "degenerate_triangles":  0,
+        "radial_mm":  8.900001333536325,
+        "min_mm":  [
+                       -8.899999782443047,
+                       -8.899998851120472,
+                       -5.1320014904376876E-07
+                   ],
+        "max_mm":  [
+                       8.899999782443047,
+                       8.900000713765621,
+                       9.400000795722008
+                   ],
+        "aabb_center_mm":  [
+                               0.0,
+                               9.3132257461547852E-07,
+                               4.700000141260929
+                           ],
+        "aabb_extent_mm":  8.899999782443047,
+        "arena_oversize_pct":  1.7428014786879942E-05,
+        "preview_recenter_oversize_pct":  8.3599644984388988E-06,
+        "max_origin_mm":  0.0,
+        "nonmesh":  [
+
+                    ],
+        "prior_underbody_hash_match":  true
+    },
+    {
+        "name":  "Tip_Orbit",
+        "sha256":  "fc5db50a14670cf3122e1e727f6d3c623c208d250348a1f903f338e972d939bb",
+        "bytes":  144684,
+        "objects":  1,
+        "meshes":  1,
+        "vertices":  4800,
+        "polygons":  4396,
+        "triangles":  9472,
+        "material_slots":  4,
+        "used_slots":  4,
+        "materials":  [
+                          "Prestige_DarkSteel",
+                          "Prestige_Steel",
+                          "Prestige_Titanium",
+                          "Prestige_Violet"
+                      ],
+        "degenerate_triangles":  0,
+        "radial_mm":  8.600001364866928,
+        "min_mm":  [
+                       -8.60000029206276,
+                       -8.599999360740185,
+                       -1.1078606781955713E-07
+                   ],
+        "max_mm":  [
+                       8.60000029206276,
+                       8.600001223385334,
+                       9.800001047551632
+                   ],
+        "aabb_center_mm":  [
+                               0.0,
+                               9.3132257461547852E-07,
+                               4.900000468382782
+                           ],
+        "aabb_extent_mm":  8.60000029206276,
+        "arena_oversize_pct":  1.2474466659639916E-05,
+        "preview_recenter_oversize_pct":  2.3813917504611481E-06,
+        "max_origin_mm":  0.0,
+        "nonmesh":  [
+
+                    ],
+        "prior_underbody_hash_match":  true
+    },
+    {
+        "name":  "Tip_Glide",
+        "sha256":  "058291f13b83bd70060fae3bc15acea504114085474f7a9c7cceee9643c47410",
+        "bytes":  125340,
+        "objects":  1,
+        "meshes":  1,
+        "vertices":  3852,
+        "polygons":  3649,
+        "triangles":  7660,
+        "material_slots":  5,
+        "used_slots":  5,
+        "materials":  [
+                          "Prestige_Cyan",
+                          "Prestige_DarkSteel",
+                          "Prestige_Steel",
+                          "Prestige_Titanium",
+                          "Prestige_White"
+                      ],
+        "degenerate_triangles":  0,
+        "radial_mm":  8.300001171019566,
+        "min_mm":  [
+                       -8.299999870359898,
+                       -8.299998939037323,
+                       -8.9606377873252541E-08
+                   ],
+        "max_mm":  [
+                       8.299999870359898,
+                       8.300000801682472,
+                       10.000000707805157
+                   ],
+        "aabb_center_mm":  [
+                               0.0,
+                               9.3132257461547852E-07,
+                               5.00000030909939
+                           ],
+        "aabb_extent_mm":  8.299999870359898,
+        "arena_oversize_pct":  1.5670598663142243E-05,
+        "preview_recenter_oversize_pct":  4.6573372047831185E-06,
+        "max_origin_mm":  0.0,
+        "nonmesh":  [
+
+                    ],
+        "prior_underbody_hash_match":  true
+    },
+    {
+        "name":  "Showcase_Pedestal",
+        "sha256":  "8bc1d47badfc36b817a7edd49f9d2ebbb918a1cdf2e44dffb7f56e28736c04fc",
+        "bytes":  380172,
+        "objects":  1,
+        "meshes":  1,
+        "vertices":  13568,
+        "polygons":  12440,
+        "triangles":  26800,
+        "material_slots":  6,
+        "used_slots":  6,
+        "materials":  [
+                          "Prestige_Cyan",
+                          "Prestige_DarkSteel",
+                          "Prestige_Steel",
+                          "Prestige_Teal",
+                          "Prestige_Titanium",
+                          "Prestige_White"
+                      ],
+        "degenerate_triangles":  0,
+        "radial_mm":  58.00000163753599,
+        "min_mm":  [
+                       -57.999998331069946,
+                       -57.999998331069946,
+                       -8.7977172213982158E-06
+                   ],
+        "max_mm":  [
+                       57.999998331069946,
+                       57.999998331069946,
+                       15.00000525265932
+                   ],
+        "aabb_center_mm":  [
+                               0.0,
+                               0.0,
+                               7.49999822747105
+                           ],
+        "aabb_extent_mm":  57.999998331069946,
+        "arena_oversize_pct":  5.70080367356951E-06,
+        "preview_recenter_oversize_pct":  5.70080367356951E-06,
+        "max_origin_mm":  0.0,
+        "nonmesh":  [
+
+                    ],
+        "prior_underbody_hash_match":  true
+    }
+]

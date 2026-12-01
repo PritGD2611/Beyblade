@@ -1,0 +1,36 @@
+﻿{
+    "Status":  "PASS",
+    "RoleReplayCounts":  {
+                             "third":  0,
+                             "replay":  2,
+                             "incompatible":  0,
+                             "host":  2,
+                             "guest":  0,
+                             "protocol":  0
+                         },
+    "DistinctRoleRoots":  6,
+    "HostArchives":  [
+                         {
+                             "Id":  "c7e146ee73994575864bb6aa71444b70",
+                             "Frames":  403,
+                             "Winner":  0,
+                             "Reason":  "SpinOut",
+                             "Duration":  40.170833587646487,
+                             "RpmA":  364.6028747558594,
+                             "RpmB":  0.0,
+                             "SHA256":  "82E70EDF686BE4BE6CA2D173B77B068D9DF1C6CA846EEE4C1584E85055B74F88"
+                         },
+                         {
+                             "Id":  "b01ddd022c7a44aea33b4d5c3950f1d4",
+                             "Frames":  601,
+                             "Winner":  -1,
+                             "Reason":  "Draw",
+                             "Duration":  60.000003814697269,
+                             "RpmA":  688.6385498046875,
+                             "RpmB":  706.8357543945313,
+                             "SHA256":  "CF1E0E5BDB71F5F2A2E62D3CD6276AF490832A916EF85B8AA1976E25DEE6702F"
+                         }
+                     ],
+    "NoRewardMarkers":  true,
+    "GuestArchiveCount":  0
+}

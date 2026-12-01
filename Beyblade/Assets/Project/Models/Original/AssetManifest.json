@@ -1,0 +1,391 @@
+{
+  "generator": "BlendRelay MCP 0.7.9 / Blender 5.3",
+  "units": "metres; Blender Z-up, exported FBX Y-up",
+  "original_scene_preserved": true,
+  "assets": [
+    {
+      "name": "Blade_Striker",
+      "vertices": 1592,
+      "polygons": 1370,
+      "triangles": 3164,
+      "bounds_min": [
+        -0.031785,
+        -0.036847,
+        0.028
+      ],
+      "bounds_max": [
+        0.039564,
+        0.035506,
+        0.048
+      ],
+      "pivot": [
+        0,
+        0,
+        0
+      ],
+      "nonmanifold_edges": 0,
+      "degenerate_faces": 0,
+      "bytes": 75772
+    },
+    {
+      "name": "Blade_Guardian",
+      "vertices": 1784,
+      "polygons": 1520,
+      "triangles": 3536,
+      "bounds_min": [
+        -0.035867,
+        -0.033183,
+        0.028
+      ],
+      "bounds_max": [
+        0.035867,
+        0.033183,
+        0.048
+      ],
+      "pivot": [
+        0,
+        0,
+        0
+      ],
+      "nonmanifold_edges": 0,
+      "degenerate_faces": 0,
+      "bytes": 75708
+    },
+    {
+      "name": "Blade_Endurance",
+      "vertices": 1656,
+      "polygons": 1420,
+      "triangles": 3288,
+      "bounds_min": [
+        -0.035271,
+        -0.035271,
+        0.028
+      ],
+      "bounds_max": [
+        0.035271,
+        0.035271,
+        0.048
+      ],
+      "pivot": [
+        0,
+        0,
+        0
+      ],
+      "nonmanifold_edges": 0,
+      "degenerate_faces": 0,
+      "bytes": 70732
+    },
+    {
+      "name": "Blade_Cyclone",
+      "vertices": 1720,
+      "polygons": 1470,
+      "triangles": 3412,
+      "bounds_min": [
+        -0.034097,
+        -0.034986,
+        0.028
+      ],
+      "bounds_max": [
+        0.037593,
+        0.037326,
+        0.048
+      ],
+      "pivot": [
+        0,
+        0,
+        0
+      ],
+      "nonmanifold_edges": 0,
+      "degenerate_faces": 0,
+      "bytes": 78828
+    },
+    {
+      "name": "Ratchet_Assault",
+      "vertices": 1056,
+      "polygons": 962,
+      "triangles": 2108,
+      "bounds_min": [
+        -0.017321,
+        -0.021777,
+        0.015
+      ],
+      "bounds_max": [
+        0.0236,
+        0.021777,
+        0.028
+      ],
+      "pivot": [
+        0,
+        0,
+        0
+      ],
+      "nonmanifold_edges": 0,
+      "degenerate_faces": 0,
+      "bytes": 54012
+    },
+    {
+      "name": "Ratchet_Bastion",
+      "vertices": 1056,
+      "polygons": 962,
+      "triangles": 2108,
+      "bounds_min": [
+        -0.0218,
+        -0.019653,
+        0.015
+      ],
+      "bounds_max": [
+        0.0218,
+        0.019653,
+        0.028
+      ],
+      "pivot": [
+        0,
+        0,
+        0
+      ],
+      "nonmanifold_edges": 0,
+      "degenerate_faces": 0,
+      "bytes": 51996
+    },
+    {
+      "name": "Ratchet_Balance",
+      "vertices": 1056,
+      "polygons": 962,
+      "triangles": 2108,
+      "bounds_min": [
+        -0.0224,
+        -0.0224,
+        0.015
+      ],
+      "bounds_max": [
+        0.0224,
+        0.0224,
+        0.028
+      ],
+      "pivot": [
+        0,
+        0,
+        0
+      ],
+      "nonmanifold_edges": 0,
+      "degenerate_faces": 0,
+      "bytes": 51596
+    },
+    {
+      "name": "Tip_Rush",
+      "vertices": 832,
+      "polygons": 770,
+      "triangles": 1660,
+      "bounds_min": [
+        -0.0115,
+        -0.0115,
+        0.0
+      ],
+      "bounds_max": [
+        0.0115,
+        0.0115,
+        0.015
+      ],
+      "pivot": [
+        0,
+        0,
+        0
+      ],
+      "nonmanifold_edges": 0,
+      "degenerate_faces": 0,
+      "bytes": 45532
+    },
+    {
+      "name": "Tip_Anchor",
+      "vertices": 832,
+      "polygons": 770,
+      "triangles": 1660,
+      "bounds_min": [
+        -0.0115,
+        -0.0115,
+        0.0
+      ],
+      "bounds_max": [
+        0.0115,
+        0.0115,
+        0.015
+      ],
+      "pivot": [
+        0,
+        0,
+        0
+      ],
+      "nonmanifold_edges": 0,
+      "degenerate_faces": 0,
+      "bytes": 45532
+    },
+    {
+      "name": "Tip_Drift",
+      "vertices": 832,
+      "polygons": 770,
+      "triangles": 1660,
+      "bounds_min": [
+        -0.0115,
+        -0.0115,
+        0.0
+      ],
+      "bounds_max": [
+        0.0115,
+        0.0115,
+        0.015
+      ],
+      "pivot": [
+        0,
+        0,
+        0
+      ],
+      "nonmanifold_edges": 0,
+      "degenerate_faces": 0,
+      "bytes": 45564
+    },
+    {
+      "name": "Stadium_Classic",
+      "vertices": 4064,
+      "polygons": 3834,
+      "triangles": 8076,
+      "bounds_min": [
+        -0.4968,
+        -0.4968,
+        -0.045
+      ],
+      "bounds_max": [
+        0.4968,
+        0.4968,
+        0.092
+      ],
+      "pivot": [
+        0,
+        0,
+        0
+      ],
+      "nonmanifold_edges": 0,
+      "degenerate_faces": 0,
+      "bytes": 133996
+    },
+    {
+      "name": "Stadium_Vortex",
+      "vertices": 4064,
+      "polygons": 3834,
+      "triangles": 8076,
+      "bounds_min": [
+        -0.5746,
+        -0.581185,
+        -0.045
+      ],
+      "bounds_max": [
+        0.59409,
+        0.581185,
+        0.107
+      ],
+      "pivot": [
+        0,
+        0,
+        0
+      ],
+      "nonmanifold_edges": 0,
+      "degenerate_faces": 0,
+      "bytes": 146684
+    },
+    {
+      "name": "Stadium_Apex",
+      "vertices": 4064,
+      "polygons": 3834,
+      "triangles": 8076,
+      "bounds_min": [
+        -0.456176,
+        -0.456176,
+        -0.045
+      ],
+      "bounds_max": [
+        0.456176,
+        0.456176,
+        0.117
+      ],
+      "pivot": [
+        0,
+        0,
+        0
+      ],
+      "nonmanifold_edges": 0,
+      "degenerate_faces": 0,
+      "bytes": 134844
+    },
+    {
+      "name": "Launcher_Ripcord",
+      "vertices": 800,
+      "polygons": 660,
+      "triangles": 1544,
+      "bounds_min": [
+        -0.0925,
+        -0.0275,
+        0.003
+      ],
+      "bounds_max": [
+        0.1115,
+        0.0275,
+        0.065
+      ],
+      "pivot": [
+        0,
+        0,
+        0
+      ],
+      "nonmanifold_edges": 0,
+      "degenerate_faces": 0,
+      "bytes": 43356
+    },
+    {
+      "name": "Arena_Podium",
+      "vertices": 1920,
+      "polygons": 1722,
+      "triangles": 3788,
+      "bounds_min": [
+        -0.734,
+        -0.734,
+        -0.19
+      ],
+      "bounds_max": [
+        0.734,
+        0.734,
+        -0.046
+      ],
+      "pivot": [
+        0,
+        0,
+        0
+      ],
+      "nonmanifold_edges": 0,
+      "degenerate_faces": 0,
+      "bytes": 72492
+    },
+    {
+      "name": "Arena_Environment",
+      "vertices": 2560,
+      "polygons": 2290,
+      "triangles": 5020,
+      "bounds_min": [
+        -1.49,
+        -1.49,
+        -0.26
+      ],
+      "bounds_max": [
+        1.49,
+        1.49,
+        0.23
+      ],
+      "pivot": [
+        0,
+        0,
+        0
+      ],
+      "nonmanifold_edges": 0,
+      "degenerate_faces": 0,
+      "bytes": 88348
+    }
+  ]
+}

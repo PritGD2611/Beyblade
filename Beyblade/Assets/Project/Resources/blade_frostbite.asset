@@ -1,0 +1,32 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: fe796c44985e3fb4693a8a0f21737489, type: 3}
+  m_Name: blade_frostbite
+  m_EditorClassIdentifier: Assembly-CSharp::BeybladeCombat.TopPart
+  Id: blade_frostbite
+  DisplayName: Frostbite Alloy
+  Description: Icy metallic facets. Aegis defense archetype; identical combat stats.
+  Kind: 0
+  Price: 240
+  RequiredLevel: 1
+  Mass: 0.026
+  Radius: 0.035
+  Height: 0.009
+  Grip: 1
+  Attack: 0.83
+  Defense: 1.35
+  Stamina: 0.98
+  Balance: 1.05
+  BurstResistance: 1
+  Model: {fileID: 919132149155446097, guid: 602b8f81a55c7364ebe63c7d8076ee2a, type: 3}
+  AuthoredVisualRadius: 0.037
+  Accent: {r: 0.36, g: 0.86, b: 1, a: 1}

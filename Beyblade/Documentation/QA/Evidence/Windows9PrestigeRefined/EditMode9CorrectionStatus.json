@@ -1,0 +1,1343 @@
+﻿{
+  "status": "completed",
+  "duration": 37.08,
+  "summary": {
+    "total": 190,
+    "passed": 190,
+    "failed": 0,
+    "skipped": 0,
+    "inconclusive": 0
+  },
+  "results": [
+    {
+      "fullName": "BeybladeCombat.Tests.AccessibilitySettingsContractTests.Accessibility_DefaultsAndRoundTripAreIndependentCopies",
+      "status": "Passed",
+      "duration": 0.2351089,
+      "message": null,
+      "stackTrace": null
+    },
+    {
+      "fullName": "BeybladeCombat.Tests.AccessibilitySettingsContractTests.HudScale_NormalizesWithoutMutatingCaller(0.0f,1.0f)",
+      "status": "Passed",
+      "duration": 0.0227048,
+      "message": null,
+      "stackTrace": null
+    },
+    {
+      "fullName": "BeybladeCombat.Tests.AccessibilitySettingsContractTests.HudScale_NormalizesWithoutMutatingCaller(5.0f,1.25f)",
+      "status": "Passed",
+      "duration": 0.0209826,
+      "message": null,
+      "stackTrace": null
+    },
+    {
+      "fullName": "BeybladeCombat.Tests.AccessibilitySettingsContractTests.HudScale_NormalizesWithoutMutatingCaller(1.125f,1.125f)",
+      "status": "Passed",
+      "duration": 0.0278821,
+      "message": null,
+      "stackTrace": null
+    },
+    {
+      "fullName": "BeybladeCombat.Tests.AccessibilitySettingsContractTests.HudScale_NormalizesWithoutMutatingCaller(float.NaN,1.0f)",
+      "status": "Passed",
+      "duration": 0.0208579,
+      "message": null,
+      "stackTrace": null
+    },
+    {
+      "fullName": "BeybladeCombat.Tests.AccessibilitySettingsContractTests.HudScale_NormalizesWithoutMutatingCaller(float.PositiveInfinity,1.0f)",
+      "status": "Passed",
+      "duration": 0.0293813,
+      "message": null,
+      "stackTrace": null
+    },
+    {
+      "fullName": "BeybladeCombat.Tests.AccessibilitySettingsContractTests.HudScale_NormalizesWithoutMutatingCaller(float.NegativeInfinity,1.0f)",
+      "status": "Passed",
+      "duration": 0.0275062,
+      "message": null,
+      "stackTrace": null
+    },
+    {
+      "fullName": "BeybladeCombat.Tests.AccessibilitySettingsContractTests.LegacyV3MissingFields_MigratesWithoutResettingExistingProfile",
+      "status": "Passed",
+      "duration": 0.1068044,
+      "message": null,
+      "stackTrace": null
+    },
+    {
+      "fullName": "BeybladeCombat.Tests.AdaptiveOpponentTests.AdaptivePolicyReplaysIdenticalInputsAndReportsMeasuredEnergyAndContactBreakdown",
+      "status": "Passed",
+      "duration": 0.0848374,
+      "message": null,
+      "stackTrace": null
+    },
+    {
+      "fullName": "BeybladeCombat.Tests.AdaptiveOpponentTests.AdaptiveStrategyRecoversAtWallPressuresAndConservesAccordingToState",
+      "status": "Passed",
+      "duration": 0.0139601,
+      "message": null,
+      "stackTrace": null
+    },
+    {
+      "fullName": "BeybladeCombat.Tests.AdaptiveOpponentTests.ExplicitSpawnConstructorPreservesPositions",
+      "status": "Passed",
+      "duration": 0.0067172,
+      "message": null,
+      "stackTrace": null
+    },
+    {
+      "fullName": "BeybladeCombat.Tests.AdaptiveOpponentTests.PolicyCadenceIsFixedTickAndPartitionInvariant(\"Easy\",48)",
+      "status": "Passed",
+      "duration": 0.0229636,
+      "message": null,
+      "stackTrace": null
+    },
+    {
+      "fullName": "BeybladeCombat.Tests.AdaptiveOpponentTests.PolicyCadenceIsFixedTickAndPartitionInvariant(\"Normal\",24)",
+      "status": "Passed",
+      "duration": 0.0150563,
+      "message": null,
+      "stackTrace": null
+    },
+    {
+      "fullName": "BeybladeCombat.Tests.AdaptiveOpponentTests.PolicyCadenceIsFixedTickAndPartitionInvariant(\"Hard\",8)",
+      "status": "Passed",
+      "duration": 0.0147727,
+      "message": null,
+      "stackTrace": null
+    },
+    {
+      "fullName": "BeybladeCombat.Tests.AdaptiveOpponentTests.PolicyUsesExactlyTheSameSteeringAsManualInputAndDoesNotOverrideSlotA",
+      "status": "Passed",
+      "duration": 0.0175753,
+      "message": null,
+      "stackTrace": null
+    },
+    {
+      "fullName": "BeybladeCombat.Tests.BattleInputMigrationTests.BattleContextRejectsConflictsButDoesNotReserveLegacyGameplayKeys",
+      "status": "Passed",
+      "duration": 0.0213181,
+      "message": null,
+      "stackTrace": null
+    },
+    {
+      "fullName": "BeybladeCombat.Tests.BattleInputMigrationTests.IncompleteOrDuplicateLegacyMapIsNotPartiallyMigrated",
+      "status": "Passed",
+      "duration": 0.0100376,
+      "message": null,
+      "stackTrace": null
+    },
+    {
+      "fullName": "BeybladeCombat.Tests.BattleInputMigrationTests.LegacyMapPreservesAllOldBindingsAndAppendsBattleDefaults",
+      "status": "Passed",
+      "duration": 0.0040682,
+      "message": null,
+      "stackTrace": null
+    },
+    {
+      "fullName": "BeybladeCombat.Tests.CareerEncounterBalanceTests.Definitions_AreDistinctLegalReachableAndDetachedFromOriginalCups",
+      "status": "Passed",
+      "duration": 0.3463071,
+      "message": null,
+      "stackTrace": null
+    },
+    {
+      "fullName": "BeybladeCombat.Tests.CareerEncounterBalanceTests.FreeAndPurchasedLegalStrategies_QualifyAcrossSixLaunchSamples(\"circuit_guard\")",
+      "status": "Passed",
+      "duration": 0.8876874,
+      "message": null,
+      "stackTrace": null
+    },
+    {
+      "fullName": "BeybladeCombat.Tests.CareerEncounterBalanceTests.FreeAndPurchasedLegalStrategies_QualifyAcrossSixLaunchSamples(\"rift_pursuit\")",
+      "status": "Passed",
+      "duration": 0.3753104,
+      "message": null,
+      "stackTrace": null
+    },
+    {
+      "fullName": "BeybladeCombat.Tests.CareerEncounterBalanceTests.FreeAndPurchasedLegalStrategies_QualifyAcrossSixLaunchSamples(\"vortex_reserve\")",
+      "status": "Passed",
+      "duration": 0.4091492,
+      "message": null,
+      "stackTrace": null
+    },
+    {
+      "fullName": "BeybladeCombat.Tests.CareerEncounterBalanceTests.FreeAndPurchasedLegalStrategies_QualifyAcrossSixLaunchSamples(\"prism_trial\")",
+      "status": "Passed",
+      "duration": 0.5778103,
+      "message": null,
+      "stackTrace": null
+    },
+    {
+      "fullName": "BeybladeCombat.Tests.CareerEncounterBalanceTests.PoorLaunch_CanGenuinelyLoseAndNeverQualify(\"circuit_guard\",\"blade_ember\",\"tip_flat\",\"Right\")",
+      "status": "Passed",
+      "duration": 0.062448,
+      "message": null,
+      "stackTrace": null
+    },
+    {
+      "fullName": "BeybladeCombat.Tests.CareerEncounterBalanceTests.PoorLaunch_CanGenuinelyLoseAndNeverQualify(\"rift_pursuit\",\"blade_zephyr\",\"tip_needle\",\"Left\")",
+      "status": "Passed",
+      "duration": 0.0573554,
+      "message": null,
+      "stackTrace": null
+    },
+    {
+      "fullName": "BeybladeCombat.Tests.CareerEncounterBalanceTests.PoorLaunch_CanGenuinelyLoseAndNeverQualify(\"vortex_reserve\",\"blade_ember\",\"tip_flat\",\"Right\")",
+      "status": "Passed",
+      "duration": 0.0360602,
+      "message": null,
+      "stackTrace": null
+    },
+    {
+      "fullName": "BeybladeCombat.Tests.CareerEncounterBalanceTests.PoorLaunch_CanGenuinelyLoseAndNeverQualify(\"prism_trial\",\"blade_ember\",\"tip_flat\",\"Right\")",
+      "status": "Passed",
+      "duration": 0.1098026,
+      "message": null,
+      "stackTrace": null
+    },
+    {
+      "fullName": "BeybladeCombat.Tests.CareerEncounterBalanceTests.RiftPursuit_ActualLowQualityWinDoesNotMeetBonusObjective",
+      "status": "Passed",
+      "duration": 0.1091842,
+      "message": null,
+      "stackTrace": null
+    },
+    {
+      "fullName": "BeybladeCombat.Tests.CareerScenarioContractTests.DefaultContent_HasUniqueCatalogValidCupsAndChallenges",
+      "status": "Passed",
+      "duration": 0.0354969,
+      "message": null,
+      "stackTrace": null
+    },
+    {
+      "fullName": "BeybladeCombat.Tests.CareerScenarioContractTests.OldVersionThreePayload_MissingScenarioCountersPreservesRunAndClaims",
+      "status": "Passed",
+      "duration": 0.2156184,
+      "message": null,
+      "stackTrace": null
+    },
+    {
+      "fullName": "BeybladeCombat.Tests.CareerScenarioContractTests.ReportObjectives_RequireRealQualifyingWinsAndCannotBeDuplicated",
+      "status": "Passed",
+      "duration": 0.2483228,
+      "message": null,
+      "stackTrace": null
+    },
+    {
+      "fullName": "BeybladeCombat.Tests.CareerScenarioContractTests.TournamentReport_UsesRoundStadiumAndAtomicProgression",
+      "status": "Passed",
+      "duration": 0.0695075,
+      "message": null,
+      "stackTrace": null
+    },
+    {
+      "fullName": "BeybladeCombat.Tests.CombatContractTests.Catalog_ProvidesUniqueIdsAndValidAssembly",
+      "status": "Passed",
+      "duration": 0.0170263,
+      "message": null,
+      "stackTrace": null
+    },
+    {
+      "fullName": "BeybladeCombat.Tests.CombatContractTests.Match_AlreadyStoppedTopLosesOrDraws(0.0f,6800.0f,\"SpinOut\",1)",
+      "status": "Passed",
+      "duration": 0.0078506,
+      "message": null,
+      "stackTrace": null
+    },
+    {
+      "fullName": "BeybladeCombat.Tests.CombatContractTests.Match_AlreadyStoppedTopLosesOrDraws(6800.0f,0.0f,\"SpinOut\",0)",
+      "status": "Passed",
+      "duration": 0.005481,
+      "message": null,
+      "stackTrace": null
+    },
+    {
+      "fullName": "BeybladeCombat.Tests.CombatContractTests.Match_AlreadyStoppedTopLosesOrDraws(0.0f,0.0f,\"Draw\",-1)",
+      "status": "Passed",
+      "duration": 0.0047178,
+      "message": null,
+      "stackTrace": null
+    },
+    {
+      "fullName": "BeybladeCombat.Tests.CombatContractTests.Match_OutwardLaunchAcrossLowWallLosesByRingOut",
+      "status": "Passed",
+      "duration": 0.0093632,
+      "message": null,
+      "stackTrace": null
+    },
+    {
+      "fullName": "BeybladeCombat.Tests.CombatContractTests.Match_ReachesTerminalResultAndDoesNotChangeAfterFinishing",
+      "status": "Passed",
+      "duration": 0.4533427,
+      "message": null,
+      "stackTrace": null
+    },
+    {
+      "fullName": "BeybladeCombat.Tests.CombatContractTests.Match_TimeoutAwardsHigherRemainingRpm",
+      "status": "Passed",
+      "duration": 0.0128861,
+      "message": null,
+      "stackTrace": null
+    },
+    {
+      "fullName": "BeybladeCombat.Tests.CombatContractTests.Simulation_FixedStepPartitionProducesSameState",
+      "status": "Passed",
+      "duration": 0.0313827,
+      "message": null,
+      "stackTrace": null
+    },
+    {
+      "fullName": "BeybladeCombat.Tests.CombatContractTests.Simulation_HeadOnLaunchProducesPositiveCollisionImpulse",
+      "status": "Passed",
+      "duration": 0.0166202,
+      "message": null,
+      "stackTrace": null
+    },
+    {
+      "fullName": "BeybladeCombat.Tests.CombatContractTests.Simulation_IdenticalInputsProduceIdenticalSnapshots",
+      "status": "Passed",
+      "duration": 0.1145197,
+      "message": null,
+      "stackTrace": null
+    },
+    {
+      "fullName": "BeybladeCombat.Tests.CombatContractTests.Simulation_SnapshotsRemainFiniteAndNonnegative(6800.0f,6200.0f)",
+      "status": "Passed",
+      "duration": 0.1666695,
+      "message": null,
+      "stackTrace": null
+    },
+    {
+      "fullName": "BeybladeCombat.Tests.CombatContractTests.Simulation_SnapshotsRemainFiniteAndNonnegative(0.0f,6800.0f)",
+      "status": "Passed",
+      "duration": 0.1571289,
+      "message": null,
+      "stackTrace": null
+    },
+    {
+      "fullName": "BeybladeCombat.Tests.CombatContractTests.Simulation_SnapshotsRemainFiniteAndNonnegative(15000.0f,15000.0f)",
+      "status": "Passed",
+      "duration": 0.1407474,
+      "message": null,
+      "stackTrace": null
+    },
+    {
+      "fullName": "BeybladeCombat.Tests.CombatInputTests.BindingsPersistAndResetWithoutAffectingOtherPreferences",
+      "status": "Passed",
+      "duration": 0.0174868,
+      "message": null,
+      "stackTrace": null
+    },
+    {
+      "fullName": "BeybladeCombat.Tests.CombatInputTests.CaptureSuppressesGameplayAndCancellationKeepsOriginalBinding",
+      "status": "Passed",
+      "duration": 0.0621473,
+      "message": null,
+      "stackTrace": null
+    },
+    {
+      "fullName": "BeybladeCombat.Tests.CombatInputTests.CorruptOrConflictingStoredMapFallsBackAtomically",
+      "status": "Passed",
+      "duration": 0.015261,
+      "message": null,
+      "stackTrace": null
+    },
+    {
+      "fullName": "BeybladeCombat.Tests.CombatInputTests.DefaultsPreserveExistingLaunchAndReplayControls",
+      "status": "Passed",
+      "duration": 0.0046005,
+      "message": null,
+      "stackTrace": null
+    },
+    {
+      "fullName": "BeybladeCombat.Tests.CombatInputTests.RebindRejectsSameContextConflictButAllowsIndependentContexts",
+      "status": "Passed",
+      "duration": 0.0045854,
+      "message": null,
+      "stackTrace": null
+    },
+    {
+      "fullName": "BeybladeCombat.Tests.CombatInputTests.ReservedOrInvalidKeysCannotChangeBinding(\"Escape\")",
+      "status": "Passed",
+      "duration": 0.0032822,
+      "message": null,
+      "stackTrace": null
+    },
+    {
+      "fullName": "BeybladeCombat.Tests.CombatInputTests.ReservedOrInvalidKeysCannotChangeBinding(\"F3\")",
+      "status": "Passed",
+      "duration": 0.0017633,
+      "message": null,
+      "stackTrace": null
+    },
+    {
+      "fullName": "BeybladeCombat.Tests.CombatInputTests.ReservedOrInvalidKeysCannotChangeBinding(\"Tab\")",
+      "status": "Passed",
+      "duration": 0.0019128,
+      "message": null,
+      "stackTrace": null
+    },
+    {
+      "fullName": "BeybladeCombat.Tests.CombatInputTests.ReservedOrInvalidKeysCannotChangeBinding(\"Backspace\")",
+      "status": "Passed",
+      "duration": 0.0019733,
+      "message": null,
+      "stackTrace": null
+    },
+    {
+      "fullName": "BeybladeCombat.Tests.CombatInputTests.ReservedOrInvalidKeysCannotChangeBinding(\"LeftCtrl\")",
+      "status": "Passed",
+      "duration": 0.0026696,
+      "message": null,
+      "stackTrace": null
+    },
+    {
+      "fullName": "BeybladeCombat.Tests.CombatInputTests.ReservedOrInvalidKeysCannotChangeBinding(\"LeftShift\")",
+      "status": "Passed",
+      "duration": 0.0020274,
+      "message": null,
+      "stackTrace": null
+    },
+    {
+      "fullName": "BeybladeCombat.Tests.CombatInputTests.ReservedOrInvalidKeysCannotChangeBinding(\"None\")",
+      "status": "Passed",
+      "duration": 0.0019554,
+      "message": null,
+      "stackTrace": null
+    },
+    {
+      "fullName": "BeybladeCombat.Tests.CombatInputTests.ReservedOrInvalidKeysCannotChangeBinding(\"9999\")",
+      "status": "Passed",
+      "duration": 0.0048884,
+      "message": null,
+      "stackTrace": null
+    },
+    {
+      "fullName": "BeybladeCombat.Tests.EconomyContractTests.CorruptPrimary_RecoversBackupAndPreservesPriorPurchase",
+      "status": "Passed",
+      "duration": 0.1052098,
+      "message": null,
+      "stackTrace": null
+    },
+    {
+      "fullName": "BeybladeCombat.Tests.EconomyContractTests.EquippedConfiguration_RequiresOwnershipAndSurvivesReload",
+      "status": "Passed",
+      "duration": 0.0382191,
+      "message": null,
+      "stackTrace": null
+    },
+    {
+      "fullName": "BeybladeCombat.Tests.EconomyContractTests.LedgerAndAchievements_ArePersistentAndIdempotent",
+      "status": "Passed",
+      "duration": 0.0680997,
+      "message": null,
+      "stackTrace": null
+    },
+    {
+      "fullName": "BeybladeCombat.Tests.EconomyContractTests.MultipleInstances_DoNotOverwriteCommittedProgress",
+      "status": "Passed",
+      "duration": 0.0468563,
+      "message": null,
+      "stackTrace": null
+    },
+    {
+      "fullName": "BeybladeCombat.Tests.EconomyContractTests.Purchase_RejectsInvalidAndDuplicateTransactionsAndSurvivesReload",
+      "status": "Passed",
+      "duration": 0.0307559,
+      "message": null,
+      "stackTrace": null
+    },
+    {
+      "fullName": "BeybladeCombat.Tests.EconomyContractTests.Rewards_AreIdempotentAcrossReloadAndExcludeOnlineAndPractice",
+      "status": "Passed",
+      "duration": 0.0313898,
+      "message": null,
+      "stackTrace": null
+    },
+    {
+      "fullName": "BeybladeCombat.Tests.EncounterPersistenceTests.DistinctEncountersHaveIndependentFirstClearRewards",
+      "status": "Passed",
+      "duration": 0.1069819,
+      "message": null,
+      "stackTrace": null
+    },
+    {
+      "fullName": "BeybladeCombat.Tests.EncounterPersistenceTests.InconsistentClearEvidenceRecoversLastGoodBackupWithoutDuplicateReward",
+      "status": "Passed",
+      "duration": 0.1266272,
+      "message": null,
+      "stackTrace": null
+    },
+    {
+      "fullName": "BeybladeCombat.Tests.EncounterPersistenceTests.LegacyV3MissingEncounterFieldPreservesCupAndAllLabSlots",
+      "status": "Passed",
+      "duration": 0.3294052,
+      "message": null,
+      "stackTrace": null
+    },
+    {
+      "fullName": "BeybladeCombat.Tests.EncounterPersistenceTests.LockedTierIsCheckedBeforeRewardsAndActiveCupIsUntouched",
+      "status": "Passed",
+      "duration": 0.1782089,
+      "message": null,
+      "stackTrace": null
+    },
+    {
+      "fullName": "BeybladeCombat.Tests.EncounterPersistenceTests.MissLossClearAndRepeatHaveOrdinaryMatchRewardsButOneStableBonus",
+      "status": "Passed",
+      "duration": 0.1562993,
+      "message": null,
+      "stackTrace": null
+    },
+    {
+      "fullName": "BeybladeCombat.Tests.EncounterPersistenceTests.ObjectiveBoundariesAndInvalidReportDoNotGrantFalseClears",
+      "status": "Passed",
+      "duration": 0.0912482,
+      "message": null,
+      "stackTrace": null
+    },
+    {
+      "fullName": "BeybladeCombat.Tests.FifthPassCareerContractTests.AllFifteenRounds_ResolveWithRealCatalogAndAdaptiveOpponent",
+      "status": "Passed",
+      "duration": 0.6969667,
+      "message": null,
+      "stackTrace": null
+    },
+    {
+      "fullName": "BeybladeCombat.Tests.FifthPassCareerContractTests.CompoundObjectives_OnlyQualifyingOfflineReportsProgressAndClaimOnce",
+      "status": "Passed",
+      "duration": 0.1799358,
+      "message": null,
+      "stackTrace": null
+    },
+    {
+      "fullName": "BeybladeCombat.Tests.FifthPassCareerContractTests.ConfiguredCompoundObjective_ChangedPredicateCannotInheritProgressOrRepeatClaim",
+      "status": "Passed",
+      "duration": 0.1375195,
+      "message": null,
+      "stackTrace": null
+    },
+    {
+      "fullName": "BeybladeCombat.Tests.FifthPassCareerContractTests.LegacyRun_MissingNewFieldsKeepsSnapshotAndRewards",
+      "status": "Passed",
+      "duration": 0.1360979,
+      "message": null,
+      "stackTrace": null
+    },
+    {
+      "fullName": "BeybladeCombat.Tests.FifthPassCareerContractTests.RookieCup_ThreeActualWinsPersistAndGrantOneChampionship",
+      "status": "Passed",
+      "duration": 0.3256417,
+      "message": null,
+      "stackTrace": null
+    },
+    {
+      "fullName": "BeybladeCombat.Tests.LabComparisonTests.CaptureRejectsWrongMatchAndLateStart",
+      "status": "Passed",
+      "duration": 0.0312357,
+      "message": null,
+      "stackTrace": null
+    },
+    {
+      "fullName": "BeybladeCombat.Tests.LabComparisonTests.ChangedLaunchAndSteeringYieldMeasuredSignedDeltasAtMatchedTime",
+      "status": "Passed",
+      "duration": 0.0492809,
+      "message": null,
+      "stackTrace": null
+    },
+    {
+      "fullName": "BeybladeCombat.Tests.LabComparisonTests.IdenticalPresetAndTickInputsProduceZeroMeasuredDeltas(0)",
+      "status": "Passed",
+      "duration": 0.0400397,
+      "message": null,
+      "stackTrace": null
+    },
+    {
+      "fullName": "BeybladeCombat.Tests.LabComparisonTests.IdenticalPresetAndTickInputsProduceZeroMeasuredDeltas(1)",
+      "status": "Passed",
+      "duration": 0.0328527,
+      "message": null,
+      "stackTrace": null
+    },
+    {
+      "fullName": "BeybladeCombat.Tests.LabComparisonTests.IdenticalPresetAndTickInputsProduceZeroMeasuredDeltas(2)",
+      "status": "Passed",
+      "duration": 0.0219564,
+      "message": null,
+      "stackTrace": null
+    },
+    {
+      "fullName": "BeybladeCombat.Tests.LabComparisonTests.PinnedObservationIsDetachedAndUnequalElapsedIsExplicitEvenForOneTick",
+      "status": "Passed",
+      "duration": 0.0122105,
+      "message": null,
+      "stackTrace": null
+    },
+    {
+      "fullName": "BeybladeCombat.Tests.LabPresetAnalyticsTests.RepeatedPresetsMatchTickForTickAndExposeLiveMeasuredReport(0,0.0f,8.0f,0.85f,\"Right\",1000.0f,1000.0f,0.85f)",
+      "status": "Passed",
+      "duration": 0.271419,
+      "message": null,
+      "stackTrace": null
+    },
+    {
+      "fullName": "BeybladeCombat.Tests.LabPresetAnalyticsTests.RepeatedPresetsMatchTickForTickAndExposeLiveMeasuredReport(1,-15.0f,25.0f,1.0f,\"Left\",1250.0f,1150.0f,0.5f)",
+      "status": "Passed",
+      "duration": 0.2439967,
+      "message": null,
+      "stackTrace": null
+    },
+    {
+      "fullName": "BeybladeCombat.Tests.LabPresetAnalyticsTests.RepeatedPresetsMatchTickForTickAndExposeLiveMeasuredReport(2,35.0f,2.0f,0.5f,\"Left\",900.0f,1250.0f,1.0f)",
+      "status": "Passed",
+      "duration": 0.4278514,
+      "message": null,
+      "stackTrace": null
+    },
+    {
+      "fullName": "BeybladeCombat.Tests.LabPresetAnalyticsTests.RepeatedPresetsMatchTickForTickAndExposeLiveMeasuredReport(3,180.0f,25.0f,1.0f,\"Right\",1250.0f,1000.0f,0.85f)",
+      "status": "Passed",
+      "duration": 0.1667789,
+      "message": null,
+      "stackTrace": null
+    },
+    {
+      "fullName": "BeybladeCombat.Tests.LabPresetPersistenceTests.InvalidStoredPresetIsIgnoredAndCanBeReplacedWithoutResettingProfile",
+      "status": "Passed",
+      "duration": 0.1257324,
+      "message": null,
+      "stackTrace": null
+    },
+    {
+      "fullName": "BeybladeCombat.Tests.LabPresetPersistenceTests.LegacySchema3WithoutPresetFieldPreservesProgress",
+      "status": "Passed",
+      "duration": 0.1145058,
+      "message": null,
+      "stackTrace": null
+    },
+    {
+      "fullName": "BeybladeCombat.Tests.LabPresetPersistenceTests.ReadOnlyProfileRefusesPresetWriteAndPreservesExistingFile",
+      "status": "Passed",
+      "duration": 0.0168697,
+      "message": null,
+      "stackTrace": null
+    },
+    {
+      "fullName": "BeybladeCombat.Tests.LabPresetPersistenceTests.RemovedOrWrongKindCatalogEntryInvalidatesReadWithoutChangingProfile",
+      "status": "Passed",
+      "duration": 0.0460867,
+      "message": null,
+      "stackTrace": null
+    },
+    {
+      "fullName": "BeybladeCombat.Tests.LabPresetPersistenceTests.SavedAndReturnedPresetsAreDetachedCopies",
+      "status": "Passed",
+      "duration": 0.0337105,
+      "message": null,
+      "stackTrace": null
+    },
+    {
+      "fullName": "BeybladeCombat.Tests.LabPresetPersistenceTests.Slots_RoundTripIndependentlyAndDoNotRequireOwnership",
+      "status": "Passed",
+      "duration": 0.1695548,
+      "message": null,
+      "stackTrace": null
+    },
+    {
+      "fullName": "BeybladeCombat.Tests.LabPresetPersistenceTests.TransactionsReloadLatestProfileAndRetainOtherSlots",
+      "status": "Passed",
+      "duration": 0.1677628,
+      "message": null,
+      "stackTrace": null
+    },
+    {
+      "fullName": "BeybladeCombat.Tests.LabPresetPersistenceTests.Validation_RejectsInvalidFieldsAndSlotsWithoutDiskChanges",
+      "status": "Passed",
+      "duration": 0.1224854,
+      "message": null,
+      "stackTrace": null
+    },
+    {
+      "fullName": "BeybladeCombat.Tests.PhysicsBalanceTests.Burst_LockResistanceChangesOutcomeOfSameImpact",
+      "status": "Passed",
+      "duration": 0.0197604,
+      "message": null,
+      "stackTrace": null
+    },
+    {
+      "fullName": "BeybladeCombat.Tests.PhysicsBalanceTests.Configurations_HigherStaminaAndLowerGripRetainMoreSpin",
+      "status": "Passed",
+      "duration": 0.1264726,
+      "message": null,
+      "stackTrace": null
+    },
+    {
+      "fullName": "BeybladeCombat.Tests.PhysicsBalanceTests.FreeSpin_ThousandRpmDecayHasEarlyEnduranceAndLateStop",
+      "status": "Passed",
+      "duration": 0.1443814,
+      "message": null,
+      "stackTrace": null
+    },
+    {
+      "fullName": "BeybladeCombat.Tests.PhysicsBalanceTests.Scraping_TiltedLaunchLosesMoreRpmAndScrapesBeforeUprightLaunch",
+      "status": "Passed",
+      "duration": 0.0407633,
+      "message": null,
+      "stackTrace": null
+    },
+    {
+      "fullName": "BeybladeCombat.Tests.PhysicsBalanceTests.Stadium_HigherSurfaceFrictionReducesEndurance",
+      "status": "Passed",
+      "duration": 0.0894013,
+      "message": null,
+      "stackTrace": null
+    },
+    {
+      "fullName": "BeybladeCombat.Tests.PhysicsTacticsTests.Collision_StrongContactCanHopThenLandWithoutEnergyGain",
+      "status": "Passed",
+      "duration": 0.037173,
+      "message": null,
+      "stackTrace": null
+    },
+    {
+      "fullName": "BeybladeCombat.Tests.PhysicsTacticsTests.Control_FixedPartitionAndRotationalSymmetry",
+      "status": "Passed",
+      "duration": 0.2747565,
+      "message": null,
+      "stackTrace": null
+    },
+    {
+      "fullName": "BeybladeCombat.Tests.PhysicsTacticsTests.Control_SanitizesAndBoundsInputs",
+      "status": "Passed",
+      "duration": 0.0084554,
+      "message": null,
+      "stackTrace": null
+    },
+    {
+      "fullName": "BeybladeCombat.Tests.PhysicsTacticsTests.Control_SteersAndBrakesWithoutCreatingEnergy",
+      "status": "Passed",
+      "duration": 0.0533019,
+      "message": null,
+      "stackTrace": null
+    },
+    {
+      "fullName": "BeybladeCombat.Tests.PhysicsTacticsTests.Gyro_GeometryAndAngularMomentumAffectSupport",
+      "status": "Passed",
+      "duration": 0.0194933,
+      "message": null,
+      "stackTrace": null
+    },
+    {
+      "fullName": "BeybladeCombat.Tests.PhysicsTacticsTests.Lab_CustomSpawnsValidatedAgainstSanitizedSpecs",
+      "status": "Passed",
+      "duration": 0.006718,
+      "message": null,
+      "stackTrace": null
+    },
+    {
+      "fullName": "BeybladeCombat.Tests.PhysicsTacticsTests.Landing_FiniteDropRecordsImpulseAndDisablesAirborneControl",
+      "status": "Passed",
+      "duration": 0.0134675,
+      "message": null,
+      "stackTrace": null
+    },
+    {
+      "fullName": "BeybladeCombat.Tests.PhysicsTacticsTests.Terminal_StateCannotBeRevivedByControl",
+      "status": "Passed",
+      "duration": 0.0099115,
+      "message": null,
+      "stackTrace": null
+    },
+    {
+      "fullName": "BeybladeCombat.Tests.PrestigeCatalogTests.EveryModularPartAndPedestalUsesDistinctImportedPrestigeGeometryAndUrpMaterials",
+      "status": "Passed",
+      "duration": 0.0425717,
+      "message": null,
+      "stackTrace": null
+    },
+    {
+      "fullName": "BeybladeCombat.Tests.PrestigeCatalogTests.RetainedWindows8StarterSaveLoadsWithoutLosingItsOriginalState",
+      "status": "Passed",
+      "duration": 0.0405741,
+      "message": null,
+      "stackTrace": null
+    },
+    {
+      "fullName": "BeybladeCombat.Tests.PrestigeCatalogTests.SerializedCatalogKeepsLegacyIndicesAndProtocol4DigestOfLegacySubset",
+      "status": "Passed",
+      "duration": 0.023615,
+      "message": null,
+      "stackTrace": null
+    },
+    {
+      "fullName": "BeybladeCombat.Tests.PrestigeCatalogTests.SixNewBladesExactlyMatchTheirLegacyPhysicalArchetype",
+      "status": "Passed",
+      "duration": 0.0655999,
+      "message": null,
+      "stackTrace": null
+    },
+    {
+      "fullName": "BeybladeCombat.Tests.PrestigeCatalogTests.StarterOwnershipAndEquipmentReloadAndAllNewBladesArePurchasable",
+      "status": "Passed",
+      "duration": 1.4929418,
+      "message": null,
+      "stackTrace": null
+    },
+    {
+      "fullName": "BeybladeCombat.Tests.ReplayCollisionTests.ArchiveRoundTripAndLegacyVersionPreserveSnapshots",
+      "status": "Passed",
+      "duration": 2.5011589,
+      "message": null,
+      "stackTrace": null
+    },
+    {
+      "fullName": "BeybladeCombat.Tests.ReplayCollisionTests.AuthoritativeEventsMatchAndCursorEmitsOnlyCrossedEvents",
+      "status": "Passed",
+      "duration": 0.2037717,
+      "message": null,
+      "stackTrace": null
+    },
+    {
+      "fullName": "BeybladeCombat.Tests.ReplayCollisionTests.CollisionTrackIsBoundedAndPreservesEqualTimeOrder",
+      "status": "Passed",
+      "duration": 3.7079249,
+      "message": null,
+      "stackTrace": null
+    },
+    {
+      "fullName": "BeybladeCombat.Tests.ReplayContractTests.ByteLimitAndOversizedFiles_AreHandledWithoutReadingLargePayloads",
+      "status": "Passed",
+      "duration": 0.08903,
+      "message": null,
+      "stackTrace": null
+    },
+    {
+      "fullName": "BeybladeCombat.Tests.ReplayContractTests.CorruptAndUnsupportedFiles_AreSkippedWithoutBreakingValidEntries",
+      "status": "Passed",
+      "duration": 0.0533533,
+      "message": null,
+      "stackTrace": null
+    },
+    {
+      "fullName": "BeybladeCombat.Tests.ReplayContractTests.InvalidIdsOnlineIncompleteAndUnknownCatalogItems_AreRejected",
+      "status": "Passed",
+      "duration": 0.0266362,
+      "message": null,
+      "stackTrace": null
+    },
+    {
+      "fullName": "BeybladeCombat.Tests.ReplayContractTests.OldestReplayEvicted_WhenFileLimitReached",
+      "status": "Passed",
+      "duration": 0.5454484,
+      "message": null,
+      "stackTrace": null
+    },
+    {
+      "fullName": "BeybladeCombat.Tests.ReplayContractTests.OptionalLocalLaunchContext_RoundTripsAndLegacyRemainsUnspecified",
+      "status": "Passed",
+      "duration": 0.2425977,
+      "message": null,
+      "stackTrace": null
+    },
+    {
+      "fullName": "BeybladeCombat.Tests.ReplayContractTests.SampleAt_InterpolatesContinuousStateAndHoldsDiscreteResultUntilBoundary",
+      "status": "Passed",
+      "duration": 0.0595505,
+      "message": null,
+      "stackTrace": null
+    },
+    {
+      "fullName": "BeybladeCombat.Tests.ReplayContractTests.SaveReloadDelete_PreservesCatalogMetadataAndFrames",
+      "status": "Passed",
+      "duration": 0.1546851,
+      "message": null,
+      "stackTrace": null
+    },
+    {
+      "fullName": "BeybladeCombat.Tests.ReplayInspectionTests.ArchiveRoundTripAndOriginalV3RemainCompatible(False)",
+      "status": "Passed",
+      "duration": 0.2764326,
+      "message": null,
+      "stackTrace": null
+    },
+    {
+      "fullName": "BeybladeCombat.Tests.ReplayInspectionTests.ArchiveRoundTripAndOriginalV3RemainCompatible(True)",
+      "status": "Passed",
+      "duration": 0.2048857,
+      "message": null,
+      "stackTrace": null
+    },
+    {
+      "fullName": "BeybladeCombat.Tests.ReplayInspectionTests.CappedTrackIsOnlyLowerBoundAtAndAfterLastStoredTick",
+      "status": "Passed",
+      "duration": 1.2604516,
+      "message": null,
+      "stackTrace": null
+    },
+    {
+      "fullName": "BeybladeCombat.Tests.ReplayInspectionTests.CompletedReportIsMeasuredNotReconstructedAndAbsentWhileRunning",
+      "status": "Passed",
+      "duration": 0.0488659,
+      "message": null,
+      "stackTrace": null
+    },
+    {
+      "fullName": "BeybladeCombat.Tests.ReplayInspectionTests.ExplanationDistinguishesSimultaneousEliminationFromTimeoutDraw",
+      "status": "Passed",
+      "duration": 0.0303356,
+      "message": null,
+      "stackTrace": null
+    },
+    {
+      "fullName": "BeybladeCombat.Tests.ReplayInspectionTests.InspectionUsesInclusiveContactPrefixAndDoesNotAdvanceCursor",
+      "status": "Passed",
+      "duration": 0.0231757,
+      "message": null,
+      "stackTrace": null
+    },
+    {
+      "fullName": "BeybladeCombat.Tests.SeventhLabPresetContractTests.AmbiguousCatalogIdsCannotLoadOrOverwriteValidSlots",
+      "status": "Passed",
+      "duration": 0.0727219,
+      "message": null,
+      "stackTrace": null
+    },
+    {
+      "fullName": "BeybladeCombat.Tests.SeventhLabPresetContractTests.RepeatPresetSavesAndProgressionTransactionsPreserveAllSlotsAndRewards",
+      "status": "Passed",
+      "duration": 0.1608682,
+      "message": null,
+      "stackTrace": null
+    },
+    {
+      "fullName": "BeybladeCombat.Tests.SeventhPassCareerContractTests.ActualCareerCampaignAndTitleDefences_RewardBreadthAndRepeatWinsSeparately",
+      "status": "Passed",
+      "duration": 6.0330127,
+      "message": null,
+      "stackTrace": null
+    },
+    {
+      "fullName": "BeybladeCombat.Tests.SeventhPassCareerContractTests.LegacyUnattributedTitle_DoesNotSatisfyBreadthOrDefence",
+      "status": "Passed",
+      "duration": 1.0323583,
+      "message": null,
+      "stackTrace": null
+    },
+    {
+      "fullName": "BeybladeCombat.Tests.SeventhPassCareerContractTests.TitleScopeValidation_RejectsAmbiguousAndImpossibleDefinitions",
+      "status": "Passed",
+      "duration": 0.0237202,
+      "message": null,
+      "stackTrace": null
+    },
+    {
+      "fullName": "BeybladeCombat.Tests.SeventhProfileObjectiveContractTests.ClaimedStableIdStaysCompleteAfterRulesChange(\"ReportObjective\")",
+      "status": "Passed",
+      "duration": 0.0572305,
+      "message": null,
+      "stackTrace": null
+    },
+    {
+      "fullName": "BeybladeCombat.Tests.SeventhProfileObjectiveContractTests.ClaimedStableIdStaysCompleteAfterRulesChange(\"Wins\")",
+      "status": "Passed",
+      "duration": 0.0546747,
+      "message": null,
+      "stackTrace": null
+    },
+    {
+      "fullName": "BeybladeCombat.Tests.SeventhProfileObjectiveContractTests.CompoundObjectivesRejectUnaccountedContactEvidence",
+      "status": "Passed",
+      "duration": 0.1250564,
+      "message": null,
+      "stackTrace": null
+    },
+    {
+      "fullName": "BeybladeCombat.Tests.SeventhProfileObjectiveContractTests.NewEnduranceObjectivesRequireCareerVictoryDurationAndExactNeutralSpend",
+      "status": "Passed",
+      "duration": 0.2908525,
+      "message": null,
+      "stackTrace": null
+    },
+    {
+      "fullName": "BeybladeCombat.Tests.SeventhProfileObjectiveContractTests.StaleProfileCannotRepeatClaimOrMatchRewardAndKeepsOtherTransactions",
+      "status": "Passed",
+      "duration": 0.0936953,
+      "message": null,
+      "stackTrace": null
+    },
+    {
+      "fullName": "BeybladeCombat.Tests.SixthPassCareerContractTests.AllFiveCups_ActualOwnedBuildWinsUnlockTiersAndPersistDistinctChampionships",
+      "status": "Passed",
+      "duration": 1.9729132,
+      "message": null,
+      "stackTrace": null
+    },
+    {
+      "fullName": "BeybladeCombat.Tests.SixthPassCareerContractTests.LegacyHistory_OnlyLatestKnownChampionIsAttributedAndRewardsAreUnchanged(True)",
+      "status": "Passed",
+      "duration": 0.2513553,
+      "message": null,
+      "stackTrace": null
+    },
+    {
+      "fullName": "BeybladeCombat.Tests.SixthPassCareerContractTests.LegacyHistory_OnlyLatestKnownChampionIsAttributedAndRewardsAreUnchanged(False)",
+      "status": "Passed",
+      "duration": 0.2348447,
+      "message": null,
+      "stackTrace": null
+    },
+    {
+      "fullName": "BeybladeCombat.Tests.SixthPassCareerContractTests.LegacyZeroRewardCup_OnlyUniqueLedgerEvidenceIsAttributed(True)",
+      "status": "Passed",
+      "duration": 0.1472593,
+      "message": null,
+      "stackTrace": null
+    },
+    {
+      "fullName": "BeybladeCombat.Tests.SixthPassCareerContractTests.LegacyZeroRewardCup_OnlyUniqueLedgerEvidenceIsAttributed(False)",
+      "status": "Passed",
+      "duration": 0.1340027,
+      "message": null,
+      "stackTrace": null
+    },
+    {
+      "fullName": "BeybladeCombat.Tests.SixthPassCareerContractTests.PurchasedAlternative_AllHigherRoundsWinWithLegalOpeningSteer(\"ratchet_anchor\")",
+      "status": "Passed",
+      "duration": 0.7186119,
+      "message": null,
+      "stackTrace": null
+    },
+    {
+      "fullName": "BeybladeCombat.Tests.SixthPassCareerContractTests.PurchasedAlternative_AllHigherRoundsWinWithLegalOpeningSteer(\"ratchet_feather\")",
+      "status": "Passed",
+      "duration": 0.7617547,
+      "message": null,
+      "stackTrace": null
+    },
+    {
+      "fullName": "BeybladeCombat.Tests.TournamentContractTests.ActiveTournament_RetainsDefinitionSnapshotAndRejectsInvalidDefinitions",
+      "status": "Passed",
+      "duration": 0.0306852,
+      "message": null,
+      "stackTrace": null
+    },
+    {
+      "fullName": "BeybladeCombat.Tests.TournamentContractTests.ConfiguredChallenge_UsesOfflineMetricAndClaimsOnce",
+      "status": "Passed",
+      "duration": 0.1059047,
+      "message": null,
+      "stackTrace": null
+    },
+    {
+      "fullName": "BeybladeCombat.Tests.TournamentContractTests.EliminationAbandonAndStaleRound_DoNotAdvanceNewRun",
+      "status": "Passed",
+      "duration": 0.1143655,
+      "message": null,
+      "stackTrace": null
+    },
+    {
+      "fullName": "BeybladeCombat.Tests.TournamentContractTests.ThreeRoundChampionship_PersistsAndRewardsExactlyOnce",
+      "status": "Passed",
+      "duration": 0.1501423,
+      "message": null,
+      "stackTrace": null
+    },
+    {
+      "fullName": "BeybladeCombat.Tests.TournamentContractTests.VersionTwoMigration_PreservesLedgerInventoryAndSettings",
+      "status": "Passed",
+      "duration": 0.1496589,
+      "message": null,
+      "stackTrace": null
+    },
+    {
+      "fullName": "BeybladeCombat.Tests.VerticalReplayTests.ActualV2ShapePreservesContactsAndMarksMissingVerticalData",
+      "status": "Passed",
+      "duration": 0.1669225,
+      "message": null,
+      "stackTrace": null
+    },
+    {
+      "fullName": "BeybladeCombat.Tests.VerticalReplayTests.InvalidVerticalStateFailsEvenWithRecomputedChecksum",
+      "status": "Passed",
+      "duration": 0.0929933,
+      "message": null,
+      "stackTrace": null
+    },
+    {
+      "fullName": "BeybladeCombat.Tests.VerticalReplayTests.OnlineArchiveRequiresCompletedMatchEntryPointAndProvenance",
+      "status": "Passed",
+      "duration": 0.0778885,
+      "message": null,
+      "stackTrace": null
+    },
+    {
+      "fullName": "BeybladeCombat.Tests.VerticalReplayTests.VerticalAndControlFieldsRoundTripInV3",
+      "status": "Passed",
+      "duration": 0.0755619,
+      "message": null,
+      "stackTrace": null
+    },
+    {
+      "fullName": "BeybladeCombat.Tests.VerticalReplayTests.VerticalInterpolationPreservesDiscreteLandingObservation",
+      "status": "Passed",
+      "duration": 0.0103694,
+      "message": null,
+      "stackTrace": null
+    },
+    {
+      "fullName": "BeybladeCombat.Tests.ExpandedOnlineLoadoutTests.EveryPublishedBladeIsSelectableWithEveryUnderbodyAndDirection",
+      "status": "Passed",
+      "duration": 0.0409158,
+      "message": null,
+      "stackTrace": null
+    },
+    {
+      "fullName": "BeybladeCombat.Tests.ExpandedOnlineLoadoutTests.InvalidExpandedChoicesFailSharedClientAndAuthorityValidation(-1,4,8,1)",
+      "status": "Passed",
+      "duration": 0.0012614,
+      "message": null,
+      "stackTrace": null
+    },
+    {
+      "fullName": "BeybladeCombat.Tests.ExpandedOnlineLoadoutTests.InvalidExpandedChoicesFailSharedClientAndAuthorityValidation(16,4,8,1)",
+      "status": "Passed",
+      "duration": 0.0004707,
+      "message": null,
+      "stackTrace": null
+    },
+    {
+      "fullName": "BeybladeCombat.Tests.ExpandedOnlineLoadoutTests.InvalidExpandedChoicesFailSharedClientAndAuthorityValidation(int.MaxValue,4,8,1)",
+      "status": "Passed",
+      "duration": 0.0003548,
+      "message": null,
+      "stackTrace": null
+    },
+    {
+      "fullName": "BeybladeCombat.Tests.ExpandedOnlineLoadoutTests.InvalidExpandedChoicesFailSharedClientAndAuthorityValidation(4,4,8,1)",
+      "status": "Passed",
+      "duration": 0.0002977,
+      "message": null,
+      "stackTrace": null
+    },
+    {
+      "fullName": "BeybladeCombat.Tests.ExpandedOnlineLoadoutTests.InvalidExpandedChoicesFailSharedClientAndAuthorityValidation(9,4,8,1)",
+      "status": "Passed",
+      "duration": 0.0002457,
+      "message": null,
+      "stackTrace": null
+    },
+    {
+      "fullName": "BeybladeCombat.Tests.ExpandedOnlineLoadoutTests.InvalidExpandedChoicesFailSharedClientAndAuthorityValidation(15,10,8,1)",
+      "status": "Passed",
+      "duration": 0.0002213,
+      "message": null,
+      "stackTrace": null
+    },
+    {
+      "fullName": "BeybladeCombat.Tests.ExpandedOnlineLoadoutTests.InvalidExpandedChoicesFailSharedClientAndAuthorityValidation(15,4,15,1)",
+      "status": "Passed",
+      "duration": 0.0002368,
+      "message": null,
+      "stackTrace": null
+    },
+    {
+      "fullName": "BeybladeCombat.Tests.ExpandedOnlineLoadoutTests.InvalidExpandedChoicesFailSharedClientAndAuthorityValidation(15,-1,8,1)",
+      "status": "Passed",
+      "duration": 0.0002162,
+      "message": null,
+      "stackTrace": null
+    },
+    {
+      "fullName": "BeybladeCombat.Tests.ExpandedOnlineLoadoutTests.InvalidExpandedChoicesFailSharedClientAndAuthorityValidation(15,4,16,1)",
+      "status": "Passed",
+      "duration": 0.0002098,
+      "message": null,
+      "stackTrace": null
+    },
+    {
+      "fullName": "BeybladeCombat.Tests.ExpandedOnlineLoadoutTests.InvalidExpandedChoicesFailSharedClientAndAuthorityValidation(15,4,8,0)",
+      "status": "Passed",
+      "duration": 0.0002155,
+      "message": null,
+      "stackTrace": null
+    },
+    {
+      "fullName": "BeybladeCombat.Tests.ExpandedOnlineLoadoutTests.InvalidExpandedChoicesFailSharedClientAndAuthorityValidation(15,4,8,2)",
+      "status": "Passed",
+      "duration": 0.0002207,
+      "message": null,
+      "stackTrace": null
+    },
+    {
+      "fullName": "BeybladeCombat.Tests.ExpandedOnlineLoadoutTests.StockRemainsLegacyAndLegacyAdmissionTokenIsRefused",
+      "status": "Passed",
+      "duration": 0.003995,
+      "message": null,
+      "stackTrace": null
+    },
+    {
+      "fullName": "BeybladeCombat.Tests.OnlineCompatibilityTests.FingerprintIsStableAcrossIndependentCatalogsAndCulture",
+      "status": "Passed",
+      "duration": 0.0176174,
+      "message": null,
+      "stackTrace": null
+    },
+    {
+      "fullName": "BeybladeCombat.Tests.OnlineCompatibilityTests.GameplayFieldsAndOrderedIndicesChangeFingerprint",
+      "status": "Passed",
+      "duration": 0.0060678,
+      "message": null,
+      "stackTrace": null
+    },
+    {
+      "fullName": "BeybladeCombat.Tests.OnlineCompatibilityTests.MissingOrMalformedCatalogFailsClosed",
+      "status": "Passed",
+      "duration": 0.001814,
+      "message": null,
+      "stackTrace": null
+    },
+    {
+      "fullName": "BeybladeCombat.Tests.OnlineControlTests.MailboxRejectsDuplicateOldFutureAndMalformedIntentsAndExpires",
+      "status": "Passed",
+      "duration": 0.0032994,
+      "message": null,
+      "stackTrace": null
+    },
+    {
+      "fullName": "BeybladeCombat.Tests.OnlineControlTests.TacticalInputQuantizationIsFiniteBoundedAndPreservesNeutral",
+      "status": "Passed",
+      "duration": 0.0041229,
+      "message": null,
+      "stackTrace": null
+    },
+    {
+      "fullName": "BeybladeCombat.Tests.OnlineControlTests.VerticalSnapshotRoundTripsAndInterpolatesContinuousState",
+      "status": "Passed",
+      "duration": 0.0071919,
+      "message": null,
+      "stackTrace": null
+    },
+    {
+      "fullName": "BeybladeCombat.Tests.OnlineDepartureTests.GuestReadinessAllowsOppositeIntentBeforeConfirmation",
+      "status": "Passed",
+      "duration": 0.0020561,
+      "message": null,
+      "stackTrace": null
+    },
+    {
+      "fullName": "BeybladeCombat.Tests.OnlineDepartureTests.GuestReadinessDoesNotCarrySuppressionIntoNewRoundOrRevision",
+      "status": "Passed",
+      "duration": 0.0006276,
+      "message": null,
+      "stackTrace": null
+    },
+    {
+      "fullName": "BeybladeCombat.Tests.OnlineDepartureTests.GuestReadinessSuppressesDuplicateAndConfirmedRequestsButAllowsRetry",
+      "status": "Passed",
+      "duration": 0.0013321,
+      "message": null,
+      "stackTrace": null
+    },
+    {
+      "fullName": "BeybladeCombat.Tests.OnlineDepartureTests.SharedRoundCleanupErasesCommittedLaunchesAndAllQueuedIntents",
+      "status": "Passed",
+      "duration": 0.0059297,
+      "message": null,
+      "stackTrace": null
+    },
+    {
+      "fullName": "BeybladeCombat.Tests.OnlineLifecycleTests.BufferIsBoundedFifoAndRejectsGuestOrigin",
+      "status": "Passed",
+      "duration": 0.2132521,
+      "message": null,
+      "stackTrace": null
+    },
+    {
+      "fullName": "BeybladeCombat.Tests.OnlineLifecycleTests.ConcurrentLeaveCallsAwaitSameCleanupAndRejectNewStart",
+      "status": "Passed",
+      "duration": 0.0322854,
+      "message": null,
+      "stackTrace": null
+    },
+    {
+      "fullName": "BeybladeCombat.Tests.OnlineLifecycleTests.HostCompletionSurvivesLeaveWithOriginalMetadataAndIsConsumedOnce",
+      "status": "Passed",
+      "duration": 0.2124688,
+      "message": null,
+      "stackTrace": null
+    },
+    {
+      "fullName": "BeybladeCombat.Tests.OnlineLifecycleTests.UnfinishedMatchCannotBecomeCompletion",
+      "status": "Passed",
+      "duration": 0.0020701,
+      "message": null,
+      "stackTrace": null
+    },
+    {
+      "fullName": "BeybladeCombat.Tests.OnlineLobbyFeedbackTests.HostExplicitTimeoutIsVisibleWithoutPreviousRender",
+      "status": "Passed",
+      "duration": 0.0025152,
+      "message": null,
+      "stackTrace": null
+    },
+    {
+      "fullName": "BeybladeCombat.Tests.OnlineLobbyFeedbackTests.MissingPreviousRegionFailsClosedAndKeepsRetryContext",
+      "status": "Passed",
+      "duration": 0.2204532,
+      "message": null,
+      "stackTrace": null
+    },
+    {
+      "fullName": "BeybladeCombat.Tests.OnlineLobbyFeedbackTests.ObservedTimeoutNoticePersistsUntilNextPhase",
+      "status": "Passed",
+      "duration": 0.0014024,
+      "message": null,
+      "stackTrace": null
+    },
+    {
+      "fullName": "BeybladeCombat.Tests.OnlineLobbyFeedbackTests.OneShotRequestsRejectPendingOrAlreadyAcceptedSubmission",
+      "status": "Passed",
+      "duration": 0.0027953,
+      "message": null,
+      "stackTrace": null
+    },
+    {
+      "fullName": "BeybladeCombat.Tests.OnlineLobbyFeedbackTests.ReadinessRejectsStaleRevisionsAndUnconfirmedSelections",
+      "status": "Passed",
+      "duration": 0.002672,
+      "message": null,
+      "stackTrace": null
+    },
+    {
+      "fullName": "BeybladeCombat.Tests.OnlineLobbyFeedbackTests.ReplacementOrSkippedSnapshotsDoNotInventTimeout",
+      "status": "Passed",
+      "duration": 0.0026703,
+      "message": null,
+      "stackTrace": null
+    },
+    {
+      "fullName": "BeybladeCombat.Tests.OnlineRoomCodeTests.InvalidAndNonAsciiCodesFailClosed",
+      "status": "Passed",
+      "duration": 0.006499,
+      "message": null,
+      "stackTrace": null
+    },
+    {
+      "fullName": "BeybladeCombat.Tests.OnlineRoomCodeTests.LengthLimitsApplyToEachComponent",
+      "status": "Passed",
+      "duration": 0.0029976,
+      "message": null,
+      "stackTrace": null
+    },
+    {
+      "fullName": "BeybladeCombat.Tests.OnlineRoomCodeTests.QualifiedAndLegacyCodesPreserveRoomCase",
+      "status": "Passed",
+      "duration": 0.0034542,
+      "message": null,
+      "stackTrace": null
+    }
+  ]
+}

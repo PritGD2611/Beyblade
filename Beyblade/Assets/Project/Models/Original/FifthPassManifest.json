@@ -1,0 +1,236 @@
+{
+  "generator": "BlendRelay MCP / Blender 5.3",
+  "units": "metres; Blender Z-up, FBX Y-up",
+  "original_scene_preserved": true,
+  "prior_files_sha256_verified": 33,
+  "assets": [
+    {
+      "name": "Arena_CircuitRail",
+      "vertices": 1888,
+      "triangles": 3584,
+      "bounds_min_blender": [
+        -1.265010118484497,
+        -1.265010118484497,
+        0.0
+      ],
+      "bounds_max_blender": [
+        1.265010118484497,
+        1.265010118484497,
+        0.027000000700354576
+      ],
+      "pivot_m": [
+        0,
+        0,
+        0
+      ],
+      "materials": [
+        "BCS_Cobalt",
+        "BCS_SatinAlloy",
+        "BCS_StadiumRim",
+        "VFX_CyanGlow"
+      ],
+      "nonmanifold_edges": 0,
+      "degenerate_faces": 0,
+      "bytes": 54012,
+      "roundtrip_bounds_delta_m": 2.0609630269063928e-07,
+      "roundtrip_materials": [
+        "BCS_Cobalt",
+        "BCS_SatinAlloy",
+        "BCS_StadiumRim",
+        "VFX_CyanGlow"
+      ],
+      "roundtrip_triangles": 3584,
+      "roundtrip_nonmanifold_edges": 0,
+      "roundtrip_degenerate_faces": 0
+    },
+    {
+      "name": "Arena_RiftPylon",
+      "vertices": 2528,
+      "triangles": 4736,
+      "bounds_min_blender": [
+        -1.2378963232040405,
+        -1.2378963232040405,
+        0.0
+      ],
+      "bounds_max_blender": [
+        1.2378963232040405,
+        1.2378963232040405,
+        0.07900000363588333
+      ],
+      "pivot_m": [
+        0,
+        0,
+        0
+      ],
+      "materials": [
+        "BCS_Amber",
+        "BCS_DarkGraphite",
+        "BCS_SatinAlloy",
+        "BCS_StadiumRim",
+        "VFX_AmberGlow",
+        "VFX_HotCore"
+      ],
+      "nonmanifold_edges": 0,
+      "degenerate_faces": 0,
+      "bytes": 70732,
+      "roundtrip_bounds_delta_m": 2.0167890113498288e-07,
+      "roundtrip_materials": [
+        "BCS_Amber",
+        "BCS_DarkGraphite",
+        "BCS_SatinAlloy",
+        "BCS_StadiumRim",
+        "VFX_AmberGlow",
+        "VFX_HotCore"
+      ],
+      "roundtrip_triangles": 4736,
+      "roundtrip_nonmanifold_edges": 0,
+      "roundtrip_degenerate_faces": 0
+    },
+    {
+      "name": "Arena_VortexFin",
+      "vertices": 984,
+      "triangles": 1896,
+      "bounds_min_blender": [
+        -1.2769999504089355,
+        -1.2392982244491577,
+        0.0
+      ],
+      "bounds_max_blender": [
+        1.2769999504089355,
+        1.2392982244491577,
+        0.06499999761581421
+      ],
+      "pivot_m": [
+        0,
+        0,
+        0
+      ],
+      "materials": [
+        "BCS_GlassTeal",
+        "BCS_StadiumRim",
+        "VFX_CyanGlow"
+      ],
+      "nonmanifold_edges": 0,
+      "degenerate_faces": 0,
+      "bytes": 38140,
+      "roundtrip_bounds_delta_m": 2.019072979919656e-07,
+      "roundtrip_materials": [
+        "BCS_GlassTeal",
+        "BCS_StadiumRim",
+        "VFX_CyanGlow"
+      ],
+      "roundtrip_triangles": 1896,
+      "roundtrip_nonmanifold_edges": 0,
+      "roundtrip_degenerate_faces": 0
+    },
+    {
+      "name": "VFX_CometWake",
+      "vertices": 460,
+      "triangles": 892,
+      "bounds_min_blender": [
+        -0.04107798635959625,
+        -0.052112992852926254,
+        -0.001500000013038516
+      ],
+      "bounds_max_blender": [
+        0.05299999937415123,
+        0.003000000026077032,
+        0.003000000026077032
+      ],
+      "pivot_m": [
+        0,
+        0,
+        0
+      ],
+      "materials": [
+        "BCS_GlassTeal",
+        "VFX_CyanCore",
+        "VFX_CyanGlow"
+      ],
+      "nonmanifold_edges": 0,
+      "degenerate_faces": 0,
+      "bytes": 28124,
+      "roundtrip_bounds_delta_m": 2.3283064365386963e-10,
+      "roundtrip_materials": [
+        "BCS_GlassTeal",
+        "VFX_CyanCore",
+        "VFX_CyanGlow"
+      ],
+      "roundtrip_triangles": 892,
+      "roundtrip_nonmanifold_edges": 0,
+      "roundtrip_degenerate_faces": 0
+    },
+    {
+      "name": "VFX_PrismIgnition",
+      "vertices": 576,
+      "triangles": 1080,
+      "bounds_min_blender": [
+        -0.060890231281518936,
+        -0.055776048451662064,
+        0.0
+      ],
+      "bounds_max_blender": [
+        0.060890231281518936,
+        0.055776048451662064,
+        0.02199999988079071
+      ],
+      "pivot_m": [
+        0,
+        0,
+        0
+      ],
+      "materials": [
+        "VFX_CyanCore",
+        "VFX_CyanGlow"
+      ],
+      "nonmanifold_edges": 0,
+      "degenerate_faces": 0,
+      "bytes": 26732,
+      "roundtrip_bounds_delta_m": 9.087071539681801e-09,
+      "roundtrip_materials": [
+        "VFX_CyanCore",
+        "VFX_CyanGlow"
+      ],
+      "roundtrip_triangles": 1080,
+      "roundtrip_nonmanifold_edges": 0,
+      "roundtrip_degenerate_faces": 0
+    },
+    {
+      "name": "VFX_AuroraCoronation",
+      "vertices": 1080,
+      "triangles": 2088,
+      "bounds_min_blender": [
+        -0.051899999380111694,
+        -0.048925258219242096,
+        0.0
+      ],
+      "bounds_max_blender": [
+        0.051899999380111694,
+        0.048925258219242096,
+        0.05400000140070915
+      ],
+      "pivot_m": [
+        0,
+        0,
+        0
+      ],
+      "materials": [
+        "BCS_GlassTeal",
+        "VFX_CyanCore",
+        "VFX_CyanGlow"
+      ],
+      "nonmanifold_edges": 0,
+      "degenerate_faces": 0,
+      "bytes": 41132,
+      "roundtrip_bounds_delta_m": 7.450580596923828e-09,
+      "roundtrip_materials": [
+        "BCS_GlassTeal",
+        "VFX_CyanCore",
+        "VFX_CyanGlow"
+      ],
+      "roundtrip_triangles": 2088,
+      "roundtrip_nonmanifold_edges": 0,
+      "roundtrip_degenerate_faces": 0
+    }
+  ]
+}

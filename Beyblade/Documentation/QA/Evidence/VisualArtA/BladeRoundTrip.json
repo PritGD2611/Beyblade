@@ -1,0 +1,91 @@
+[
+  {
+    "name": "Ember",
+    "meshes": 7,
+    "triangles": 14840,
+    "radius_m": 0.037000000218674674,
+    "min_z_m": -4.118301699662652e-09,
+    "max_z_m": 0.009000000543892384,
+    "max_pivot_offset_m": 0.0,
+    "materials": [
+      "Prestige_Blue",
+      "Prestige_DarkSteel",
+      "Prestige_Gold",
+      "Prestige_Red",
+      "Prestige_Steel",
+      "Prestige_Titanium",
+      "Prestige_White"
+    ],
+    "non_mesh": []
+  },
+  {
+    "name": "Aegis",
+    "meshes": 5,
+    "triangles": 23940,
+    "radius_m": 0.03699999954009483,
+    "min_z_m": -5.138318659447805e-09,
+    "max_z_m": 0.009000000543892384,
+    "max_pivot_offset_m": 0.0,
+    "materials": [
+      "Prestige_Blue",
+      "Prestige_Cyan",
+      "Prestige_DarkSteel",
+      "Prestige_Steel",
+      "Prestige_Titanium"
+    ],
+    "non_mesh": []
+  },
+  {
+    "name": "Zephyr",
+    "meshes": 6,
+    "triangles": 19536,
+    "radius_m": 0.037000000227446796,
+    "min_z_m": -4.508565076832838e-09,
+    "max_z_m": 0.009000000543892384,
+    "max_pivot_offset_m": 0.0,
+    "materials": [
+      "Prestige_Blue",
+      "Prestige_Cyan",
+      "Prestige_DarkSteel",
+      "Prestige_Steel",
+      "Prestige_Titanium",
+      "Prestige_Violet"
+    ],
+    "non_mesh": []
+  },
+  {
+    "name": "Nova",
+    "meshes": 5,
+    "triangles": 17904,
+    "radius_m": 0.03699999858261927,
+    "min_z_m": -5.188947049816761e-09,
+    "max_z_m": 0.009000000543892384,
+    "max_pivot_offset_m": 0.0,
+    "materials": [
+      "Prestige_DarkSteel",
+      "Prestige_Steel",
+      "Prestige_Titanium",
+      "Prestige_Violet",
+      "Prestige_White"
+    ],
+    "non_mesh": []
+  },
+  {
+    "name": "Inferno",
+    "meshes": 6,
+    "triangles": 21792,
+    "radius_m": 0.03700000179272672,
+    "min_z_m": -5.150424975397527e-09,
+    "max_z_m": 0.009000000543892384,
+    "max_pivot_offset_m": 0.0,
+    "materials": [
+      "Prestige_DarkSteel",
+      "Prestige_Gold",
+      "Prestige_Orange",
+      "Prestige_Red",
+      "Prestige_Steel",
+      "Prestige_Titanium"
+    ],
+    "non_mesh": []
+  }
+]

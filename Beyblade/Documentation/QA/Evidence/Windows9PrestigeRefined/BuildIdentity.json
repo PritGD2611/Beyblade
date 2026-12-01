@@ -1,0 +1,151 @@
+﻿{
+    "Status":  "ACCEPTED_SCOPED_NINTH_PASS",
+    "BuildId":  "build_8c78b35da849",
+    "Platform":  "StandaloneWindows64",
+    "Executable":  "D:\\Unity\\Beyblade\\Beyblade\\Builds\\Windows9PrestigeRefined\\BeybladeCombatSimulator.exe",
+    "ExecutableSHA256":  "3D2B0639CCC2E3BF326257F74AFCF6832808836A9BDB66B01473FE4D4D093889",
+    "AssemblySHA256":  "20227BEC77E5BC839242F6F0D272D54B836295995118859A6CE6319AADD21519",
+    "Bytes":  128500399,
+    "BuildTimeMs":  25745,
+    "BuildErrors":  0,
+    "BuildWarnings":  0,
+    "Native":  [
+                   {
+                       "Suite":  "EditMode9Correction",
+                       "Total":  190,
+                       "Passed":  190,
+                       "Failed":  0,
+                       "Skipped":  0,
+                       "SHA256":  "A969ED3626D9255A699424759E5C165E0D81AD009B3E0F3277CF797BA2161700"
+                   },
+                   {
+                       "Suite":  "PlayMode9Correction",
+                       "Total":  38,
+                       "Passed":  38,
+                       "Failed":  0,
+                       "Skipped":  0,
+                       "SHA256":  "C99FF846670F3309F57391C58A9DBA57A3716161A423E3B6DD7904E628FB090F"
+                   }
+               ],
+    "Graphical":  [
+                      {
+                          "Run":  "OfflineQA9Refined",
+                          "Status":  "PASS",
+                          "Assertions":  3023,
+                          "Matches":  30,
+                          "LogSHA256":  "894B79FE28DAB84313D1ADF8FC3D8C1AACC9DC41DB3FD9280B0455C4C2215C5D",
+                          "PNGs":  25,
+                          "Exit":  0
+                      },
+                      {
+                          "Run":  "Visual1000x600",
+                          "Status":  "PASS",
+                          "Assertions":  691,
+                          "Matches":  1,
+                          "LogSHA256":  "30C89EA4D66251E9E289B03ED1922A7DD33D974307000829931A7305227F005E",
+                          "PNGs":  32,
+                          "Exit":  0
+                      },
+                      {
+                          "Run":  "Visual1920x1080",
+                          "Status":  "PASS",
+                          "Assertions":  691,
+                          "Matches":  1,
+                          "LogSHA256":  "70F055D4BD211408C02C20FA1EDD20E6D0AD97918EEC3142577743450581CE94",
+                          "PNGs":  32,
+                          "Exit":  0
+                      }
+                  ],
+    "Content":  {
+                    "originalFbx":  35,
+                    "prestigeFbx":  17,
+                    "modelReferences":  48,
+                    "originalRefs":  31,
+                    "prestigeRefs":  17,
+                    "distinctReferencedFbx":  41,
+                    "notDirectlyReferencedOriginal":  [
+                                                          "Assets/Project/Models/Original/Blade_Cyclone.fbx",
+                                                          "Assets/Project/Models/Original/Blade_Endurance.fbx",
+                                                          "Assets/Project/Models/Original/Blade_Guardian.fbx",
+                                                          "Assets/Project/Models/Original/Blade_Striker.fbx",
+                                                          "Assets/Project/Models/Original/Ratchet_Assault.fbx",
+                                                          "Assets/Project/Models/Original/Ratchet_Balance.fbx",
+                                                          "Assets/Project/Models/Original/Ratchet_Bastion.fbx",
+                                                          "Assets/Project/Models/Original/Tip_Anchor.fbx",
+                                                          "Assets/Project/Models/Original/Tip_Drift.fbx",
+                                                          "Assets/Project/Models/Original/Tip_Rush.fbx",
+                                                          "Assets/Project/Models/Original/VFX_Spark.fbx"
+                                                      ],
+                    "originalDigest":  "d2e2638077c09de272a985323a073d076c284d11221dfe82aecae0eb7b1df06a",
+                    "originalBaseline":  "d2e2638077c09de272a985323a073d076c284d11221dfe82aecae0eb7b1df06a",
+                    "protocol":  4,
+                    "fingerprint":  "21131dbe4f71c6c1441cf8947f6a258c845d249a8d7785a820b9f03039ca6a6f",
+                    "legacySubsetDigest":  "e697ae782ba3d541e508b8315051bbc366d541c1d95e2566e84a2b0af421ecf8",
+                    "windows8Digest":  "e697ae782ba3d541e508b8315051bbc366d541c1d95e2566e84a2b0af421ecf8",
+                    "errors":  [
+
+                               ]
+                },
+    "Online":  {
+                   "Status":  "PASS",
+                   "Room":  "asia@BCS-723004743b1f",
+                   "Exit":  0,
+                   "Roles":  6,
+                   "Archives":  [
+                                    {
+                                        "Id":  "930409b8585e43eaa3c44ab6eaa59125",
+                                        "Frames":  403,
+                                        "Winner":  0,
+                                        "Reason":  "SpinOut",
+                                        "Duration":  40.170833587646487,
+                                        "RpmA":  364.6028747558594,
+                                        "RpmB":  0.0,
+                                        "SHA256":  "CD0C03FCFDA453B9223EC8DCABB9D31F6973FD75D41F6D61927C835F15BB17BD"
+                                    },
+                                    {
+                                        "Id":  "35c4463c6479494497ab7e2cfd674d0a",
+                                        "Frames":  601,
+                                        "Winner":  -1,
+                                        "Reason":  "Draw",
+                                        "Duration":  60.000003814697269,
+                                        "RpmA":  688.64501953125,
+                                        "RpmB":  706.8424682617188,
+                                        "SHA256":  "0A5673F0C07091F02AE1B95570F79F1CE11B052C5A9568639B4E01C064B5346B"
+                                    }
+                                ],
+                   "EqualAccess":  true,
+                   "NoOfflineOwnershipGrants":  true,
+                   "NoLocalRewards":  true,
+                   "InitialAttempt":  "DNS failure before room creation, preserved"
+               },
+    "PriorBuilds":  [
+                        {
+                            "Build":  "Windows4Verified",
+                            "AssemblySHA256":  "03F6B309E76E47C2366E246277E96BCB62126D069D0A309E005665E902B87EA4"
+                        },
+                        {
+                            "Build":  "Windows5FlowVerified",
+                            "AssemblySHA256":  "86324BCC38A60B8FCEB72507658AE3884D77F075988034EAB44EBADAFC497095"
+                        },
+                        {
+                            "Build":  "Windows6",
+                            "AssemblySHA256":  "500BF03350A43ECDB2F507E7B2F0CBF29E07918FAE86F3EF48E0D90DFA30EA61"
+                        },
+                        {
+                            "Build":  "Windows7",
+                            "AssemblySHA256":  "6AF94C481D41D99DAAD4FE288BAE89DA4A531006C2F5CA8F6D1670D91B6CECF0"
+                        },
+                        {
+                            "Build":  "Windows7ContextVerified",
+                            "AssemblySHA256":  "D0698EE66AACC80AE8EC4E786ED360FA3CBEEAA4A9FF3639646608D817098C41"
+                        },
+                        {
+                            "Build":  "Windows8",
+                            "AssemblySHA256":  "51C9324E44B6159094DA34125E749769359929805FF6675847C56322ECEFFDB5"
+                        },
+                        {
+                            "Build":  "Windows9Prestige",
+                            "AssemblySHA256":  "1CB1413E853B9BF369D915EF48167CDC342F629F16ED3313DBF53E1432FD9AD7"
+                        }
+                    ]
+}

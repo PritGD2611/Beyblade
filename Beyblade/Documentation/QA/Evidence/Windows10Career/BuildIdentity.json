@@ -1,0 +1,84 @@
+﻿{
+    "Status":  "ACCEPTED_DOCUMENTED_SCOPE",
+    "RecordedUtc":  "2026-12-01T18:04:28.6556368Z",
+    "BuildGuid":  "7ee56801dbc348d38a397f798b0ecc44",
+    "Platform":  "Windows x64",
+    "Unity":  "6000.3.8f1",
+    "Executable":  "D:\\Unity\\Beyblade\\Beyblade\\Builds\\Windows10Career\\BeybladeCombatSimulator.exe",
+    "ExecutableSHA256":  "3D2B0639CCC2E3BF326257F74AFCF6832808836A9BDB66B01473FE4D4D093889",
+    "AssemblySHA256":  "374BCBCCAD926D4CD9B147CFAE10840DADE849A5E6842B59C91AED23EEB2CCAC",
+    "BuildReport":  "2026-12-01T17:42:16.4298006Z Build Succeeded guid=7ee56801dbc348d38a397f798b0ecc44 path=D:/Unity/Beyblade/Beyblade/Builds/Windows10Career/BeybladeCombatSimulator.exe bytes=128538319 errors=0 warnings=1 duration=00:00:20.8995941",
+    "Native":  [
+                   {
+                       "File":  "EditMode.xml",
+                       "Passed":  29,
+                       "Failed":  0,
+                       "SHA256":  "ADC08A75C9EC43C7FE298093584E3A4229354685E140BD2E0E35C5A9AFFC8E20"
+                   },
+                   {
+                       "File":  "PlayMode.xml",
+                       "Passed":  2,
+                       "Failed":  0,
+                       "SHA256":  "1B1E04C3C3066C46E132921B99660C51C81F0D1ECED20FCE8C4368FB3F4EEF3A"
+                   },
+                   {
+                       "File":  "PlayModeIsolation.xml",
+                       "Passed":  4,
+                       "Failed":  0,
+                       "SHA256":  "71533FB830677AC0F463753B614B3A847105EACE6F9928CC666EA13B7CA2B584"
+                   },
+                   {
+                       "File":  "RefinedNative/PlayMode.xml",
+                       "Passed":  3,
+                       "Failed":  0,
+                       "SHA256":  "CBFAA56A09C3390F52030BA1433C83FAB33CB1BA00496D70EF35A271BE20CBB1"
+                   },
+                   {
+                       "File":  "RefinedProgressionNative/EditMode.xml",
+                       "Passed":  5,
+                       "Failed":  0,
+                       "SHA256":  "D5741F812E354E2677859B37FC1BC7950CF82267D28E06F3ED99067711119EB3"
+                   }
+               ],
+    "GraphicalAssertions":  4971,
+    "GraphicalMatches":  38,
+    "GraphicalScreenshots":  115,
+    "Gates":  [
+                  {
+                      "Name":  "RefinedOffline",
+                      "Status":  "Passed",
+                      "ExitCode":  0,
+                      "TerminalMarker":  "OFFLINE_QA SUCCESS assertions=3145 phase=eighth-pass encounters and lab persistence All assertions passed",
+                      "StatusSHA256":  "AE12D487257048E16149149B2760ABE757036AA55CE55127FAC5F9BD4BEDFB47",
+                      "IndependentValidationSHA256":  "DAE13504D20EA6789106A0052FF7A62470DC51A3682FB5C02000B027C22DCC6C"
+                  },
+                  {
+                      "Name":  "RefinedVisual1000",
+                      "Status":  "Passed",
+                      "ExitCode":  0,
+                      "TerminalMarker":  "VISUAL_QA SUCCESS assertions=913 phase=visual capture file verification All assertions passed",
+                      "StatusSHA256":  "DA951830DC7C8F04B8DB23DBF23F09438F84C039F7E412BA9C07AE0F2366AF5B",
+                      "IndependentValidationSHA256":  "6D8365CB172779D8594692CD02C5286C455DCF4B019180BC5C9A675D9F101C54"
+                  },
+                  {
+                      "Name":  "RefinedVisual1920",
+                      "Status":  "Passed",
+                      "ExitCode":  0,
+                      "TerminalMarker":  "VISUAL_QA SUCCESS assertions=913 phase=visual capture file verification All assertions passed",
+                      "StatusSHA256":  "23CC142DBE2CD98A52338BE9E6C88C83D455DC7891282E4EB7E4098D00CCA567",
+                      "IndependentValidationSHA256":  "B3E14A0F7621C357EA3E69713248C2BF24BDEFDB5D796FE737DC32B6EBA151A4"
+                  },
+                  {
+                      "Name":  "RefinedOnlineExitVerified",
+                      "Status":  "Passed",
+                      "ExitCode":  0,
+                      "TerminalMarker":  "BCS_SMOKE ORCHESTRATOR PASSED room=BCS-a10d378264a7 code=asia@BCS-a10d378264a7 logs=D:\\Unity\\Beyblade\\Beyblade\\Documentation\\QA\\Evidence\\Windows10Career\\RefinedOnlineExitVerified",
+                      "StatusSHA256":  "84E35F14CC892AC2A36DDA27DADD39AB1B44C9AC6A30A16EF68FBF224F1D6331",
+                      "IndependentValidationSHA256":  "329D0FB615368FFDD98AA1559C1819DA8BAA54809A26245DF2065CF5985AD73C"
+                  }
+              ],
+    "AcceptanceReport":  "Acceptance.md",
+    "AcceptanceReportSHA256":  "714ECCF40F96EDB002ABF0172599D97C7BD365BEA6FE3061F34BF4226636FFBB",
+    "RollbackAssemblySHA256":  "20227BEC77E5BC839242F6F0D272D54B836295995118859A6CE6319AADD21519",
+    "Limitations":  "See Acceptance.md. Standalone Elite loss and abandonment not separately driven; native measured elimination and atomic write rollback passed. Same-machine online; no human audio listening."
+}

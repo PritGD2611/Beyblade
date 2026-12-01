@@ -1,0 +1,32 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: fe796c44985e3fb4693a8a0f21737489, type: 3}
+  m_Name: ratchet_anchor
+  m_EditorClassIdentifier: Assembly-CSharp::BeybladeCombat.TopPart
+  Id: ratchet_anchor
+  DisplayName: Anchor 55
+  Description: Low centre of mass; reinforced lock.
+  Kind: 1
+  Price: 180
+  RequiredLevel: 1
+  Mass: 0.018
+  Radius: 0.024
+  Height: 0.0055
+  Grip: 1
+  Attack: 0.95
+  Defense: 1.12
+  Stamina: 0.95
+  Balance: 1.05
+  BurstResistance: 1.25
+  Model: {fileID: 919132149155446097, guid: fad5137383dbdd24db225a50d694745d, type: 3}
+  AuthoredVisualRadius: 0.023853721
+  Accent: {r: 0.5, g: 0.5, b: 0.5, a: 1}

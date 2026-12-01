@@ -1,0 +1,295 @@
+﻿{
+    "Status":  "PASS",
+    "Kind":  "VisualQA",
+    "Root":  "C:\\Users\\Prit\\AppData\\LocalLow\\DefaultCompany\\Beyblade\\VisualQA\\c8a8563301df4c0d8a26ebe0554c4c21",
+    "Log":  {
+                "Path":  "D:\\Unity\\Beyblade\\Beyblade\\Documentation\\QA\\Evidence\\Windows9PrestigeRefined\\Visual1920x1080.log",
+                "Assertions":  691,
+                "Matches":  1,
+                "SHA256":  "70F055D4BD211408C02C20FA1EDD20E6D0AD97918EEC3142577743450581CE94"
+            },
+    "Scope":  "Disk and completion log",
+    "ProfileSHA256":  "40B41375F1F338FE9858A628927D5927F9EBAD4D791D9122195D3ACE2BCFAD4F",
+    "Balance":  100,
+    "Experience":  0,
+    "Wins":  0,
+    "Losses":  0,
+    "CareerWins":  0,
+    "CareerLosses":  0,
+    "Transactions":  3,
+    "Purchases":  [
+                      {
+                          "Id":  "a1566b2a6fd94834a5b9a95d78fe7e88",
+                          "Type":  "Purchase",
+                          "Reason":  "blade_inferno",
+                          "TimestampUtc":  "2026-12-01T09:14:14.2918964Z",
+                          "Amount":  -220,
+                          "PreviousBalance":  500,
+                          "NewBalance":  280
+                      },
+                      {
+                          "Id":  "025b6f9e332b490098fcc6d61a70e708",
+                          "Type":  "Purchase",
+                          "Reason":  "ratchet_anchor",
+                          "TimestampUtc":  "2026-12-01T09:14:14.3369006Z",
+                          "Amount":  -180,
+                          "PreviousBalance":  280,
+                          "NewBalance":  100
+                      }
+                  ],
+    "ProcessedMatches":  0,
+    "Claims":  0,
+    "Achievements":  0,
+    "Titles":  [
+
+               ],
+    "EncounterClears":  [
+
+                        ],
+    "LabSlots":  0,
+    "Replays":  1,
+    "ReplayBytes":  738037,
+    "Archives":  [
+                     {
+                         "Name":  "replay-c4e3cc71298f4e7d9729d8fab67cbcee.json",
+                         "Mode":  0,
+                         "Winner":  -1,
+                         "Collisions":  6,
+                         "SHA256":  "FAF7A5CAE874CE0072B1C3C6690CC639F37B9D1E68250F03885307CE7CA0524E"
+                     }
+                 ],
+    "EncounterReplays":  [
+
+                         ],
+    "MigratedFixtures":  [
+
+                         ],
+    "FutureFixtureVersion":  null,
+    "Screenshots":  32,
+    "Pngs":  [
+                 {
+                     "Name":  "01-home-100.png",
+                     "Width":  1920,
+                     "Height":  1080,
+                     "Bytes":  491973,
+                     "SHA256":  "B89F0A023964369F1B927E59892ABB0A24F77D33C1AB2C90E6F7C03EFA37C43C"
+                 },
+                 {
+                     "Name":  "02-customize-original-100.png",
+                     "Width":  1920,
+                     "Height":  1080,
+                     "Bytes":  318511,
+                     "SHA256":  "65455CD3170E57AD2A3F24A5196CC5D78E1909157A5220E63DB1C0EE10B89D98"
+                 },
+                 {
+                     "Name":  "03-shop-100.png",
+                     "Width":  1920,
+                     "Height":  1080,
+                     "Bytes":  156060,
+                     "SHA256":  "EAEF54E46D4C01C7B4AFA6FE2ADE7CB60998F19175C0D286AA92577733CC6F06"
+                 },
+                 {
+                     "Name":  "04-shop-inspect-blade_inferno.png",
+                     "Width":  1920,
+                     "Height":  1080,
+                     "Bytes":  263950,
+                     "SHA256":  "4ECCE203DE24F89865BD87649F3C54A93FF1D3B8A0A057DCD5C76AFAC64D012B"
+                 },
+                 {
+                     "Name":  "04-shop-inspect-ratchet_anchor.png",
+                     "Width":  1920,
+                     "Height":  1080,
+                     "Bytes":  249227,
+                     "SHA256":  "8D82109BCA2D4A9E6B092B9FB5509519FD559A43FDA0A538C9E388FEDEC42FB5"
+                 },
+                 {
+                     "Name":  "05-customize-purchased-100.png",
+                     "Width":  1920,
+                     "Height":  1080,
+                     "Bytes":  329773,
+                     "SHA256":  "413200B792491D5E8E46F504C0D67D3AC7093F65ED809B8CFA120CE7D5137003"
+                 },
+                 {
+                     "Name":  "06-settings-100.png",
+                     "Width":  1920,
+                     "Height":  1080,
+                     "Bytes":  319812,
+                     "SHA256":  "ADD1AB80764683DE7CC57738A9CF1A917CCE6193C38AFBBB1F48A4C41EE1F440"
+                 },
+                 {
+                     "Name":  "07-accessibility-125-hc.png",
+                     "Width":  1920,
+                     "Height":  1080,
+                     "Bytes":  118267,
+                     "SHA256":  "BD4094878A245F6B99206C69A9F67DECB269C47F573A09F8378AC046004B1903"
+                 },
+                 {
+                     "Name":  "08-home-125-hc.png",
+                     "Width":  1920,
+                     "Height":  1080,
+                     "Bytes":  446918,
+                     "SHA256":  "628B568EDC439ED99F6207B49E93F824CDEA55237CF20CA9D60F2CDEC3A67F65"
+                 },
+                 {
+                     "Name":  "09-customize-125-hc.png",
+                     "Width":  1920,
+                     "Height":  1080,
+                     "Bytes":  337907,
+                     "SHA256":  "EB3B705F74587F7BE5B3C84193DDF9F36EB7C16266E9D2808120FBCFD05D65F8"
+                 },
+                 {
+                     "Name":  "10-shop-125-hc.png",
+                     "Width":  1920,
+                     "Height":  1080,
+                     "Bytes":  157045,
+                     "SHA256":  "4C897910265EDE119D423318744B6CF5904C25030C91C4EC18BAC18F9F2267F7"
+                 },
+                 {
+                     "Name":  "11-launch-125-hc.png",
+                     "Width":  1920,
+                     "Height":  1080,
+                     "Bytes":  989886,
+                     "SHA256":  "830F56692476C683C9C7C95BD7D0CC6A6E8646D49A338D32B78E90252856F2E6"
+                 },
+                 {
+                     "Name":  "12-live-launch-125-hc.png",
+                     "Width":  1920,
+                     "Height":  1080,
+                     "Bytes":  785274,
+                     "SHA256":  "8434148DB7A0D4EAFB97771BA2E755B80DAAB3F701F2C689EF7E41C60AD74B5F"
+                 },
+                 {
+                     "Name":  "13-live-impact-125-hc.png",
+                     "Width":  1920,
+                     "Height":  1080,
+                     "Bytes":  752886,
+                     "SHA256":  "56C0FFA2843DAFC5F1EE6B7A85CBE101539875B8D6A3AC5697A7FE4AF161F2B4"
+                 },
+                 {
+                     "Name":  "14-results-125-hc.png",
+                     "Width":  1920,
+                     "Height":  1080,
+                     "Bytes":  156440,
+                     "SHA256":  "79CB07BB685EE6507E7EF32BDDF434BE458F342C2C2F7D44EDA545BAC796D7F1"
+                 },
+                 {
+                     "Name":  "15-arena-inspection-125-hc.png",
+                     "Width":  1920,
+                     "Height":  1080,
+                     "Bytes":  1207290,
+                     "SHA256":  "831652D9FF779A76D4FEB66AB2CCA681AB64D1C49E5CCC301337500B2ECF58EA"
+                 },
+                 {
+                     "Name":  "16-replay-inspection-125-hc.png",
+                     "Width":  1920,
+                     "Height":  1080,
+                     "Bytes":  716910,
+                     "SHA256":  "9E485D085F4027576A91B7C5636A886E88F6151C491AF80B8D42853849F2C73C"
+                 },
+                 {
+                     "Name":  "17-burst-lab-setup-100.png",
+                     "Width":  1920,
+                     "Height":  1080,
+                     "Bytes":  259561,
+                     "SHA256":  "888E50C2B55665DF2CEC1E62F1D59F411D9570A67BA55BC9CDAA7680FB2FAF50"
+                 },
+                 {
+                     "Name":  "18-live-lab-impact-100.png",
+                     "Width":  1920,
+                     "Height":  1080,
+                     "Bytes":  1010602,
+                     "SHA256":  "64FF69B3BB81743AD07D24583B58666D6BD01147675DABB9ADE059E12D5E81AE"
+                 },
+                 {
+                     "Name":  "19-authoritative-burst-100.png",
+                     "Width":  1920,
+                     "Height":  1080,
+                     "Bytes":  973736,
+                     "SHA256":  "3716C784CD76CDB729AD8B12C7EFEF72766624A8A34323A7EC51C73B6117AE3A"
+                 },
+                 {
+                     "Name":  "20-career-100.png",
+                     "Width":  1920,
+                     "Height":  1080,
+                     "Bytes":  108245,
+                     "SHA256":  "4AA8EADB18B57C203F2F5CB7A05E81E99BB1C273CD1B6E1A3719FB9A249151D6"
+                 },
+                 {
+                     "Name":  "21-tournaments-100.png",
+                     "Width":  1920,
+                     "Height":  1080,
+                     "Bytes":  140948,
+                     "SHA256":  "FA1AA2DA0CAD99BED0241566369D451AB312F340A9C08DEB60B589530C7E6206"
+                 },
+                 {
+                     "Name":  "blade-blade_nova.png",
+                     "Width":  1920,
+                     "Height":  1080,
+                     "Bytes":  270430,
+                     "SHA256":  "106959AEE00618ED3BB0A0FEAA132D6F54C016ECB2D973D7E7A85CFFA26D3E41"
+                 },
+                 {
+                     "Name":  "blade-blade_zephyr.png",
+                     "Width":  1920,
+                     "Height":  1080,
+                     "Bytes":  276286,
+                     "SHA256":  "DB922E5BF7061E68322E34FAFCAA7075CBCE48EAFBEF53606F5E3D6D882A35AF"
+                 },
+                 {
+                     "Name":  "blade-blade_frostbite.png",
+                     "Width":  1920,
+                     "Height":  1080,
+                     "Bytes":  271452,
+                     "SHA256":  "4876388FEAD51216860BD3E0982DD64F5B643E9AA0A5E7ACC9B6DAC072352954"
+                 },
+                 {
+                     "Name":  "blade-blade_aegis.png",
+                     "Width":  1920,
+                     "Height":  1080,
+                     "Bytes":  273987,
+                     "SHA256":  "D7E8C6071A0EE47C8373493335F81169AA71542C56D47C840C5D64A52E8E47DA"
+                 },
+                 {
+                     "Name":  "blade-blade_solaris.png",
+                     "Width":  1920,
+                     "Height":  1080,
+                     "Bytes":  271440,
+                     "SHA256":  "6B681A9E658EC6404FF0A40412E422E8419ACFD33417DC3F002322BCD5DC1F1D"
+                 },
+                 {
+                     "Name":  "blade-blade_ember.png",
+                     "Width":  1920,
+                     "Height":  1080,
+                     "Bytes":  271505,
+                     "SHA256":  "FFBCC8C842414F095FE40D3630479CA46879B28E610DEDD808D42D01953034A0"
+                 },
+                 {
+                     "Name":  "blade-blade_tempest.png",
+                     "Width":  1920,
+                     "Height":  1080,
+                     "Bytes":  268983,
+                     "SHA256":  "8197CD7D180EEDEF6AC90490F1187C51D7754CD52677F93A470A07659E959FA7"
+                 },
+                 {
+                     "Name":  "blade-blade_obsidian.png",
+                     "Width":  1920,
+                     "Height":  1080,
+                     "Bytes":  273141,
+                     "SHA256":  "C999A4D8430EF73BFC7B2463521898561B9B31E4FA04323D3BB630AE00771F99"
+                 },
+                 {
+                     "Name":  "blade-blade_inferno.png",
+                     "Width":  1920,
+                     "Height":  1080,
+                     "Bytes":  274070,
+                     "SHA256":  "48FF9BED4534A63B1E4DEB107E5188A7FA16108FAC3CE28AFD10FBC9427EAD50"
+                 },
+                 {
+                     "Name":  "blade-blade_venom.png",
+                     "Width":  1920,
+                     "Height":  1080,
+                     "Bytes":  272549,
+                     "SHA256":  "5945540F6093CB1EAF9C934D07E4F03E334ECD939BC7389BA530E0366EB95AC7"
+                 }
+             ]
+}

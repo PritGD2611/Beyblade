@@ -1,0 +1,9 @@
+{
+  "name": "BeybladeCombat.PlayModeTests",
+  "rootNamespace": "BeybladeCombat.Tests",
+  "references": ["Unity.InputSystem"],
+  "optionalUnityReferences": [
+    "TestAssemblies"
+  ],
+  "autoReferenced": false
+}

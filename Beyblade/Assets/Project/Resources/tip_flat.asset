@@ -1,0 +1,32 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: fe796c44985e3fb4693a8a0f21737489, type: 3}
+  m_Name: tip_flat
+  m_EditorClassIdentifier: Assembly-CSharp::BeybladeCombat.TopPart
+  Id: tip_flat
+  DisplayName: Rush Flat
+  Description: High-grip movement and aggressive banking.
+  Kind: 2
+  Price: 0
+  RequiredLevel: 1
+  Mass: 0.005
+  Radius: 0.009
+  Height: 0.009
+  Grip: 1.35
+  Attack: 1
+  Defense: 1
+  Stamina: 0.84
+  Balance: 0.92
+  BurstResistance: 0.95
+  Model: {fileID: 919132149155446097, guid: 47ca2848c0099fa4f95a6d52e0812dd0, type: 3}
+  AuthoredVisualRadius: 0.008900001
+  Accent: {r: 1, g: 1, b: 1, a: 1}

@@ -1,0 +1,60 @@
+﻿{
+    "Roots":  [
+                  {
+                      "Role":  "host",
+                      "SourceRoot":  "C:/Users/Prit/AppData/LocalLow/DefaultCompany/Beyblade\\OnlineQA\\932e5d31a781488ab61b09b5deea27b5",
+                      "Exists":  true
+                  },
+                  {
+                      "Role":  "guest",
+                      "SourceRoot":  "C:/Users/Prit/AppData/LocalLow/DefaultCompany/Beyblade\\OnlineQA\\cc2b2fcf694b4425a4c482841df25a60",
+                      "Exists":  false
+                  },
+                  {
+                      "Role":  "incompatible",
+                      "SourceRoot":  "C:/Users/Prit/AppData/LocalLow/DefaultCompany/Beyblade\\OnlineQA\\8816704650694f2186a195642a34412f",
+                      "Exists":  false
+                  },
+                  {
+                      "Role":  "protocol",
+                      "SourceRoot":  "C:/Users/Prit/AppData/LocalLow/DefaultCompany/Beyblade\\OnlineQA\\1860f688dfcc4824b90bf9e972485998",
+                      "Exists":  false
+                  },
+                  {
+                      "Role":  "third",
+                      "SourceRoot":  "C:/Users/Prit/AppData/LocalLow/DefaultCompany/Beyblade\\OnlineQA\\22174afce97d4be5bde103918284dcae",
+                      "Exists":  false
+                  },
+                  {
+                      "Role":  "replay",
+                      "SourceRoot":  "C:/Users/Prit/AppData/LocalLow/DefaultCompany/Beyblade\\OnlineQA\\f5523ad2ca21459bb7272d5a91373281",
+                      "Exists":  true
+                  }
+              ],
+    "Files":  [
+                  {
+                      "Role":  "host",
+                      "RelativePath":  "Replays\\replay-35c4463c6479494497ab7e2cfd674d0a.json",
+                      "Bytes":  750394,
+                      "SHA256":  "0A5673F0C07091F02AE1B95570F79F1CE11B052C5A9568639B4E01C064B5346B"
+                  },
+                  {
+                      "Role":  "host",
+                      "RelativePath":  "Replays\\replay-930409b8585e43eaa3c44ab6eaa59125.json",
+                      "Bytes":  489090,
+                      "SHA256":  "CD0C03FCFDA453B9223EC8DCABB9D31F6973FD75D41F6D61927C835F15BB17BD"
+                  },
+                  {
+                      "Role":  "replay",
+                      "RelativePath":  "Replays\\replay-35c4463c6479494497ab7e2cfd674d0a.json",
+                      "Bytes":  750394,
+                      "SHA256":  "0A5673F0C07091F02AE1B95570F79F1CE11B052C5A9568639B4E01C064B5346B"
+                  },
+                  {
+                      "Role":  "replay",
+                      "RelativePath":  "Replays\\replay-930409b8585e43eaa3c44ab6eaa59125.json",
+                      "Bytes":  489090,
+                      "SHA256":  "CD0C03FCFDA453B9223EC8DCABB9D31F6973FD75D41F6D61927C835F15BB17BD"
+                  }
+              ]
+}

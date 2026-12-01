@@ -1,0 +1,55 @@
+Started host PID=33056 log=D:\Unity\Beyblade\Beyblade\Documentation\QA\Evidence\Windows10Career\RefinedOnline\host.log
+host: BCS_SMOKE CONNECTED host
+host: BCS_SMOKE SHARE CODE code=asia@BCS-edf3b2506662 room=BCS-edf3b2506662
+Started incompatible PID=37316 log=D:\Unity\Beyblade\Beyblade\Documentation\QA\Evidence\Windows10Career\RefinedOnline\incompatible.log
+incompatible: BCS_SMOKE PROBE SHARE CODE code=asia@BCS-edf3b2506662
+incompatible: BCS_SMOKE INCOMPATIBLE REJECTED status=Room connection refused: incompatible catalog or protocol, or host rejected admission. Use the same game build.
+host: Online compatibility: refused missing or mismatched catalog/protocol connection token
+Started protocol PID=36108 log=D:\Unity\Beyblade\Beyblade\Documentation\QA\Evidence\Windows10Career\RefinedOnline\protocol.log
+protocol: BCS_SMOKE PROTOCOL ALTERED current=4 probe=3 catalog=21131dbe4f71c6c1441cf8947f6a258c845d249a8d7785a820b9f03039ca6a6f
+protocol: BCS_SMOKE PROBE SHARE CODE code=asia@BCS-edf3b2506662
+protocol: BCS_SMOKE PROTOCOL REJECTED reason=ConnectionRefused
+host: Online compatibility: refused missing or mismatched catalog/protocol connection token.
+<color=#144078>[Fusion]</color> RegisterUniqueIdPlayerMapping actorid:3 id:9583982068451062226, player:[Player:3]
+Online compatibility: refused missing or mismatched catalog/protocol connection token
+Started guest PID=26704 log=D:\Unity\Beyblade\Beyblade\Documentation\QA\Evidence\Windows10Career\RefinedOnline\guest.log
+guest: BCS_SMOKE SHARE CODE code=asia@BCS-edf3b2506662 room=BCS-edf3b2506662
+guest: BCS_SMOKE MISSING ROOM RETRY SUCCEEDED code=asia@BCS-edf3b2506662
+host: BCS_SMOKE THIRD PEER GATE READY slot=0 round=2
+guest: BCS_SMOKE THIRD PEER GATE READY slot=1 round=2
+Started third PID=22140 log=D:\Unity\Beyblade\Beyblade\Documentation\QA\Evidence\Windows10Career\RefinedOnline\third.log
+third: BCS_SMOKE THIRD PEER REFUSED code=asia@BCS-edf3b2506662
+host: BCS_SMOKE THIRD PEER PAIR INTACT slot=0 round=2
+guest: BCS_SMOKE THIRD PEER PAIR INTACT slot=1 round=2
+host: BCS_SMOKE LAUNCH TIMEOUT ARMED slot=0 round=2 remaining=29.094 launchedA=1 launchedB=0
+host: BCS_SMOKE LAUNCH TIMEOUT RESET slot=0 round=3 previous=2 waited=29.972
+host: BCS_SMOKE LAUNCH TIMEOUT NEGATIVES slot=0 round=3 previous=2
+host: BCS_SMOKE LAUNCH TIMEOUT UI READY slot=0 round=3
+guest: BCS_SMOKE LAUNCH TIMEOUT ARMED slot=1 round=2 remaining=29.063 launchedA=1 launchedB=0
+guest: BCS_SMOKE LAUNCH TIMEOUT RESET slot=1 round=3 previous=2 waited=29.969
+guest: BCS_SMOKE LAUNCH TIMEOUT NEGATIVES slot=1 round=3 previous=2
+guest: BCS_SMOKE LAUNCH TIMEOUT UI READY slot=1 round=3
+host: BCS_SMOKE LAUNCH LEAVE ARMED slot=0 round=3 remaining=29.094 launchedA=1 launchedB=0
+guest: BCS_SMOKE LAUNCH LEAVE ARMED slot=1 round=3 remaining=29.063 launchedA=1 launchedB=0
+guest: BCS_SMOKE LAUNCH LEAVE CLEAN slot=1 round=3 code=asia@BCS-edf3b2506662
+host: BCS_SMOKE LAUNCH LEAVE HOST RESET slot=0 round=3 code=asia@BCS-edf3b2506662
+guest: BCS_SMOKE LAUNCH LEAVE FRESH JOIN slot=1 previous=3 code=asia@BCS-edf3b2506662
+host: BCS_SMOKE LAUNCH LEAVE REJOIN READY slot=0 round=4 previous=3
+host: BCS_SMOKE LAUNCH LEAVE UI READY slot=0 round=4
+guest: BCS_SMOKE LAUNCH LEAVE REJOIN READY slot=1 round=4 previous=3
+guest: BCS_SMOKE LAUNCH LEAVE UI READY slot=1 round=4
+host: BCS_SMOKE RUNNING iteration=1 round=4
+guest: BCS_SMOKE RUNNING iteration=1 round=4
+guest: BCS_SMOKE GUEST RECOVERABLE round=6 room=BCS-edf3b2506662 code=asia@BCS-edf3b2506662
+host: BCS_SMOKE DISCONNECTED iteration=3 round=6 elapsed=0.279 winner=-1 reason=None
+guest: BCS_SMOKE RECONNECT API SUCCEEDED room=BCS-edf3b2506662 code=asia@BCS-edf3b2506662
+host: BCS_SMOKE HOST ABRUPT EXIT round=7
+guest: BCS_SMOKE REJOIN RUNNING slot=1 round=7 elapsed=0.671
+host: BCS_SMOKE HOST ABRUPT EXIT round=7
+BCS_SMOKE NO LOCAL REWARDS
+BCS_SMOKE ORCHESTRATOR HOST DEPARTURE mode=orchestrator-forced round=7 exit=-1 log=D:\Unity\Beyblade\Beyblade\Documentation\QA\Evidence\Windows10Career\RefinedOnline\host.log
+guest: BCS_SMOKE REJOIN FAILURE RECOVERABLE code=asia@BCS-edf3b2506662
+guest: BCS_SMOKE PASSED recovery
+Started replay PID=35088 log=D:\Unity\Beyblade\Beyblade\Documentation\QA\Evidence\Windows10Career\RefinedOnline\replay.log
+replay: BCS_SMOKE PASSED replay playback
+BCS_SMOKE ORCHESTRATOR PASSED room=BCS-edf3b2506662 code=asia@BCS-edf3b2506662 logs=D:\Unity\Beyblade\Beyblade\Documentation\QA\Evidence\Windows10Career\RefinedOnline

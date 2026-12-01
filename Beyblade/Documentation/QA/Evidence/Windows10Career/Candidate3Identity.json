@@ -1,0 +1,35 @@
+{
+    "guid":  "9e2c19e54f0e4e178069a6f9429b41c8",
+    "exe":  "D:\\Unity\\Beyblade\\Beyblade\\Builds\\Windows10Career\\BeybladeCombatSimulator.exe",
+    "exeSha256":  "3D2B0639CCC2E3BF326257F74AFCF6832808836A9BDB66B01473FE4D4D093889",
+    "assemblySha256":  "C8C41D0C8201392ABB585761A70898D4C4EA053FD1EFFCC95F8D58611D5806AE",
+    "buildReport":  {
+                        "value":  "2026-12-01T17:20:08.4230575Z Build Succeeded guid=9e2c19e54f0e4e178069a6f9429b41c8 path=D:/Unity/Beyblade/Beyblade/Builds/Windows10Career/BeybladeCombatSimulator.exe bytes=128534591 errors=0 warnings=0 duration=00:00:34.1170926",
+                        "PSPath":  "D:\\Unity\\Beyblade\\Beyblade\\Documentation\\QA\\Evidence\\Windows10Career\\EditorValidation.log",
+                        "PSParentPath":  "D:\\Unity\\Beyblade\\Beyblade\\Documentation\\QA\\Evidence\\Windows10Career",
+                        "PSChildName":  "EditorValidation.log",
+                        "PSDrive":  {
+                                        "CurrentLocation":  "Unity\\Beyblade\\Beyblade",
+                                        "Name":  "D",
+                                        "Provider":  "Microsoft.PowerShell.Core\\FileSystem",
+                                        "Root":  "D:\\",
+                                        "Description":  "New Volume",
+                                        "MaximumSize":  null,
+                                        "Credential":  "System.Management.Automation.PSCredential",
+                                        "DisplayRoot":  null
+                                    },
+                        "PSProvider":  {
+                                           "ImplementingType":  "Microsoft.PowerShell.Commands.FileSystemProvider",
+                                           "HelpFile":  "System.Management.Automation.dll-Help.xml",
+                                           "Name":  "FileSystem",
+                                           "PSSnapIn":  "Microsoft.PowerShell.Core",
+                                           "ModuleName":  "Microsoft.PowerShell.Core",
+                                           "Module":  null,
+                                           "Description":  "",
+                                           "Capabilities":  52,
+                                           "Home":  "C:\\Users\\Prit",
+                                           "Drives":  "C D"
+                                       },
+                        "ReadCount":  1
+                    }
+}
