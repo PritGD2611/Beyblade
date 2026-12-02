@@ -69,6 +69,10 @@ namespace BeybladeCombat
         private Meter chargeMeter;
         private RectTransform aimMarker;
         private FighterCard player, rival;
+        private readonly List<BattleHudSurface> battleSurfaces = new List<BattleHudSurface>();
+        private readonly List<BattleHudActionIcon> battleIcons = new List<BattleHudActionIcon>();
+        private bool battleStaticMotion;
+        private BattleHudProfile battleHudProfile;
         private Font font;
         private readonly List<Button> buttons = new List<Button>();
         private readonly List<Text> menuCaptions = new List<Text>(), menuReasons = new List<Text>();
@@ -122,6 +126,8 @@ namespace BeybladeCombat
                 foreach (var chrome in overlay.GetComponentsInChildren<HudChromeGraphic>(true))
                     chrome.SetContrast(contrast);
                 highContrast = contrast;
+                RefreshMenuVisualAccessibility();
+                RefreshBattlePolish();
             }
             if (scaleChanged || sizeChanged)
             {
@@ -345,6 +351,7 @@ namespace BeybladeCombat
             inspectingArena = enabled;
             menuShell.gameObject.SetActive(!enabled);
             menuBackdrop.enabled = !enabled;
+            if(enabled&&resultShowcaseRequested)RestoreMenuShell();
             returnFromInspection.gameObject.SetActive(enabled);
             if (events != null)
             {
@@ -360,6 +367,7 @@ namespace BeybladeCombat
             }
             lastSelection = events != null ? events.currentSelectedGameObject : null;
             inspectionChanged?.Invoke(enabled);
+            if(!enabled&&resultShowcaseRequested)RestoreMenuShell();
         }
 
         /// <summary>Compact laboratory navigation. All supplied actions remain active;
@@ -384,6 +392,7 @@ namespace BeybladeCombat
 
         private void ClearMenuExtras()
         {
+            ClearResultShowcase();
             if (inspectingArena) SetArenaInspection(false);
             inspectionChanged = null;
             arenaInspectionEnabled = false;
@@ -521,6 +530,7 @@ namespace BeybladeCombat
 
         private void RestoreMenuShell()
         {
+            if(ApplyResultShowcaseLayout())return;
             float margin = settingsShowcase != null ? .035f : shopLayoutActive ? .08f : hudScale > 1.01f || menu.rect.width < 1400f ? .08f : .18f;
             menuShell.anchorMin = new Vector2(margin, .06f);
             menuShell.anchorMax = new Vector2(1f - margin, .94f);
@@ -783,9 +793,13 @@ namespace BeybladeCombat
         public void ShowBattle(TopState a, TopState b, float elapsed, string status)
         {
             Initialize(dispatch);
+            bool entering = screen != Screen.Battle;
             Switch(Screen.Battle);
-            player.UpdateState(a);
-            rival.UpdateState(b);
+            battleStaticMotion = status != null && (status.StartsWith("REPLAY", StringComparison.Ordinal) ||
+                status.StartsWith("LAB", StringComparison.Ordinal));
+            bool snap = entering || battleStaticMotion || PresentationReducedMotion || highContrast;
+            player.UpdateState(a, Time.unscaledDeltaTime, snap, highContrast);
+            rival.UpdateState(b, Time.unscaledDeltaTime, snap, highContrast);
             float time = Mathf.Max(0, Safe(elapsed));
             int seconds = Mathf.FloorToInt(Mathf.Min(time, 359999f));
             if (displayedSeconds != seconds)
@@ -809,15 +823,15 @@ namespace BeybladeCombat
         private void UpdateBattleStatusLayout()
         {
             int rows = battleActions.Count > 0 ? (battleActions.Count + liveColumns - 1) / liveColumns : 0;
-            float dockHeight = rows > 0 ? rows * 72f + 10f : 0f;
+            float dockHeight = rows > 0 ? rows * 58f + 10f : 0f;
             battleStatusBanner.offsetMin = new Vector2(0, 24f + dockHeight);
-            float statusHeight = statusLines <= 1 ? 64f : Mathf.Clamp(44f + statusLines * 32f, 140f, 204f);
+            float statusHeight = statusLines <= 1 ? 48f : Mathf.Clamp(44f + statusLines * 32f, 140f, 204f);
             float top = 24f + statusHeight + dockHeight;
             battleStatusBanner.offsetMax = new Vector2(0, top);
             if (tacticalPanel != null)
             {
                 tacticalPanel.offsetMin = new Vector2(0, top + 8f);
-                tacticalPanel.offsetMax = new Vector2(0, top + 104f);
+                tacticalPanel.offsetMax = new Vector2(0, top + 80f);
             }
         }
 
@@ -828,7 +842,11 @@ namespace BeybladeCombat
             float width = lastWidth / Mathf.Max(.01f, canvasScaler.scaleFactor);
             liveColumns = Mathf.Max(1, count >= 7 || (count >= 6 && width < 1200f) ? (count + 1) / 2 : count);
             int rows = count == 0 ? 0 : (count + liveColumns - 1) / liveColumns;
-            battleActionDock.offsetMax = new Vector2(0, 24f + Mathf.Max(0, rows * 72f - 10f));
+            float inset = count <= 2 ? .25f : .06f;
+            battleActionDock.anchorMin = new Vector2(inset,0);
+            battleActionDock.anchorMax = new Vector2(1f-inset,0);
+            battleActionDock.offsetMin = new Vector2(0,24);
+            battleActionDock.offsetMax = new Vector2(0, 24f + Mathf.Max(0, rows * 58f - 6f));
             for (int i = 0; i < count; i++)
             {
                 int row = i / liveColumns, col = i % liveColumns;
@@ -922,6 +940,9 @@ namespace BeybladeCombat
                     var rect = Region(battleActionDock, "Battle action", Vector2.zero, Vector2.one);
                     // Install a single listener per pooled slot; dispatch its CURRENT action.
                     var button = CreateLiveButton(rect, action, null, i == 0);
+                    var surface = rect.gameObject.AddComponent<BattleHudSurface>();
+                    surface.Configure(true,highContrast);
+                    battleSurfaces.Add(surface);
                     button.onClick.AddListener(() =>
                     {
                         if (screen == Screen.Battle && slot < battleActions.Count &&
@@ -930,6 +951,10 @@ namespace BeybladeCombat
                     });
                     battleButtons.Add(button);
                     battleButtonLabels.Add(rect.GetComponentInChildren<Text>(true));
+                    var icon=Region(rect,"Live action icon",new Vector2(0,.5f),new Vector2(0,.5f),
+                        new Vector2(12,-14),new Vector2(40,14)).gameObject.AddComponent<BattleHudActionIcon>();
+                    icon.color=Ink;
+                    battleIcons.Add(icon);
                     var outline = rect.gameObject.AddComponent<Outline>();
                     outline.effectColor = Color.white;
                     outline.effectDistance = new Vector2(3, -3);
@@ -939,6 +964,11 @@ namespace BeybladeCombat
                 }
                 var active = battleButtons[i];
                 SetText(battleButtonLabels[i], action ?? string.Empty);
+                int iconKind=action=="Toggle telemetry"?1:action=="Main menu"&&count<=2?2:0;
+                if(count>2)iconKind=0;
+                battleIcons[i].Configure(iconKind);
+                var captionRect=(RectTransform)battleButtonLabels[i].transform;
+                captionRect.offsetMin=new Vector2(iconKind==0?8:42,3);
                 bool enabled = !string.IsNullOrWhiteSpace(action);
                 if (active.interactable != enabled) active.interactable = enabled;
                 if (!active.gameObject.activeSelf) active.gameObject.SetActive(true);
@@ -1110,6 +1140,7 @@ namespace BeybladeCombat
         {
             menu = Region(root, "Menu screen", Vector2.zero, Vector2.one);
             menuBackdrop = Image(menu, new Color32(7, 13, 23, 218), false);
+            InstallMenuBackdropVfx(menuBackdrop);
 
             var shell = menuShell = Region(menu, "Menu panel", new Vector2(.18f, .06f), new Vector2(.82f, .94f));
             RestoreMenuShell();
@@ -1267,6 +1298,7 @@ namespace BeybladeCombat
             Label(arrow, "›", 32, Cyan, TextAnchor.MiddleCenter, true);
             button.ConfigureStyle(primary, highContrast, label);
             AddChrome(rect, true);
+            InstallMenuButtonVfx(button);
             button.onClick.AddListener(() =>
             {
                 if (button.isActiveAndEnabled && button.IsInteractable()) dispatch?.Invoke(action);
@@ -1299,23 +1331,24 @@ namespace BeybladeCombat
 
         private void BuildBattle(RectTransform root)
         {
+            battleHudProfile=Resources.Load<BattleHudProfile>("Vfx/BattleHudProfile");
             battle = Region(root, "Battle screen", Vector2.zero, Vector2.one);
             player = BuildFighter(battle, "PLAYER 01", Cyan, false);
             rival = BuildFighter(battle, "OPPONENT 02", Orange, true);
 
             var clock = Region(battle, "Match clock", new Vector2(.42f, 1), new Vector2(.58f, 1),
-                new Vector2(4, -111), new Vector2(-4, -22));
-            Image(clock, Panel, false);
+                new Vector2(4, -86), new Vector2(-4, -16));
+            BattleGlass(clock);
             var clockTag = Region(clock, "Clock label", new Vector2(0, .62f), Vector2.one);
             Label(clockTag, "MATCH TIME", 17, Muted, TextAnchor.MiddleCenter, true);
             var value = Region(clock, "Time", Vector2.zero, new Vector2(1, .66f));
-            elapsedText = Label(value, "00:00", 39, Ink, TextAnchor.MiddleCenter, true);
-            FitText(elapsedText, 20, 39);
+            elapsedText = Label(value, "00:00", 34, Ink, TextAnchor.MiddleCenter, true);
+            FitText(elapsedText, 20, 34);
 
             var banner = Region(battle, "Match status", new Vector2(.08f, 0), new Vector2(.92f, 0),
                 new Vector2(0, 24), new Vector2(0, 88));
             battleStatusBanner = banner;
-            Image(banner, Panel, false);
+            BattleGlass(banner);
             AddChrome(banner, false);
             battleStatus = Label(Region(banner, "Text", Vector2.zero, Vector2.one,
                 new Vector2(14, 5), new Vector2(-14, -5)), "", 24, Ink, TextAnchor.MiddleCenter);
@@ -1325,7 +1358,7 @@ namespace BeybladeCombat
             battleActionDock.gameObject.SetActive(false);
             liveHintPanel = Region(battle, "Live keyboard navigation", new Vector2(.06f, 0), new Vector2(.94f, 0),
                 new Vector2(0, 1), new Vector2(0, 23));
-            Image(liveHintPanel, Panel, false);
+            BattleGlass(liveHintPanel);
             liveKeyboardHint = Label(Region(liveHintPanel, "Keyboard hint", Vector2.zero, Vector2.one),
                 "Tab / Shift+Tab: choose action   •   Ctrl+Tab: activate focused action",
                 17, Ink, TextAnchor.MiddleCenter, true);
@@ -1334,7 +1367,7 @@ namespace BeybladeCombat
 
             tacticalPanel = Region(battle, "Tactical feedback", new Vector2(.08f, 0), new Vector2(.92f, 0),
                 new Vector2(0, 96), new Vector2(0, 192));
-            Image(tacticalPanel, Panel, false);
+            BattleGlass(tacticalPanel);
             tacticalDirection = Label(Region(tacticalPanel, "Steering direction", new Vector2(0, .5f), new Vector2(.45f, 1),
                 new Vector2(16, 0), new Vector2(-8, -4)), "STEERING / NEUTRAL", 22, Cyan, TextAnchor.MiddleLeft, true);
             FitText(tacticalDirection, 16, 22);
@@ -1345,46 +1378,74 @@ namespace BeybladeCombat
                 new Vector2(16, 4), new Vector2(-16, 0)), "", 20, Muted, TextAnchor.MiddleCenter);
             FitText(tacticalControls, 16, 20);
             tacticalPanel.gameObject.SetActive(false);
+            UpdateBattleStatusLayout();
         }
 
         private FighterCard BuildFighter(RectTransform parent, string name, Color color, bool right)
         {
-            var card = Region(parent, name, new Vector2(right ? .59f : 0, 1),
-                new Vector2(right ? 1 : .41f, 1),
-                new Vector2(right ? 0 : 22, -222), new Vector2(right ? -22 : 0, -22));
-            Image(card, Panel, false);
+            var card = Region(parent, name, new Vector2(right ? .63f : 0, 1),
+                new Vector2(right ? 1 : .37f, 1),
+                new Vector2(right ? 0 : 16, -190), new Vector2(right ? -16 : 0, -16));
+            BattleGlass(card);
             AddChrome(card, false);
             var stripe = Region(card, "Color", new Vector2(0, 1), Vector2.one,
                 new Vector2(0, -4), Vector2.zero);
             Image(stripe, color, false);
             var identity = Region(card, "Identity", new Vector2(0, 1), Vector2.one,
-                new Vector2(18, -42), new Vector2(-18, -8));
+                new Vector2(14, -35), new Vector2(-14, -6));
             identity.anchorMax = new Vector2(.56f, 1);
             FitText(Label(identity, name, 22, color, TextAnchor.MiddleLeft, true), 14, 22);
             var rpm = Region(card, "Spin speed", new Vector2(0, 1), Vector2.one,
-                new Vector2(18, -91), new Vector2(-18, -43));
-            var rpmText = Label(rpm, "0 RPM", 37, Ink, TextAnchor.MiddleLeft, true);
+                new Vector2(14, -76), new Vector2(-14, -35));
+            var rpmText = Label(rpm, "0 RPM", 34, Ink, TextAnchor.MiddleLeft, true);
+            FitText(rpmText,20,34);
 
             var cardState = Region(card, "State", new Vector2(.56f, 1), Vector2.one,
-                new Vector2(0, -42), new Vector2(-18, -8));
+                new Vector2(0, -35), new Vector2(-14, -6));
             var stateText = Label(cardState, "READY", 18, Muted, TextAnchor.MiddleRight, true);
             FitText(stateText, 14, 18);
 
-            var stability = CreateLabeledMeter(card, "STABILITY", color, -124);
-            var stress = CreateLabeledMeter(card, "BURST STRESS", Orange, -166);
-            return new FighterCard(rpmText, stateText, stability, stress);
+            var stability = CreateLabeledMeter(card, "STABILITY", color, -101, false);
+            var stress = CreateLabeledMeter(card, "BURST STRESS", Orange, -136, true);
+            var warning = Image(Region(card,"Low stability warning",Vector2.zero,new Vector2(1,0),
+                Vector2.zero,new Vector2(0,3)),new Color32(255,75,95,255),false);
+            warning.enabled=false;
+            var corner=Image(Region(card,"RPM corner accent",new Vector2(1,1),Vector2.one,
+                new Vector2(-30,-9),new Vector2(-8,-6)),color,false);
+            return new FighterCard(rpmText, stateText, stability, stress,warning,corner,color,battleHudProfile);
         }
 
-        private Meter CreateLabeledMeter(RectTransform parent, string title, Color color, float top)
+        private BattleHudMeter CreateLabeledMeter(RectTransform parent, string title, Color color, float top,bool stress)
         {
             var row = Region(parent, title, new Vector2(0, 1), Vector2.one,
-                new Vector2(18, top - 33), new Vector2(-18, top + 6));
+                new Vector2(14, top - 28), new Vector2(-14, top + 4));
             var label = Region(row, "Label", new Vector2(0, .47f), Vector2.one);
             Label(label, title, 15, Muted, TextAnchor.MiddleLeft, true);
             var value = Region(row, "Value", new Vector2(.65f, .47f), Vector2.one);
             var text = Label(value, "0%", 16, Ink, TextAnchor.MiddleRight, true);
             var bar = Region(row, "Bar", Vector2.zero, new Vector2(1, .30f));
-            return MakeMeter(bar, color, text);
+            Image(bar,Line,false);
+            var fill=Region(bar,"Fill",Vector2.zero,new Vector2(0,1));
+            var fillImage=Image(fill,color,false);
+            var tip=Image(Region(fill,"Glow tip",new Vector2(1,0),Vector2.one,
+                new Vector2(-3,0),Vector2.zero),new Color32(255,245,220,255),false);
+            tip.enabled=false;
+            return new BattleHudMeter(fill,fillImage,tip,text,color,stress,battleHudProfile);
+        }
+
+        private void BattleGlass(RectTransform rect)
+        {
+            Image(rect,Panel,false);
+            var surface=rect.gameObject.AddComponent<BattleHudSurface>();
+            surface.Configure(false,highContrast);
+            battleSurfaces.Add(surface);
+        }
+
+        private void RefreshBattlePolish()
+        {
+            foreach(var surface in battleSurfaces)if(surface)surface.SetContrast(highContrast);
+            if(player!=null)player.RefreshAccessibility(PresentationReducedMotion||battleStaticMotion||highContrast,highContrast);
+            if(rival!=null)rival.RefreshAccessibility(PresentationReducedMotion||battleStaticMotion||highContrast,highContrast);
         }
 
         private void BuildLaunch(RectTransform root)
@@ -1535,6 +1596,7 @@ namespace BeybladeCombat
             }
             if (screen == Screen.Battle)
             {
+                RefreshBattlePolish();
                 if (tacticalFrame != Time.frameCount) ClearTacticalFeedback();
                 PollLiveActionKeyboard();
                 return;
@@ -1593,6 +1655,7 @@ namespace BeybladeCombat
 
         private void OnDestroy()
         {
+            ClearResultShowcase();
             if (overlay != null) Destroy(overlay);
         }
 
@@ -1619,25 +1682,54 @@ namespace BeybladeCombat
         private sealed class FighterCard
         {
             private readonly Text rpm, state;
-            private readonly Meter stability, stress;
+            private readonly BattleHudMeter stability, stress;
+            private readonly Image warning;
+            private readonly Image corner;
+            private readonly Color team;
+            private readonly BattleHudProfile profile;
+            private TopState last;
+            private bool hasState,previousSnap,previousContrast;
+            private float tick,warningPhase;
             private int displayedRpm = -1;
-            public FighterCard(Text rpm, Text state, Meter stability, Meter stress)
+            public FighterCard(Text rpm, Text state, BattleHudMeter stability, BattleHudMeter stress,Image warning,Image corner,Color team,BattleHudProfile profile)
             {
                 this.rpm = rpm; this.state = state; this.stability = stability; this.stress = stress;
+                this.warning=warning;this.corner=corner;this.team=team;this.profile=profile;
             }
 
-            public void UpdateState(TopState top)
+            public void UpdateState(TopState top,float dt,bool snap,bool contrast)
             {
+                last=top;hasState=true;previousSnap=snap;previousContrast=contrast;
+                float tickLifetime=profile?profile.RpmTickLifetime:.14f;
                 int speed = Mathf.RoundToInt(Mathf.Min(Mathf.Abs(Safe(top.Rpm)), 1000000000f));
                 if (displayedRpm != speed)
                 {
+                    if(displayedRpm>=0&&Mathf.Abs(speed-displayedRpm)>=(profile?profile.RpmTickThreshold:10))tick=tickLifetime;
                     displayedRpm = speed;
                     SetText(rpm, $"{speed:N0} RPM");
                 }
                 SetText(state, top.Burst ? "BURST" : top.Out ? "RING OUT" :
                     Mathf.Abs(Safe(top.Rpm)) < 1 ? "STOPPED" : "SPINNING");
-                stability.Set(top.Stability);
-                stress.Set(top.BurstStress);
+                if(top.Burst||top.Out)snap=true;
+                stability.Set(top.Stability,dt,snap,contrast);
+                stress.Set(top.BurstStress,dt,snap,contrast);
+                tick=snap?0:Mathf.Max(0,tick-dt);
+                Color numeral=contrast?Color.white:Color.Lerp(Ink,team,tick/tickLifetime*(profile?profile.RpmTintBlend:.42f));
+                if(rpm.color!=numeral)rpm.color=numeral;
+                Color cornerTint=contrast?team:Color.Lerp(team,Color.white,tick/tickLifetime*.7f);
+                if(corner.color!=cornerTint)corner.color=cornerTint;
+                bool low=!top.Burst&&!top.Out&&speed>0&&BattleHudMotion.Fraction(top.Stability)<(profile?profile.WarningStability:.28f);
+                if(warning.enabled!=low)warning.enabled=low;
+                warningPhase=snap?0:Mathf.Repeat(warningPhase+dt,2f);
+                Color edge=new Color32(255,75,95,255);
+                edge.a=snap?1f:.72f+.28f*(.5f+.5f*Mathf.Sin(warningPhase*Mathf.PI));
+                if(warning.color!=edge)warning.color=edge;
+            }
+
+            public void RefreshAccessibility(bool snap,bool contrast)
+            {
+                if(hasState&&(previousSnap!=snap||previousContrast!=contrast))
+                    UpdateState(last,0,snap,contrast);
             }
         }
     }

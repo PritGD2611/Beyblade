@@ -25,6 +25,7 @@ namespace BeybladeCombat
         // selectors; imported meshes are shared, not copied into owned buffers.
         readonly Dictionary<string, Mesh> _studioMeshes = new Dictionary<string, Mesh>();
         readonly Dictionary<string, Material> _studioMaterials = new Dictionary<string, Material>();
+        readonly PreviewStudioVfx _studioVfx = new PreviewStudioVfx();
         TopPart[] _lastParts;
         GameObject[] _lastPartModels;
         Vector3[] _lastPartDimensions;
@@ -50,6 +51,7 @@ namespace BeybladeCombat
         public void SetHighContrast(bool enabled)
         {
             _highContrast = enabled;
+            _studioVfx.SetContrast(enabled);
             ApplyPalette();
         }
 
@@ -62,6 +64,7 @@ namespace BeybladeCombat
                 _yaw = InitialYaw;
                 _ringYaw = 0f;
                 Pose();
+                _studioVfx.Tick(0f, true);
             }
         }
 
@@ -140,8 +143,8 @@ namespace BeybladeCombat
             data.renderPostProcessing = false;
             data.renderShadows = false;
             data.volumeLayerMask = 0;
-            // The preview uses opaque Lit geometry only. Don't inherit the
-            // arena pipeline's extra sampled depth/opaque color copies.
+            // Studio geometry and soft effects need no sampled scene color
+            // or depth texture. Keep these extra arena copies disabled.
             data.requiresDepthOption = CameraOverrideOption.Off;
             data.requiresColorOption = CameraOverrideOption.Off;
             _menuPost = go.AddComponent<VolumeBlender>();
@@ -215,6 +218,11 @@ namespace BeybladeCombat
         {
             showcase = showcase && CompleteAssembly(parts);
             if (MatchesParts(parts, showcase)) return ResumeStage();
+            // Hide() is also called by ordinary menu refreshes. Compare actual
+            // equipment before releasing the old stage, not the visibility flag.
+            bool swap = showcase && _showcase && _partsPreview && _stage &&
+                EquipmentChanged(parts);
+            float oldYaw = _yaw, oldPhase = _phase, oldRingYaw = _ringYaw;
             BeginStage(showcase);
             _partsPreview = true;
             RememberParts(parts);
@@ -246,7 +254,14 @@ namespace BeybladeCombat
                     height += Mathf.Max(.001f, part.Height);
                 }
             }
+            if (swap && !_reducedMotion)
+            {
+                _yaw = oldYaw;
+                _phase = oldPhase;
+                _ringYaw = oldRingYaw;
+            }
             FinishStage();
+            if (swap && !_reducedMotion && !_highContrast) _studioVfx.TriggerSwap();
             return _texture;
         }
 
@@ -278,6 +293,15 @@ namespace BeybladeCombat
         }
 
         static Vector3 Dimensions(TopPart p) => new Vector3(p.Radius, p.Height, p.AuthoredVisualRadius);
+
+        bool EquipmentChanged(TopPart[] parts)
+        {
+            if (parts == null || _lastParts == null || parts.Length != _lastParts.Length) return false;
+            for (int i = 0; i < parts.Length; i++)
+                if (parts[i] != _lastParts[i] ||
+                    (parts[i] && parts[i].Model != _lastPartModels[i])) return true;
+            return false;
+        }
 
         void RememberParts(TopPart[] parts)
         {
@@ -324,6 +348,11 @@ namespace BeybladeCombat
                 _showcaseRadius = Mathf.Sqrt(centered.extents.x * centered.extents.x +
                     centered.extents.z * centered.extents.z);
                 _showcaseHalfHeight = centered.extents.y + HoverAmplitude;
+                Color accent = Color.cyan;
+                if (_lastParts != null)
+                    foreach (var part in _lastParts)
+                        if (part && part.Kind == PartKind.Blade) { accent = part.Accent; break; }
+                _studioVfx.Build(_stage, accent);
             }
             _frameBounds = PreviewShowcaseGeometry.SweptBounds(centered, _restPosition, _showcase ? HoverAmplitude : 0);
             if (_showcase)
@@ -466,6 +495,31 @@ namespace BeybladeCombat
             _dim = StudioMaterial("Preview luminous blue", true);
             _halo = StudioMaterial("Preview halo edge", true);
 
+            // Low six-sided foundation extends around the original pedestal;
+            // the existing imported asset and its transform are retained.
+            var hex = Node("Hex showcase foundation", _stage);
+            if (!_studioMeshes.TryGetValue("Hex showcase foundation", out var hexMesh) || !hexMesh)
+            {
+                hexMesh = PreviewStudioVfx.HexSkirt();
+                hexMesh.UploadMeshData(true);
+                _studioMeshes["Hex showcase foundation"] = hexMesh;
+            }
+            hex.gameObject.AddComponent<MeshFilter>().sharedMesh = hexMesh;
+            var hexRenderer = hex.gameObject.AddComponent<MeshRenderer>();
+            hexRenderer.sharedMaterial = _trim;
+            PreviewShowcaseGeometry.Configure(hexRenderer);
+            var trace = Node("Hex luminous perimeter", _stage);
+            if (!_studioMeshes.TryGetValue("Hex luminous perimeter", out var traceMesh) || !traceMesh)
+            {
+                traceMesh = PreviewStudioVfx.HexTrace();
+                traceMesh.UploadMeshData(true);
+                _studioMeshes["Hex luminous perimeter"] = traceMesh;
+            }
+            trace.gameObject.AddComponent<MeshFilter>().sharedMesh = traceMesh;
+            var traceRenderer = trace.gameObject.AddComponent<MeshRenderer>();
+            traceRenderer.sharedMaterial = _bright;
+            PreviewShowcaseGeometry.Configure(traceRenderer);
+
             var baseRoot = Node("Showcase pedestal", _stage);
             bool authored = false;
             if (_pedestal)
@@ -572,6 +626,7 @@ namespace BeybladeCombat
         public void Hide()
         {
             _visible = false;
+            _studioVfx.ClearSwap();
             if (_menuPost) _menuPost.SetPresentationEnabled(false);
             if (_camera) _camera.enabled = false;
             SetRenderScope(false);
@@ -586,10 +641,12 @@ namespace BeybladeCombat
             _phase = Mathf.Repeat(_phase + dt * 1.7f, Mathf.PI * 2f);
             _ringYaw = Mathf.Repeat(_ringYaw - 6.65f * dt, 360f);
             Pose();
+            if (_showcase) _studioVfx.Tick(Time.unscaledDeltaTime, false);
         }
 
         void ReleaseStage()
         {
+            _studioVfx.ClearStage();
             if (_stage)
             {
                 _stage.gameObject.SetActive(false);
@@ -613,6 +670,7 @@ namespace BeybladeCombat
             if (_camera) { _camera.targetTexture = null; Destroy(_camera.gameObject); }
             if (_texture) { _texture.Release(); Destroy(_texture); }
             if (_studioEnvironment) Destroy(_studioEnvironment);
+            _studioVfx.Dispose();
             foreach (var mesh in _studioMeshes.Values) if (mesh) Destroy(mesh);
             foreach (var material in _studioMaterials.Values) if (material) Destroy(material);
             _studioMeshes.Clear();

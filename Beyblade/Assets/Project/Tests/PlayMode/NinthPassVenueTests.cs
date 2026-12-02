@@ -108,6 +108,28 @@ namespace BeybladeCombat.Tests
         }
         void Phase(string phase,int winner=-1)=>Call(arena,"SetCameraPhase",Enum.Parse(GameType("ArenaCameraPhase"),phase),winner);
 
+        [UnityTest]
+        public IEnumerator ResultViewportShowsActualWinnerAndRestoresCameraOnEveryExit()
+        {
+            Build("standard");Phase("Battle");
+            Call(arena,"Render",State(new Vector2(.12f,.08f),0),State(new Vector2(-.13f,-.09f),0));
+            yield return null;
+            Rect original=camera.rect;int mask=camera.cullingMask;float scale=Time.timeScale;
+            var a=Stage.Find("Player");var b=Stage.Find("Opponent");var posA=a.position;var posB=b.position;
+            Call(arena,"SetResultViewport",true);Assert.IsFalse((bool)Get(arena,"ResultViewportActive"));
+            Phase("Results",0);Call(arena,"SetResultViewport",true);yield return null;
+            Assert.IsTrue((bool)Get(arena,"ResultViewportActive"));Assert.AreEqual(.43f,camera.rect.width,.001f);
+            var center=camera.WorldToViewportPoint(a.position);Assert.Greater(center.z,0);
+            Assert.That(center.x,Is.InRange(.1f,.9f));Assert.That(center.y,Is.InRange(.1f,.9f));
+            Assert.AreEqual(posA,a.position);Assert.AreEqual(posB,b.position);Assert.AreEqual(scale,Time.timeScale);Assert.AreEqual(mask,camera.cullingMask);
+            Call(arena,"SetResultInspection",true,-1);Assert.AreEqual(original,camera.rect);
+            Assert.IsFalse((bool)Get(arena,"ResultViewportActive"));Call(arena,"SetResultInspection",false,-1);
+            Call(arena,"SetResultViewport",true);Phase("Replay");Assert.AreEqual(original,camera.rect);
+            Phase("Results",0);Call(arena,"SetResultViewport",true);Call(arena,"SetVisible",false);
+            Assert.AreEqual(original,camera.rect);Assert.IsFalse((bool)Get(arena,"ResultViewportActive"));
+            LogAssert.NoUnexpectedReceived();
+        }
+
         object Contact(Vector2 point,float impulse,bool wall=false)
         {
             var value=Activator.CreateInstance(GameType("Impact"));

@@ -1,5 +1,12 @@
 # VFX upgrade changelog
 
+## Phase 7 — 2026-12-03
+
+- Added compact glass-gradient HUD, smoothed decorative meters with exact telemetry, RPM ticks, stability warning, stress colors, icon-labelled actions, and optional contact-driven HUD feedback.
+- Added procedural menu decoration, native button emphasis, private equipment studio pedestal, approximate reflection/light cone and fixed orbit/swap meshes. Accessibility remains authoritative.
+- Added split terminal camera/results on wide screens and full-width compact fallback; actual terminal state is unchanged and inspection/replay restore the camera.
+- Corrected the menu shader reserved identifier and ensured all new fixtures were imported. Final native 257 EditMode and 68 PlayMode; both 1920×1080 and 1000×600 standalone visual suites passed 976 assertions and produced 50 captures each. See `QA/Phase7Evidence.md`.
+
 ## Phase 6 — 2026-12-03
 
 - Added default Dynamic camera with closer, lower framing, speed-dependent FOV, analytic two-top/marker fitting and a session-only Classic top-down selector. Retained reduced-motion framing, replay seeking and bounded impact punch.

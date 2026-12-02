@@ -73,6 +73,24 @@ namespace BeybladeCombat
         bool _launchIgnited;
         public bool ResultInspectionActive { get; private set; }
         public int ResultInspectionSlot { get; private set; }=-1;
+        public bool ResultViewportActive { get; private set; }
+        Rect _savedResultRect;
+
+        /// <summary>Temporarily restrict the real arena camera to the left result pane. No simulation or input changes.</summary>
+        public void SetResultViewport(bool enabled)
+        {
+            if(enabled&&(!_camera||!_stage||!_stage.gameObject.activeInHierarchy||ResultInspectionActive||
+                _cinematics.Phase!=ArenaCameraPhase.Results))return;
+            if(ResultViewportActive==enabled)return;
+            if(enabled)
+            {
+                _savedResultRect=_camera.rect;
+                _camera.rect=new Rect(0,0,.43f,1);
+            }
+            else if(_camera)_camera.rect=_savedResultRect;
+            ResultViewportActive=enabled;
+            _cinematics.SetResultShowcase(enabled);
+        }
 
         public void Initialize(CombatCatalog catalog)
         {
@@ -96,6 +114,7 @@ namespace BeybladeCombat
 
         public void Build(StadiumDefinition stadium, TopPart[] a, TopPart[] b)
         {
+            SetResultViewport(false);
             SetResultInspection(false);
             if (_stage) { _stage.gameObject.SetActive(false); Destroy(_stage.gameObject); }
             _effects.Clear();
@@ -232,6 +251,7 @@ namespace BeybladeCombat
         /// <summary>Choose a presentation phase; winner is the authoritative slot, or -1 for a draw.</summary>
         public void SetCameraPhase(ArenaCameraPhase phase,int winner=-1)
         {
+            if(phase!=ArenaCameraPhase.Results)SetResultViewport(false);
             if(phase!=_cinematics.Phase)
             {
                 ClearMatchCinematic();
@@ -327,6 +347,7 @@ namespace BeybladeCombat
             }
             if(!_stage||!_stage.gameObject.activeInHierarchy||!_hasPose||!_camera||
                 _cinematics.Phase!=ArenaCameraPhase.Results)return;
+            SetResultViewport(false);
             ResultInspectionSlot=focusSlot==0||focusSlot==1?focusSlot:-1;
             if(!ResultInspectionActive)
             {
@@ -958,6 +979,7 @@ namespace BeybladeCombat
         }
         public void SetVisible(bool visible)
         {
+            if(!visible)SetResultViewport(false);
             if(!visible)ClearMatchCinematic();
             if(!visible&&_powerSurge)_powerSurge.Cancel();
             if(!visible)ClearImpactPresentation();
@@ -973,6 +995,6 @@ namespace BeybladeCombat
             }
         }
         void ReleaseResources(){foreach(var m in _materials) if(m) Destroy(m); _materials.Clear(); foreach(var m in _meshes) if(m) Destroy(m); _meshes.Clear();}
-        void OnDestroy(){if(_stage)_stage.gameObject.SetActive(false);ReleaseResources();}
+        void OnDestroy(){SetResultViewport(false);if(_stage)_stage.gameObject.SetActive(false);ReleaseResources();}
     }
 }

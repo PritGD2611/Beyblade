@@ -173,6 +173,12 @@ namespace BeybladeCombat
             Check(settingsArena.DynamicCamera&&cameraProfileBefore==ProfileFileSnapshot(),"actual Settings action restores Dynamic without saving profile");
             yield return CapturePrestige("06-settings-100");
             yield return Click("Accessibility");
+            string impactProfileBefore=ProfileFileSnapshot();
+            var impactHud=Field<ImpactHudFeedback>(game,"_impactFeedback");
+            yield return Click("Toggle impact feedback");
+            Check(!impactHud.Enabled&&impactProfileBefore==ProfileFileSnapshot(),"impact feedback session setting disables without saving profile");
+            yield return Click("Toggle impact feedback");
+            Check(impactHud.Enabled&&impactProfileBefore==ProfileFileSnapshot(),"impact feedback setting restores without saving profile");
             for (int i = 0; i < 7 && HasButton("HUD scale +"); i++) yield return Click("HUD scale +");
             yield return Click("Toggle high contrast");
             Check(Mathf.Approximately(profile.Settings.HudScale, 1.25f) &&
@@ -223,6 +229,8 @@ namespace BeybladeCombat
                     Debug.Log(Prefix + " IMPACT t=" + contact.Time + " impulse=" + contact.Impulse +
                         " slots=" + contact.A + "/" + contact.B + " captureAge=" + age);
                     impactCaptured = true;
+                    if(contact.Impulse>=.025f)
+                        Check(impactHud.Active&&(impactHud.Label=="IMPACT"||impactHud.Label=="CRITICAL"),"actual measured contact produces the optional live impact label");
                     yield return CapturePrestige("13-live-impact-125-hc");
                     // A controlled cosmetic preview in a real running match. No injected
                     // solver contacts, time changes, rewards, or simulated match results.
@@ -235,18 +243,24 @@ namespace BeybladeCombat
             Check(impactCaptured && live.Report.CollisionCount > 0, "live match recorded a real collision");
             var finish=Field<FinishPresentationVfx>(liveArena,"_finishVfx");
             Check(finish.LastWinner==live.Winner&&finish.LastReason==live.Reason,"terminal effects use actual authoritative Practice winner and finish reason");
+            bool wideResult=Screen.width>=1300;
+            Check(hud.ResultShowcaseSplit==wideResult&&liveArena.ResultViewportActive==wideResult&&Mathf.Approximately(Camera.main.rect.width,wideResult?.43f:1f),"actual result uses wide arena viewport or readable compact fallback");
+            Check(!impactHud.Active,"terminal result clears live impact feedback");
             yield return CapturePrestige("14-results-125-hc");
             yield return VerifyResultsPaging("14a-results-graph-paged-125-hc");
             yield return PointerClickVisible("Inspect arena");
             Check(Field<bool>(hud, "inspectingArena") &&
                 Field<ArenaPresentation>(game, "_arena").ResultInspectionActive, "actual arena inspection active");
+            Check(!liveArena.ResultViewportActive&&Mathf.Approximately(Camera.main.rect.width,1f),"arena inspection restores full-width camera");
             yield return CapturePrestige("15-arena-inspection-125-hc");
             yield return PointerClickVisible("Return to results view");
+            Check(liveArena.ResultViewportActive==wideResult&&hud.ResultShowcaseSplit==wideResult,"return to results restores appropriate terminal layout");
             string id = Field<string>(game, "_matchId");
             Check(archive.TryLoad(id, out var recording) &&
                 recording.Replay.TryGetMeasuredReport(out var measured) && measured.Equals(live.Report),
                 "actual practice result persisted as authoritative recording");
             yield return Click("Replay");
+            Check(!liveArena.ResultViewportActive&&Mathf.Approximately(Camera.main.rect.width,1f),"replay restores full-width camera");
             yield return Click("Replay pause");
             yield return Click("Replay next 5s");
             yield return Click("Replay inspection");
@@ -277,6 +291,7 @@ namespace BeybladeCombat
             if (!profile.Settings.ReducedMotion) yield return Click("Toggle reduced motion");
             Check(profile.Settings.ReducedMotion && Field<ArenaPresentation>(game,"_arena").ReducedMotion &&
                 Field<bool>(Field<ModelPreview>(game,"_preview"),"_reducedMotion"), "reduced motion applied to actual arena and imported preview");
+            Check(hud.PresentationReducedMotion&&!impactHud.Active,"reduced motion applies to UI and suppresses impact feedback");
             yield return CapturePrestige("30-reduced-motion-settings");
             yield return Click("Main menu");
             var fixedPreview = PreviewRoot();

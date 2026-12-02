@@ -365,13 +365,26 @@ namespace BeybladeCombat
 
         private void DrawStadium(VertexHelper mesh, Rect r)
         {
-            Color32 bottom = contrast ? new Color32(2, 6, 14, 255) : new Color32(4, 13, 32, 255);
-            Color32 top = contrast ? new Color32(4, 15, 29, 255) : new Color32(12, 35, 69, 255);
+            Color32 bottom = contrast ? new Color32(2, 6, 14, 255) : new Color32(3, 10, 24, 255);
+            Color32 top = contrast ? new Color32(4, 15, 29, 255) : new Color32(12, 29, 53, 255);
             Quad(mesh, new Vector2(r.xMin, r.yMin), new Vector2(r.xMin, r.yMax),
                 new Vector2(r.xMax, r.yMax), new Vector2(r.xMax, r.yMin), bottom, top, top, bottom);
             Vector2 center = new Vector2(r.center.x, r.yMin + r.height * .38f);
             Color32 line = contrast ? new Color32(20, 77, 108, 200) : new Color32(19, 117, 189, 160);
             Color32 bright = contrast ? new Color32(29, 107, 140, 210) : new Color32(30, 164, 239, 200);
+            // A restrained original architectural grid, behind every live
+            // control and preview. Static even when reduced motion is enabled.
+            Color32 grid = contrast ? new Color32(18, 48, 64, 120) : new Color32(25, 62, 95, 100);
+            for (int i = 1; i < 12; i++)
+            {
+                float x = Mathf.Lerp(r.xMin, r.xMax, i / 12f);
+                Stroke(mesh, new Vector2(x, r.yMin), new Vector2(x, r.yMax), .75f, grid);
+            }
+            for (int i = 1; i < 7; i++)
+            {
+                float y = Mathf.Lerp(r.yMin, r.yMax, i / 7f);
+                Stroke(mesh, new Vector2(r.xMin, y), new Vector2(r.xMax, y), .75f, grid);
+            }
             for (int ring = 0; ring < 5; ring++)
             {
                 float rx = r.width * (.18f + ring * .085f), ry = r.height * (.065f + ring * .035f);

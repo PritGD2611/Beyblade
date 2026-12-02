@@ -19,10 +19,18 @@ namespace BeybladeCombat
         bool initialized;
         Camera punchedCamera;
         bool dynamicMode = true;
+        bool resultShowcase;
         float observedSpeed, topRadiusA = .35f, topRadiusB = .35f;
         ArenaCameraProfile.Tuning tuning;
 
         public ArenaCameraPhase Phase => phase;
+
+        /// <summary>Use a close terminal composition only while the HUD exposes the result viewport.</summary>
+        public void SetResultShowcase(bool enabled)
+        {
+            if(resultShowcase==enabled)return;
+            resultShowcase=enabled;initialized=false;ClearShake();
+        }
 
         /// <summary>Choose the original wide camera or the closer live composition.</summary>
         public void SetMode(bool dynamic)
@@ -55,6 +63,7 @@ namespace BeybladeCombat
             observedSpeed = 0f;
             topRadiusA = topRadiusB = .35f;
             phase = ArenaCameraPhase.Intro;
+            resultShowcase = false;
             winner = -1;
             age = 0;
             initialized = false;
@@ -66,6 +75,7 @@ namespace BeybladeCombat
             if (phase == next && winner == winningSlot) return;
             ClearShake();
             phase = next;
+            if(next!=ArenaCameraPhase.Results)resultShowcase=false;
             winner = winningSlot;
             age = 0;
         }
@@ -206,9 +216,21 @@ namespace BeybladeCombat
                 }
             }
 
+            // The split result pane is a dedicated winner portrait, not live
+            // battle framing. Focus the actual terminal pose without moving it.
+            bool winnerPortrait=resultShowcase&&phase==ArenaCameraPhase.Results&&winner>=0;
+            if(winnerPortrait)
+            {
+                float topRadius=winner==0?topRadiusA:topRadiusB;
+                desiredTarget=(winner==0?a:b)+Vector3.up*(topRadius*.45f);
+                float distance=Mathf.Max(radius*.72f,topRadius*6f)/radius;
+                float angle=reduced?0:Mathf.Sin(Mathf.Min(age,2f)*.9f)*.12f;
+                offset=new Vector3((winner==0?-.26f:.26f)+angle,.72f,-1.12f)*distance;
+                desiredFov=42f;
+            }
             // Fit narrow windows without cropping the arena. Vertical framing remains unchanged.
             float aspect = Mathf.Max(.1f, camera.aspect);
-            float fit = dynamicBattle ? 1f : Mathf.Max(1f, 1.45f / aspect);
+            float fit = dynamicBattle ? 1f : Mathf.Max(1f, (winnerPortrait?.90f:1.45f) / aspect);
             Vector3 desiredPosition = desiredTarget + offset * (radius * fit);
             // Replay is a function of its current sampled pose, not wall-clock
             // smoothing or prior seek direction. Pausing cannot drift the camera.
