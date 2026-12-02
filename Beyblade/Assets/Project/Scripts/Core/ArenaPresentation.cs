@@ -32,10 +32,19 @@ namespace BeybladeCombat
         ImpactVfxController _impactVfx;
         ImpactParticles _impactParticles;
         SpecialMoveCinematic _powerSurge;
+        FinishPresentationVfx _finishVfx;
+        MatchCinematicBanner _matchBanner;
+        bool _finishedPresentation;
         CosmeticDefinition _cosmetic;
         public bool CameraShake=true;
         readonly ArenaCinematics _cinematics = new();
         public bool ReducedMotion { get; private set; }
+        public bool DynamicCamera { get; private set; }=true;
+        /// <summary>Session-local presentation preference. Never changes simulation or saved settings.</summary>
+        public void SetDynamicCamera(bool enabled)
+        {
+            DynamicCamera=enabled;_cinematics.SetMode(enabled);
+        }
         float _burstAgeA,_burstAgeB;
         float _replayTime;
         bool _hasReplayTime,_replayPaused;
@@ -135,6 +144,9 @@ namespace BeybladeCombat
             _visualSpecB=_catalog.Assemble(b[0],b[1],b[2],SpinDirection.Right);
             _powerSurge=_stage.gameObject.AddComponent<SpecialMoveCinematic>();
             _powerSurge.Initialize(_a,_b,_visualSpecA.Radius*WorldScale,_visualSpecB.Radius*WorldScale,a[0].Id,b[0].Id);
+            _finishVfx=_stage.gameObject.AddComponent<FinishPresentationVfx>();_finishVfx.Initialize();
+            _matchBanner=_stage.gameObject.AddComponent<MatchCinematicBanner>();_matchBanner.Initialize();
+            _finishedPresentation=false;
             _teamMarkers=_stage.gameObject.AddComponent<TopTeamMarkers>();
             _teamMarkers.Initialize(_camera,_a,_b,_visualSpecA.Radius*WorldScale,_visualSpecB.Radius*WorldScale);
             _teamMarkers.SetLocalSlot(_localSlot);
@@ -176,6 +188,8 @@ namespace BeybladeCombat
                 _launcherB.transform.rotation=Quaternion.Euler(0,180,0)*_launcherB.transform.rotation;
             }
             _cinematics.Reset(stadium.Spec.Radius*WorldScale);
+            _cinematics.SetMode(DynamicCamera);
+            _cinematics.ObserveMotion(0,0,_visualSpecA.Radius*WorldScale,_visualSpecB.Radius*WorldScale);
             _surfaceVfx.SetStatic(ReducedMotion);
             _surfaceVfx.Observe(_a.position,_b.position,true,true);
             _surfaceVfx.Tick(0);
@@ -218,6 +232,12 @@ namespace BeybladeCombat
         /// <summary>Choose a presentation phase; winner is the authoritative slot, or -1 for a draw.</summary>
         public void SetCameraPhase(ArenaCameraPhase phase,int winner=-1)
         {
+            if(phase!=_cinematics.Phase)
+            {
+                ClearMatchCinematic();
+                if(_matchBanner&&phase==ArenaCameraPhase.Launch&&!_presentationPaused)
+                    _matchBanner.SetPhase(phase,_localSlot,-1,FinishReason.None,ReducedMotion);
+            }
             if(phase!=ArenaCameraPhase.Battle&&_powerSurge)_powerSurge.Cancel();
             if(phase!=_cinematics.Phase)ClearImpactPresentation();
             if(phase!=ArenaCameraPhase.Battle) ResetCinematicVolume();
@@ -260,6 +280,25 @@ namespace BeybladeCombat
             UpdateTopPresentationMode();
             if(_atmosphere)_atmosphere.SetStatic(ReducedMotion||_presentationPaused||_terminalLab||phase==ArenaCameraPhase.Replay||phase==ArenaCameraPhase.Results);
         }
+        /// <summary>Present a real, completed authoritative result once per arena build.</summary>
+        public void PresentMatchResult(int winner,FinishReason reason)
+        {
+            if(reason==FinishReason.None||!_stage||!_stage.gameObject.activeInHierarchy||_presentationPaused||
+                _hasReplayTime||_cinematics.Phase==ArenaCameraPhase.Replay||_finishedPresentation||!_hasPose)return;
+            if(winner!=0&&winner!=1&&winner!=-1)return;
+            SetCameraPhase(ArenaCameraPhase.Results,winner);
+            _finishedPresentation=true;
+            Color tint=_effects.TintForSlot(winner>=0?winner:_localSlot);
+            if(_finishVfx)_finishVfx.Begin(_a.position,_b.position,winner,reason,tint,ReducedMotion);
+            if(_matchBanner)_matchBanner.SetPhase(ArenaCameraPhase.Results,_localSlot,winner,reason,ReducedMotion);
+        }
+        /// <summary>Show the actual pre-launch introduction without changing the launch timing.</summary>
+        public void PresentMatchIntro()
+        {
+            if(_matchBanner&&_stage&&_stage.gameObject.activeInHierarchy&&_cinematics.Phase==ArenaCameraPhase.Intro)
+                _matchBanner.SetPhase(ArenaCameraPhase.Intro,_localSlot,-1,FinishReason.None,ReducedMotion);
+        }
+        void ClearMatchCinematic(){if(_finishVfx)_finishVfx.Clear();if(_matchBanner)_matchBanner.Clear();}
         /// <summary>Visual-only entry point for a future Power Surge controller. Never changes match time.</summary>
         public void SetCinematicVolume(bool enabled,float seconds=.25f)
         {
@@ -291,6 +330,7 @@ namespace BeybladeCombat
             ResultInspectionSlot=focusSlot==0||focusSlot==1?focusSlot:-1;
             if(!ResultInspectionActive)
             {
+                ClearMatchCinematic();
                 ClearImpactPresentation();
                 ClearCues();
                 if(_effects)_effects.Clear();
@@ -350,6 +390,7 @@ namespace BeybladeCombat
         {
             if(ReducedMotion==enabled)return;
             ReducedMotion=enabled;
+            ClearMatchCinematic();
             if(enabled&&_powerSurge)_powerSurge.Cancel();
             if(_impactVfx)_impactVfx.SetReducedMotion(enabled);
             if(_impactParticles)_impactParticles.SetReducedMotion(enabled);
@@ -403,6 +444,7 @@ namespace BeybladeCombat
             if(_atmosphere)_atmosphere.SetStatic(paused||ReducedMotion||_terminalLab||_cinematics.Phase==ArenaCameraPhase.Replay||_cinematics.Phase==ArenaCameraPhase.Results);
             if(paused)
             {
+                ClearMatchCinematic();
                 ClearImpactPresentation();
                 ResetCinematicVolume();
                 if(_effects)_effects.Clear();
@@ -424,6 +466,7 @@ namespace BeybladeCombat
             if(_atmosphere)_atmosphere.SetStatic(finished||ReducedMotion||_presentationPaused||_cinematics.Phase==ArenaCameraPhase.Replay||_cinematics.Phase==ArenaCameraPhase.Results);
             if(finished)
             {
+                ClearMatchCinematic();
                 if(_venue&&_venue.Post)_venue.Post.ClearImpact();
                 ResetCinematicVolume();
                 _launchIgnitionPending=false;
@@ -638,6 +681,7 @@ namespace BeybladeCombat
             if(!_stage||!_stage.gameObject.activeInHierarchy||_presentationPaused||
                 ResultInspectionActive||_cinematics.Phase==ArenaCameraPhase.Replay)return;
             SetCameraPhase(ArenaCameraPhase.Battle);
+            if(_matchBanner&&!_launchIgnited)_matchBanner.SetPhase(ArenaCameraPhase.Battle,_localSlot,-1,FinishReason.None,ReducedMotion);
             if(_a&&_b)
             {
                 StartCue(_cueA,_a.position,_visualSpecA.Radius,CueKind.Launch);
@@ -668,6 +712,8 @@ namespace BeybladeCombat
         {
             if(!_stage||!_stage.gameObject.activeInHierarchy||!_a||!_b)return;
             float dt=Time.unscaledDeltaTime;
+            if(_finishVfx)_finishVfx.Tick(dt);
+            if(_matchBanner)_matchBanner.Tick(dt);
             if(_powerSurge)
             {
                 bool allowed=PowerSurgeAllowed;
@@ -800,6 +846,7 @@ namespace BeybladeCombat
         {
             if(!_a || !_b) return;
             _lastA=a;_lastB=b;_hasPose=true;
+            _cinematics.ObserveMotion(a.Velocity.magnitude*WorldScale,b.Velocity.magnitude*WorldScale,_visualSpecA.Radius*WorldScale,_visualSpecB.Radius*WorldScale);
             if(_launcherA)_launcherA.SetActive(false);
             if(_launcherB)_launcherB.SetActive(false);
             RenderTop(_a,_partsA,_basesA,a,0,ref _burstA,ref _burstAgeA);
@@ -911,6 +958,7 @@ namespace BeybladeCombat
         }
         public void SetVisible(bool visible)
         {
+            if(!visible)ClearMatchCinematic();
             if(!visible&&_powerSurge)_powerSurge.Cancel();
             if(!visible)ClearImpactPresentation();
             if(!visible)SetResultInspection(false);

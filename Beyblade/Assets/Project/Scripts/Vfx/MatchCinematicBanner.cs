@@ -1,0 +1,151 @@
+using UnityEngine;
+using UnityEngine.UI;
+
+namespace BeybladeCombat.Vfx
+{
+    /// <summary>Read-only match announcements driven exclusively by the presentation owner.</summary>
+    public sealed class MatchCinematicBanner : MonoBehaviour
+    {
+        static readonly Color Cool=new Color(.35f,.90f,1f), Warm=new Color(1f,.69f,.27f);
+        static readonly Color Neutral=new Color(.85f,.92f,1f);
+        GameObject _overlay;
+        RectTransform _panel;
+        CanvasGroup _group;
+        Image _left,_right;
+        Text _headline,_detail;
+        Font _font;
+        bool _hasPhase,_reduced;
+        ArenaCameraPhase _phase;
+        int _localSlot,_winner;
+        FinishReason _reason;
+        float _age,_life;
+        public bool Active=>_overlay&&_overlay.activeSelf;
+        public string Headline=>Active?_headline.text:string.Empty;
+        public string Detail=>Active?_detail.text:string.Empty;
+
+        /// <summary>Allocate the overlay once; all announcements reuse the same graphics.</summary>
+        public void Initialize()
+        {
+            if(_overlay)return;
+            _font=Resources.GetBuiltinResource<Font>("LegacyRuntime.ttf");
+            _overlay=new GameObject("Match cinematic noninteractive overlay",typeof(RectTransform),typeof(Canvas),typeof(CanvasScaler),typeof(CanvasGroup));
+            _overlay.layer=5;_overlay.transform.SetParent(transform,false);
+            var canvas=_overlay.GetComponent<Canvas>();canvas.renderMode=RenderMode.ScreenSpaceOverlay;canvas.sortingOrder=110;
+            var scaler=_overlay.GetComponent<CanvasScaler>();scaler.uiScaleMode=CanvasScaler.ScaleMode.ScaleWithScreenSize;
+            scaler.referenceResolution=new Vector2(1920,1080);scaler.matchWidthOrHeight=.5f;
+            _group=_overlay.GetComponent<CanvasGroup>();_group.interactable=false;_group.blocksRaycasts=false;
+            _panel=Region("Announcement",_overlay.transform,new Vector2(.36f,.58f),new Vector2(.64f,.66f));
+            Fill("Frame",_panel,Vector2.zero,Vector2.one,new Color(.018f,.035f,.062f,.94f));
+            Fill("Inset",_panel,new Vector2(.013f,.07f),new Vector2(.987f,.93f),new Color(.045f,.08f,.12f,.91f));
+            _left=Fill("Left accent",_panel,Vector2.zero,new Vector2(.012f,1),Cool);
+            _right=Fill("Right accent",_panel,new Vector2(.988f,0),Vector2.one,Warm);
+            _headline=Label("Announcement headline",_panel,36,FontStyle.Bold);
+            _detail=Label("Announcement detail",_panel,22,FontStyle.Normal);
+            _overlay.SetActive(false);
+        }
+
+        static RectTransform Region(string name,Transform parent,Vector2 min,Vector2 max)
+        {
+            var go=new GameObject(name,typeof(RectTransform));go.layer=5;
+            var rect=go.GetComponent<RectTransform>();rect.SetParent(parent,false);
+            rect.anchorMin=min;rect.anchorMax=max;rect.offsetMin=rect.offsetMax=Vector2.zero;
+            return rect;
+        }
+        static Image Fill(string name,Transform parent,Vector2 min,Vector2 max,Color color)
+        {
+            var image=Region(name,parent,min,max).gameObject.AddComponent<Image>();
+            image.color=color;image.raycastTarget=false;return image;
+        }
+        Text Label(string name,Transform parent,int size,FontStyle style)
+        {
+            var text=Region(name,parent,Vector2.zero,Vector2.one).gameObject.AddComponent<Text>();
+            text.font=_font;text.fontStyle=style;text.fontSize=size;text.alignment=TextAnchor.MiddleCenter;
+            text.resizeTextForBestFit=true;text.resizeTextMinSize=12;text.resizeTextMaxSize=size;
+            text.horizontalOverflow=HorizontalWrapMode.Wrap;text.verticalOverflow=VerticalWrapMode.Truncate;
+            text.raycastTarget=false;text.supportRichText=false;return text;
+        }
+        static void Bounds(RectTransform rect,Vector2 min,Vector2 max)
+        {
+            rect.anchorMin=min;rect.anchorMax=max;rect.offsetMin=rect.offsetMax=Vector2.zero;
+        }
+
+        /// <summary>Announce an actual phase; callers must supply Battle only on a real launch and Results only for an authoritative finish.</summary>
+        public void SetPhase(ArenaCameraPhase phase,int localSlot,int winner,FinishReason reason,bool reduced)
+        {
+            Initialize();
+            if(phase==ArenaCameraPhase.Replay){Clear();return;}
+            if(phase==ArenaCameraPhase.Results&&(reason==FinishReason.None||winner< -1||winner>1))
+            {Clear();return;}
+            if(phase!=ArenaCameraPhase.Intro&&phase!=ArenaCameraPhase.Launch&&phase!=ArenaCameraPhase.Battle&&phase!=ArenaCameraPhase.Results)
+            {Clear();return;}
+            if(_hasPhase&&_phase==phase&&_localSlot==localSlot&&_winner==winner&&_reason==reason)
+            {
+                _reduced=reduced;if(Active&&reduced)_group.alpha=1;
+                return;
+            }
+            _hasPhase=true;_phase=phase;_localSlot=localSlot;_winner=winner;_reason=reason;_reduced=reduced;_age=0;
+            Color tint=Neutral;
+            bool edge=phase==ArenaCameraPhase.Intro||phase==ArenaCameraPhase.Results;
+            // Existing intro/result menu shell occupies y=.06–.94. Use the
+            // narrow strip above it; live phases use the open arena band.
+            if(edge)
+            {
+                Bounds(_panel,new Vector2(.26f,.945f),new Vector2(.74f,.993f));
+                Bounds(_headline.rectTransform,new Vector2(.035f,.08f),new Vector2(.51f,.92f));
+                Bounds(_detail.rectTransform,new Vector2(.52f,.08f),new Vector2(.965f,.92f));
+            }
+            else
+            {
+                Bounds(_panel,new Vector2(.35f,.58f),new Vector2(.65f,.67f));
+                Bounds(_headline.rectTransform,new Vector2(.035f,.36f),new Vector2(.965f,.94f));
+                Bounds(_detail.rectTransform,new Vector2(.035f,.07f),new Vector2(.965f,.38f));
+            }
+            switch(phase)
+            {
+                case ArenaCameraPhase.Intro:
+                    _headline.text="MATCH INTRO";_detail.text="TOPS READY";_life=1.6f;break;
+                case ArenaCameraPhase.Launch:
+                    _headline.text="READY";_detail.text="PREPARE YOUR LAUNCH";_life=1.25f;tint=Cool;break;
+                case ArenaCameraPhase.Battle:
+                    _headline.text="GO!";_detail.text="MATCH LIVE";_life=.85f;tint=Cool;break;
+                default:
+                    bool draw=winner<0||reason==FinishReason.Draw;
+                    _headline.text=draw?"DRAW":winner==localSlot?"VICTORY":"DEFEAT";
+                    _detail.text=ReasonLabel(reason);_life=2.2f;
+                    tint=draw?Neutral:winner==localSlot?Cool:Warm;break;
+            }
+            _headline.color=tint;_detail.color=Neutral;
+            _left.color=phase==ArenaCameraPhase.Intro?Cool:tint;
+            _right.color=phase==ArenaCameraPhase.Intro?Warm:tint;
+            _group.alpha=reduced?1:.82f;
+            _overlay.SetActive(true);
+        }
+        static string ReasonLabel(FinishReason reason)
+        {
+            switch(reason)
+            {
+                case FinishReason.SpinOut:return "SPIN OUT";
+                case FinishReason.RingOut:return "RING OUT";
+                case FinishReason.Burst:return "BURST FINISH";
+                case FinishReason.Timeout:return "TIME LIMIT";
+                case FinishReason.Draw:return "MATCH DRAWN";
+                default:return "MATCH FINISHED";
+            }
+        }
+        /// <summary>Advance the cosmetic timer only; does not alter gameplay time or input.</summary>
+        public void Tick(float dt)
+        {
+            if(!Active||float.IsNaN(dt)||float.IsInfinity(dt)||dt<=0)return;
+            _age+=dt;
+            if(_age>=_life){_overlay.SetActive(false);return;}
+            _group.alpha=_reduced?1:Mathf.Min(Mathf.Lerp(.82f,1,Mathf.Clamp01(_age/.10f)),Mathf.Clamp01((_life-_age)/.18f));
+        }
+        /// <summary>Hide immediately and forget the previous phase for a new match.</summary>
+        public void Clear()
+        {
+            _hasPhase=false;_age=0;
+            if(_overlay)_overlay.SetActive(false);
+        }
+        void OnDisable()=>Clear();
+    }
+}

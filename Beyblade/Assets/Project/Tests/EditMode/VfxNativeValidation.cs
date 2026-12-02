@@ -20,6 +20,7 @@ namespace BeybladeCombat.Tests
         static readonly string Root = Path.GetFullPath(Path.Combine(Application.dataPath, "../docs/vfx"));
         static readonly string Request = Path.Combine(Root, ".run-native-validation");
         static readonly string BuildRequest = Path.Combine(Root, ".build-vfx-candidate");
+        static readonly string RefreshTestsRequest = Path.Combine(Root, ".refresh-vfx-tests");
         static TestRunnerApi _api;
         static double _nextPoll;
 
@@ -45,6 +46,15 @@ namespace BeybladeCombat.Tests
             _nextPoll = EditorApplication.timeSinceStartup + .5;
             if (EditorApplication.isCompiling || EditorApplication.isUpdating || EditorApplication.isPlayingOrWillChangePlaymode) return;
             string stage = SessionState.GetString(StateKey, "");
+            if (stage == "" && File.Exists(RefreshTestsRequest))
+            {
+                File.Delete(RefreshTestsRequest);
+                AssetDatabase.Refresh(ImportAssetOptions.ForceUpdate);
+                AssetDatabase.ImportAsset("Assets/Project/Tests/PlayMode", ImportAssetOptions.ImportRecursive | ImportAssetOptions.ForceUpdate);
+                UnityEditor.Compilation.CompilationPipeline.RequestScriptCompilation();
+                Debug.Log("VFX validation: explicit PlayMode test import requested.");
+                return;
+            }
             if (stage == "" && !File.Exists(Request) && !File.Exists(BuildRequest)) return;
             // Do not enter PlayMode or build over the user's unsaved scene edits.
             for(int i=0;i<EditorSceneManager.sceneCount;i++)

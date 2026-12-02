@@ -179,6 +179,7 @@ namespace BeybladeCombat
             _arena.SetLocalSlot(0);
             _arena.Build(_stadium,_selected,_opponent); _arena.SetVisible(true);
             _arena.SetSpinDirections(_direction,_opponentDirection);
+            _arena.PresentMatchIntro();
             _simulationDebug.Configure(Spec(_selected,_direction),Spec(_opponent,_opponentDirection),_stadium.Spec,10,_arena.DebugSurfaceHeight);
             Show(ScreenMode.Intro,_stadium.DisplayName.ToUpperInvariant()+"  /  "+_mode,
                 $"YOU: {_selected[0].DisplayName}\nRIVAL: {string.Join(" / ",_opponent.Select(p=>p.DisplayName))} ({_opponentDirection}, {difficulty})\n\n{LaunchControls()}. Aim for the highlighted timing target to launch. Strong timing increases initial RPM and stability. {BattleControls()}"+(fixedRound==null?"":"\n"+fixedRound.Brief)+(_encounter==null?"":$"\n{_encounter.Name}: {_encounter.ObjectiveDescription}"),
@@ -278,6 +279,7 @@ namespace BeybladeCombat
             _simulationDebug.SetVisible(false);
             _performanceSummary=_framePerformance.Summary;
             _audio.Finish(_match.Winner,0,_match.Reason==FinishReason.Burst);
+            _arena.PresentMatchResult(_match.Winner,_match.Reason);
             if(_match.Winner==0)_arena.VictoryEffects();
             if(_encounter!=null){RecordEncounterResult();_careerResultCommitted=_encounterCommitted;}
             else if(_tournamentRound!=null)
@@ -445,10 +447,11 @@ namespace BeybladeCombat
         void Settings()
         {
             var s=_profile.Settings;
-            Show(ScreenMode.Settings,"Settings",$"Master {s.MasterVolume:P0} | Music {s.MusicVolume:P0} | SFX {s.EffectsVolume:P0}\nAI difficulty {_difficulty}\nQuality {QualitySettings.names[QualitySettings.GetQualityLevel()]}\nDisplay {UnityEngine.Screen.width}×{UnityEngine.Screen.height} / {UnityEngine.Screen.fullScreenMode}\nCamera shake: {(s.CameraShake?"On":"Off")}\nKeyboard: arrows, SPACE, ESC, F3",
-                "Volume +","Volume -","Music +","Music -","SFX +","SFX -","Change difficulty","Cycle graphics quality","Cycle display mode","Cycle resolution","Toggle camera shake","Accessibility","Keyboard controls","Main menu");
+            string cameraMode=_arena.DynamicCamera?"Dynamic":"Classic top-down";
+            Show(ScreenMode.Settings,"Settings",$"Master {s.MasterVolume:P0} | Music {s.MusicVolume:P0} | SFX {s.EffectsVolume:P0}\nAI difficulty {_difficulty}\nQuality {QualitySettings.names[QualitySettings.GetQualityLevel()]}\nDisplay {UnityEngine.Screen.width}×{UnityEngine.Screen.height} / {UnityEngine.Screen.fullScreenMode}\nCamera shake: {(s.CameraShake?"On":"Off")}\nCamera: {cameraMode} (session only)\nKeyboard: arrows, SPACE, ESC, F3",
+                "Volume +","Volume -","Music +","Music -","SFX +","SFX -","Change difficulty","Cycle graphics quality","Cycle display mode","Cycle resolution","Toggle camera shake","Toggle camera mode","Accessibility","Keyboard controls","Main menu");
             _hud.ShowSettingsShowcase(
-                $"Quality: {QualitySettings.names[QualitySettings.GetQualityLevel()]}\n{UnityEngine.Screen.width}×{UnityEngine.Screen.height} • {UnityEngine.Screen.fullScreenMode}\nCamera shake: {(s.CameraShake?"On":"Off")} • AI: {_difficulty}",
+                $"Quality: {QualitySettings.names[QualitySettings.GetQualityLevel()]}\n{UnityEngine.Screen.width}×{UnityEngine.Screen.height} • {UnityEngine.Screen.fullScreenMode}\nCamera shake: {(s.CameraShake?"On":"Off")} • AI: {_difficulty}\nCamera: {cameraMode} (session only)",
                 $"Master {s.MasterVolume:P0}  •  Music {s.MusicVolume:P0}\nEffects {s.EffectsVolume:P0}",
                 $"HUD {s.HudScale:P0}  •  High contrast {(s.HighContrast?"On":"Off")}\nReduced motion {(s.ReducedMotion?"On":"Off")}",
                 $"{LaunchControls()}\n{BattleControls()}\n{ReplayControls()}");
@@ -581,6 +584,14 @@ namespace BeybladeCombat
                 case "Return to results":case "Return to archive":if(_screen==ScreenMode.Replay)EndReplay();break;
                 case "Keyboard controls":ShowInputSettings();break;
                 case "Reset keyboard defaults":_input.ResetDefaults();ShowInputSettings();break;
+                case "Toggle camera mode":
+                    if(_screen==ScreenMode.Settings)
+                    {
+                        // This preference belongs to the current arena session, not the save profile.
+                        _arena.SetDynamicCamera(!_arena.DynamicCamera);
+                        Settings();_hud.RestoreMenuActionFocus(action);
+                    }
+                    break;
                 case "Volume +":case "Volume -":case "Music +":case "Music -":case "SFX +":case "SFX -":case "Cycle graphics quality":case "Cycle display mode":case "Cycle resolution":case "Toggle camera shake":EditSettings(action);break;
                 case "Multiplayer":OpenOnline();break;
                 case "Main menu":Menu();break;
@@ -714,7 +725,7 @@ namespace BeybladeCombat
                     _arena.SetCameraPhase(ArenaCameraPhase.Launch);
                 }
                 if(match.Phase==OnlineMatchPhase.Running){_audio.Launch();_arena.LaunchEffects();}
-                if(match.Phase==OnlineMatchPhase.Finished){_arena.Render(match.A,match.B);ConsumeOnlineImpacts(match);_arena.SetCameraPhase(ArenaCameraPhase.Results,match.Winner);_audio.Finish(match.Winner,match.LocalSlot,match.Reason==FinishReason.Burst);if(match.Winner==match.LocalSlot)_arena.VictoryEffects();}
+                if(match.Phase==OnlineMatchPhase.Finished){_arena.Render(match.A,match.B);ConsumeOnlineImpacts(match);_arena.PresentMatchResult(match.Winner,match.Reason);_arena.SetCameraPhase(ArenaCameraPhase.Results,match.Winner);_audio.Finish(match.Winner,match.LocalSlot,match.Reason==FinishReason.Burst);if(match.Winner==match.LocalSlot)_arena.VictoryEffects();}
                 if(match.Phase==OnlineMatchPhase.Disconnected||match.Phase==OnlineMatchPhase.WaitingForPlayers||match.Phase==OnlineMatchPhase.Ready){_arena.SetVisible(false);_audio.StopSpin();_audio.StopTransientEffects();_simulationDebug.SetVisible(false);ClearOnlineSelection();ResetOnlineImpacts();}
             }
             if(match.Phase==OnlineMatchPhase.Launching)

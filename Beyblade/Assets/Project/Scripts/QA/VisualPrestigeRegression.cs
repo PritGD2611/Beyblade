@@ -163,6 +163,14 @@ namespace BeybladeCombat
 
             phase = "visual accessibility at 125%";
             yield return Click("Settings");
+            var settingsArena=Field<ArenaPresentation>(game,"_arena");
+            string cameraProfileBefore=ProfileFileSnapshot();
+            Check(settingsArena.DynamicCamera,"default session camera is Dynamic");
+            yield return Click("Toggle camera mode");
+            Check(!settingsArena.DynamicCamera&&cameraProfileBefore==ProfileFileSnapshot(),"actual Settings action selects Classic without saving profile");
+            yield return CapturePrestige("50-classic-camera-settings");
+            yield return Click("Toggle camera mode");
+            Check(settingsArena.DynamicCamera&&cameraProfileBefore==ProfileFileSnapshot(),"actual Settings action restores Dynamic without saving profile");
             yield return CapturePrestige("06-settings-100");
             yield return Click("Accessibility");
             for (int i = 0; i < 7 && HasButton("HUD scale +"); i++) yield return Click("HUD scale +");
@@ -219,11 +227,14 @@ namespace BeybladeCombat
                     // A controlled cosmetic preview in a real running match. No injected
                     // solver contacts, time changes, rewards, or simulated match results.
                     yield return VisualSurgePreview(liveArena,live);
+                    yield return VisualCameraComparison(liveArena,live);
                 }
                 yield return null;
             }
             yield return AwaitResult(MatchMode.Practice);
             Check(impactCaptured && live.Report.CollisionCount > 0, "live match recorded a real collision");
+            var finish=Field<FinishPresentationVfx>(liveArena,"_finishVfx");
+            Check(finish.LastWinner==live.Winner&&finish.LastReason==live.Reason,"terminal effects use actual authoritative Practice winner and finish reason");
             yield return CapturePrestige("14-results-125-hc");
             yield return VerifyResultsPaging("14a-results-graph-paged-125-hc");
             yield return PointerClickVisible("Inspect arena");
@@ -279,8 +290,29 @@ namespace BeybladeCombat
             while (visualScreenshots.Any(path => !CompletePrestigePng(path)) &&
                 Time.realtimeSinceStartup < pngDeadline) yield return null;
             foreach (string path in visualScreenshots) CheckPrestigePng(path);
-            Check(visualScreenshots.Count == 47, "all baseline, Career and controlled Surge visual checkpoints captured");
+            Check(visualScreenshots.Count == 50, "all baseline, Career, controlled Surge and camera comparison visual checkpoints captured");
             CheckNormalSettings();
+        }
+
+        IEnumerator VisualCameraComparison(ArenaPresentation arena,BattleMatch match)
+        {
+            var camera=Camera.main;float scale=Time.timeScale,simBefore=match.Simulation.Elapsed;
+            arena.SetDynamicCamera(false);
+            try
+            {
+                yield return new WaitForSecondsRealtime(.3f);
+                Check(!match.Finished&&!arena.DynamicCamera,"Classic camera preview during real running Practice match");
+                yield return CapturePrestige("51-classic-camera-live");
+                arena.SetDynamicCamera(true);
+                yield return new WaitForSecondsRealtime(.3f);
+                var a=Field<Transform>(arena,"_a");var b=Field<Transform>(arena,"_b");
+                var va=camera.WorldToViewportPoint(a.position);var vb=camera.WorldToViewportPoint(b.position);
+                Check(va.z>0&&vb.z>0&&va.x>=0&&va.x<=1&&vb.x>=0&&vb.x<=1&&va.y>=0&&va.y<=1&&vb.y>=0&&vb.y<=1,
+                    "Dynamic camera includes both actual top roots in viewport");
+                Check(Time.timeScale==scale&&match.Simulation.Elapsed>simBefore&&!match.Finished,"camera change does not stop or change real match clock");
+                yield return CapturePrestige("52-dynamic-camera-live");
+            }
+            finally{arena.SetDynamicCamera(true);}
         }
 
         IEnumerator VisualSurgePreview(ArenaPresentation arena,BattleMatch match)

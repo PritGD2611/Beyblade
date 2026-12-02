@@ -1,5 +1,11 @@
 # VFX upgrade changelog
 
+## Phase 6 — 2026-12-03
+
+- Added default Dynamic camera with closer, lower framing, speed-dependent FOV, analytic two-top/marker fitting and a session-only Classic top-down selector. Retained reduced-motion framing, replay seeking and bounded impact punch.
+- Added launch/finish banners driven by actual game phases, pooled terminal rings and energy/confetti for authoritative results. No synthetic countdown or simulation slow-motion. Existing result menu obscures the arena celebration; improve visibility in Phase 7.
+- Corrected portrait projection precision, explicit resource cleanup, and isolated settings test import/AudioListener issues. Final native regression: 252 EditMode and 61 PlayMode; standalone 965 assertions, 50 captures, exit 0. Windows build zero errors/warnings. See `QA/Phase6Evidence.md`.
+
 ## Phase 5 — 2026-12-03
 
 - Added data-driven, skippable 3.8-second Power Surge with isolated private camera/volume, render-only copy of the selected top, procedural HDR energy column, spiral ribbons, glyphs, radial crown, lightning, localized flash and element reveal/release.

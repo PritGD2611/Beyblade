@@ -1,0 +1,24 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: f1a8f0bb3e584c44a6b89fa3360e1028, type: 3}
+  m_Name: ArenaCameraProfile
+  m_EditorClassIdentifier:
+  _height: 1.04
+  _back: 1.48
+  _midpointFollow: .64
+  _maxFollow: .56
+  _fov: 43
+  _speedFov: 2.5
+  _fullBreathSpeed: 25
+  _followRate: 5
+  _horizontalMargin: .10
+  _verticalMargin: .26

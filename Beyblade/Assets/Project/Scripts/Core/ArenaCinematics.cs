@@ -1,4 +1,5 @@
 using UnityEngine;
+using BeybladeCombat.Vfx;
 
 namespace BeybladeCombat
 {
@@ -17,13 +18,42 @@ namespace BeybladeCombat
         float fov;
         bool initialized;
         Camera punchedCamera;
+        bool dynamicMode = true;
+        float observedSpeed, topRadiusA = .35f, topRadiusB = .35f;
+        ArenaCameraProfile.Tuning tuning;
 
         public ArenaCameraPhase Phase => phase;
+
+        /// <summary>Choose the original wide camera or the closer live composition.</summary>
+        public void SetMode(bool dynamic)
+        {
+            if (dynamicMode == dynamic) return;
+            dynamicMode = dynamic;
+            ClearShake();
+            if (phase == ArenaCameraPhase.Battle) initialized = false;
+        }
+
+        /// <summary>Observe actual translational speeds (world units/s) and radii (world units).</summary>
+        public void ObserveMotion(float speedA, float speedB, float radiusA, float radiusB)
+        {
+            observedSpeed = Mathf.Max(FiniteNonnegative(speedA), FiniteNonnegative(speedB));
+            topRadiusA = ResolveTopRadius(radiusA);
+            topRadiusB = ResolveTopRadius(radiusB);
+        }
+
+        float ResolveTopRadius(float value) =>
+            Mathf.Clamp(FiniteNonnegative(value) > 0f ? value : .35f, .08f, radius);
+
+        static float FiniteNonnegative(float value) =>
+            float.IsNaN(value) || float.IsInfinity(value) ? 0f : Mathf.Max(0f, value);
 
         public void Reset(float worldRadius)
         {
             ClearShake();
             radius = Mathf.Max(.5f, worldRadius);
+            tuning = ArenaCameraProfile.Resolve();
+            observedSpeed = 0f;
+            topRadiusA = topRadiusB = .35f;
             phase = ArenaCameraPhase.Intro;
             winner = -1;
             age = 0;
@@ -118,12 +148,14 @@ namespace BeybladeCombat
             // Remove the previous visual-only offset before calculating the
             // next base pose; smoothing always follows the unpunched framing.
             if (punchedCamera && punchedCamera != camera) ClearShake();
+            if (tuning.FullBreathSpeed <= 0f) tuning = ArenaCameraProfile.Resolve();
             float impactDt = float.IsNaN(dt) || float.IsInfinity(dt) ? 0f : Mathf.Max(0f, dt);
             dt = Mathf.Min(impactDt, .1f);
             age += dt;
             Vector3 desiredTarget = Vector3.zero;
             Vector3 offset = new Vector3(0, 2.05f, -1.6f);
             float desiredFov = 43;
+            bool dynamicBattle = dynamicMode && !reduced && phase == ArenaCameraPhase.Battle;
             Vector3 midpoint = (a + b) * .5f;
             midpoint.y = 0;
             // Keep the bowl and the two tops inside the frame during live play.
@@ -147,6 +179,15 @@ namespace BeybladeCombat
                         break;
                     case ArenaCameraPhase.Battle:
                         desiredTarget = Vector3.ClampMagnitude(midpoint * .22f, radius * .14f);
+                        if (dynamicBattle)
+                        {
+                            desiredTarget = Vector3.ClampMagnitude(midpoint * tuning.MidpointFollow,
+                                radius * tuning.MaxFollow);
+                            desiredTarget.y = .08f * radius;
+                            offset = new Vector3(0f, tuning.Height, -tuning.Back);
+                            desiredFov = tuning.Fov + tuning.SpeedFov *
+                                Mathf.SmoothStep(0f, 1f, Mathf.Clamp01(observedSpeed / tuning.FullBreathSpeed));
+                        }
                         break;
                     case ArenaCameraPhase.Results:
                         if (winner >= 0)
@@ -167,7 +208,7 @@ namespace BeybladeCombat
 
             // Fit narrow windows without cropping the arena. Vertical framing remains unchanged.
             float aspect = Mathf.Max(.1f, camera.aspect);
-            float fit = Mathf.Max(1f, 1.45f / aspect);
+            float fit = dynamicBattle ? 1f : Mathf.Max(1f, 1.45f / aspect);
             Vector3 desiredPosition = desiredTarget + offset * (radius * fit);
             // Replay is a function of its current sampled pose, not wall-clock
             // smoothing or prior seek direction. Pausing cannot drift the camera.
@@ -180,11 +221,14 @@ namespace BeybladeCombat
             }
             else
             {
-                float blend = 1f - Mathf.Exp(-dt * (phase == ArenaCameraPhase.Battle ? 5f : 3.5f));
+                float blend = 1f - Mathf.Exp(-dt * (dynamicBattle ? tuning.FollowRate :
+                    phase == ArenaCameraPhase.Battle ? 5f : 3.5f));
                 position = Vector3.Lerp(position, desiredPosition, blend);
                 target = Vector3.Lerp(target, desiredTarget, blend);
                 fov = Mathf.Lerp(fov, desiredFov, blend);
             }
+            if (dynamicBattle)
+                FitLiveComposition(camera, a, b, aspect);
             punchRemaining = Mathf.Max(0f, punchRemaining - impactDt);
             float envelope = punchRemaining / PunchDuration;
             float punch = shake * envelope * envelope;
@@ -197,6 +241,58 @@ namespace BeybladeCombat
             camera.fieldOfView = fov + MaxFovPunch * punch;
             punchedCamera = punch > 0f ? camera : null;
         }
+
+        // Fit after smoothing, using the ACTUAL interpolated pose and FOV. A
+        // distant/newly airborne top can force immediate safe pullback; zoom-in
+        // then follows the normal smoothing. Positive punch only widens this fit.
+        void FitLiveComposition(Camera camera, Vector3 a, Vector3 b, float aspect)
+        {
+            var rotation = Quaternion.LookRotation(target - position, Vector3.up);
+            Vector3 right = rotation * Vector3.right;
+            Vector3 up = rotation * Vector3.up;
+            Vector3 forward = rotation * Vector3.forward;
+            float tan = Mathf.Tan(fov * .5f * Mathf.Deg2Rad);
+            // Small projection guard band covers numerical differences between
+            // analytic fitting and Unity's actual camera projection.
+            float horizontal = tan * aspect * (1f - 2f * (tuning.HorizontalMargin+.005f));
+            float vertical = tan * (1f - 2f * (tuning.VerticalMargin+.005f));
+            float pullback = 0f;
+            FitTop(a, topRadiusA, false);
+            FitTop(b, topRadiusB, true);
+            if (pullback > 0f) position -= forward * (pullback + .015f);
+
+            void FitTop(Vector3 root, float r, bool second)
+            {
+                // Cover the physical assembly, tilt/ground ring and the team
+                // chevron. The second chevron may move higher at contact.
+                Vector3 center = root + Vector3.up * (.5f * r);
+                Vector3 extents = new Vector3(1.35f * r, 1.05f * r, 1.35f * r);
+                Vector3 delta = center - position;
+                float h = Mathf.Abs(Vector3.Dot(delta, right)) + ProjectExtent(right, extents);
+                float v = Mathf.Abs(Vector3.Dot(delta, up)) + ProjectExtent(up, extents);
+                float depth = Vector3.Dot(delta, forward) - ProjectExtent(forward, extents);
+                Fit(h, v, depth);
+                // A camera-facing chevron lies above the root in the image
+                // plane. Reserve its maximum scaled width and stacking height.
+                delta = root - position;
+                h = Mathf.Abs(Vector3.Dot(delta, right)) + .8f * r;
+                float baseY = Vector3.Dot(delta, up);
+                float markerHeight = 2.95f * r +
+                    (second ? 1.6f * Mathf.Max(topRadiusA, topRadiusB) : 0f);
+                v = Mathf.Max(Mathf.Abs(baseY), Mathf.Abs(baseY + markerHeight));
+                Fit(h, v, Vector3.Dot(delta, forward));
+            }
+            void Fit(float horizontalExtent, float verticalExtent, float nearestDepth)
+            {
+                pullback = Mathf.Max(pullback, horizontalExtent / horizontal - nearestDepth);
+                pullback = Mathf.Max(pullback, verticalExtent / vertical - nearestDepth);
+                pullback = Mathf.Max(pullback, camera.nearClipPlane + .05f - nearestDepth);
+            }
+        }
+
+        static float ProjectExtent(Vector3 axis, Vector3 extents) =>
+            Mathf.Abs(axis.x) * extents.x + Mathf.Abs(axis.y) * extents.y +
+            Mathf.Abs(axis.z) * extents.z;
     }
 
     // Animates imported part roots only; their meshes, original local scales and colliders
