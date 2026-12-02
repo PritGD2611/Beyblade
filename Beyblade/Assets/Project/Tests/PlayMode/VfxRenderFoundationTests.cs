@@ -47,10 +47,30 @@ namespace BeybladeCombat.Tests
                 Call(blender, "SetCinematic", false, .02f);
                 yield return new WaitForSecondsRealtime(.08f);
                 Assert.That((float)Get(blender, "CinematicWeight"), Is.EqualTo(0f));
+                Call(blender, "PulseImpact", .074f);
+                Call(blender, "PulseImpact", float.NaN);
+                Assert.That((float)Get(blender, "ImpactWeight"), Is.Zero);
+                Call(blender, "PulseImpact", 10f);
+                Assert.That((float)Get(blender, "ImpactWeight"), Is.EqualTo(.65f).Within(.0001f));
+                // Advance the real pulse envelope by explicit unscaled deltas,
+                // avoiding frame-rate dependent timing assertions.
+                Call(blender, "AdvanceImpact", .09f);
+                Assert.That((float)Get(blender, "ImpactWeight"), Is.EqualTo(.1625f).Within(.0001f));
+                Call(blender, "PulseImpact", 10f);
+                Assert.That((float)Get(blender, "ImpactWeight"), Is.EqualTo(.1625f).Within(.0001f));
+                Call(blender, "AdvanceImpact", .10f);
+                Assert.That((float)Get(blender, "ImpactWeight"), Is.Zero);
+                Call(blender, "AdvanceImpact", .10f);
+                Call(blender, "PulseImpact", .075f);
+                Assert.That((float)Get(blender, "ImpactWeight"), Is.EqualTo(.28f).Within(.0001f));
+                Call(blender, "ClearImpact");
+                Assert.That((float)Get(blender, "ImpactWeight"), Is.Zero);
+                Call(blender, "PulseImpact", 10f);
                 Call(blender, "SetCinematic", true, 0f);
                 owner.SetActive(false);
                 Assert.That(Get(blender, "IsAttached"), Is.False);
                 Assert.That((float)Get(blender, "CinematicWeight"), Is.Zero);
+                Assert.That((float)Get(blender, "ImpactWeight"), Is.Zero);
                 Assert.That(((LayerMask)Get(data, "volumeLayerMask")).value, Is.EqualTo(5));
                 Assert.That(Get(data, "renderPostProcessing"), Is.False);
                 Assert.That(Get(data, "antialiasing"), Is.EqualTo(originalAa));

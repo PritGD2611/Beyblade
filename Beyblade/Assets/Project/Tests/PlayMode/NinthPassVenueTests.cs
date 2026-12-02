@@ -108,6 +108,91 @@ namespace BeybladeCombat.Tests
         }
         void Phase(string phase,int winner=-1)=>Call(arena,"SetCameraPhase",Enum.Parse(GameType("ArenaCameraPhase"),phase),winner);
 
+        object Contact(Vector2 point,float impulse,bool wall=false)
+        {
+            var value=Activator.CreateInstance(GameType("Impact"));
+            var t=value.GetType();
+            t.GetField("Point").SetValue(value,point);t.GetField("Impulse").SetValue(value,impulse);
+            t.GetField("A").SetValue(value,0);t.GetField("B").SetValue(value,wall?-1:1);
+            return value;
+        }
+
+        [UnityTest]
+        public IEnumerator ImpactPresentationIsBoundedAndClearsAtLifecycleBoundaries()
+        {
+            float radius=Build("standard");yield return null;
+            Phase("Battle");
+            Call(arena,"Render",State(new Vector2(-.045f,0),0),State(new Vector2(.045f,0),0));
+            yield return null;
+            var fx=Get(arena,"_impactVfx");var particles=Get(arena,"_impactParticles");
+            var post=Get(Get(arena,"_venue"),"Post");
+            Assert.IsTrue((bool)Get(fx,"Ready"));
+            Assert.IsTrue((bool)Get(particles,"Ready"));
+            int objects=Stage.GetComponentsInChildren<Transform>(true).Length;
+            float timeScale=Time.timeScale;
+            var a=Stage.Find("Player").position;var b=Stage.Find("Opponent").position;
+            Call(arena,"Impact",Contact(new Vector2(float.NaN,0),.14f));
+            Assert.AreEqual(0,(int)Get(fx,"ActiveCount"));
+            var captureDir=System.IO.Path.GetFullPath(System.IO.Path.Combine(Application.dataPath,"../docs/vfx/QA/Phase4ImpactCaptures"));
+            var rt=new RenderTexture(1280,720,24,RenderTextureFormat.ARGB32);
+            var oldTarget=camera.targetTexture;var oldActive=RenderTexture.active;var oldAspect=camera.aspect;
+            var pixels=new Texture2D(1280,720,TextureFormat.RGB24,false);
+            try
+            {
+                camera.targetTexture=rt;camera.aspect=1280f/720f;
+                foreach(var example in new[]{(name:"light",impulse:.009f,wall:false),(name:"medium",impulse:.045f,wall:false),
+                    (name:"heavy",impulse:.14f,wall:false),(name:"wall",impulse:.11f,wall:true)})
+                {
+                    Call(arena,"SetPresentationPaused",true);Call(arena,"SetPresentationPaused",false);
+                    var point=example.wall?new Vector2(radius*.96f/10f,0):Vector2.zero;
+                    Call(arena,"Impact",Contact(point,example.impulse,example.wall));
+                    Assert.That((int)Get(fx,"ActiveCount"),Is.GreaterThan(0),example.name);
+                    Assert.That((int)Get(particles,"ActiveSparkCount"),Is.GreaterThan(0),example.name);
+                    Assert.That((int)Get(particles,"ActiveDustCount"),Is.GreaterThan(0),example.name);
+                    if(example.name=="heavy")Assert.That((float)Get(post,"ImpactWeight"),Is.GreaterThan(0f));
+                    else Assert.That((float)Get(post,"ImpactWeight"),Is.Zero);
+                    yield return null;yield return null;
+                    if(System.IO.Directory.Exists(captureDir))
+                    {
+                        RenderTexture.active=rt;pixels.ReadPixels(new Rect(0,0,1280,720),0,0);pixels.Apply();
+                        System.IO.File.WriteAllBytes(System.IO.Path.Combine(captureDir,example.name+".png"),pixels.EncodeToPNG());
+                        RenderTexture.active=oldActive;
+                    }
+                }
+                for(int i=0;i<64;i++)Call(arena,"Impact",Contact(Vector2.zero,.14f));
+                Assert.AreEqual(objects,Stage.GetComponentsInChildren<Transform>(true).Length);
+                Assert.That((int)Get(fx,"ActiveCount"),Is.LessThanOrEqualTo((int)Get(fx,"Capacity")));
+                Assert.That((int)Get(particles,"ActiveSparkCount"),Is.LessThanOrEqualTo(72));
+                Assert.That((int)Get(particles,"ActiveDustCount"),Is.LessThanOrEqualTo(18));
+                Assert.AreEqual(a,Stage.Find("Player").position);Assert.AreEqual(b,Stage.Find("Opponent").position);
+                Assert.AreEqual(timeScale,Time.timeScale);
+                Call(arena,"SetPresentationPaused",true);
+                Assert.AreEqual(0,(int)Get(fx,"ActiveCount"));
+                Assert.AreEqual(0,(int)Get(particles,"ActiveSparkCount"));
+                Assert.AreEqual(0,(int)Get(particles,"ActiveDustCount"));
+                Assert.AreEqual(0f,(float)Get(post,"ImpactWeight"));
+                Call(arena,"SetPresentationPaused",false);Phase("Replay");Call(arena,"SetReplayTime",2f);
+                Call(arena,"Impact",Contact(Vector2.zero,.14f));
+                Assert.AreEqual(0f,(float)Get(post,"ImpactWeight"));
+                Call(arena,"SetReplayTime",1f);Assert.AreEqual(0,(int)Get(fx,"ActiveCount"));
+                Assert.AreEqual(0,(int)Get(particles,"ActiveSparkCount"));
+                Phase("Battle");Call(arena,"SetReducedMotion",true);
+                Call(arena,"Impact",Contact(Vector2.zero,.14f));
+                Assert.AreEqual(0f,(float)Get(post,"ImpactWeight"));
+                Assert.AreEqual(0,(int)Get(particles,"ActiveSparkCount"));
+                Assert.AreEqual(0,(int)Get(fx,"ActiveFlashCount"));
+                Call(arena,"SetVisible",false);Assert.AreEqual(0,(int)Get(fx,"ActiveCount"));
+                var controller=(Component)fx;
+                var ownedLayers=Stage.Cast<Transform>().Where(t=>t.name.StartsWith("Impact core ")||
+                    t.name.StartsWith("Impact floor wave ")||t.name.StartsWith("Impact vertical wave ")).ToArray();
+                Assert.That(ownedLayers.Length,Is.GreaterThan(0));
+                Object.Destroy(controller);yield return null;yield return null;
+                Assert.That(ownedLayers.All(t=>t==null),Is.True,"Runtime controller destruction releases pooled layers");
+                LogAssert.NoUnexpectedReceived();
+            }
+            finally{camera.targetTexture=oldTarget;camera.aspect=oldAspect;RenderTexture.active=oldActive;rt.Release();Object.Destroy(rt);Object.Destroy(pixels);}
+        }
+
         object SpinPose(Vector2 position,Vector2 velocity,float rpm,float stability,float rotation,float scraping,bool grounded=true)
         {
             var state=State(position,grounded?0:.035f);

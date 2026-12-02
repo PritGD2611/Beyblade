@@ -29,6 +29,8 @@ namespace BeybladeCombat
         TopMaterialVfx _topMaterials;
         TopContactSparks _contactSparks;
         TopTeamMarkers _teamMarkers;
+        ImpactVfxController _impactVfx;
+        ImpactParticles _impactParticles;
         CosmeticDefinition _cosmetic;
         public bool CameraShake=true;
         readonly ArenaCinematics _cinematics = new();
@@ -96,6 +98,14 @@ namespace BeybladeCombat
             _stage.SetParent(transform,false);
             _surfaceVfx = _stage.gameObject.AddComponent<ArenaSurfaceVfx>();
             _surfaceVfx.Initialize(stadium.Id,_stadium.Radius*WorldScale);
+            _impactVfx=_stage.gameObject.AddComponent<ImpactVfxController>();
+            _impactVfx.Initialize();
+            _impactVfx.SetReducedMotion(ReducedMotion);
+            _impactParticles=_stage.gameObject.AddComponent<ImpactParticles>();
+            _impactParticles.Initialize();
+            _impactParticles.SetSurfaceSampler(SurfaceHeight,_stadium.Radius*WorldScale);
+            _impactParticles.SetCamera(_camera);
+            _impactParticles.SetReducedMotion(ReducedMotion);
             if(_catalog.ArenaEnvironment) {var env=Instantiate(_catalog.ArenaEnvironment,_stage);env.transform.localScale*=WorldScale;_surfaceVfx.Apply(env,false);}
             if(_catalog.ArenaPodium) {var podium=Instantiate(_catalog.ArenaPodium,_stage);podium.transform.localScale*=WorldScale;_surfaceVfx.Apply(podium,false);}
             BuildDressing(stadium.Id);
@@ -205,6 +215,7 @@ namespace BeybladeCombat
         /// <summary>Choose a presentation phase; winner is the authoritative slot, or -1 for a draw.</summary>
         public void SetCameraPhase(ArenaCameraPhase phase,int winner=-1)
         {
+            if(phase!=_cinematics.Phase)ClearImpactPresentation();
             if(phase!=ArenaCameraPhase.Battle) ResetCinematicVolume();
             if(phase!=ArenaCameraPhase.Results)SetResultInspection(false);
             if(phase!=ArenaCameraPhase.Replay) ClearReplayTime();
@@ -276,6 +287,7 @@ namespace BeybladeCombat
             ResultInspectionSlot=focusSlot==0||focusSlot==1?focusSlot:-1;
             if(!ResultInspectionActive)
             {
+                ClearImpactPresentation();
                 ClearCues();
                 if(_effects)_effects.Clear();
             }
@@ -334,6 +346,9 @@ namespace BeybladeCombat
         {
             if(ReducedMotion==enabled)return;
             ReducedMotion=enabled;
+            if(_impactVfx)_impactVfx.SetReducedMotion(enabled);
+            if(_impactParticles)_impactParticles.SetReducedMotion(enabled);
+            ClearImpactPresentation();
             UpdateSurfaceMode();
             if(_contactSparks)_contactSparks.SetReducedMotion(enabled);
             UpdateTopPresentationMode();
@@ -355,7 +370,11 @@ namespace BeybladeCombat
         public void SetReplayTime(float seconds)
         {
             if(float.IsNaN(seconds)||float.IsInfinity(seconds))return;
-            if(_hasReplayTime&&seconds<_replayTime&&_effects)_effects.Clear();
+            if(_hasReplayTime&&seconds<_replayTime)
+            {
+                if(_effects)_effects.Clear();
+                ClearImpactPresentation();
+            }
             _hasReplayTime=true;_replayTime=Mathf.Max(0,seconds);
             if(_surfaceVfx)_surfaceVfx.ResetTransient();
             UpdateTopPresentationMode();
@@ -365,7 +384,7 @@ namespace BeybladeCombat
         {
             if(_cinematics.Phase!=ArenaCameraPhase.Replay||_replayPaused==paused)return;
             _replayPaused=paused;
-            if(paused&&_effects)_effects.Clear();
+            if(paused){if(_effects)_effects.Clear();ClearImpactPresentation();}
         }
         /// <summary>Set by the lab coordinator when inspecting or stepping a paused simulation.</summary>
         public void SetPresentationPaused(bool paused)
@@ -377,6 +396,7 @@ namespace BeybladeCombat
             if(_atmosphere)_atmosphere.SetStatic(paused||ReducedMotion||_terminalLab||_cinematics.Phase==ArenaCameraPhase.Replay||_cinematics.Phase==ArenaCameraPhase.Results);
             if(paused)
             {
+                ClearImpactPresentation();
                 ResetCinematicVolume();
                 if(_effects)_effects.Clear();
                 _launchIgnitionPending=false;
@@ -396,6 +416,7 @@ namespace BeybladeCombat
             if(_atmosphere)_atmosphere.SetStatic(finished||ReducedMotion||_presentationPaused||_cinematics.Phase==ArenaCameraPhase.Replay||_cinematics.Phase==ArenaCameraPhase.Results);
             if(finished)
             {
+                if(_venue&&_venue.Post)_venue.Post.ClearImpact();
                 ResetCinematicVolume();
                 _launchIgnitionPending=false;
                 ClearCues();
@@ -436,6 +457,7 @@ namespace BeybladeCombat
         }
         public void SetLocalSlot(int slot)
         {
+            if(_localSlot!=(slot==1?1:0))ClearImpactPresentation();
             _localSlot=slot==1?1:0;
             if(_effects)_effects.SetLocalSlot(_localSlot);
             if(_topMaterials)_topMaterials.SetLocalSlot(_localSlot);
@@ -557,11 +579,13 @@ namespace BeybladeCombat
                 !_stage||!_stage.gameObject.activeInHierarchy||
                 float.IsNaN(impact.Impulse)||float.IsInfinity(impact.Impulse)||impact.Impulse<=0)return;
             var pos=impact.Point*WorldScale;
+            if(!ArenaEnergyVfx.Valid(new Vector3(pos.x,0,pos.y)))return;
             bool wall=impact.B<0;
             Vector3 direction=wall?new Vector3(-pos.x,0,-pos.y):
                 _a&&_b?_b.position-_a.position:Vector3.forward;
             direction.y=0;
-            float height=SurfaceHeight(pos.magnitude)+.12f;
+            float floor=SurfaceHeight(pos.magnitude);
+            float height=floor+.12f;
             if(wall)height+=Mathf.Max(0,_stadium.WallHeight)*WorldScale*.35f;
             if(_presentationPaused)return;
             if(_surfaceVfx)_surfaceVfx.Impact(pos,impact.Impulse);
@@ -571,8 +595,23 @@ namespace BeybladeCombat
                 if(_cueB!=null&&_cueB.Kind==CueKind.Launch&&_cueB.Line)_cueB.Line.enabled=false;
                 _launchCuePending=false;
             }
-            _effects.Impact(new Vector3(pos.x,height,pos.y),impact.Impulse,direction,wall,impact.A==1?1:0);
-            if(CameraShake&&!ReducedMotion&&_cinematics.Phase!=ArenaCameraPhase.Replay)_cinematics.Impact(impact.Impulse);
+            var contact=new Vector3(pos.x,height,pos.y);
+            int slot=impact.A==1?1:0;
+            _effects.Impact(contact,impact.Impulse,direction,wall,slot);
+            if(_impactVfx)_impactVfx.Trigger(contact,new Vector3(pos.x,floor+.04f,pos.y),impact.Impulse,_effects.TintForSlot(slot),_effects.TintForSlot(wall?slot:1-slot),wall);
+            if(_impactParticles)_impactParticles.Emit(contact,direction,impact.Impulse,wall,floor);
+            if(CameraShake&&!ReducedMotion&&_cinematics.Phase==ArenaCameraPhase.Battle&&!_terminalLab)
+            {
+                _cinematics.Impact(impact.Impulse);
+                if(!wall&&_venue&&_venue.Post)_venue.Post.PulseImpact(impact.Impulse);
+            }
+        }
+        void ClearImpactPresentation()
+        {
+            if(_impactVfx)_impactVfx.Clear();
+            if(_impactParticles)_impactParticles.Clear();
+            if(_venue&&_venue.Post)_venue.Post.ClearImpact();
+            _cinematics.ClearShake();
         }
         public void LaunchEffects()
         {
@@ -610,6 +649,8 @@ namespace BeybladeCombat
             if(!_stage||!_stage.gameObject.activeInHierarchy||!_a||!_b)return;
             float dt=Time.unscaledDeltaTime;
             if(_surfaceVfx)_surfaceVfx.Tick(dt);
+            if(_impactVfx)_impactVfx.Tick(dt);
+            if(!CameraShake&&_venue&&_venue.Post)_venue.Post.ClearImpact();
             AdvanceCue(_cueA,dt);AdvanceCue(_cueB,dt);
             if(ResultInspectionActive){UpdateInspection();return;}
             if(_presentationPaused){if(_teamMarkers)_teamMarkers.Tick(0,true);return;}
@@ -835,6 +876,7 @@ namespace BeybladeCombat
         }
         public void SetVisible(bool visible)
         {
+            if(!visible)ClearImpactPresentation();
             if(!visible)SetResultInspection(false);
             if(_stage)_stage.gameObject.SetActive(visible);
             if(!visible)

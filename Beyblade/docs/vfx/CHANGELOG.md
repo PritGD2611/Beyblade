@@ -1,5 +1,11 @@
 # VFX upgrade changelog
 
+## Phase 4 — 2026-12-03
+
+- Added editable impact and particle profiles, three impulse tiers, pooled HDR core, additive floor shockwave and heavy vertical ring, directional wall accents, bounded heat sparks and floor dust. Eight contact slots, 72 sparks and 18 dust puffs; existing authored accents and ribbon capacity retained.
+- Added visual-only capped camera punch and heavy chromatic/vignette pulse with cooldown. Reduced motion, replay and lifecycle gates preserve authoritative simulation. Hit-stop disabled; no changes to timeScale, solver, input, protocol or catalog.
+- First EditMode cleanup failure corrected via explicit idempotent resource release; softened chromatic target following capture review. Final native regression: 227 EditMode and 56 PlayMode, all passed; Windows build zero errors/warnings; 913 standalone assertions and 43 actual screenshots. See `QA/Phase4Evidence.md`.
+
 ## Phase 3 — 2026-12-03
 
 - Added three modular part VFX themes and stage-owned URP PBR top materials with original colors, narrow emissive inlays, team edges, RPM glow and fatigue response.

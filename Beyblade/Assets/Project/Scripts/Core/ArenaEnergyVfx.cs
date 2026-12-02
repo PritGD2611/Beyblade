@@ -9,6 +9,7 @@ namespace BeybladeCombat
     {
         const int Steps=25, BurstCapacity=40, SpinLines=6;
         const float WakeLife=.34f, FloorLife=.56f;
+        const float ImpactMinimum=.003f/.14f, ImpactMedium=.025f/.14f, ImpactHeavy=.075f/.14f;
         enum Shape { Arc, Streak }
         sealed class Ribbon
         {
@@ -16,7 +17,7 @@ namespace BeybladeCombat
             public Vector3 Center,Velocity;
             public Color Tint;
             public Shape Kind;
-            public bool Ignition;
+            public bool Ignition,BlendedTint;
             public float Opacity;
             public float Age,Life,Radius,EndRadius,Angle,Sweep,Width,Length;
         }
@@ -282,13 +283,13 @@ namespace BeybladeCombat
             return chosen;
         }
         void Ring(Vector3 center,Color tint,float radius,float endRadius,float angle,float sweep,float width,float life,
-            float opacity=1f,bool ignition=false)
+            float opacity=1f,bool ignition=false,bool blendedTint=false)
         {
             if(!Ready||!Valid(center))return;
             var r=Take();r.Kind=Shape.Arc;r.Center=center;r.Velocity=Vector3.zero;r.Tint=Palette(tint);
             r.Radius=radius;r.EndRadius=endRadius;r.Angle=angle;r.Sweep=sweep;
             r.Width=width;r.Age=0;r.Life=life;
-            r.Opacity=opacity;r.Ignition=ignition;
+            r.Opacity=opacity;r.Ignition=ignition;r.BlendedTint=blendedTint;
             Pose(r,0);r.Line.gameObject.SetActive(true);
         }
         void Spark(Vector3 center,Color tint,Vector3 velocity,float length,float width,float life,
@@ -297,7 +298,7 @@ namespace BeybladeCombat
             if(!Ready||!Valid(center)||!Valid(velocity))return;
             var r=Take();r.Kind=Shape.Streak;r.Center=center;r.Velocity=velocity;r.Tint=Palette(tint);
             r.Length=length;r.Width=width;r.Age=0;r.Life=life;
-            r.Opacity=opacity;r.Ignition=ignition;
+            r.Opacity=opacity;r.Ignition=ignition;r.BlendedTint=false;
             Pose(r,0);r.Line.gameObject.SetActive(true);
         }
         void Fan(Vector3 center,Color tint,Vector3 direction,int count,float strength,float life,bool directed=false,
@@ -318,21 +319,62 @@ namespace BeybladeCombat
                     life-(i%3)*.035f,ignition?.65f:directed?.88f:1f,ignition);
             }
         }
+        /// <summary>Compact contact accents; strength is the observed impulse normalized by .14.</summary>
         public void Impact(Vector3 pos,float strength,Vector3 direction,Color primary,Color secondary,bool wall)
         {
-            if(!Ready)return;
+            if(!Ready||!Valid(pos)||!Finite(strength)||strength<ImpactMinimum)return;
+            strength=Mathf.Clamp01(strength);
+            bool medium=strength>=ImpactMedium,heavy=strength>=ImpactHeavy;
+            primary=Palette(primary);secondary=Palette(secondary);
+            direction.y=0;
+            if(!Valid(direction)||direction.sqrMagnitude<.00001f)direction=Vector3.forward;
+            direction.Normalize();
+            float heading=Mathf.Atan2(direction.z,direction.x)*Mathf.Rad2Deg;
             // Meaningful contact takes visual priority over old launch-location FX.
-            if(strength>=.085f)
+            if(medium)
                 foreach(var r in _pool)
                     if(r.Ignition&&r.Line.gameObject.activeSelf)r.Line.gameObject.SetActive(false);
-            Ring(pos+Vector3.up*.07f,primary,.18f+strength*.20f,.42f+strength*.68f,
-                0,310,.038f+strength*.067f,.18f+strength*.15f,.48f+strength*.40f);
-            if(strength>=.085f)
+
+            // The impact controller owns the main flash, expanding floor ring
+            // and heavy vertical ring. This one short arc is a local accent.
+            // At the wall the supplied direction faces inward; all arc samples
+            // remain in that half-plane rather than cutting through the rim.
+            Color clash=wall?primary:Color.Lerp(primary,secondary,.5f);
+            float sweep=wall?(heavy?156f:medium?132f:100f):(heavy?205f:medium?165f:110f);
+            Ring(pos+Vector3.up*.07f,clash,.14f+strength*.13f,.24f+strength*.25f,
+                heading-sweep*.5f,sweep,.016f+strength*.022f,.11f+strength*.09f,
+                .26f+strength*.29f,false,!wall);
+            if(!medium)return;
+            if(wall)
             {
-                Ring(pos+Vector3.up*.10f,secondary,.25f+strength*.16f,.48f+strength*.63f,
-                    135,170,.044f+strength*.026f,.20f+strength*.09f,.68f);
-                Fan(pos,primary,direction,4+(int)(strength*4),strength,.28f,true);
-                if(!wall&&strength>.35f)Fan(pos,secondary,-direction,4,strength*.85f,.25f,true);
+                // Two narrow streak fans along the wall, biased inward.
+                Vector3 tangent=Vector3.Cross(Vector3.up,direction);
+                int count=heavy?4:2;
+                ContactFan(pos,primary,(tangent+direction*.48f).normalized,count,strength,.42f);
+                ContactFan(pos,primary,(-tangent+direction*.48f).normalized,count,strength,.42f);
+            }
+            else
+            {
+                int count=heavy?5:2;
+                ContactFan(pos,primary,direction,count,strength,1.30f);
+                ContactFan(pos,secondary,-direction,count,strength,1.30f);
+            }
+        }
+        void ContactFan(Vector3 center,Color tint,Vector3 direction,int count,float strength,float spread)
+        {
+            float heading=Mathf.Atan2(direction.z,direction.x);
+            for(int i=0;i<count;i++)
+            {
+                float a=heading+((i+.5f)/count-.5f)*spread;
+                Vector3 radial=new Vector3(Mathf.Cos(a),0,Mathf.Sin(a));
+                float speed=(.9f+strength*1.7f)*(.78f+(i%3)*.11f);
+                Vector3 v=radial*speed+Vector3.up*(.5f+(i%3)*.22f);
+                float length=.18f+strength*.38f;
+                // The streak points back from its moving head. Start far enough
+                // along the fan that its tail cannot extend through the wall.
+                Vector3 origin=center+Vector3.up*.12f+radial*(length+.025f);
+                Spark(origin,tint,v,length,.018f+strength*.030f,
+                    .16f+strength*.08f-(i%3)*.015f,.46f+strength*.26f);
             }
         }
         public void Launch(Vector3 pos,float radius,Color tint)
@@ -357,7 +399,16 @@ namespace BeybladeCombat
         void Pose(Ribbon r,float t)
         {
             r.Line.widthMultiplier=r.Width*(1-t*.8f);
-            Colors(r.Line,r.Tint,r.Opacity*(1-t)*(1-t),r.Kind==Shape.Streak);
+            float opacity=r.Opacity*(1-t)*(1-t);
+            if(r.BlendedTint)
+            {
+                // Preserve the actual blend instead of the warm/cool accent
+                // selector used for the team-specific spin and spark ribbons.
+                Color start=Color.Lerp(r.Tint,Color.white,.18f),end=r.Tint;
+                start.a=opacity;end.a=opacity*.04f;
+                r.Line.startColor=start;r.Line.endColor=end;
+            }
+            else Colors(r.Line,r.Tint,opacity,r.Kind==Shape.Streak);
             if(r.Kind==Shape.Arc)
                 Arc(r.Line,r.Center,Mathf.Lerp(r.Radius,r.EndRadius,1-(1-t)*(1-t)),r.Angle,r.Sweep);
             else

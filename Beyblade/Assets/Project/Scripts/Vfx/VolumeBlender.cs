@@ -45,17 +45,21 @@ namespace BeybladeCombat.Vfx
     public sealed class VolumeBlender : MonoBehaviour
     {
         UniversalAdditionalCameraData _cameraData;
-        Volume _baseVolume, _cinematicVolume;
-        VolumeProfile _baseOwned, _cinematicOwned;
+        Volume _baseVolume, _cinematicVolume, _impactVolume;
+        VolumeProfile _baseOwned, _cinematicOwned, _impactOwned;
         bool _attached, _requested = true, _oldPost, _addBit;
         int _layer;
         AntialiasingMode _oldAa;
         AntialiasingQuality _oldQuality;
         float _target, _blendSeconds = .25f;
+        const float ImpactDuration = .18f;
+        const float ImpactInterval = .28f;
+        float _impactRemaining, _impactCooldown, _impactPeak;
         bool _menu;
 
         public bool IsAttached => _attached;
         public float CinematicWeight => _cinematicVolume ? _cinematicVolume.weight : 0f;
+        public float ImpactWeight => _impactVolume ? _impactVolume.weight : 0f;
 
         /// <summary>Initialize once on a presentation owner, never on the simulation.</summary>
         public void Initialize(Camera camera, int layer, VfxRenderProfile profile)
@@ -67,7 +71,10 @@ namespace BeybladeCombat.Vfx
             _menu = profile == VfxRenderProfile.Menu;
             _baseVolume = MakeVolume(profile, 100f, 1f, out _baseOwned);
             if (!_menu)
+            {
                 _cinematicVolume = MakeVolume(VfxRenderProfile.Cinematic, 101f, 0f, out _cinematicOwned);
+                _impactVolume = MakeImpactVolume();
+            }
             Attach();
         }
 
@@ -85,6 +92,54 @@ namespace BeybladeCombat.Vfx
             owned = authored ? null : VfxVolumeProfiles.Create(kind);
             volume.sharedProfile = authored ? authored : owned;
             return volume;
+        }
+
+        Volume MakeImpactVolume()
+        {
+            var node = new GameObject("VFX volume - Impact");
+            node.layer = _layer;
+            node.transform.SetParent(transform, false);
+            var volume = node.AddComponent<Volume>();
+            volume.isGlobal = true;
+            volume.priority = 102f;
+            volume.weight = 0f;
+            volume.enabled = false;
+            _impactOwned = ScriptableObject.CreateInstance<VolumeProfile>();
+            _impactOwned.name = "VFX transient impact";
+            // Override only these two parameters. A zero weight restores the
+            // underlying authored volume exactly, including during a blend.
+            _impactOwned.Add<ChromaticAberration>(false).intensity.Override(.12f);
+            _impactOwned.Add<Vignette>(false).intensity.Override(.42f);
+            volume.sharedProfile = _impactOwned;
+            return volume;
+        }
+
+        /// <summary>Brief, bounded heavy-contact post pulse. Impulse is in N·s.</summary>
+        public void PulseImpact(float impulse)
+        {
+            if (!_attached || !_impactVolume || _impactCooldown > 0f ||
+                float.IsNaN(impulse) || float.IsInfinity(impulse) || impulse < .075f) return;
+            _impactPeak = Mathf.Lerp(.28f, .65f, Mathf.InverseLerp(.075f, .14f, impulse));
+            _impactRemaining = ImpactDuration;
+            _impactCooldown = ImpactInterval;
+            _impactVolume.weight = _impactPeak;
+        }
+
+        /// <summary>Cancel the post pulse immediately at any presentation boundary.</summary>
+        public void ClearImpact()
+        {
+            _impactPeak = _impactRemaining = _impactCooldown = 0f;
+            if (_impactVolume) _impactVolume.weight = 0f;
+        }
+
+        void AdvanceImpact(float dt)
+        {
+            if (!_impactVolume) return;
+            _impactCooldown = Mathf.Max(0f, _impactCooldown - dt);
+            if (_impactRemaining <= 0f) return;
+            _impactRemaining = Mathf.Max(0f, _impactRemaining - dt);
+            float envelope = _impactRemaining / ImpactDuration;
+            _impactVolume.weight = _impactPeak * envelope * envelope;
         }
 
         /// <summary>Enable or disable post-processing without affecting any other camera.</summary>
@@ -112,7 +167,9 @@ namespace BeybladeCombat.Vfx
 
         void Update()
         {
-            if (!_attached || !_cinematicVolume || _cinematicVolume.weight == _target) return;
+            if (!_attached) return;
+            AdvanceImpact(Time.unscaledDeltaTime);
+            if (!_cinematicVolume || _cinematicVolume.weight == _target) return;
             _cinematicVolume.weight = Mathf.MoveTowards(_cinematicVolume.weight, _target,
                 Time.unscaledDeltaTime / Mathf.Max(.001f, _blendSeconds));
         }
@@ -127,6 +184,7 @@ namespace BeybladeCombat.Vfx
             _oldQuality = _cameraData.antialiasingQuality;
             _baseVolume.enabled = true;
             if (_cinematicVolume) _cinematicVolume.enabled = true;
+            if (_impactVolume) _impactVolume.enabled = true;
             _cameraData.volumeLayerMask = _cameraData.volumeLayerMask.value | bit;
             _cameraData.renderPostProcessing = true;
             // The preview already has supported MSAA on its render texture.
@@ -142,8 +200,10 @@ namespace BeybladeCombat.Vfx
         void Detach()
         {
             ResetCinematic();
+            ClearImpact();
             if (_baseVolume) _baseVolume.enabled = false;
             if (_cinematicVolume) _cinematicVolume.enabled = false;
+            if (_impactVolume) _impactVolume.enabled = false;
             if (!_attached) return;
             if (_cameraData)
             {
@@ -171,6 +231,7 @@ namespace BeybladeCombat.Vfx
             Detach();
             Release(_baseVolume, _baseOwned);
             Release(_cinematicVolume, _cinematicOwned);
+            Release(_impactVolume, _impactOwned);
         }
     }
 }

@@ -9,19 +9,24 @@ namespace BeybladeCombat
     {
         ArenaCameraPhase phase;
         int winner = -1;
-        float age, radius = 4.8f, shake;
+        const float PunchDuration = .18f;
+        const float MaxPositionPunch = .16f;
+        const float MaxFovPunch = 1.2f;
+        float age, radius = 4.8f, shake, punchRemaining;
         Vector3 position, target;
         float fov;
         bool initialized;
+        Camera punchedCamera;
 
         public ArenaCameraPhase Phase => phase;
 
         public void Reset(float worldRadius)
         {
+            ClearShake();
             radius = Mathf.Max(.5f, worldRadius);
             phase = ArenaCameraPhase.Intro;
             winner = -1;
-            age = shake = 0;
+            age = 0;
             initialized = false;
         }
 
@@ -29,24 +34,42 @@ namespace BeybladeCombat
         {
             winningSlot = winningSlot == 0 || winningSlot == 1 ? winningSlot : -1;
             if (phase == next && winner == winningSlot) return;
+            ClearShake();
             phase = next;
             winner = winningSlot;
-            age = shake = 0;
+            age = 0;
         }
 
         public void Impact(float impulse)
         {
-            // Small contacts should never cause a minimum-strength camera kick.
-            shake = Mathf.Max(shake, Mathf.Clamp((impulse - .012f) * 1.45f, 0f, .22f));
+            if (phase != ArenaCameraPhase.Battle || float.IsNaN(impulse) ||
+                float.IsInfinity(impulse) || impulse <= .012f) return;
+            float strength = Mathf.InverseLerp(.012f, .14f, impulse);
+            // Contacts arriving in the same burst can strengthen the punch,
+            // but cannot stack its amplitude or continually extend its life.
+            if (punchRemaining <= 0f) punchRemaining = PunchDuration;
+            shake = Mathf.Max(shake, strength);
         }
 
-        public void ClearShake() => shake = 0;
+        public void ClearShake()
+        {
+            shake = punchRemaining = 0f;
+            // Paused or hidden presentation may skip its next Tick entirely.
+            // Restore the last unpunched visual pose immediately in that case.
+            if (punchedCamera)
+            {
+                punchedCamera.transform.position = position;
+                punchedCamera.fieldOfView = fov;
+            }
+            punchedCamera = null;
+        }
 
         // Static, explicit inspection camera, fitted to the actual rendered geometry.
         // Fit the AABB corners in perspective, not just the centers of the tops.
         // A high elevation gives context on the bowl and reduces rim occlusion.
         public void Inspect(Camera camera,Bounds bounds,bool both,float rimHeight=0)
         {
+            ClearShake();
             // Fit the two top assemblies within a central safe region, and the
             // circular playable arena within a wider region. Close final poses
             // must not turn the arena inspection into a contextless macro shot.
@@ -82,7 +105,7 @@ namespace BeybladeCombat
                     Fit(edge,.82f);Fit(edge+Vector3.up*rimHeight,.82f);
                 }
             position=focus+backward*distance;target=focus;fov=inspectionFov;
-            initialized=true;shake=0;
+            initialized=true;
             camera.transform.SetPositionAndRotation(position,rotation);
             camera.fieldOfView=fov;
         }
@@ -90,7 +113,13 @@ namespace BeybladeCombat
         public void Tick(Camera camera, Vector3 a, Vector3 b, int localSlot,
             bool reduced, bool cameraShake, float dt)
         {
-            dt = Mathf.Clamp(dt, 0f, .1f);
+            if (reduced || !cameraShake || phase != ArenaCameraPhase.Battle)
+                ClearShake();
+            // Remove the previous visual-only offset before calculating the
+            // next base pose; smoothing always follows the unpunched framing.
+            if (punchedCamera && punchedCamera != camera) ClearShake();
+            float impactDt = float.IsNaN(dt) || float.IsInfinity(dt) ? 0f : Mathf.Max(0f, dt);
+            dt = Mathf.Min(impactDt, .1f);
             age += dt;
             Vector3 desiredTarget = Vector3.zero;
             Vector3 offset = new Vector3(0, 2.05f, -1.6f);
@@ -156,12 +185,17 @@ namespace BeybladeCombat
                 target = Vector3.Lerp(target, desiredTarget, blend);
                 fov = Mathf.Lerp(fov, desiredFov, blend);
             }
-            if (reduced || !cameraShake || phase == ArenaCameraPhase.Results || phase==ArenaCameraPhase.Replay) shake = 0;
-            else shake = Mathf.MoveTowards(shake, 0f, dt * .85f);
-            Vector3 kick = new Vector3(Mathf.Sin(age * 77f), 0, Mathf.Cos(age * 91f)) * shake;
-            camera.transform.position = position + kick;
-            camera.transform.rotation = Quaternion.LookRotation(target - position, Vector3.up);
-            camera.fieldOfView = fov;
+            punchRemaining = Mathf.Max(0f, punchRemaining - impactDt);
+            float envelope = punchRemaining / PunchDuration;
+            float punch = shake * envelope * envelope;
+            if (punchRemaining <= 0f) shake = 0f;
+            Quaternion rotation = Quaternion.LookRotation(target - position, Vector3.up);
+            // Small pullback and widening preserve arena coverage; no jitter,
+            // roll, or changes to control mapping or simulation state.
+            camera.transform.SetPositionAndRotation(position - rotation * Vector3.forward *
+                (MaxPositionPunch * punch), rotation);
+            camera.fieldOfView = fov + MaxFovPunch * punch;
+            punchedCamera = punch > 0f ? camera : null;
         }
     }
 

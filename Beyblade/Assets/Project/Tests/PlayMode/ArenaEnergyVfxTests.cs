@@ -180,6 +180,53 @@ namespace BeybladeCombat.Tests
             LogAssert.NoUnexpectedReceived();
         }
         [UnityTest]
+        public IEnumerator ImpactTiers_UseOneCompactArcAndDirectionalStreaks()
+        {
+            var pos=new Vector3(1,.3f,.4f);
+            var inward=Vector3.left;
+            Call("Impact",pos,.00299f,inward,true,0);
+            Assert.That(Transient(),Is.Empty);
+            Call("Impact",pos,.003f,inward,true,0);
+            Assert.That(Transient().Length,Is.EqualTo(1));
+            float lightWidth=Transient().Single().widthMultiplier;
+            Call("Clear");
+            Call("Impact",pos,.02499f,inward,true,0);
+            Assert.That(Transient().Length,Is.EqualTo(1));
+            Call("Clear");
+            Call("Impact",pos,.025f,inward,true,0);
+            Assert.That(Transient().Length,Is.EqualTo(5));
+            Call("Clear");
+            Call("Impact",pos,.07499f,inward,true,0);
+            Assert.That(Transient().Length,Is.EqualTo(5));
+            Call("Clear");
+            Call("Impact",pos,.075f,inward,true,0);
+            var wall=Transient();
+            Assert.That(wall.Length,Is.EqualTo(9));
+            var wallArc=wall.Single(l=>Mathf.Abs(l.GetPosition(0).y-l.GetPosition(24).y)<.0001f);
+            Assert.That(wallArc.widthMultiplier,Is.GreaterThan(lightWidth));
+            Assert.That(wallArc.widthMultiplier,Is.LessThan(.04f));
+            foreach(var line in wall)
+                for(int i=0;i<line.positionCount;i++)
+                    Assert.That(Vector3.Dot(line.GetPosition(i)-pos,inward),Is.GreaterThanOrEqualTo(-.001f),"Wall accents stay inside the inward half-plane");
+            Call("Clear");
+            Call("Impact",pos,.075f,Vector3.forward,false,0);
+            var clash=Transient();
+            Assert.That(clash.Length,Is.EqualTo(11));
+            var clashArc=clash.Single(l=>Mathf.Abs(l.GetPosition(0).y-l.GetPosition(24).y)<.0001f);
+            var blend=Color.Lerp(Tint(0),Tint(1),.5f);
+            Assert.That(clashArc.endColor.r,Is.EqualTo(blend.r).Within(.005f));
+            Assert.That(clashArc.endColor.g,Is.EqualTo(blend.g).Within(.005f));
+            Assert.That(clashArc.endColor.b,Is.EqualTo(blend.b).Within(.005f));
+            Assert.That(clashArc.startColor.a,Is.LessThan(.5f));
+            AdvanceEnergy(.26f);
+            Assert.That(Transient(),Is.Empty);
+            Call("LaunchIgnition",pos,0,Radius);
+            Assert.That(Transient().Length,Is.EqualTo(10));
+            Call("Clear");
+            yield return null;
+            LogAssert.NoUnexpectedReceived();
+        }
+        [UnityTest]
         public IEnumerator Transients_AreStrengthScaledBoundedAndExpire_WithReducedMotionSuppression()
         {
             Vector3 pos=new Vector3(.2f,.3f,.1f);
