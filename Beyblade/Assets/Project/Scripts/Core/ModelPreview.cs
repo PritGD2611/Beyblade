@@ -2,6 +2,7 @@ using System.Collections.Generic;
 using UnityEngine;
 using UnityEngine.Rendering;
 using UnityEngine.Rendering.Universal;
+using BeybladeCombat.Vfx;
 
 namespace BeybladeCombat
 {
@@ -14,6 +15,7 @@ namespace BeybladeCombat
         const float PedestalScale = .68f;
         const float InitialYaw = 22f;
         Camera _camera;
+        VolumeBlender _menuPost;
         RenderTexture _texture;
         // Preserve the live rotating assembly with direct physical part holders.
         // Decorations and lamps are siblings, never part of the equipment hierarchy.
@@ -131,7 +133,7 @@ namespace BeybladeCombat
             _camera.nearClipPlane = .05f;
             _camera.farClipPlane = 40f;
             _camera.depth = -100f;
-            _camera.allowHDR = false;
+            _camera.allowHDR = true;
             _camera.allowMSAA = true;
             _camera.useOcclusionCulling = false;
             var data = _camera.GetUniversalAdditionalCameraData();
@@ -142,6 +144,9 @@ namespace BeybladeCombat
             // arena pipeline's extra sampled depth/opaque color copies.
             data.requiresDepthOption = CameraOverrideOption.Off;
             data.requiresColorOption = CameraOverrideOption.Off;
+            _menuPost = go.AddComponent<VolumeBlender>();
+            _menuPost.SetPresentationEnabled(false);
+            _menuPost.Initialize(_camera, Layer, VfxRenderProfile.Menu);
             ResizeTexture();
             ApplyPalette();
         }
@@ -295,6 +300,7 @@ namespace BeybladeCombat
             _visible = true;
             _stage.gameObject.SetActive(true);
             _camera.enabled = isActiveAndEnabled;
+            if (_menuPost) _menuPost.SetPresentationEnabled(_camera.enabled);
             return _texture;
         }
 
@@ -340,6 +346,7 @@ namespace BeybladeCombat
             SetRenderScope(false);
             _stage.gameObject.SetActive(true);
             _camera.enabled = isActiveAndEnabled;
+            if (_menuPost) _menuPost.SetPresentationEnabled(_camera.enabled);
         }
 
         void BuildLights()
@@ -565,6 +572,7 @@ namespace BeybladeCombat
         public void Hide()
         {
             _visible = false;
+            if (_menuPost) _menuPost.SetPresentationEnabled(false);
             if (_camera) _camera.enabled = false;
             SetRenderScope(false);
             if (_stage) _stage.gameObject.SetActive(false);

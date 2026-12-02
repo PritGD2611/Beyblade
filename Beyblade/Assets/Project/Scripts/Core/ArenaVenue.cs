@@ -1,7 +1,7 @@
 using System.Collections.Generic;
 using UnityEngine;
 using UnityEngine.Rendering;
-using UnityEngine.Rendering.Universal;
+using BeybladeCombat.Vfx;
 
 namespace BeybladeCombat
 {
@@ -15,13 +15,9 @@ namespace BeybladeCombat
         const float Floor = -1.72f;
         readonly List<Mesh> meshes = new();
         readonly List<Material> materials = new();
-        UniversalAdditionalCameraData cameraData;
-        VolumeProfile profile;
-        Volume volume;
         Cubemap reflection;
-        bool addedVolumeBit;
-        bool volumeAttached;
-        bool previousPostProcessing;
+        VolumeBlender _post;
+        internal VolumeBlender Post => _post;
         internal static float InnerRadius(float radius) => Mathf.Max(6.25f, radius + 1.35f);
 
         internal void Initialize(Camera camera, float radius, bool hasAuthoredEnvironment)
@@ -96,35 +92,18 @@ namespace BeybladeCombat
             // Compensate for distance attenuation in the ten-times visual world:
             // the bowl receives a comparable accent intensity across stadium sizes.
             float lightScale = radius*radius;
-            Spot("Venue • blue key", new Vector3(-radius*1.6f, radius*1.25f, -radius*.6f),
-                new Color(.42f,.76f,1f), 2.0f*lightScale, radius*4.7f, 70f);
-            Spot("Venue • amber rim", new Vector3(radius*1.55f, radius*1.13f, radius*.55f),
-                new Color(1f,.69f,.38f), 1.65f*lightScale, radius*4.7f, 68f);
-            Spot("Venue • neutral overhead fill", new Vector3(0,radius*1.95f,-radius*.24f),
-                new Color(.96f,.98f,1f), 2.0f*lightScale, radius*4.4f, 82f);
+            Spot("Venue • blue key", new Vector3(-radius*1.35f, radius*1.55f, -radius*.85f),
+                new Color(.59f,.83f,1f), 2.3f*lightScale, radius*4.7f, 68f);
+            Spot("Venue • amber rim", new Vector3(radius*1.55f, radius*1.34f, radius*.65f),
+                new Color(1f,.76f,.48f), 1.15f*lightScale, radius*4.7f, 68f);
+            Spot("Venue • neutral overhead fill", new Vector3(0,radius*1.75f,-radius*.16f),
+                new Color(.96f,.98f,1f), 2.2f*lightScale, radius*4.4f, 75f);
             CreateReflection(radius);
             // Stage-scoped post on the actual HDR gameplay camera, including the
             // runtime-created fallback camera. Restore prior settings on hide.
             // No pipeline asset or global RenderSettings changes; no post on previews.
-            if (camera && camera.allowHDR && GraphicsSettings.currentRenderPipeline is UniversalRenderPipelineAsset)
-            {
-                cameraData=camera.GetUniversalAdditionalCameraData();
-                var node = new GameObject("Venue • camera-only restrained bloom");
-                node.layer = VolumeLayer;
-                node.transform.SetParent(transform,false);
-                volume = node.AddComponent<Volume>();
-                volume.isGlobal = true;
-                volume.priority = 100f;
-                profile = ScriptableObject.CreateInstance<VolumeProfile>();
-                profile.name = "Arena runtime bloom";
-                var bloom = profile.Add<Bloom>(true);
-                bloom.threshold.Override(1.05f);
-                bloom.intensity.Override(.36f);
-                bloom.scatter.Override(.58f);
-                bloom.clamp.Override(8f);
-                volume.sharedProfile = profile;
-                AttachVolume();
-            }
+            _post = gameObject.AddComponent<VolumeBlender>();
+            _post.Initialize(camera, VolumeLayer, VfxRenderProfile.Battle);
         }
 
         void Spot(string label, Vector3 position, Color tint, float intensity, float range, float angle)
@@ -150,8 +129,9 @@ namespace BeybladeCombat
         {
             // A tiny original low-frequency environment, not a realtime six-face
             // camera capture. The custom probe is confined to the central venue.
-            const int size=16;
-            reflection=new Cubemap(size,TextureFormat.RGBA32,true)
+            const int size=32;
+            bool hdr=SystemInfo.SupportsTextureFormat(TextureFormat.RGBAHalf);
+            reflection=new Cubemap(size,hdr?TextureFormat.RGBAHalf:TextureFormat.RGBA32,true)
             {
                 name="Arena blue-amber reflection",filterMode=FilterMode.Trilinear,
                 wrapMode=TextureWrapMode.Clamp
@@ -160,6 +140,7 @@ namespace BeybladeCombat
             Vector3 amber=new Vector3(.85f,.60f,.32f).normalized;
             Vector3 ceiling=new Vector3(0,1,-.2f).normalized;
             var pixels=new Color[size*size];
+            var halfPixels=hdr?new ushort[size*size*4]:null;
             for(int face=0;face<6;face++)
             {
                 for(int y=0;y<size;y++)
@@ -180,11 +161,25 @@ namespace BeybladeCombat
                     float k=Mathf.Pow(Mathf.Clamp01(Vector3.Dot(d,blue)),12f);
                     float r=Mathf.Pow(Mathf.Clamp01(Vector3.Dot(d,amber)),14f);
                     float f=Mathf.Pow(Mathf.Clamp01(Vector3.Dot(d,ceiling)),9f);
-                    Color c=new Color(.09f,.12f,.17f)+new Color(.23f,.67f,1f)*k+
-                        new Color(1f,.47f,.10f)*r+new Color(.75f,.83f,.95f)*f;
-                    pixels[y*size+x]=new Color(Mathf.Clamp01(c.r),Mathf.Clamp01(c.g),Mathf.Clamp01(c.b),1);
+                    // Broad studio panels give metal readable directional reflections;
+                    // narrow lobes add highlights without a realtime cubemap render.
+                    float strip=Mathf.Pow(Mathf.Clamp01(d.y),3f)*Mathf.Pow(1f-Mathf.Abs(d.x),18f);
+                    Color c=new Color(.07f,.10f,.15f)+new Color(.23f,.67f,1.3f)*k+
+                        new Color(1.4f,.53f,.12f)*r+new Color(.75f,.83f,.95f)*f+
+                        new Color(.70f,.86f,1.15f)*strip;
+                    int pixel=y*size+x;
+                    if(hdr)
+                    {
+                        int index=pixel*4;
+                        halfPixels[index]=Mathf.FloatToHalf(c.r);
+                        halfPixels[index+1]=Mathf.FloatToHalf(c.g);
+                        halfPixels[index+2]=Mathf.FloatToHalf(c.b);
+                        halfPixels[index+3]=Mathf.FloatToHalf(1f);
+                    }
+                    else pixels[pixel]=new Color(Mathf.Clamp01(c.r),Mathf.Clamp01(c.g),Mathf.Clamp01(c.b),1);
                 }
-                reflection.SetPixels(pixels,(CubemapFace)face);
+                if(hdr)reflection.SetPixelData(halfPixels,0,(CubemapFace)face);
+                else reflection.SetPixels(pixels,(CubemapFace)face);
             }
             reflection.Apply(true,true);
             var node=new GameObject("Venue • local static reflection");
@@ -197,7 +192,7 @@ namespace BeybladeCombat
             probe.size=new Vector3(radius*2+5f,8f,radius*2+5f);
             probe.blendDistance=1f;
             probe.importance=20;
-            probe.intensity=.85f;
+            probe.intensity=.93f;
             probe.boxProjection=false;
             probe.cullingMask=1<<GeometryLayer;
         }
@@ -235,36 +230,8 @@ namespace BeybladeCombat
             renderer.reflectionProbeUsage = ReflectionProbeUsage.BlendProbes;
         }
 
-        void AttachVolume()
-        {
-            if (!cameraData || !volume || volumeAttached || !isActiveAndEnabled) return;
-            int bit = 1 << VolumeLayer;
-            addedVolumeBit = (cameraData.volumeLayerMask.value & bit) == 0;
-            cameraData.volumeLayerMask = cameraData.volumeLayerMask.value | bit;
-            previousPostProcessing=cameraData.renderPostProcessing;
-            cameraData.renderPostProcessing=true;
-            volumeAttached = true;
-        }
-        void DetachVolume()
-        {
-            if (!volumeAttached) return;
-            if (cameraData && addedVolumeBit)
-                cameraData.volumeLayerMask = cameraData.volumeLayerMask.value & ~(1 << VolumeLayer);
-            if(cameraData)cameraData.renderPostProcessing=previousPostProcessing;
-            volumeAttached = false;
-        }
-        void OnEnable() => AttachVolume();
-        void OnDisable() => DetachVolume();
         void OnDestroy()
         {
-            DetachVolume();
-            if (volume) volume.sharedProfile = null;
-            if (profile)
-            {
-                // The dynamically added component is not a shared asset.
-                foreach(var component in profile.components)if(component)Destroy(component);
-                Destroy(profile);
-            }
             if(reflection)Destroy(reflection);
             foreach (var mesh in meshes) if (mesh) Destroy(mesh);
             foreach (var mat in materials) if (mat) Destroy(mat);

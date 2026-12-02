@@ -1,5 +1,6 @@
 using System.Collections.Generic;
 using UnityEngine;
+using BeybladeCombat.Vfx;
 
 namespace BeybladeCombat
 {
@@ -22,6 +23,8 @@ namespace BeybladeCombat
         Camera _camera;
         bool _burstA, _burstB;
         ArenaEffects _effects;
+        ArenaAtmosphere _atmosphere;
+        ArenaVenue _venue;
         CosmeticDefinition _cosmetic;
         public bool CameraShake=true;
         readonly ArenaCinematics _cinematics = new();
@@ -90,7 +93,12 @@ namespace BeybladeCombat
             BuildDressing(stadium.Id);
             var venueRoot=new GameObject("Arena Venue");
             venueRoot.transform.SetParent(_stage,false);
-            venueRoot.AddComponent<ArenaVenue>().Initialize(_camera,_stadium.Radius*WorldScale,_catalog.ArenaEnvironment!=null);
+            _venue = venueRoot.AddComponent<ArenaVenue>();
+            _venue.Initialize(_camera,_stadium.Radius*WorldScale,_catalog.ArenaEnvironment!=null);
+            var atmosphereRoot = new GameObject("Arena Atmosphere");
+            atmosphereRoot.transform.SetParent(_stage,false);
+            _atmosphere = atmosphereRoot.AddComponent<ArenaAtmosphere>();
+            _atmosphere.Initialize(_stadium.Radius*WorldScale,ReducedMotion);
             if (stadium.Model) Instantiate(stadium.Model,_stage).transform.localScale *= WorldScale;
             else BuildDebugBowl();
             _a = CreateTop(a,"Player",out _partsA); _b = CreateTop(b,"Opponent",out _partsB);
@@ -173,6 +181,7 @@ namespace BeybladeCombat
         /// <summary>Choose a presentation phase; winner is the authoritative slot, or -1 for a draw.</summary>
         public void SetCameraPhase(ArenaCameraPhase phase,int winner=-1)
         {
+            if(phase!=ArenaCameraPhase.Battle) ResetCinematicVolume();
             if(phase!=ArenaCameraPhase.Results)SetResultInspection(false);
             if(phase!=ArenaCameraPhase.Replay) ClearReplayTime();
             if(phase==ArenaCameraPhase.Results && _stage && _stage.gameObject.activeInHierarchy)
@@ -208,7 +217,17 @@ namespace BeybladeCombat
             }
             else _resultWinner=-2;
             _cinematics.SetPhase(phase,winner);
+            if(_atmosphere)_atmosphere.SetStatic(ReducedMotion||_presentationPaused||_terminalLab||phase==ArenaCameraPhase.Replay||phase==ArenaCameraPhase.Results);
         }
+        /// <summary>Visual-only entry point for a future Power Surge controller. Never changes match time.</summary>
+        public void SetCinematicVolume(bool enabled,float seconds=.25f)
+        {
+            if(!_venue||!_venue.Post)return;
+            if(enabled&&(!_stage||!_stage.gameObject.activeInHierarchy||ReducedMotion||_presentationPaused||
+                _terminalLab||ResultInspectionActive||_cinematics.Phase!=ArenaCameraPhase.Battle))return;
+            _venue.Post.SetCinematic(enabled,seconds);
+        }
+        void ResetCinematicVolume(){if(_venue&&_venue.Post)_venue.Post.ResetCinematic();}
         /// <summary>Inspect actual terminal geometry without stepping or rebuilding the match.
         /// A slot of -1 frames both tops. Explicit inspection cuts are static even in reduced motion.</summary>
         public void SetResultInspection(bool enabled,int focusSlot=-1)
@@ -287,6 +306,8 @@ namespace BeybladeCombat
         {
             if(ReducedMotion==enabled)return;
             ReducedMotion=enabled;
+            if(_atmosphere)_atmosphere.SetStatic(enabled||_presentationPaused||_terminalLab||_cinematics.Phase==ArenaCameraPhase.Replay||_cinematics.Phase==ArenaCameraPhase.Results);
+            if(enabled)ResetCinematicVolume();
             _cinematics.ClearShake();
             ClearCues();
             if(_effects)_effects.SetReducedMotion(enabled);
@@ -318,8 +339,10 @@ namespace BeybladeCombat
         {
             if(_presentationPaused==paused)return;
             _presentationPaused=paused;
+            if(_atmosphere)_atmosphere.SetStatic(paused||ReducedMotion||_terminalLab||_cinematics.Phase==ArenaCameraPhase.Replay||_cinematics.Phase==ArenaCameraPhase.Results);
             if(paused)
             {
+                ResetCinematicVolume();
                 if(_effects)_effects.Clear();
                 _launchIgnitionPending=false;
                 ClearCues();
@@ -333,8 +356,10 @@ namespace BeybladeCombat
         {
             if(_terminalLab==finished)return;
             _terminalLab=finished;
+            if(_atmosphere)_atmosphere.SetStatic(finished||ReducedMotion||_presentationPaused||_cinematics.Phase==ArenaCameraPhase.Replay||_cinematics.Phase==ArenaCameraPhase.Results);
             if(finished)
             {
+                ResetCinematicVolume();
                 _launchIgnitionPending=false;
                 ClearCues();
                 _cinematics.ClearShake();

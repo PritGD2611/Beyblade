@@ -1,0 +1,6 @@
+# Explicit one-shot requests and local generated validation artifacts.
+/.run-native-validation
+/.build-vfx-candidate
+/QA/Native-*/
+/QA/Build-*/
+/QA/Phase*Visual*/
