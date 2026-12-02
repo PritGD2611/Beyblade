@@ -43,6 +43,9 @@ namespace BeybladeCombat
         public float Quality;
         public int Coins;
         public int Experience;
+        // Additive v3 match evidence. Zero count means a legacy result without
+        // measured placements; zero placement means a draw without a unique rank.
+        public int CompetitorCount, Placement, Knockouts;
     }
 
     [Serializable]

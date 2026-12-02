@@ -13,7 +13,7 @@ namespace BeybladeCombat
         StadiumDefinition _labStadium;
         SpinDirection _labDirection=SpinDirection.Right;
         SpinDirection _labRivalDirection=SpinDirection.Right;
-        float _labRpm=1000f,_labRivalRpm=1000f,_labTilt=8f,_labAim;
+        float _labRpm=7000f,_labRivalRpm=7000f,_labTilt=8f,_labAim;
         float _labRivalTilt=8f,_labRivalAim;
         float _labQuality=.85f,_labRivalQuality=.85f;
         int _labSpawn,_labPresetSlot;
@@ -38,7 +38,7 @@ namespace BeybladeCombat
         {
             _labA=(TopPart[])_selected.Clone();_labB=(TopPart[])_opponent.Clone();
             _labStadium=_stadium;_labDirection=SpinDirection.Right;_labRivalDirection=SpinDirection.Right;
-            _labRpm=_labRivalRpm=1000f;_labTilt=_labRivalTilt=8f;_labAim=_labRivalAim=0f;
+            _labRpm=_labRivalRpm=BattleTuning.Current.ReferenceRpm;_labTilt=_labRivalTilt=8f;_labAim=_labRivalAim=0f;
             _labQuality=_labRivalQuality=.85f;_labSpawn=0;
         }
 
@@ -95,8 +95,8 @@ namespace BeybladeCombat
             _hud.PinPrimaryActions(2);
             _hud.SetMenuActionAvailability("Load lab preset",saved!=null,"Save a preset in this slot first.");
             _hud.SetMenuActionAvailability("Save lab preset",!_profile.IsReadOnly,"Profile is read-only.");
-            LabRangeActions("Lab RPM",_labRpm,650,1250);
-            LabRangeActions("Rival RPM",_labRivalRpm,650,1250);
+            LabRangeActions("Lab RPM",_labRpm,650,BattleTuning.Current.MaxLaunchRpm);
+            LabRangeActions("Rival RPM",_labRivalRpm,650,BattleTuning.Current.MaxLaunchRpm);
             LabRangeActions("Lab tilt",_labTilt,0,25);
             LabRangeActions("Rival tilt",_labRivalTilt,0,25);
             LabRangeActions("Lab aim",_labAim,-45,45);
@@ -174,9 +174,9 @@ namespace BeybladeCombat
                 case "Cycle rival tip":CycleLabPart(_labB,2);break;
                 case "Toggle lab spin":_labDirection=_labDirection==SpinDirection.Right?SpinDirection.Left:SpinDirection.Right;break;
                 case "Toggle rival spin":_labRivalDirection=_labRivalDirection==SpinDirection.Right?SpinDirection.Left:SpinDirection.Right;break;
-                case "Lab RPM +":_labRpm=Mathf.Min(1250,_labRpm+50);break;
+                case "Lab RPM +":_labRpm=Mathf.Min(BattleTuning.Current.MaxLaunchRpm,_labRpm+50);break;
                 case "Lab RPM -":_labRpm=Mathf.Max(650,_labRpm-50);break;
-                case "Rival RPM +":_labRivalRpm=Mathf.Min(1250,_labRivalRpm+50);break;
+                case "Rival RPM +":_labRivalRpm=Mathf.Min(BattleTuning.Current.MaxLaunchRpm,_labRivalRpm+50);break;
                 case "Rival RPM -":_labRivalRpm=Mathf.Max(650,_labRivalRpm-50);break;
                 case "Lab tilt +":_labTilt=Mathf.Min(25,_labTilt+2);break;
                 case "Lab tilt -":_labTilt=Mathf.Max(0,_labTilt-2);break;

@@ -21,6 +21,9 @@ namespace BeybladeCombat
         public string Id, CreatedUtc, StadiumId;
         public MatchMode Mode;
         public ReplayTopConfiguration A, B;
+        public ReplayTopConfiguration[] ExtraCompetitors;
+        public LaunchSignature[] ExtraLaunchInputs;
+        public int CompetitorCount => 2 + (ExtraCompetitors?.Length ?? 0);
         public float Duration;
         public FinishReason Reason;
         public int Winner, FrameCount;
@@ -53,11 +56,12 @@ namespace BeybladeCombat
     public sealed class ReplayLibrary
     {
         public const int Version = 3;
+        public const int MultiCompetitorVersion = 4;
         private const int LegacyVersion = 1;
         private const int CollisionVersion = 2;
         public const int MaxFiles = 20;
-        public const long MaxTotalBytes = 32L * 1024 * 1024;
-        public const long MaxFileBytes = 2L * 1024 * 1024;
+        public const long MaxTotalBytes = 64L * 1024 * 1024;
+        public const long MaxFileBytes = 12L * 1024 * 1024;
         private const string Prefix = "replay-";
         private static readonly object Gate = new object();
         private static readonly UTF8Encoding Utf8 = new UTF8Encoding(false, true);
@@ -96,6 +100,20 @@ namespace BeybladeCombat
             ReplayTopConfiguration b, MatchReplay replay, LaunchSignature launchA, LaunchSignature launchB, string encounterId)
             => SaveInternal(id, mode, stadiumId, a, b, replay, false, true, launchA, launchB, encounterId);
 
+        public bool SaveLocalIndexed(string id, MatchMode mode, string stadiumId,
+            ReplayTopConfiguration[] competitors, MatchReplay replay, LaunchSignature[] launches, string encounterId)
+        {
+            if (competitors == null || launches == null || competitors.Length < 2 || competitors.Length > 8 ||
+                launches.Length != competitors.Length || replay == null || replay.CompetitorCount != competitors.Length)
+            { lock (Gate) return Fail("Invalid indexed replay configuration."); }
+            var extra = new ReplayTopConfiguration[competitors.Length - 2];
+            var extraLaunches = new LaunchSignature[extra.Length];
+            Array.Copy(competitors, 2, extra, 0, extra.Length);
+            Array.Copy(launches, 2, extraLaunches, 0, extra.Length);
+            return SaveInternal(id, mode, stadiumId, competitors[0], competitors[1], replay, false, true,
+                launches[0], launches[1], encounterId, extra, extraLaunches);
+        }
+
         /// <summary>Host-only entry point: the coordinator must obtain the completed plain C# match
         /// from the server's state-authority accessor, never from client snapshots or RPC data.
         /// The archive is local and cannot be used to authorize rewards.</summary>
@@ -115,9 +133,26 @@ namespace BeybladeCombat
             return SaveInternal(id, MatchMode.Online, stadiumId, a, b, completedMatch.Replay, true);
         }
 
+        public bool SaveAuthoritativeOnlineIndexed(string id, string stadiumId,
+            ReplayTopConfiguration[] competitors, BattleMatch completedMatch)
+        {
+            if (completedMatch == null || !completedMatch.Finished || competitors == null ||
+                competitors.Length < 2 || competitors.Length > 8 || completedMatch.Replay.CompetitorCount != competitors.Length)
+            { lock (Gate) return Fail("A completed authoritative indexed match is required."); }
+            var final = completedMatch.Replay[completedMatch.Replay.Count - 1];
+            var report = completedMatch.Report;
+            if (final.Time != report.Duration || final.Reason != report.Reason || final.Winner != report.Winner)
+            { lock (Gate) return Fail("Authoritative match and replay results differ."); }
+            var extra = new ReplayTopConfiguration[competitors.Length - 2];
+            Array.Copy(competitors, 2, extra, 0, extra.Length);
+            return SaveInternal(id, MatchMode.Online, stadiumId, competitors[0], competitors[1],
+                completedMatch.Replay, true, extraCompetitors: extra);
+        }
+
         private bool SaveInternal(string id, MatchMode mode, string stadiumId, ReplayTopConfiguration a,
             ReplayTopConfiguration b, MatchReplay replay, bool hostAuthoritative, bool hasLaunchInputs=false,
-            LaunchSignature launchA=default, LaunchSignature launchB=default, string encounterId=null)
+            LaunchSignature launchA=default, LaunchSignature launchB=default, string encounterId=null,
+            ReplayTopConfiguration[] extraCompetitors=null, LaunchSignature[] extraLaunches=null)
         {
             lock (Gate)
             {
@@ -143,7 +178,8 @@ namespace BeybladeCombat
                             HasVerticalState = replay.HasVerticalState, HostAuthoritative = hostAuthoritative,
                             CollisionTrackStatus = replay.HasCollisionTrack ? 1 : 2,
                             HasMeasuredReport = hasReport, HasLaunchInputs = hasLaunchInputs,
-                            LaunchA = launchA, LaunchB = launchB, EncounterId = encounterId
+                            LaunchA = launchA, LaunchB = launchB, EncounterId = encounterId,
+                            ExtraCompetitors = extraCompetitors, ExtraLaunchInputs = extraLaunches
                         },
                         Frames = replay.ToArray(), Collisions = replay.ToCollisionArray(),
                         MeasuredReport = measuredReport
@@ -153,7 +189,7 @@ namespace BeybladeCombat
                     string json = JsonUtility.ToJson(payload);
                     byte[] bytes = Utf8.GetBytes(JsonUtility.ToJson(new Envelope
                     {
-                        Version = Version, Payload = json, Checksum = Hash(json)
+                        Version = replay.CompetitorCount > 2 ? MultiCompetitorVersion : Version, Payload = json, Checksum = Hash(json)
                     }));
                     if (bytes.LongLength > MaxFileBytes) return Fail("Replay exceeds file size limit.");
                     Directory.CreateDirectory(directory);
@@ -284,12 +320,14 @@ namespace BeybladeCombat
                 if (stream.ReadByte() != -1) throw new InvalidDataException("Replay changed during read.");
             }
             var envelope = JsonUtility.FromJson<Envelope>(Utf8.GetString(bytes));
-            if (envelope == null || (envelope.Version != Version &&
+            if (envelope == null || (envelope.Version != MultiCompetitorVersion && envelope.Version != Version &&
                 envelope.Version != CollisionVersion && envelope.Version != LegacyVersion))
                 throw new InvalidDataException("Unsupported replay version.");
             if (string.IsNullOrEmpty(envelope.Payload) || !string.Equals(Hash(envelope.Payload), envelope.Checksum, StringComparison.Ordinal))
                 throw new InvalidDataException("Replay checksum failed.");
             var payload = JsonUtility.FromJson<Payload>(envelope.Payload);
+            if (payload?.Metadata != null && ((envelope.Version == MultiCompetitorVersion) != (payload.Metadata.CompetitorCount > 2)))
+                throw new InvalidDataException("Replay competitor format differs from archive version.");
             if (envelope.Version < Version && payload?.Metadata != null)
             {
                 // v1/v2 had only planar states and could not contain online archives.
@@ -336,9 +374,18 @@ namespace BeybladeCombat
                 catalog.Stadiums == null || !Array.Exists(catalog.Stadiums, s => s != null && s.Id == m.StadiumId) ||
                 frames == null || frames.Length < 1 || frames.Length > MatchReplay.Capacity ||
                 m.FrameCount != frames.Length || !Bound(m.Duration, 0f, 3600f) ||
-                !Terminal(m.Reason, m.Winner) || frames[0].Time != 0f) return false;
+                frames[0].Time != 0f) return false;
+            int count = m.CompetitorCount;
+            if (count > 8 || (m.ExtraCompetitors != null && Array.Exists(m.ExtraCompetitors, t => !ValidTop(t)))) return false;
+            if (!Terminal(m.Reason,m.Winner,count)) return false;
             if (m.HasLaunchInputs && (m.Mode == MatchMode.Online ||
                 !ValidLaunchInput(m.LaunchA, m.A.Direction) || !ValidLaunchInput(m.LaunchB, m.B.Direction))) return false;
+            if (m.HasLaunchInputs && count > 2)
+            {
+                if (m.ExtraLaunchInputs == null || m.ExtraLaunchInputs.Length != count - 2) return false;
+                for (int i = 0; i < count - 2; i++)
+                    if (!ValidLaunchInput(m.ExtraLaunchInputs[i], m.ExtraCompetitors[i].Direction)) return false;
+            }
             if (!string.IsNullOrEmpty(m.EncounterId) &&
                 (!m.HasLaunchInputs || m.Mode != MatchMode.Career || !ValidFileId(m.EncounterId))) return false;
 
@@ -346,7 +393,16 @@ namespace BeybladeCombat
             for (int i = 0; i < frames.Length; i++)
             {
                 var f = frames[i];
-                if (!Bound(f.Time, 0f, 3600f) || f.Time <= previous || !ValidState(f.A) || !ValidState(f.B)) return false;
+                if (!Bound(f.Time, 0f, 3600f) || f.Time <= previous || f.Count != count) return false;
+                for (int slot = 0; slot < count; slot++)
+                {
+                    var state = f.GetState(slot);
+                    if (!ValidState(state)) return false;
+                    if (i == 0) continue;
+                    var prior = frames[i - 1].GetState(slot);
+                    if (state.ControlEnergySpent < prior.ControlEnergySpent || state.LandingCount < prior.LandingCount ||
+                        (Eliminated(prior) && !Eliminated(state))) return false;
+                }
                 if (!m.HasVerticalState && (!LegacyFields(f.A) || !LegacyFields(f.B))) return false;
                 if (i > 0)
                 {
@@ -362,8 +418,7 @@ namespace BeybladeCombat
                     if (f.Time != m.Duration || f.Reason != m.Reason || f.Winner != m.Winner ||
                         !ConsistentFinish(f)) return false;
                 }
-                else if (f.Reason != FinishReason.None || f.Winner != -1 ||
-                    Eliminated(f.A) || Eliminated(f.B))
+                else if (f.Reason != FinishReason.None || f.Winner != -1 || AliveCount(f) < 2)
                     return false;
                 previous = f.Time;
             }
@@ -376,7 +431,7 @@ namespace BeybladeCombat
             previous = 0f;
             foreach (var collision in collisions)
             {
-                if (!collision.IsValid(m.Duration) || collision.Time < previous) return false;
+                if (!collision.IsValid(m.Duration,count) || collision.Time < previous) return false;
                 previous = collision.Time;
             }
             return !m.HasMeasuredReport || ValidMeasuredReport(p);
@@ -387,6 +442,7 @@ namespace BeybladeCombat
         // a remote result or establishes causation beyond the measured fields.
         private static bool ValidMeasuredReport(Payload p)
         {
+            if (p.Metadata.CompetitorCount > 2) return ValidIndexedMeasuredReport(p);
             var m = p.Metadata;
             var r = p.MeasuredReport;
             var first = p.Frames[0];
@@ -431,6 +487,49 @@ namespace BeybladeCombat
                     r.B.PeakLandingImpulse + .00001f < frame.B.LandingImpulse) return false;
             }
             return true;
+        }
+
+        private static bool ValidIndexedMeasuredReport(Payload p)
+        {
+            var m=p.Metadata;var r=p.MeasuredReport;
+            var first=p.Frames[0];var last=p.Frames[p.Frames.Length-1];
+            int n=m.CompetitorCount;
+            int maxContacts=(int)Math.Min(int.MaxValue,(Math.Ceiling(m.Duration/(double)BattleSimulation.FixedDelta)+1)*(n*(n-1)/2+n));
+            if(!m.HasVerticalState||m.CollisionTrackStatus!=1||r.Count!=n||r.Duration!=m.Duration||r.Reason!=m.Reason||r.Winner!=m.Winner||
+                r.TopContacts<0||r.WallContacts<0||r.CollisionCount<0||r.CollisionCount>maxContacts||
+                (long)r.TopContacts+r.WallContacts!=r.CollisionCount||!Bound(r.PeakImpulse,0,10000)||
+                r.Placements==null||r.Placements.Length!=n||r.Knockouts==null||r.Knockouts.Length!=n||
+                r.EliminationReasons==null||r.EliminationReasons.Length!=n)return false;
+            int[] top=new int[n],wall=new int[n];float[] peak=new float[n];
+            int observedTop=0,observedWall=0;
+            foreach(var e in p.Collisions)
+            {
+                peak[e.A]=Mathf.Max(peak[e.A],e.Impulse);
+                if(e.B<0){wall[e.A]++;observedWall++;}
+                else{top[e.A]++;top[e.B]++;observedTop++;peak[e.B]=Mathf.Max(peak[e.B],e.Impulse);}
+            }
+            long totalTop=0,totalWall=0;int totalKo=0;float measuredPeak=0;
+            for(int i=0;i<n;i++)
+            {
+                var a=r.GetAnalytics(i);var final=last.GetState(i);
+                if(!ValidMeasuredTop(a,first.GetState(i),final,r.Duration,maxContacts)||!Bound(a.TimeAlive,0,r.Duration+.01f)||
+                    r.GetPlacement(i)<1||r.GetPlacement(i)>n||r.GetKnockouts(i)<0||r.GetKnockouts(i)>=n||
+                    a.TopContacts<top[i]||a.WallContacts<wall[i]||a.PeakImpulse+.00001f<peak[i])return false;
+                if(r.Winner==i&&r.GetPlacement(i)!=1)return false;
+                if(!m.CollisionsTruncated&&(a.TopContacts!=top[i]||a.WallContacts!=wall[i]||!Near(a.PeakImpulse,peak[i])))return false;
+                foreach(var f in p.Frames)
+                {
+                    var s=f.GetState(i);
+                    if(a.PeakRpm+.00001f<s.Rpm||a.PeakLandingImpulse+.00001f<s.LandingImpulse)return false;
+                }
+                var loss=r.GetEliminationReason(i);
+                if(loss!=FinishReason.None&&loss!=FinishReason.Disconnect&&loss!=Loss(final))return false;
+                if(loss==FinishReason.Disconnect&&!Eliminated(final))return false;
+                totalTop+=a.TopContacts;totalWall+=a.WallContacts;totalKo+=r.GetKnockouts(i);measuredPeak=Mathf.Max(measuredPeak,a.PeakImpulse);
+            }
+            return totalTop==(long)r.TopContacts*2&&totalWall==r.WallContacts&&totalKo<=n-(r.Winner>=0?1:0)&&Near(measuredPeak,r.PeakImpulse)&&
+                r.TopContacts>=observedTop&&r.WallContacts>=observedWall&&
+                (m.CollisionsTruncated?r.CollisionCount>p.Collisions.Length:r.CollisionCount==p.Collisions.Length);
         }
 
         private static bool ValidMeasuredTop(TopMatchAnalytics r, TopState first, TopState last,
@@ -479,6 +578,8 @@ namespace BeybladeCombat
             Bound(s.Rotation, 0f, 360f) && Bound(s.ScrapingTime, 0f, 3601f) &&
             Bound(s.Height, 0f, 100f) && Bound(s.VerticalVelocity, -10000f, 10000f) &&
             Bound(s.GyroSupport, 0f, 1f) && Bound(s.ControlEnergySpent, 0f, 1000000000f) &&
+            Bound(s.LastHitImpulse, 0f, 10000f) && Bound(s.RpmDecayPerSecond, 0f, 240000000f) &&
+            Bound(s.TimeAlive, 0f, 3601f) && Bound(s.StaggerSeconds, 0f, 3601f) && Bound(s.HitMomentum, 0f, 1f) &&
             Bound(s.LandingImpulse, 0f, 10000f) && s.LandingCount >= 0 &&
             s.LandingCount <= 3601 * 240 && (!s.Grounded || (s.Height == 0f && s.VerticalVelocity == 0f));
         private static TopState LegacyPlanar(TopState s)
@@ -492,25 +593,50 @@ namespace BeybladeCombat
             s.VerticalVelocity == 0f && s.GyroSupport == 0f && s.ControlEnergySpent == 0f &&
             s.LandingImpulse == 0f && s.LandingCount == 0;
         private static bool ValidLaunchInput(LaunchSignature launch, SpinDirection direction) =>
-            launch.Direction == direction && Bound(launch.Rpm,650f,1250f) && Bound(launch.Angle,0f,25f) &&
+            launch.Direction == direction && (Bound(launch.Rpm,650f,1250f) || Bound(launch.Rpm,6000f,16000f)) && Bound(launch.Angle,0f,25f) &&
             Bound(launch.Aim,-45f,45f) && Bound(launch.Quality,0f,1f);
         private static bool Bound(float value, float min, float max) => value >= min && value <= max;
         private static bool Offline(MatchMode mode) => mode == MatchMode.Practice || mode == MatchMode.SinglePlayer || mode == MatchMode.Career;
         private static bool ValidMode(MatchMode mode, bool hostAuthoritative) =>
             hostAuthoritative ? mode == MatchMode.Online : Offline(mode);
-        private static bool Terminal(FinishReason reason, int winner) => reason == FinishReason.Draw ? winner == -1 :
-            (winner == 0 || winner == 1) && (reason == FinishReason.Burst || reason == FinishReason.RingOut ||
-                reason == FinishReason.SpinOut || reason == FinishReason.Timeout);
+        private static bool Terminal(FinishReason reason, int winner, int count = 2) => reason == FinishReason.Draw ? winner == -1 :
+            (winner >= 0 && winner < count) && (reason == FinishReason.Burst || reason == FinishReason.RingOut ||
+                reason == FinishReason.SpinOut || reason == FinishReason.Timeout || reason == FinishReason.Disconnect);
 
         // Replay v1 records the original match rules (spin-outs publish zero RPM).
         private static FinishReason Loss(TopState state) => state.Burst ? FinishReason.Burst :
             state.Out ? FinishReason.RingOut : state.Rpm <= 35f ? FinishReason.SpinOut : FinishReason.None;
         private static bool Eliminated(TopState state) => Loss(state) != FinishReason.None;
+        private static int AliveCount(MatchSnapshot frame)
+        {
+            int alive = 0;
+            for (int slot = 0; slot < frame.Count; slot++) if (!Eliminated(frame.GetState(slot))) alive++;
+            return alive;
+        }
         private static bool ConsistentFinish(MatchSnapshot frame)
         {
+            if (frame.Count > 2)
+            {
+                int alive = AliveCount(frame);
+                if (alive == 0) return frame.Reason == FinishReason.Draw && frame.Winner == -1;
+                if (alive == 1) return frame.Winner >= 0 && !Eliminated(frame.GetState(frame.Winner)) &&
+                    (frame.Reason == FinishReason.Burst || frame.Reason == FinishReason.RingOut || frame.Reason == FinishReason.SpinOut || frame.Reason == FinishReason.Disconnect);
+                float best = -1f, second = -1f;
+                int winner = -1;
+                for (int slot = 0; slot < frame.Count; slot++)
+                {
+                    var state = frame.GetState(slot);
+                    if (Eliminated(state)) continue;
+                    if (state.Rpm > best) { second = best; best = state.Rpm; winner = slot; }
+                    else if (state.Rpm > second) second = state.Rpm;
+                }
+                return best - second <= BattleMatch.TimeoutTieRpm ? frame.Reason == FinishReason.Draw && frame.Winner == -1 :
+                    frame.Reason == FinishReason.Timeout && frame.Winner == winner;
+            }
             FinishReason a = Loss(frame.A), b = Loss(frame.B);
             if (a != FinishReason.None && b != FinishReason.None)
                 return frame.Reason == FinishReason.Draw;
+            if(frame.Reason==FinishReason.Disconnect)return (a!=FinishReason.None&&frame.Winner==1)||(b!=FinishReason.None&&frame.Winner==0);
             if (a != FinishReason.None) return frame.Winner == 1 && frame.Reason == a;
             if (b != FinishReason.None) return frame.Winner == 0 && frame.Reason == b;
             float difference = frame.A.Rpm - frame.B.Rpm;

@@ -259,7 +259,7 @@ namespace BeybladeCombat
             Check(liveArena.ResultViewportActive==wideResult&&hud.ResultShowcaseSplit==wideResult,"return to results restores appropriate terminal layout");
             string id = Field<string>(game, "_matchId");
             Check(archive.TryLoad(id, out var recording) &&
-                recording.Replay.TryGetMeasuredReport(out var measured) && measured.Equals(live.Report),
+                recording.Replay.TryGetMeasuredReport(out var measured) && JsonUtility.ToJson(measured) == JsonUtility.ToJson(live.Report),
                 "actual practice result persisted as authoritative recording");
             yield return Click("Replay");
             Check(!liveArena.ResultViewportActive&&Mathf.Approximately(Camera.main.rect.width,1f),"replay restores full-width camera");

@@ -5,7 +5,7 @@ using BeybladeCombat.Vfx;
 namespace BeybladeCombat
 {
     /// <summary>Presentation only; authoritative collision and position data is supplied by the match.</summary>
-    public sealed class ArenaPresentation : MonoBehaviour
+    public sealed partial class ArenaPresentation : MonoBehaviour
     {
         const float WorldScale = 10f;
         readonly List<Material> _materials = new();
@@ -126,6 +126,9 @@ namespace BeybladeCombat
 
         public void Build(StadiumDefinition stadium, TopPart[] a, TopPart[] b)
         {
+            ClearIndexedPresentation();
+            _localSlot=_requestedLocalSlot==1?1:0;
+            if(_effects)_effects.SetLocalSlot(_localSlot);
             SetTestbedViewport(false);
             SetResultViewport(false);
             SetResultInspection(false);
@@ -264,6 +267,7 @@ namespace BeybladeCombat
         /// <summary>Choose a presentation phase; winner is the authoritative slot, or -1 for a draw.</summary>
         public void SetCameraPhase(ArenaCameraPhase phase,int winner=-1)
         {
+            if(IndexedPresentation){SetIndexedPhase(phase,winner);return;}
             if(phase!=ArenaCameraPhase.Results)SetResultViewport(false);
             if(phase!=_cinematics.Phase)
             {
@@ -316,6 +320,7 @@ namespace BeybladeCombat
         /// <summary>Present a real, completed authoritative result once per arena build.</summary>
         public void PresentMatchResult(int winner,FinishReason reason)
         {
+            if(IndexedPresentation){PresentIndexedResult(winner,reason);return;}
             if(reason==FinishReason.None||!_stage||!_stage.gameObject.activeInHierarchy||_presentationPaused||
                 _hasReplayTime||_cinematics.Phase==ArenaCameraPhase.Replay||_finishedPresentation||!_hasPose)return;
             if(winner!=0&&winner!=1&&winner!=-1)return;
@@ -345,6 +350,7 @@ namespace BeybladeCombat
         /// A slot of -1 frames both tops. Explicit inspection cuts are static even in reduced motion.</summary>
         public void SetResultInspection(bool enabled,int focusSlot=-1)
         {
+            if(IndexedPresentation){SetIndexedInspection(enabled,focusSlot);return;}
             if(!enabled)
             {
                 if(!ResultInspectionActive)return;
@@ -513,6 +519,13 @@ namespace BeybladeCombat
             ResultInspectionActive||_cinematics.Phase!=ArenaCameraPhase.Battle;
         void UpdateTopPresentationMode()
         {
+            if(IndexedPresentation)
+            {
+                if(_topMaterials)_topMaterials.SetStatic(true);
+                if(_contactSparks)_contactSparks.Clear();
+                if(_teamMarkers)_teamMarkers.SetVisibility(false,false);
+                return;
+            }
             if(_topMaterials)_topMaterials.SetStatic(StaticTopPresentation);
             if(_contactSparks&&StaticTopPresentation)_contactSparks.Clear();
             if(_effects&&StaticTopPresentation)
@@ -542,6 +555,8 @@ namespace BeybladeCombat
         }
         public void SetLocalSlot(int slot)
         {
+            _requestedLocalSlot=Mathf.Clamp(slot,0,7);
+            if(IndexedPresentation){RefreshIndexedIdentity();return;}
             if(_powerSurge&&_localSlot!=(slot==1?1:0))_powerSurge.Cancel();
             if(_localSlot!=(slot==1?1:0))ClearImpactPresentation();
             _localSlot=slot==1?1:0;
@@ -656,6 +671,8 @@ namespace BeybladeCombat
         void ClearCues()
         {
             _launchCuePending=false;
+            if(IndexedPresentation)
+                foreach(var v in _indexed)if(v.Cue!=null&&v.Cue.Line)v.Cue.Line.enabled=false;
             if(_cueA!=null&&_cueA.Line)_cueA.Line.enabled=false;
             if(_cueB!=null&&_cueB.Line)_cueB.Line.enabled=false;
         }
@@ -683,6 +700,7 @@ namespace BeybladeCombat
             if(!ArenaEnergyVfx.Valid(new Vector3(pos.x,0,pos.y)))return;
             bool wall=impact.B<0;
             Vector3 direction=wall?new Vector3(-pos.x,0,-pos.y):
+                IndexedPresentation?IndexedImpactDirection(impact.A,impact.B):
                 _a&&_b?_b.position-_a.position:Vector3.forward;
             direction.y=0;
             float floor=SurfaceHeight(pos.magnitude);
@@ -699,23 +717,27 @@ namespace BeybladeCombat
             var contact=new Vector3(pos.x,height,pos.y);
             int slot=impact.A==1?1:0;
             _effects.Impact(contact,impact.Impulse,direction,wall,slot);
-            if(_impactVfx)_impactVfx.Trigger(contact,new Vector3(pos.x,floor+.04f,pos.y),impact.Impulse,_effects.TintForSlot(slot),_effects.TintForSlot(wall?slot:1-slot),wall);
+            if(_impactVfx)_impactVfx.Trigger(contact,new Vector3(pos.x,floor+.04f,pos.y),impact.Impulse,
+                IndexedPresentation?IndexedTint(impact.A):_effects.TintForSlot(slot),
+                IndexedPresentation?IndexedTint(wall?impact.A:impact.B):_effects.TintForSlot(wall?slot:1-slot),wall);
             if(_impactParticles)_impactParticles.Emit(contact,direction,impact.Impulse,wall,floor);
-            if(autoSurge&&PowerSurgeAllowed&&_powerSurge&&LiveSurgeSlot(slot))_powerSurge.ObserveImpact(impact.Impulse,wall,slot);
+            if(autoSurge&&!IndexedPresentation&&PowerSurgeAllowed&&_powerSurge&&LiveSurgeSlot(slot))_powerSurge.ObserveImpact(impact.Impulse,wall,slot);
+            if(autoSurge)ObserveVisualHitStop(impact.Impulse);
             if(CameraShake&&!ReducedMotion&&_cinematics.Phase==ArenaCameraPhase.Battle&&!_terminalLab)
             {
-                _cinematics.Impact(impact.Impulse);
+                if(IndexedPresentation)ObserveIndexedShake(impact.Impulse);else _cinematics.Impact(impact.Impulse);
                 if(!wall&&_venue&&_venue.Post)_venue.Post.PulseImpact(impact.Impulse);
             }
         }
         void ClearImpactPresentation()
         {
+            _visualHold=0;_indexedShake=0;_indexedShakeTime=0;
             if(_impactVfx)_impactVfx.Clear();
             if(_impactParticles)_impactParticles.Clear();
             if(_venue&&_venue.Post)_venue.Post.ClearImpact();
             _cinematics.ClearShake();
         }
-        bool PowerSurgeAllowed=>_stage&&_stage.gameObject.activeInHierarchy&&_hasPose&&!StaticTopPresentation;
+        bool PowerSurgeAllowed=>!IndexedPresentation&&_stage&&_stage.gameObject.activeInHierarchy&&_hasPose&&!StaticTopPresentation;
         bool LiveSurgeSlot(int slot)
         {
             if(slot!=0&&slot!=1)return false;
@@ -734,6 +756,7 @@ namespace BeybladeCombat
             if(!_stage||!_stage.gameObject.activeInHierarchy||_presentationPaused||
                 ResultInspectionActive||_cinematics.Phase==ArenaCameraPhase.Replay)return;
             SetCameraPhase(ArenaCameraPhase.Battle);
+            if(IndexedPresentation){LaunchIndexedEffects();return;}
             if(_powerSurge&&!ReducedMotion)_powerSurge.Prepare();
             if(_matchBanner&&!_launchIgnited)_matchBanner.SetPhase(ArenaCameraPhase.Battle,_localSlot,-1,FinishReason.None,ReducedMotion);
             if(_a&&_b)
@@ -744,14 +767,14 @@ namespace BeybladeCombat
             }
             if(!_launchIgnited&&!_presentationPaused)
                 _launchIgnitionPending=true;
-            var root=_localSlot==0?_a:_b;
+            var root=IndexedPresentation?IndexedLocalRoot():_localSlot==0?_a:_b;
             if(root&&_cosmetic&&_cosmetic.Kind==CosmeticKind.Launch)_effects.LaunchPulse(root.position+Vector3.up*.05f,_cosmetic);
         }
         public void VictoryEffects()
         {
             if(!_stage||!_stage.gameObject.activeInHierarchy||_presentationPaused||
                 ResultInspectionActive||_cinematics.Phase==ArenaCameraPhase.Replay)return;
-            var root=_localSlot==0?_a:_b;
+            var root=IndexedPresentation?IndexedLocalRoot():_localSlot==0?_a:_b;
             if(root&&_cosmetic&&_cosmetic.Kind==CosmeticKind.Victory)_effects.VictoryCrown(root.position+Vector3.up*.28f,_cosmetic);
         }
         // Committed tournament title: existing pooled crown, not an extra gameplay
@@ -766,6 +789,8 @@ namespace BeybladeCombat
         {
             if(!_stage||!_stage.gameObject.activeInHierarchy||!_a||!_b)return;
             float dt=Time.unscaledDeltaTime;
+            _visualHold=Mathf.Max(0,_visualHold-dt);
+            if(IndexedPresentation){LateUpdateIndexed(dt);return;}
             if(_finishVfx)_finishVfx.Tick(dt);
             if(_matchBanner)_matchBanner.Tick(dt);
             if(_powerSurge)
@@ -995,7 +1020,10 @@ namespace BeybladeCombat
                 // Replay scrubbing must not emit repeated impact flashes.
                 if(!_presentationPaused&&!_hasReplayTime&&_cinematics.Phase!=ArenaCameraPhase.Replay&&
                     _cinematics.Phase!=ArenaCameraPhase.Results&&!ResultInspectionActive&&_stage&&_stage.gameObject.activeInHierarchy)
-                    _effects.Burst(root.position,slot);
+                {
+                    if(IndexedPresentation)_effects.Burst(root.position,IndexedTint(slot));
+                    else _effects.Burst(root.position,slot);
+                }
                 burstAge=0;
                 burst=true;
             }

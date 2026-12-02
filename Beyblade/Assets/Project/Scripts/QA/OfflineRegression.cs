@@ -23,17 +23,19 @@ namespace BeybladeCombat
             arg => string.Equals(arg, "-visual-qa", StringComparison.OrdinalIgnoreCase));
         static readonly bool OutcomeRequested = Array.Exists(Environment.GetCommandLineArgs(),
             arg => string.Equals(arg, "-career-outcome-qa", StringComparison.OrdinalIgnoreCase));
-        static readonly bool Requested = OfflineRequested || VisualRequested || OutcomeRequested;
+        static readonly bool MultiRequested = Array.Exists(Environment.GetCommandLineArgs(),
+            arg => string.Equals(arg, "-multi-bey-qa", StringComparison.OrdinalIgnoreCase));
+        static readonly bool Requested = OfflineRequested || VisualRequested || OutcomeRequested || MultiRequested;
         static readonly string RunId = Guid.NewGuid().ToString("N");
         public static bool IsRequested => Requested;
-        static string QaFolder => OutcomeRequested ? "CareerOutcomeQA" : VisualRequested ? "VisualQA" : "OfflineQA";
+        static string QaFolder => MultiRequested ? "MultiBeyQA" : OutcomeRequested ? "CareerOutcomeQA" : VisualRequested ? "VisualQA" : "OfflineQA";
         public static string RootPath => Path.Combine(Application.persistentDataPath, QaFolder, RunId);
         public static string ProfilePath => Path.Combine(RootPath, "profile.json");
         public static string ReplayPath => Path.Combine(RootPath, "Replays");
         public static string InputPreferenceKey => "BeybladeCombat." + QaFolder + "." + RunId;
-        static string Prefix => OutcomeRequested ? "CAREER_OUTCOME_QA" : VisualRequested ? "VISUAL_QA" : "OFFLINE_QA";
-        const float BattleDeadlineSeconds = 180f;
-        const float GlobalDeadlineSeconds = 6600f;
+        static string Prefix => MultiRequested ? "MULTIBEY_QA" : OutcomeRequested ? "CAREER_OUTCOME_QA" : VisualRequested ? "VISUAL_QA" : "OFFLINE_QA";
+        static float BattleDeadlineSeconds => BattleTuning.Current.MatchTimeoutSeconds + 120f;
+        static float GlobalDeadlineSeconds => 30f * BattleDeadlineSeconds + 1200f;
         readonly List<string> screenshots = new List<string>();
         readonly List<string> sixthScreenshots = new List<string>();
         readonly List<string> seventhScreenshots = new List<string>();
@@ -166,9 +168,12 @@ namespace BeybladeCombat
             CheckQuiet(!VisualRequested || (!OfflineRequested &&
                 !Array.Exists(Environment.GetCommandLineArgs(), arg => string.Equals(arg, "--bcs-online-qa", StringComparison.OrdinalIgnoreCase))),
                 "visual QA cannot run alongside another QA mode");
+            CheckQuiet(!MultiRequested || (!OfflineRequested && !VisualRequested && !OutcomeRequested &&
+                !Array.Exists(Environment.GetCommandLineArgs(), arg => string.Equals(arg, "--bcs-online-qa", StringComparison.OrdinalIgnoreCase))),
+                "multi-bey QA cannot run alongside another QA mode");
             Check(!profile.IsReadOnly && profile.History.Length == 0 && archive.List().Length == 0, "fresh isolated state");
             Check(profile.Inventory.Length >= 7 && profile.Balance > 0, "starter inventory and balance");
-            if (!VisualRequested && !OutcomeRequested)
+            if (!VisualRequested && !OutcomeRequested && !MultiRequested)
             {
                 phase = "isolated save migration";
                 TestMigration();
@@ -191,6 +196,11 @@ namespace BeybladeCombat
                 " virtualDevice=" + keyboard.deviceId + " enabled=" + keyboard.enabled);
             yield return null;
 
+            if (MultiRequested)
+            {
+                yield return MultiBeyScenario();
+                yield break;
+            }
             if (OutcomeRequested)
             {
                 yield return CareerOutcomeScenario();
@@ -231,7 +241,7 @@ namespace BeybladeCombat
             Check(archive.TryLoad(practiceId, out var practiceReplay), "tactical practice replay reloads");
             Check(practiceReplay.Metadata.HasMeasuredReport && practiceReplay.Replay.HasCollisionTrack &&
                 practiceReplay.Replay.TryGetMeasuredReport(out var practiceReport) &&
-                practiceReport.Equals(Field<BattleMatch>(game, "_match").Report),
+                JsonUtility.ToJson(practiceReport) == JsonUtility.ToJson(Field<BattleMatch>(game, "_match").Report),
                 "saved practice report exactly preserves authoritative terminal measurements");
             var practiceFinal = Field<BattleMatch>(game, "_match").Simulation.A;
             var archivedFinal = practiceReplay.Replay[practiceReplay.Replay.Count - 1].A;
@@ -407,6 +417,20 @@ namespace BeybladeCombat
                 history = profile.History.Length; balance = profile.Balance; xp = profile.Experience;
                 var beforeAi = profile.ChallengeProgress;
                 yield return Click("Play");
+                if (target == Difficulty.Easy)
+                {
+                    Check(Field<int>(game, "_normalCompetitorCount") == 4, "fresh Normal defaults to four competitors");
+                    for (int i = 0; i < 7; i++)
+                    {
+                        int count = 2 + (i + 2) % 7;
+                        Check(HasButton("Competitors: " + count), "Normal selector supports count " + count);
+                        yield return Click("Competitors: " + count);
+                    }
+                }
+                int desiredCount = target == Difficulty.Easy ? 2 : target == Difficulty.Normal ? 4 : 8;
+                for (int i = 0; i < 7 && Field<int>(game, "_normalCompetitorCount") != desiredCount; i++)
+                    yield return Click("Competitors: " + Field<int>(game, "_normalCompetitorCount"));
+                Check(Field<int>(game, "_normalCompetitorCount") == desiredCount, "selected Normal competitors " + desiredCount);
                 if (target == Difficulty.Easy && profile.Settings.ReducedMotion)
                     yield return ValidateReducedMotionPreview();
                 for (int i = 0; i < 3 && profile.Settings.Difficulty != target; i++)
@@ -415,7 +439,7 @@ namespace BeybladeCombat
                     "AI difficulty selected through configuration: " + target);
                 yield return Click("Select stadium");
                 yield return Click("Confirm arena");
-                Check(Field<string>(hud, "currentBody").Contains(", " + target + ")"),
+                Check(Field<string>(hud, "currentBody").Contains(desiredCount + " competitors • " + target),
                     "intro displays selected AI difficulty: " + target);
                 if (target == Difficulty.Easy)
                 {
@@ -429,6 +453,8 @@ namespace BeybladeCombat
                 if (target == Difficulty.Easy) yield return ValidateTacticalInput();
                 yield return AwaitResult(MatchMode.SinglePlayer, target);
                 var aiMatch = Field<BattleMatch>(game, "_match");
+                Check(aiMatch.Simulation.Count == desiredCount && aiMatch.Report.Count == desiredCount,
+                    "Normal actual simulation and report have " + desiredCount + " competitors");
                 if (aiMatch.Winner >= 0)
                 {
                     Check(profile.History.Length == history + 1 && profile.Balance > balance && profile.Experience > xp,
@@ -551,6 +577,106 @@ namespace BeybladeCombat
             CheckNormalSettings();
         }
 
+        // Focused release gate: same catalog loadout, arena, Normal difficulty
+        // and quality preset across 2/4/8 real UI-started matches. No time-scale
+        // changes, injected match state, or detached outcome substitution.
+        IEnumerator MultiBeyScenario()
+        {
+            phase="indexed Normal setup";
+            var stadium=Field<StadiumDefinition>(game,"_stadium");
+            var loadout=Field<TopPart[]>(game,"_selected").Select(p=>p.Id).ToArray();
+            var direction=Field<SpinDirection>(game,"_direction");
+            yield return Click("Play");
+            Check(Field<int>(game,"_normalCompetitorCount")==4,"Normal defaults to four");
+            for(int n=0;n<7;n++)
+            {
+                int count=2+(n+2)%7;
+                Check(HasButton("Competitors: "+count),"selector exposes "+count);
+                yield return Click("Competitors: "+count);
+            }
+            yield return Click("Main menu");
+            foreach(int count in new[]{2,4,8})
+            {
+                phase="indexed Normal "+count;
+                yield return Click("Play");
+                for(int i=0;i<3&&profile.Settings.Difficulty!=Difficulty.Normal;i++)yield return Click("Change difficulty");
+                for(int i=0;i<7&&Field<int>(game,"_normalCompetitorCount")!=count;i++)
+                    yield return Click("Competitors: "+Field<int>(game,"_normalCompetitorCount"));
+                Check(Field<int>(game,"_normalCompetitorCount")==count&&profile.Settings.Difficulty==Difficulty.Normal,"fixed Normal count/difficulty");
+                Check(Field<TopPart[]>(game,"_selected").Select(p=>p.Id).SequenceEqual(loadout)&&Field<SpinDirection>(game,"_direction")==direction,"same local loadout and direction");
+                Check(Field<StadiumDefinition>(game,"_stadium")==stadium,"same arena");
+                int history=profile.History.Length;
+                yield return Click("Start battle");
+                yield return Launch(true);
+                var match=Field<BattleMatch>(game,"_match");
+                var arena=Field<ArenaPresentation>(game,"_arena");
+                Check(match.Count==count&&arena.VisualCount==count,"actual indexed physics and assembled visuals "+count);
+                for(int i=0;i<count;i++)Check(match.Replay[0].GetState(i).Rpm>=6000&&match.Replay[0].GetState(i).Rpm<=8000,"launch RPM in configured band slot "+i);
+                while(!match.Finished&&match.Simulation.Elapsed<10f)yield return null;
+                var meter=Field<FramePerformanceMeter>(game,"_framePerformance");
+                Check(meter.Count>0&&meter.MeanMs>0&&meter.Percentile(.95f)>0,"measured early live frames");
+                Debug.Log(Prefix+" PERF "+FormattableString.Invariant($"count={count} elapsed={match.Simulation.Elapsed:F3} alive={match.RemainingCount} frames={meter.Count} fps={meter.MeanFps:F2} meanMs={meter.MeanMs:F3} p95Ms={meter.Percentile(.95f):F3} width={Screen.width} height={Screen.height}"));
+                if(!match.Finished)
+                {
+                    yield return Capture("normal-"+count+"-live");
+                    yield return Click("Toggle telemetry");
+                    Check(Field<bool>(game,"_debug"),"live telemetry toggled");
+                    yield return Capture("normal-"+count+"-telemetry");
+                    yield return Click("Toggle telemetry");
+                    yield return Click("Toggle follow camera");
+                    Check(arena.FollowLocal,"follow-local enabled");
+                    yield return Capture("normal-"+count+"-follow");
+                    yield return Click("Toggle follow camera");
+                    Check(!arena.FollowLocal,"group camera restored");
+                }
+                yield return AwaitResult(MatchMode.SinglePlayer,Difficulty.Normal);
+                string id=Field<string>(game,"_matchId");
+                Check(archive.TryLoad(id,out var saved)&&saved.Metadata.CompetitorCount==count&&saved.Replay.CompetitorCount==count,"indexed replay archive reload");
+                Check(saved.Replay.TryGetMeasuredReport(out var recorded)&&recorded.Equals(match.Report),"indexed measured replay report roundtrip");
+                if(match.Winner>=0)
+                {
+                    var row=profile.History.Last();
+                    Check(profile.History.Length==history+1&&row.MatchId==id&&row.CompetitorCount==count&&row.Placement==match.GetPlacement(0)&&row.Knockouts==match.GetKnockouts(0),"measured Normal placement and KO persisted");
+                }
+                else Check(profile.History.Length==history,"draw no reward history");
+                yield return Capture("normal-"+count+"-result");
+                yield return ValidateAnalytics();
+                yield return Click("Replay");
+                Check(ScreenName=="Replay"&&arena.VisualCount==count&&Field<TopState[]>(game,"_replayStates").Length==count,"replay shows all indexed visuals");
+                yield return Click("Replay pause");
+                yield return Click("Replay next 5s");
+                Check(Field<float>(game,"_replayTime")>0&&Field<bool>(game,"_replayPaused"),"indexed replay seeks and remains paused");
+                yield return Capture("normal-"+count+"-replay");
+                yield return Click("Return to results");
+                yield return Click("Main menu");
+            }
+            phase="indexed Career";
+            yield return Click("Career");
+            yield return Click("Start career match");
+            int careerHistory=profile.History.Length;
+            yield return Click("Start battle");
+            yield return Launch(true);
+            var career=Field<BattleMatch>(game,"_match");
+            Check(career.Count>=4&&career.Count<=8,"actual Career roster at least four");
+            yield return Capture("career-live");
+            yield return AwaitResult(MatchMode.Career);
+            string careerId=Field<string>(game,"_matchId");
+            Check(archive.TryLoad(careerId,out var careerReplay)&&careerReplay.Metadata.CompetitorCount==career.Count,"Career indexed archive reload");
+            if(career.Winner>=0)
+            {
+                var row=profile.History.Last();
+                Check(profile.History.Length==careerHistory+1&&row.MatchId==careerId&&row.Mode==MatchMode.Career&&row.CompetitorCount==career.Count&&row.Placement==career.GetPlacement(0)&&row.Knockouts==career.GetKnockouts(0),"Career measured placement reward committed");
+            }
+            else Check(profile.History.Length==careerHistory,"Career draw no reward history");
+            yield return Capture("career-result");
+            yield return ValidateAnalytics();
+            var disk=new ProfileService(ProfilePath);
+            Check(!disk.IsReadOnly&&disk.History.Length==profile.History.Length&&disk.Balance==profile.Balance&&disk.Experience==profile.Experience,"indexed progression reload");
+            Check(disk.Transactions.Select(t=>t.Id).Distinct().Count()==disk.Transactions.Length,"unique ledger transactions");
+            yield return VerifyScreenshotFiles(screenshots);
+            CheckNormalSettings();
+        }
+
         void CheckNormalSettings()
         {
             Check(PlayerPrefs.HasKey(CombatInput.PreferenceKey) == normalInputExists &&
@@ -628,7 +754,7 @@ namespace BeybladeCombat
         void CheckScenarioProgress(ChallengeProgress[] before, BattleMatch match, float quality, string stadium)
         {
             var report = match.Report;
-            Check(match.Replay.TryGetMeasuredReport(out var measured) && measured.Equals(report),
+            Check(match.Replay.TryGetMeasuredReport(out var measured) && JsonUtility.ToJson(measured) == JsonUtility.ToJson(report),
                 "terminal replay includes exact measured match report");
             bool win = match.Winner == 0;
             var rules = Resources.Load<RewardRules>("RewardRules");
@@ -742,6 +868,21 @@ namespace BeybladeCombat
             string body = Field<string>(hud, "currentBody");
             Check(body.StartsWith(match.Replay.ExplainFinish(), StringComparison.Ordinal),
                 "analytics displays recorded terminal explanation");
+            if (report.Count > 2)
+            {
+                var names=Field<string[]>(game,"_liveNames");
+                for(int i=0;i<report.Count;i++)
+                {
+                    var a=report.GetAnalytics(i);
+                    Check(body.Contains($"#{report.GetPlacement(i)}  {names[i]} • {report.GetKnockouts(i)} KO • {a.TimeAlive:F1}s alive") &&
+                        body.Contains($"RPM {a.PeakRpm:N0} → {a.FinalRpm:N0} | stability {a.AverageStability:P0} | {a.TopContacts} contacts | {a.ControlEnergySpent:F3} J steering"),
+                        "indexed analytics values match authoritative competitor " + i);
+                }
+                Check(body.Contains(Field<FramePerformanceMeter>(game,"_framePerformance").Summary),"indexed frame metrics shown");
+                yield return Click("Results overview");
+                Check(ScreenName=="Results"&&HasButton("Match analytics"),"indexed analytics returns to overview");
+                yield break;
+            }
             Check(body.Contains($"Initial RPM {initial.A.Rpm:F0} / {initial.B.Rpm:F0}") &&
                 body.Contains($"retained {Retention(initial.A, final.A):P0} / {Retention(initial.B, final.B):P0}") &&
                 body.Contains($"Energy {report.A.InitialEnergy:F3} → {report.A.FinalEnergy:F3} J / {report.B.InitialEnergy:F3} → {report.B.FinalEnergy:F3} J") &&
@@ -866,25 +1007,8 @@ namespace BeybladeCombat
         ChampionshipPlan championshipPlan;
         IEnumerator PlanRound(TournamentRoundDefinition round, int attempt, string cupId, int roundIndex)
         {
-            // Independently verified by the career worker against the new Rookie
-            // Cup opponents: ordinary starter Zephyr/Core/Needle, left spin,
-            // tilt 8°, aim 0°, quality >= .95, no steering. Results are NOT
-            // assumed: this harness must still earn them in the actual release.
-            if (attempt == 0)
-            {
-                var starter = new[] { "blade_zephyr", "ratchet_standard", "tip_needle" }
-                    .Select(id => catalog.Parts.Single(p => p.Id == id)).ToArray();
-                Check(starter.All(p => profile.Owns(p.Id)), "verified starter championship configuration is owned");
-                // Career worker's detached current-catalog probe covered all five
-                // cups at qualities .95 through 1. No live results are assumed.
-                bool right = (cupId == "rift_cup" && roundIndex == 0) ||
-                    ((cupId == "elite_cup" || cupId == "endurance_cup") && roundIndex == 1);
-                var direction = right ? SpinDirection.Right : SpinDirection.Left;
-                championshipPlan = new ChampionshipPlan { Parts = starter, Direction = direction };
-                Debug.Log(Prefix + " CHAMPIONSHIP PLAN round=" + round.Name + " build=" +
-                    string.Join("/", starter.Select(p => p.Id)) + " direction=" + direction + " tilt=8 aim=0 neutral steering");
-                yield break;
-            }
+            // Forecast the current roster even on the first attempt. Historical
+            // duel-winning configurations are not evidence of a free-for-all win.
             var stadium = catalog.Stadiums.Single(s => s.Id == round.StadiumId).Spec;
             var rivalParts = new[] { round.OpponentId, round.OpponentRatchetId, round.OpponentTipId }
                 .Select(id => catalog.Parts.Single(p => p.Id == id)).ToArray();
@@ -900,25 +1024,25 @@ namespace BeybladeCombat
             }
             Check(ranked.Count > 0, "owned legal championship candidates available");
             var plans = new List<ChampionshipPlan>();
-            foreach (var candidate in ranked.OrderByDescending(c => c.rating).Take(3))
+            foreach (var candidate in ranked.OrderByDescending(c => c.rating).Take(attempt == 0 ? 3 : 6))
             foreach (var direction in new[] { SpinDirection.Right, SpinDirection.Left })
             {
                 var spec = candidate.spec;
                 spec.Direction = direction;
-                var rivalLaunch = OpponentAI.ChooseLaunch(rival, spec, stadium, round.Difficulty);
-                var policy = OpponentAI.CreateAdaptivePolicy(rival, spec, stadium, round.Difficulty);
                 var plan = new ChampionshipPlan { Parts = candidate.parts, Direction = direction, Upright = true, Margin = float.PositiveInfinity };
                 foreach (float quality in new[] { .96f, 1f })
                 {
                     var launch = new LaunchSignature
                     {
-                        Rpm = Mathf.Lerp(650, 1250, quality), Quality = quality, Angle = 0, Aim = 0, Direction = direction
+                        Rpm = BattleTuning.LaunchRpm(spec, quality), Quality = quality, Angle = 0, Aim = 0, Direction = direction
                     };
-                    var forecast = new BattleMatch(spec, rival, stadium, launch, rivalLaunch);
-                    forecast.SetOpponentPolicy(policy, OpponentAI.DecisionIntervalTicks(round.Difficulty));
+                    var forecast = ForecastChampionshipMatch(round, stadium, spec, rival, launch);
                     while (!forecast.Finished) forecast.Step(1f / 60f);
                     if (forecast.Winner == 0) plan.Wins++;
-                    plan.Margin = Mathf.Min(plan.Margin, forecast.Simulation.A.Rpm - forecast.Simulation.B.Rpm);
+                    float bestRival = 0;
+                    for (int slot = 1; slot < forecast.Simulation.Count; slot++)
+                        bestRival = Mathf.Max(bestRival, forecast.Simulation.GetState(slot).Rpm);
+                    plan.Margin = Mathf.Min(plan.Margin, forecast.Simulation.A.Rpm - bestRival);
                     yield return null;
                 }
                 plans.Add(plan);
@@ -927,6 +1051,53 @@ namespace BeybladeCombat
             championshipPlan = ordered[0];
             Debug.Log(Prefix + " CHAMPIONSHIP PLAN " + FormattableString.Invariant(
                 $"round={round.Name} build={string.Join("/", championshipPlan.Parts.Select(p => p.Id))} direction={championshipPlan.Direction} forecastWins={championshipPlan.Wins}/2 worstRpmMargin={championshipPlan.Margin:F1}"));
+        }
+
+        BattleMatch ForecastChampionshipMatch(TournamentRoundDefinition round, StadiumSpec stadium, TopSpec player,
+            TopSpec rival, LaunchSignature launch)
+        {
+            int count = round.EffectiveCompetitorCount;
+            if (count == 2)
+            {
+                var duel = new BattleMatch(player, rival, stadium, launch,
+                    OpponentAI.ChooseLaunch(rival, player, stadium, round.Difficulty));
+                duel.SetOpponentPolicy(OpponentAI.CreateAdaptivePolicy(rival, player, stadium, round.Difficulty),
+                    OpponentAI.DecisionIntervalTicks(round.Difficulty));
+                return duel;
+            }
+            // Match the starter roster in CombatGame.PrepareOfflineCompetitors.
+            // The forecast owns all of its arrays and never mutates the live game.
+            var specs = new TopSpec[count];
+            var difficulties = new Difficulty[count];
+            var launches = new LaunchSignature[count];
+            specs[0] = player;
+            specs[1] = rival;
+            launches[0] = launch;
+            difficulties[1] = round.Difficulty;
+            var blades = catalog.PartsOf(PartKind.Blade).Where(p => p.Price == 0).ToArray();
+            var cores = catalog.PartsOf(PartKind.Ratchet).Where(p => p.Price == 0).ToArray();
+            var tips = catalog.PartsOf(PartKind.Tip).Where(p => p.Price == 0).ToArray();
+            for (int slot = 2; slot < count; slot++)
+            {
+                var direction = slot % 2 == 0 ? SpinDirection.Left : SpinDirection.Right;
+                if (blades.Length == 0 || cores.Length == 0 || tips.Length == 0)
+                {
+                    specs[slot] = rival;
+                    specs[slot].Direction = direction;
+                }
+                else
+                    specs[slot] = catalog.Assemble(blades[(slot - 1) % blades.Length], cores[(slot - 2) % cores.Length],
+                        tips[(slot - 2 + (slot - 2) / Mathf.Max(1, blades.Length)) % tips.Length], direction);
+                difficulties[slot] = (Difficulty)Mathf.Max((int)Difficulty.Easy,
+                    (int)round.Difficulty - (slot % 3 == 0 ? 1 : 0));
+            }
+            for (int slot = 1; slot < count; slot++)
+                launches[slot] = OpponentAI.ChooseLaunch(specs[slot], specs[(slot + 1) % count], stadium, difficulties[slot]);
+            var forecast = new BattleMatch(specs, stadium, launches);
+            for (int slot = 1; slot < count; slot++)
+                forecast.SetSlotPolicy(slot, OpponentAI.CreateMultiPolicy(slot, stadium, difficulties[slot]),
+                    OpponentAI.DecisionIntervalTicks(difficulties[slot]));
+            return forecast;
         }
 
         IEnumerator ApplyChampionshipPlan()
@@ -981,6 +1152,8 @@ namespace BeybladeCombat
                     CheckMatchArena(catalog.Stadiums.Single(s => s.Id == expectedRound.StadiumId));
                     yield return AwaitResult(MatchMode.Career, expectedRound.Difficulty);
                     var match = Field<BattleMatch>(game, "_match");
+                    Check(match.Simulation.Count == expectedRound.EffectiveCompetitorCount && match.Report.Count == expectedRound.EffectiveCompetitorCount,
+                        "actual career round competitor count matches definition");
                     Check(match.Simulation.SpecB.Direction == expectedRound.RivalDirection, "round rival spin matches definition");
                     var run = profile.ActiveTournament;
                     Check(run != null && run.RunId == runId, "same tournament run retained");
@@ -1376,7 +1549,7 @@ namespace BeybladeCombat
                 Check(profile.History.Length == history + 1 && record.Mode == MatchMode.Career && record.Win == (match.Winner == 0) &&
                     Mathf.Approximately(record.Quality, quality) &&
                     profile.CareerWins == wins + (match.Winner == 0 ? 1 : 0) &&
-                    profile.CareerLosses == losses + (match.Winner == 1 ? 1 : 0),
+                    profile.CareerLosses == losses + (match.Winner > 0 ? 1 : 0),
                     "encounter records ordinary actual career result once");
                 Check(profile.Balance == balance + record.Coins + (firstClear ? encounter.RewardCoins : 0) &&
                     profile.Experience == xp + record.Experience + (firstClear ? encounter.RewardExperience : 0) &&
@@ -1391,7 +1564,7 @@ namespace BeybladeCombat
                 profile.ActiveTournament.MatchIds.SequenceEqual(champion.MatchIds), "encounter never advances or replaces completed tournament");
             Check(archive.TryLoad(id, out var replay) && replay.Metadata.Mode == MatchMode.Career &&
                 replay.Metadata.StadiumId == round.StadiumId && replay.Replay.TryGetMeasuredReport(out var measured) &&
-                measured.Equals(match.Report), "encounter archives actual measured result");
+                JsonUtility.ToJson(measured) == JsonUtility.ToJson(match.Report), "encounter archives actual measured result");
             Check(replay.Metadata.EncounterId==encounter.Id && replay.Metadata.HasLaunchInputs &&
                 replay.Metadata.LaunchA.Equals(Field<LaunchSignature>(game,"_launch")) &&
                 replay.Metadata.LaunchB.Equals(Field<LaunchSignature>(game,"_launchB")), "encounter archive retains actual launch inputs and stable encounter identity");
@@ -1465,8 +1638,8 @@ namespace BeybladeCombat
 
         void CheckLabDeltas(LabObservation current, LabObservation pinned, LabComparison comparison)
         {
-            Check(comparison != null && comparison.Current.Report.Equals(current.Report) &&
-                comparison.Pinned.Report.Equals(pinned.Report) && comparison.Current.Tick == current.Tick &&
+            Check(comparison != null && JsonUtility.ToJson(comparison.Current.Report) == JsonUtility.ToJson(current.Report) &&
+                JsonUtility.ToJson(comparison.Pinned.Report) == JsonUtility.ToJson(pinned.Report) && comparison.Current.Tick == current.Tick &&
                 comparison.Pinned.Tick == pinned.Tick, "comparison retains captured current and pinned evidence");
             bool Delta(float value, float now, float then) => Mathf.Abs(value - (now - then)) < .000001f;
             void Top(LabTopDelta delta, TopMatchAnalytics now, TopMatchAnalytics then, TopState state, TopState baseline)
@@ -1534,7 +1707,7 @@ namespace BeybladeCombat
             var observed = Field<LabObservation>(game, "_labObservation");
             yield return Click("Pin baseline");
             var pinned = Field<LabObservation>(game, "_labBaseline");
-            Check(pinned != null && pinned.Tick == 240 && pinned.Report.Equals(observed.Report) &&
+            Check(pinned != null && pinned.Tick == 240 && JsonUtility.ToJson(pinned.Report) == JsonUtility.ToJson(observed.Report) &&
                 SamePreset(pinned.Inputs, inputs), "pin stores detached measured one-second baseline");
             yield return ReturnToMeasuredLab(match);
             yield return LabAdvanceSecond(match);
@@ -1557,7 +1730,7 @@ namespace BeybladeCombat
             var same = Field<LabObservation>(game, "_labObservation");
             var sameComparison = Field<LabComparison>(game, "_labComparison");
             Check(sameComparison.MatchedElapsed && sameComparison.SameInputs && sameComparison.SamePhysics &&
-                sameComparison.BothUnsteered && same.Report.Equals(pinned.Report) &&
+                sameComparison.BothUnsteered && JsonUtility.ToJson(same.Report) == JsonUtility.ToJson(pinned.Report) &&
                 same.StateA.Equals(pinned.StateA) && same.StateB.Equals(pinned.StateB),
                 "same-input neutral rerun reproduces pinned measured state at same tick");
             CheckLabDeltas(same, pinned, sameComparison);
@@ -1574,7 +1747,7 @@ namespace BeybladeCombat
             var current = Field<LabObservation>(game, "_labObservation");
             Check(comparison.MatchedElapsed && !comparison.SameInputs && !comparison.SamePhysics &&
                 comparison.BothUnsteered && current.Tick == pinned.Tick &&
-                !current.Report.Equals(pinned.Report), "different preset produces measured matched-time comparison");
+                JsonUtility.ToJson(current.Report) != JsonUtility.ToJson(pinned.Report), "different preset produces measured matched-time comparison");
             CheckLabDeltas(current, pinned, comparison);
             Check(Mathf.Approximately(Field<float>(hud, "hudScale"), scale), "comparison report rendered at requested scale");
             yield return Capture(screenshot, eighth: true);
@@ -1829,7 +2002,7 @@ namespace BeybladeCombat
             Check(status.Contains(data.HasCollisionTrack ?
                 $"Recorded top/wall {tops}/{walls}{(data.ContactsLowerBound ? " (lower bounds)" : "")} • peak {peak:F3} N·s" :
                 "Contact track unavailable"), "replay inspection HUD contact evidence matches recorded prefix, not fabricated events");
-            for (int i = 0; i < 13 && expected < playback.Duration; i++)
+            for (int i = 0; i < Mathf.CeilToInt(playback.Duration / 5f) + 1 && expected < playback.Duration; i++)
             {
                 yield return Click("Replay next 5s");
                 expected = Mathf.Min(expected + 5f, playback.Duration);
@@ -1888,7 +2061,7 @@ namespace BeybladeCombat
             float rpm = Field<float>(game, "_labRpm"), rivalRpm = Field<float>(game, "_labRivalRpm");
             yield return Click("Lab RPM +");
             yield return Click("Rival RPM -");
-            Check(Mathf.Approximately(Field<float>(game, "_labRpm"), Mathf.Min(1250, rpm + 50)) &&
+            Check(Mathf.Approximately(Field<float>(game, "_labRpm"), Mathf.Min(BattleTuning.Current.MaxLaunchRpm, rpm + 50)) &&
                 Mathf.Approximately(Field<float>(game, "_labRivalRpm"), Mathf.Max(650, rivalRpm - 50)), "explicit lab RPM controls");
             rpm = Field<float>(game, "_labRpm");
             rivalRpm = Field<float>(game, "_labRivalRpm");
@@ -2066,7 +2239,7 @@ namespace BeybladeCombat
                 !SamePreset(saved[1], saved[2]) && !SamePreset(saved[0], saved[2]), "three distinct preset slots and cyclic selection");
             yield return Click("Reset lab inputs");
             var reset = SnapshotLab();
-            Check(reset.RpmA == 1000 && reset.RpmB == 1000 && reset.QualityA == .85f && reset.QualityB == .85f &&
+            Check(reset.RpmA == BattleTuning.Current.ReferenceRpm && reset.RpmB == BattleTuning.Current.ReferenceRpm && reset.QualityA == .85f && reset.QualityB == .85f &&
                 reset.TiltA == 8 && reset.TiltB == 8 && reset.AimA == 0 && reset.AimB == 0 &&
                 reset.DirectionA == SpinDirection.Right && reset.DirectionB == SpinDirection.Right && reset.Spawn == 0 &&
                 reset.StadiumId == Field<StadiumDefinition>(game, "_stadium").Id &&
@@ -2098,7 +2271,7 @@ namespace BeybladeCombat
         {
             // Test bounded endpoints through actual actions, not direct writes.
             foreach (var limit in new[] {
-                (action: "Lab RPM +", field: "_labRpm", value: 1250f, reason: "Maximum reached."),
+                (action: "Lab RPM +", field: "_labRpm", value: BattleTuning.Current.MaxLaunchRpm, reason: "Maximum reached."),
                 (action: "Rival RPM -", field: "_labRivalRpm", value: 650f, reason: "Minimum reached."),
                 (action: "Lab tilt -", field: "_labTilt", value: 0f, reason: "Minimum reached."),
                 (action: "Rival tilt +", field: "_labRivalTilt", value: 25f, reason: "Maximum reached."),
@@ -2106,7 +2279,9 @@ namespace BeybladeCombat
                 (action: "Rival aim -", field: "_labRivalAim", value: -45f, reason: "Minimum reached.")
             })
             {
-                for (int i = 0; i < 20 && HasButton(limit.action); i++) yield return Click(limit.action);
+                int maxSteps = limit.action.Contains("RPM")
+                    ? Mathf.CeilToInt((BattleTuning.Current.MaxLaunchRpm - 650f) / 50f) + 1 : 20;
+                for (int i = 0; i < maxSteps && HasButton(limit.action); i++) yield return Click(limit.action);
                 Check(Mathf.Approximately(Field<float>(game, limit.field), limit.value),
                     "lab input reaches real bounded endpoint: " + limit.action);
                 CheckDisabledAction(limit.action, limit.reason);
@@ -2317,7 +2492,7 @@ namespace BeybladeCombat
                 Check(profile.History.Length == history + 1 && profile.History.Any(h => h.MatchId == id &&
                     h.Mode == MatchMode.Career && h.Win == (match.Winner == 0)) && profile.Balance > balance &&
                     profile.Experience > xp && profile.CareerWins == wins + (match.Winner == 0 ? 1 : 0) &&
-                    profile.CareerLosses == losses + (match.Winner == 1 ? 1 : 0),
+                    profile.CareerLosses == losses + (match.Winner > 0 ? 1 : 0),
                     "ordinary career grants progression according to actual result");
             else
                 Check(profile.History.Length == history && profile.Balance == balance && profile.Experience == xp &&
@@ -2345,7 +2520,7 @@ namespace BeybladeCombat
         {
             if (ScreenName != "Launch") yield return Click("Prepare launch");
             Check(ScreenName == "Launch", "launch screen entered");
-            if (!VisualRequested && !OutcomeRequested && screenshots.Count == 0) yield return Capture("01-launch");
+            if (!VisualRequested && !OutcomeRequested && !MultiRequested && screenshots.Count == 0) yield return Capture("01-launch");
             if (upright)
             {
                 yield return HoldUntil(new[] { input.GetKey(CombatAction.TiltDown) },
@@ -2377,7 +2552,7 @@ namespace BeybladeCombat
                 Check(actual.Quality >= .23f && actual.Quality <= .27f &&
                     Mathf.Abs(actual.Angle - 8f) < .01f && Mathf.Abs(actual.Aim) < .01f,
                     "intentional objective miss uses real low-quality timing and neutral pose");
-            if (!VisualRequested && !OutcomeRequested && screenshots.Count == 1 && ScreenName == "Battle") yield return Capture("02-battle");
+            if (!VisualRequested && !OutcomeRequested && !MultiRequested && screenshots.Count == 1 && ScreenName == "Battle") yield return Capture("02-battle");
         }
 
         IEnumerator ValidateTacticalInput()
@@ -2440,7 +2615,7 @@ namespace BeybladeCombat
             Check(timing.MeasuredSubsteps > 0 && timing.MeanSubstepMicroseconds > 0 && timing.PeakCallMilliseconds > 0,
                 mode + " measured simulation timing available");
             Debug.Log(Prefix + " MATCH " + FormattableString.Invariant(
-                $"mode={mode} difficulty={difficulty ?? profile.Settings.Difficulty} winner={match.Winner} reason={match.Reason} simulationSeconds={match.Simulation.Elapsed:F2} frames={meter.Count} meanFps={meter.MeanFps:F2} meanFrameMs={meter.MeanMs:F3} p95FrameMs={meter.Percentile(.95f):F3} substeps={timing.MeasuredSubsteps} meanSubstepUs={timing.MeanSubstepMicroseconds:F3} peakCallMs={timing.PeakCallMilliseconds:F3}"));
+                $"mode={mode} difficulty={difficulty ?? profile.Settings.Difficulty} winner={match.Winner} reason={match.Reason} simulationSeconds={match.Simulation.Elapsed:F2} frames={meter.Count} meanFps={meter.MeanFps:F2} meanFrameMs={meter.MeanMs:F3} p95FrameMs={meter.Percentile(.95f):F3} substeps={timing.MeasuredSubsteps} meanSubstepUs={timing.MeanSubstepMicroseconds:F3} peakCallMs={timing.PeakCallMilliseconds:F3} competitors={match.Simulation.Count}"));
             if (!VisualRequested && mode == MatchMode.Practice && screenshots.Count < 3)
             {
                 Check(screenshots.Count == 2, "practice launch and live battle captured");

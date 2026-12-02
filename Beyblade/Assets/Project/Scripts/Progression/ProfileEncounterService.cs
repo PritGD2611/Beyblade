@@ -55,7 +55,7 @@ namespace BeybladeCombat
         // retain their historical summary-report contracts.
         static bool ValidEncounterReport(MatchReport report, string stadiumId)
         {
-            if (!ValidScenarioReport(report, stadiumId) || !Unit(report.B.AverageStability) ||
+            if (!ValidScenarioReport(report, stadiumId) || report.Count != 2 || !Unit(report.B.AverageStability) ||
                 !FiniteRange(report.B.ScrapingTime, 0f, report.Duration + .01f) ||
                 report.CollisionCount < 0 || report.TopContacts < 0 || report.WallContacts < 0 ||
                 (long)report.TopContacts + report.WallContacts != report.CollisionCount ||
@@ -125,7 +125,8 @@ namespace BeybladeCombat
                 if (rules.TierFor(next.CareerWins) < definition.MinimumTier) return false;
                 bool win = report.Winner == 0;
                 if (!RecordMatchCore(next, matchId, win, quality, win && report.Reason == FinishReason.Burst,
-                    MatchMode.Career, report.A.AverageStability)) return false;
+                    MatchMode.Career, report.A.AverageStability, EvidenceCount(report), PlayerPlacement(report),
+                    PlayerKnockouts(report))) return false;
                 RecordScenario(next, report, stadiumId, quality, MatchMode.Career);
                 if (objectiveMet && !next.EncounterClears.Exists(record => record.EncounterId == encounterId))
                 {

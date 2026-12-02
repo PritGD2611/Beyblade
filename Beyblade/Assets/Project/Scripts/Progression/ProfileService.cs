@@ -141,12 +141,14 @@ namespace BeybladeCombat
             return Transact(next => RecordMatchCore(next, matchId, win, quality, burst, mode, stability));
         }
 
-        bool RecordMatchCore(ProfileData next, string matchId, bool win, float quality, bool burst, MatchMode mode, float stability)
+        bool RecordMatchCore(ProfileData next, string matchId, bool win, float quality, bool burst, MatchMode mode, float stability,
+            int count = 0, int placement = 0, int knockouts = 0)
         {
+                if (!ValidPlacementEvidence(win, count, placement, knockouts)) return false;
                 if (next.ProcessedMatches.Contains(matchId) || next.ProcessedMatches.Count >= MaximumIds) return false;
                 int before = next.Balance;
-                int coins = rules.Coins(win, quality, burst);
-                int xp = rules.Experience(win, quality, burst);
+                int coins = rules.PlacementCoins(win, quality, burst, count, placement, knockouts);
+                int xp = rules.PlacementExperience(win, quality, burst, count, placement, knockouts);
                 if (win) next.Wins++;
                 else next.Losses++;
                 if (mode == MatchMode.Career)
@@ -181,10 +183,17 @@ namespace BeybladeCombat
                 {
                     MatchId = matchId, CompletedUtc = DateTime.UtcNow.ToString("O"),
                     Mode = mode, Win = win, Quality = quality, Burst = win && burst,
-                    Coins = coins, Experience = xp
+                    Coins = coins, Experience = xp, CompetitorCount = count, Placement = placement, Knockouts = knockouts
                 });
                 if (next.History.Count > HistoryLimit) next.History.RemoveAt(0);
                 return true;
+        }
+
+        static bool ValidPlacementEvidence(bool win, int count, int placement, int knockouts)
+        {
+            if (count == 0) return placement == 0 && knockouts == 0;
+            return count >= 2 && count <= 8 && placement >= 0 && placement <= count &&
+                win == (placement == 1) && knockouts >= 0 && knockouts < count;
         }
 
         public bool UpdateSettings(ProfileSettings settings)
@@ -466,6 +475,7 @@ namespace BeybladeCombat
             {
                 MatchRecord entry = p.History[i];
                 if (entry == null || entry.MatchId != p.ProcessedMatches[offset + i] ||
+                    !ValidPlacementEvidence(entry.Win, entry.CompetitorCount, entry.Placement, entry.Knockouts) ||
                     (entry.Mode != MatchMode.SinglePlayer && entry.Mode != MatchMode.Career) ||
                     !Unit(entry.Quality) || !Bounded(entry.Coins) || !Bounded(entry.Experience) ||
                     (entry.Burst && !entry.Win) || !DateTime.TryParseExact(entry.CompletedUtc, "O",

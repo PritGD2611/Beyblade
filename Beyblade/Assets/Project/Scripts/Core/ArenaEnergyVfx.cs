@@ -93,6 +93,15 @@ namespace BeybladeCombat
             return line;
         }
         static bool Finite(float v)=>!float.IsNaN(v)&&!float.IsInfinity(v);
+        // Preserve faint low-RPM ribbons for explicit lab and legacy snapshots.
+        // Full intensity follows the authoritative reference, never the old launch ceiling.
+        const float MinimumVisibleRpm=100f;
+        static float SpinPower(float rpm)
+        {
+            float reference=BattleTuning.Current.ReferenceRpm;
+            if(!Finite(reference)||reference<=MinimumVisibleRpm)reference=7000f;
+            return Mathf.InverseLerp(MinimumVisibleRpm,reference,Mathf.Abs(rpm));
+        }
         public static bool Valid(Vector3 p)=>Finite(p.x)&&Finite(p.y)&&Finite(p.z);
         static Color Palette(Color c)
         {
@@ -141,13 +150,13 @@ namespace BeybladeCombat
             RefreshSpinQuality();
             if(_motionLive[slot])HideSpin(slot);
             if(!live||!Valid(position)||!Finite(rpm)||!Finite(rotation)||!Finite(radius)||
-                !Finite(stability)||Mathf.Abs(rpm)<100)
+                !Finite(stability)||Mathf.Abs(rpm)<MinimumVisibleRpm)
             {
                 HideSpin(slot);return;
             }
             radius=Mathf.Clamp(radius,.12f,.85f);
             tint=Palette(tint);
-            float power=Mathf.Clamp01((Mathf.Abs(rpm)-100)/1150f);
+            float power=SpinPower(rpm);
             float steadiness=Mathf.Clamp01(stability);
             // Two partial arcs outside the blade, not a filled disk above it.
             // Actual sampled angle drives the sweep; no independent ticking orbit.
@@ -199,12 +208,12 @@ namespace BeybladeCombat
             if(!Ready||slot<0||slot>1)return;
             RefreshSpinQuality();
             if(!live||!Valid(position)||!Valid(groundPosition)||!Finite(rotation)||!Finite(rpm)||
-                !Finite(radius)||!Finite(stability)||!Finite(velocity.x)||!Finite(velocity.y)||Mathf.Abs(rpm)<100)
+                !Finite(radius)||!Finite(stability)||!Finite(velocity.x)||!Finite(velocity.y)||Mathf.Abs(rpm)<MinimumVisibleRpm)
             {HideSpin(slot);return;}
 
             radius=Mathf.Clamp(radius,.12f,.85f);
             tint=Palette(tint);
-            float power=Mathf.Clamp01((Mathf.Abs(rpm)-100)/1150f);
+            float power=SpinPower(rpm);
             float speed=Mathf.Clamp01(velocity.magnitude/5f);
             // A seek, teleport or API switch must not connect unrelated poses.
             if(!_motionLive[slot]||(_hasPrevious[slot]&&

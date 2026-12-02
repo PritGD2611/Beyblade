@@ -1,0 +1,364 @@
+using System;
+using System.Collections.Generic;
+using UnityEngine;
+
+namespace BeybladeCombat
+{
+    public sealed partial class ArenaPresentation
+    {
+        sealed class IndexedVisual
+        {
+            public Transform Root;
+            public Transform[] Parts;
+            public Vector3[] Bases;
+            public TopSpec Spec;
+            public LineRenderer Marker;
+            public ContactCue Cue;
+            public TextMesh Number;
+            public GameObject Launcher;
+            public bool Burst, Eliminated;
+            public float BurstAge;
+            public int Landing;
+            public TopState State;
+        }
+
+        IndexedVisual[] _indexed;
+        int _requestedLocalSlot;
+        float _visualHold, _indexedShake, _indexedShakeTime;
+        Vector3 _indexedCameraCenter;
+        float _indexedCameraHeight;
+        bool _indexedCameraInitialized;
+        public bool FollowLocal { get; private set; }
+        bool IndexedPresentation => _indexed != null;
+        public int VisualCount => IndexedPresentation ? _indexed.Length : _a && _b ? 2 : 0;
+
+        public void SetFollowLocal(bool enabled)
+        {
+            FollowLocal = enabled;
+            _cinematics.SetFollowLocal(enabled);
+            _indexedCameraInitialized = false;
+        }
+
+        public static Color CompetitorTint(int slot, int localSlot)
+        {
+            if (slot == localSlot) return new Color(.19f,.94f,1f);
+            switch (slot)
+            {
+                case 0: return new Color(1f,.72f,.25f);
+                case 1: return new Color(1f,.53f,.27f);
+                case 2: return new Color(.81f,.64f,1f);
+                case 3: return new Color(.45f,1f,.53f);
+                case 4: return new Color(1f,.54f,.76f);
+                case 5: return new Color(.69f,.81f,1f);
+                case 6: return new Color(1f,.93f,.39f);
+                default: return new Color(.42f,.95f,.82f);
+            }
+        }
+
+        Color IndexedTint(int slot) => CompetitorTint(slot,_requestedLocalSlot);
+
+        public void Build(StadiumDefinition stadium, TopPart[][] loadouts)
+        {
+            if (loadouts == null || loadouts.Length < 2 || loadouts.Length > 8)
+                throw new ArgumentException("Expected two to eight loadouts.",nameof(loadouts));
+            for (int i=0;i<loadouts.Length;i++)
+                if (loadouts[i] == null || loadouts[i].Length != 3)
+                    throw new ArgumentException("Each loadout must contain three parts.",nameof(loadouts));
+            Build(stadium,loadouts[0],loadouts[1]);
+            if (loadouts.Length == 2) return;
+            _indexed = new IndexedVisual[loadouts.Length];
+            _indexed[0] = new IndexedVisual {Root=_a,Parts=_partsA,Bases=_basesA,Spec=_visualSpecA,Marker=_markerA,Cue=_cueA,Launcher=_launcherA};
+            _indexed[1] = new IndexedVisual {Root=_b,Parts=_partsB,Bases=_basesB,Spec=_visualSpecB,Marker=_markerB,Cue=_cueB,Launcher=_launcherB};
+            if (_teamMarkers) _teamMarkers.SetVisibility(false,false);
+            if (_powerSurge) _powerSurge.Cancel();
+            // These effects have two-slot storage. Multi-slot markers and shared impact pools remain active.
+            if (_topMaterials) _topMaterials.SetStatic(true);
+            if (_contactSparks) _contactSparks.Clear();
+            float maxRadius=0;
+            for(int i=0;i<loadouts.Length;i++)
+            {
+                if(i>=2)
+                {
+                    var p=loadouts[i];
+                    var root=CreateTop(p,"Competitor "+(i+1),out var parts);
+                    var bases=new Vector3[parts.Length];
+                    for(int j=0;j<parts.Length;j++)bases[j]=parts[j].localPosition;
+                    var spec=_catalog.Assemble(p[0],p[1],p[2],SpinDirection.Right);
+                    var marker=CreateMarker("Slot "+(i+1)+" marker",spec.Radius);
+                    GameObject launcher=null;
+                    if(_catalog.Launcher){launcher=Instantiate(_catalog.Launcher,_stage);launcher.transform.localScale*=WorldScale;}
+                    _indexed[i]=new IndexedVisual{Root=root,Parts=parts,Bases=bases,Spec=spec,Marker=marker,Cue=CreateCue("Slot "+(i+1)+" cue",marker),Launcher=launcher};
+                }
+                maxRadius=Mathf.Max(maxRadius,_indexed[i].Spec.Radius);
+                var label=new GameObject("Competitor number",typeof(TextMesh));
+                label.transform.SetParent(_stage,false);
+                var mesh=label.GetComponent<TextMesh>();
+                mesh.font=Resources.GetBuiltinResource<Font>("LegacyRuntime.ttf");
+                label.GetComponent<MeshRenderer>().sharedMaterial=mesh.font.material;
+                mesh.text=(i+1).ToString();
+                mesh.anchor=TextAnchor.MiddleCenter;
+                mesh.alignment=TextAlignment.Center;
+                mesh.fontSize=64;
+                mesh.characterSize=.095f;
+                _indexed[i].Number=mesh;
+            }
+            float separation=Mathf.Min(_stadium.Radius*.63f,_stadium.Radius-maxRadius-.005f)*WorldScale;
+            for(int i=0;i<_indexed.Length;i++)
+            {
+                var v=_indexed[i];
+                float angle=Mathf.PI+2*Mathf.PI*i/_indexed.Length;
+                var p=new Vector2(Mathf.Cos(angle),Mathf.Sin(angle))*separation;
+                v.Root.position=new Vector3(p.x,SurfaceHeight(p.magnitude)+.04f,p.y);
+                if(v.Launcher)v.Launcher.transform.position=v.Root.position+Vector3.up*.45f;
+                PoseMarker(v.Marker,p,v.Spec.Radius,i==_requestedLocalSlot);
+                v.Marker.enabled=true;
+            }
+            RefreshIndexedIdentity();
+            TickIndexedCamera(0);
+        }
+
+        void ClearIndexedPresentation()
+        {
+            _indexed=null;
+            _indexedCameraInitialized=false;
+            _visualHold=0;
+            _indexedShake=0;
+            _indexedShakeTime=0;
+        }
+
+        void RefreshIndexedIdentity()
+        {
+            for(int i=0;i<_indexed.Length;i++)
+            {
+                var v=_indexed[i];
+                SetMarkerColor(v.Marker,IndexedTint(i));
+                v.Number.color=IndexedTint(i);
+                v.Number.text=(i==_requestedLocalSlot?"YOU ":"")+(i+1);
+                v.Marker.widthMultiplier=i==_requestedLocalSlot?.07f:.045f;
+            }
+        }
+
+        Transform IndexedLocalRoot() => _requestedLocalSlot<_indexed.Length?_indexed[_requestedLocalSlot].Root:null;
+        Vector3 IndexedImpactDirection(int a,int b)
+        {
+            return a>=0&&a<_indexed.Length&&b>=0&&b<_indexed.Length
+                ?_indexed[b].Root.position-_indexed[a].Root.position:Vector3.forward;
+        }
+
+        public void SetSpinDirections(SpinDirection[] directions)
+        {
+            if(directions==null||directions.Length!=VisualCount)throw new ArgumentException("Direction count must match the arena.",nameof(directions));
+            SetSpinDirections(directions[0],directions[1]);
+            if(!IndexedPresentation)return;
+            for(int i=0;i<_indexed.Length;i++)_indexed[i].Spec.Direction=directions[i];
+        }
+
+        static bool SameTerminalState(TopState a,TopState b)=>a.Burst==b.Burst&&a.Out==b.Out&&(a.Rpm>0)==(b.Rpm>0);
+
+        void ObserveVisualHitStop(float impulse)
+        {
+            if(ReducedMotion||_presentationPaused||_terminalLab||_hasReplayTime||_cinematics.Phase!=ArenaCameraPhase.Battle||impulse<.035f)return;
+            // Snapshot display only; authoritative stepping, network, audio and HUD keep updating.
+            if(_visualHold<=0)_visualHold=Mathf.Lerp(.03f,.06f,Mathf.InverseLerp(.035f,.14f,impulse));
+        }
+
+        void ObserveIndexedShake(float impulse)
+        {
+            if(impulse<.012f)return;
+            if(_indexedShakeTime<=0)_indexedShakeTime=.18f;
+            _indexedShake=Mathf.Max(_indexedShake,Mathf.InverseLerp(.012f,.14f,impulse));
+        }
+
+        public void Render(IReadOnlyList<TopState> states,IReadOnlyList<bool> eliminated=null)
+        {
+            if(states==null||states.Count!=VisualCount||(eliminated!=null&&eliminated.Count!=states.Count))
+                throw new ArgumentException("Snapshot count must match the arena.");
+            int survivors=0;
+            for(int i=0;i<states.Count;i++)
+                if((eliminated==null||!eliminated[i])&&!states[i].Burst&&!states[i].Out&&states[i].Rpm>0)survivors++;
+            bool hold=_visualHold>0&&_hasPose&&!ReducedMotion&&!_presentationPaused&&!_terminalLab&&!_hasReplayTime&&
+                _cinematics.Phase==ArenaCameraPhase.Battle&&survivors>1;
+            if(!IndexedPresentation)
+            {
+                if(!hold||!SameTerminalState(states[0],_lastA)||!SameTerminalState(states[1],_lastB))Render(states[0],states[1]);
+                return;
+            }
+            for(int i=0;i<_indexed.Length;i++)
+            {
+                var v=_indexed[i];
+                var state=states[i];
+                bool outOfMatch=(eliminated!=null&&eliminated[i])||state.Burst||state.Out||state.Rpm<=0;
+                if(hold&&v.Eliminated==outOfMatch&&SameTerminalState(v.State,state))continue;
+                bool newlyEliminated=_hasPose&&!v.Eliminated&&outOfMatch;
+                v.State=state;
+                v.Eliminated=outOfMatch;
+                if(v.Launcher)v.Launcher.SetActive(false);
+                RenderTop(v.Root,v.Parts,v.Bases,state,i,ref v.Burst,ref v.BurstAge);
+                if(newlyEliminated&&!state.Burst&&!_presentationPaused&&_cinematics.Phase==ArenaCameraPhase.Battle)
+                    StartCue(v.Cue,v.Root.position,v.Spec.Radius,CueKind.Result);
+                if(!outOfMatch)ObserveLanding(state,v.Root,v.Cue,v.Spec.Radius,ref v.Landing);
+                v.Marker.enabled=!outOfMatch||ResultInspectionActive;
+                if(v.Marker.enabled)PoseMarker(v.Marker,state.Position*WorldScale,v.Spec.Radius,i==_requestedLocalSlot);
+                v.Number.gameObject.SetActive(!outOfMatch||ResultInspectionActive);
+            }
+            _lastA=states[0];_lastB=states[1];_hasPose=true;
+            if(_surfaceVfx)
+            {
+                int first=-1,second=-1;
+                for(int i=0;i<_indexed.Length;i++)
+                    if(!_indexed[i].Eliminated)
+                    {
+                        if(first<0)first=i;
+                        else{second=i;break;}
+                    }
+                _surfaceVfx.Observe(first>=0?_indexed[first].Root.position:Vector3.zero,
+                    second>=0?_indexed[second].Root.position:Vector3.zero,first>=0,second>=0);
+            }
+            if(_launchIgnitionPending)
+            {
+                _launchIgnitionPending=false;
+                for(int i=0;i<_indexed.Length;i++)
+                {
+                    var v=_indexed[i];
+                    if(!v.Eliminated){StartCue(v.Cue,v.Root.position,v.Spec.Radius,CueKind.Launch);_effects.LaunchIgnition(v.Root.position,i,v.Spec.Radius*WorldScale);}
+                }
+            }
+            var local=_requestedLocalSlot<_indexed.Length?_indexed[_requestedLocalSlot]:null;
+            if(local!=null)_effects.RenderTrail(local.Root.position,local.State.Rotation,
+                local.Eliminated||StaticTopPresentation?0:local.State.Rpm,_cosmetic);
+        }
+
+        void SetIndexedPhase(ArenaCameraPhase phase,int winner)
+        {
+            bool changed=phase!=_cinematics.Phase||phase==ArenaCameraPhase.Results&&winner!=_resultWinner;
+            if(phase!=ArenaCameraPhase.Results)SetResultViewport(false);
+            if(phase!=_cinematics.Phase)
+            {
+                ClearMatchCinematic();ClearImpactPresentation();
+                for(int i=0;i<_indexed.Length;i++)_indexed[i].Cue.Line.enabled=false;
+            }
+            if(phase!=ArenaCameraPhase.Results&&ResultInspectionActive)SetIndexedInspection(false,-1);
+            if(phase!=ArenaCameraPhase.Replay)ClearReplayTime();
+            _cinematics.SetPhase(phase,winner);
+            _resultWinner=phase==ArenaCameraPhase.Results?winner:-2;
+            if(changed)_indexedCameraInitialized=false;
+            UpdateSurfaceMode();
+            if(_atmosphere)_atmosphere.SetStatic(ReducedMotion||phase==ArenaCameraPhase.Results);
+        }
+
+        void LaunchIndexedEffects()
+        {
+            _launchIgnitionPending=true;
+            if(_matchBanner)_matchBanner.SetPhase(ArenaCameraPhase.Battle,0,-1,FinishReason.None,ReducedMotion);
+            var root=IndexedLocalRoot();
+            if(root&&_cosmetic&&_cosmetic.Kind==CosmeticKind.Launch)_effects.LaunchPulse(root.position+Vector3.up*.05f,_cosmetic);
+        }
+
+        void PresentIndexedResult(int winner,FinishReason reason)
+        {
+            if(reason==FinishReason.None||_finishedPresentation||!_hasPose||winner< -1||winner>=_indexed.Length)return;
+            SetIndexedPhase(ArenaCameraPhase.Results,winner);
+            _finishedPresentation=true;
+            if(winner>=0)
+            {
+                var v=_indexed[winner];
+                StartCue(v.Cue,v.Root.position,v.Spec.Radius,CueKind.Result);
+                _effects.VictoryCelebration(v.Root.position,winner,v.Spec.Radius*WorldScale);
+            }
+            // The existing two-player banner accepts only -1/0/1. Map the local outcome for its text.
+            if(_matchBanner)_matchBanner.SetPhase(ArenaCameraPhase.Results,0,winner<0?-1:winner==_requestedLocalSlot?0:1,reason,ReducedMotion);
+        }
+
+        void SetIndexedInspection(bool enabled,int focusSlot)
+        {
+            if(enabled&&(!_hasPose||_cinematics.Phase!=ArenaCameraPhase.Results))return;
+            if(enabled)SetResultViewport(false);
+            ResultInspectionActive=enabled;
+            ResultInspectionSlot=enabled&&focusSlot>=0&&focusSlot<_indexed.Length?focusSlot:-1;
+            for(int i=0;i<_indexed.Length;i++)
+            {
+                var v=_indexed[i];
+                v.Marker.enabled=enabled||!v.Eliminated;
+                v.Number.gameObject.SetActive(enabled||!v.Eliminated);
+            }
+            _indexedCameraInitialized=false;
+        }
+
+        void LateUpdateIndexed(float dt)
+        {
+            if(_finishVfx)_finishVfx.Tick(dt);
+            if(_matchBanner)_matchBanner.Tick(dt);
+            if(_surfaceVfx)_surfaceVfx.Tick(dt);
+            if(_impactVfx)_impactVfx.Tick(dt);
+            if(!CameraShake&&_venue&&_venue.Post)_venue.Post.ClearImpact();
+            for(int i=0;i<_indexed.Length;i++)
+            {
+                var v=_indexed[i];
+                AdvanceCue(v.Cue,dt);
+                if(v.Burst)
+                {
+                    v.BurstAge=ReducedMotion||ResultInspectionActive||_presentationPaused||_hasReplayTime?ArenaCinematicsBurst.Duration:Mathf.Min(ArenaCinematicsBurst.Duration,v.BurstAge+dt);
+                    ArenaCinematicsBurst.Apply(v.Parts,v.Bases,v.BurstAge,ReducedMotion);
+                }
+            }
+            if(!_presentationPaused)TickIndexedCamera(dt);
+            for(int i=0;i<_indexed.Length;i++)
+            {
+                var v=_indexed[i];
+                v.Number.transform.position=v.Root.position+new Vector3(0,.35f,v.Spec.Radius*WorldScale+.26f);
+                v.Number.transform.rotation=_camera.transform.rotation;
+            }
+        }
+
+        void TickIndexedCamera(float dt)
+        {
+            if(!_camera)return;
+            var min=new Vector2(float.PositiveInfinity,float.PositiveInfinity);
+            var max=new Vector2(float.NegativeInfinity,float.NegativeInfinity);
+            float top=0;
+            bool any=false;
+            for(int i=0;i<_indexed.Length;i++)
+            {
+                var v=_indexed[i];
+                if(ResultInspectionActive&&ResultInspectionSlot>=0&&ResultInspectionSlot!=i)continue;
+                if(v.Eliminated&&!ResultInspectionActive&&_resultWinner!=i)continue;
+                var p=v.Root.position;
+                float margin=v.Spec.Radius*WorldScale+.65f;
+                min=Vector2.Min(min,new Vector2(p.x-margin,p.z-margin));
+                max=Vector2.Max(max,new Vector2(p.x+margin,p.z+margin));
+                top=Mathf.Max(top,p.y+1f);
+                any=true;
+            }
+            float radius=_stadium.Radius*WorldScale;
+            bool fixedFrame=!ResultInspectionActive&&_cinematics.Phase!=ArenaCameraPhase.Results&&(!DynamicCamera||ReducedMotion);
+            if(!any||fixedFrame)
+            {
+                min=new Vector2(-radius,-radius);max=new Vector2(radius,radius);
+                if(fixedFrame)top=SurfaceHeight(radius)+Mathf.Max(0,_stadium.WallHeight)*WorldScale+1.5f;
+            }
+            Vector2 center=(min+max)*.5f;
+            if(FollowLocal&&DynamicCamera&&!ReducedMotion&&!ResultInspectionActive&&_requestedLocalSlot<_indexed.Length&&!_indexed[_requestedLocalSlot].Eliminated)
+            {
+                var p=_indexed[_requestedLocalSlot].Root.position;
+                center=new Vector2(p.x,p.z);
+            }
+            float t=ReducedMotion||!_indexedCameraInitialized||_cinematics.Phase==ArenaCameraPhase.Replay?1:1-Mathf.Exp(-dt*8f);
+            _indexedCameraCenter=Vector3.Lerp(_indexedCameraCenter,new Vector3(center.x,0,center.y),t);
+            float extentX=Mathf.Max(Mathf.Abs(min.x-_indexedCameraCenter.x),Mathf.Abs(max.x-_indexedCameraCenter.x));
+            float extentZ=Mathf.Max(Mathf.Abs(min.y-_indexedCameraCenter.z),Mathf.Abs(max.y-_indexedCameraCenter.z));
+            float tan=Mathf.Tan(43f*.5f*Mathf.Deg2Rad);
+            float aspect=Mathf.Max(.3f,_camera.aspect);
+            // Reserve the left/right roster columns and bottom controls; fit the live geometry conservatively.
+            float fit=Mathf.Max(extentX/(tan*aspect*.57f),extentZ/(tan*.60f));
+            float desired=top+Mathf.Max(radius*1.65f,fit)+.35f;
+            _indexedCameraHeight=!_indexedCameraInitialized||desired>_indexedCameraHeight?desired:Mathf.Lerp(_indexedCameraHeight,desired,t);
+            _indexedCameraInitialized=true;
+            _indexedShakeTime=Mathf.Max(0,_indexedShakeTime-dt);
+            float punch=CameraShake&&!ReducedMotion?_indexedShake*_indexedShakeTime/.18f:0;
+            if(_indexedShakeTime<=0)_indexedShake=0;
+            _camera.fieldOfView=43f;
+            _camera.transform.position=_indexedCameraCenter+new Vector3(Mathf.Sin(_indexedShakeTime*91f)*punch*.10f,_indexedCameraHeight,Mathf.Cos(_indexedShakeTime*81f)*punch*.10f);
+            _camera.transform.rotation=Quaternion.Euler(90,0,0);
+        }
+    }
+}

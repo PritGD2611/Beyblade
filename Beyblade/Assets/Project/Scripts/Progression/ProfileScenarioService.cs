@@ -17,7 +17,8 @@ namespace BeybladeCombat
             {
                 bool win = report.Winner == 0;
                 if (!RecordMatchCore(next, matchId, win, quality, win && report.Reason == FinishReason.Burst,
-                    mode, report.A.AverageStability)) return false;
+                    mode, report.A.AverageStability, EvidenceCount(report), PlayerPlacement(report),
+                    PlayerKnockouts(report))) return false;
                 RecordScenario(next, report, stadiumId, quality, mode);
                 return true;
             });
@@ -29,9 +30,49 @@ namespace BeybladeCombat
                 report.Reason == FinishReason.None || !FiniteRange(report.Duration, 0f, 3600f) ||
                 !Unit(report.A.AverageStability) ||
                 !FiniteRange(report.A.ScrapingTime, 0f, report.Duration + .01f)) return false;
-            return report.Reason == FinishReason.Draw ? report.Winner == -1 :
-                report.Winner == 0 || report.Winner == 1;
+            if (report.Count < 2 || report.Count > 8 ||
+                (report.Reason == FinishReason.Draw ? report.Winner != -1 :
+                    report.Winner < 0 || report.Winner >= report.Count)) return false;
+            // Older summary reports lack indexed evidence. Only duels may use
+            // that shape; multi-way rewards require all ranks and KO counts.
+            if (report.Placements == null && report.Knockouts == null)
+                return report.Count == 2;
+            if (report.Placements?.Length != report.Count || report.Knockouts?.Length != report.Count)
+                return false;
+            int totalKnockouts = 0;
+            var rankCounts = new int[report.Count + 1];
+            for (int slot = 0; slot < report.Count; slot++)
+            {
+                int rank = report.GetPlacement(slot), knockouts = report.GetKnockouts(slot);
+                if (rank < 1 || rank > report.Count || knockouts < 0 || knockouts >= report.Count ||
+                    (report.Winner >= 0 && (rank == 1) != (slot == report.Winner)))
+                    return false;
+                rankCounts[rank]++;
+                totalKnockouts += knockouts;
+            }
+            // Competition ranking allows simultaneous eliminations, e.g. 1,2,3,3.
+            // Reject gaps and duplicate first place in a non-draw.
+            if (report.Winner < 0 && rankCounts[1] < 2) return false;
+            int nextRank = 1;
+            for (int rank = 1; rank <= report.Count; rank++)
+            {
+                if (rankCounts[rank] == 0) continue;
+                if (rank != nextRank) return false;
+                nextRank += rankCounts[rank];
+            }
+            return totalKnockouts <= report.Count - (report.Winner >= 0 ? 1 : 0) &&
+                ValidPlacementEvidence(report.Winner == 0, EvidenceCount(report), PlayerPlacement(report),
+                    PlayerKnockouts(report));
         }
+
+        static int EvidenceCount(MatchReport report) => report.Placements == null ? 0 : report.Count;
+        static int PlayerPlacement(MatchReport report)
+        {
+            if (report.Placements == null) return 0;
+            int rank = report.GetPlacement(0);
+            return report.Winner < 0 && rank == 1 ? 0 : rank;
+        }
+        static int PlayerKnockouts(MatchReport report) => report.Knockouts == null ? 0 : report.GetKnockouts(0);
 
         static bool FiniteRange(float value, float min, float max) => value >= min && value <= max;
 

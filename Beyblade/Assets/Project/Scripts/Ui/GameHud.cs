@@ -256,11 +256,13 @@ namespace BeybladeCombat
                 return;
             }
 
+            int competitorCount=replay.CompetitorCount;
             float peak = 0f;
             for (int i = 0; i < replay.Count; i++)
             {
                 var frame = replay[i];
-                peak = Mathf.Max(peak, Mathf.Abs(Safe(frame.A.Rpm)), Mathf.Abs(Safe(frame.B.Rpm)));
+                for(int slot=0;slot<competitorCount;slot++)
+                    peak=Mathf.Max(peak,Mathf.Abs(Safe(frame.GetState(slot).Rpm)));
             }
             float rpmStep = Mathf.Max(100f, Mathf.Ceil(peak / 400f) * 100f);
             float maxRpm = rpmStep * 4f;
@@ -277,15 +279,31 @@ namespace BeybladeCombat
             Label(Region(resultsGraph, "Heading", new Vector2(0, 1), Vector2.one,
                 new Vector2(20, -47), new Vector2(-20, -13)),
                 "SPIN SPEED  /  RPM OVER TIME", 24, Ink, TextAnchor.MiddleLeft, true);
+            if(competitorCount==2)
+            {
             Label(Region(resultsGraph, "Player legend", new Vector2(0, 1), new Vector2(.5f, 1),
                 new Vector2(20, -77), new Vector2(0, -49)),
                 "━  PLAYER 01", 19, Cyan, TextAnchor.MiddleLeft, true);
             Label(Region(resultsGraph, "Opponent legend", new Vector2(.5f, 1), Vector2.one,
                 new Vector2(0, -77), new Vector2(-20, -49)),
                 "━  OPPONENT 02", 19, Orange, TextAnchor.MiddleRight, true);
+            }
+            else
+            {
+                for(int slot=0;slot<competitorCount;slot++)
+                {
+                    int column=slot%4,row=slot/4;
+                    var legend=Label(Region(resultsGraph,"Slot "+(slot+1)+" legend",
+                        new Vector2(column/4f,1),new Vector2((column+1)/4f,1),
+                        new Vector2(14,-72-row*24),new Vector2(-8,-49-row*24)),
+                        $"━  SLOT {slot+1:00}",17,
+                        ArenaPresentation.CompetitorTint(slot,0),TextAnchor.MiddleLeft,true);
+                    FitText(legend,12,17);
+                }
+            }
 
             var plot = Region(resultsGraph, "Plot", Vector2.zero, Vector2.one,
-                new Vector2(86, 62), new Vector2(-34, -91));
+                new Vector2(86, 62), new Vector2(-34, competitorCount>4?-115:-91));
             Image(plot, new Color32(12, 20, 33, 255), false);
             for (int i = 0; i <= 4; i++)
             {
@@ -793,6 +811,7 @@ namespace BeybladeCombat
         public void ShowBattle(TopState a, TopState b, float elapsed, string status)
         {
             Initialize(dispatch);
+            SetIndexedHudVisible(false);
             bool entering = screen != Screen.Battle;
             Switch(Screen.Battle);
             battleStaticMotion = status != null && (status.StartsWith("REPLAY", StringComparison.Ordinal) ||
@@ -1115,6 +1134,7 @@ namespace BeybladeCombat
             {
                 ClearBattleActions();
                 ClearTacticalFeedback();
+                SetIndexedHudVisible(false);
             }
             if (next == Screen.Launch) SetLaunchInteractable(true);
             screen = next;
@@ -1386,6 +1406,7 @@ namespace BeybladeCombat
             var card = Region(parent, name, new Vector2(right ? .63f : 0, 1),
                 new Vector2(right ? 1 : .37f, 1),
                 new Vector2(right ? 0 : 16, -190), new Vector2(right ? -16 : 0, -16));
+            if(right)legacyRivalRoot=card;else legacyPlayerRoot=card;
             BattleGlass(card);
             AddChrome(card, false);
             var stripe = Region(card, "Color", new Vector2(0, 1), Vector2.one,
@@ -1826,22 +1847,30 @@ namespace BeybladeCombat
     /// <summary>One masked mesh for both RPM traces, using every recorded sample.</summary>
     internal sealed class ReplayRpmGraphic : MaskableGraphic
     {
-        private Vector2[] first, second;
-        private Color firstColor, secondColor;
+        private Vector2[][] samples;
+        private Color[] colors;
 
         public void Configure(MatchReplay replay, float duration, float maxRpm, Color a, Color b)
         {
             raycastTarget = false;
-            firstColor = a;
-            secondColor = b;
-            first = new Vector2[replay.Count];
-            second = new Vector2[replay.Count];
-            for (int i = 0; i < replay.Count; i++)
+            int count=replay.CompetitorCount;
+            // A UI mesh must remain below the 65k vertex limit, even for a
+            // full eight-slot archive. Preserve first/last recorded samples.
+            int sampleCount=Mathf.Min(replay.Count,960);
+            samples=new Vector2[count][];
+            colors=new Color[count];
+            for(int slot=0;slot<count;slot++)
             {
-                var sample = replay[i];
+                samples[slot]=new Vector2[sampleCount];
+                colors[slot]=slot==0?a:count==2?b:ArenaPresentation.CompetitorTint(slot,0);
+            }
+            for (int i = 0; i < sampleCount; i++)
+            {
+                int index=sampleCount==1?0:i*(replay.Count-1)/(sampleCount-1);
+                var sample = replay[index];
                 float time = duration > 0f ? Fraction(sample.Time / duration) : 0f;
-                first[i] = new Vector2(time, Fraction(Mathf.Abs(sample.A.Rpm) / maxRpm));
-                second[i] = new Vector2(time, Fraction(Mathf.Abs(sample.B.Rpm) / maxRpm));
+                for(int slot=0;slot<count;slot++)
+                    samples[slot][i]=new Vector2(time,Fraction(Mathf.Abs(sample.GetState(slot).Rpm)/maxRpm));
             }
             SetVerticesDirty();
         }
@@ -1854,13 +1883,13 @@ namespace BeybladeCombat
         protected override void OnPopulateMesh(VertexHelper mesh)
         {
             mesh.Clear();
-            if (first == null || first.Length == 0) return;
+            if (samples == null || samples.Length == 0 || samples[0].Length==0) return;
             Rect r = rectTransform.rect;
             if (r.width < 8f || r.height < 8f) return;
             // Inset endpoints just enough to keep line caps inside the plot.
             r = new Rect(r.xMin + 3f, r.yMin + 3f, r.width - 6f, r.height - 6f);
-            DrawTrace(mesh, first, r, firstColor, 5f);
-            DrawTrace(mesh, second, r, secondColor, 2.5f);
+            for(int slot=samples.Length-1;slot>=0;slot--)
+                DrawTrace(mesh,samples[slot],r,colors[slot],slot==0?5f:2.5f);
         }
 
         private static Vector2 Position(Vector2 sample, Rect rect)

@@ -1,6 +1,7 @@
 using System;
 using System.Collections.Generic;
 using System.IO;
+using System.Reflection;
 using System.Security.Cryptography;
 using System.Text;
 using Fusion;
@@ -11,7 +12,7 @@ namespace BeybladeCombat
     /// Increment ProtocolVersion whenever the wire layout, match rules or simulation semantics change.</summary>
     public static class OnlineCompatibility
     {
-        public const int ProtocolVersion = 4;
+        public const int ProtocolVersion = 5;
         public const string ProtocolProperty = "bcs_protocol";
         public const string CatalogProperty = "bcs_catalog";
 
@@ -37,16 +38,27 @@ namespace BeybladeCombat
             using var writer = new BinaryWriter(stream, Encoding.UTF8, true);
             writer.Write("BeybladeCombat/online");
             writer.Write(version);
-            WriteFloat(writer, BattleSimulation.FixedDelta);
-            WriteFloat(writer, BattleMatch.DefaultTimeoutSeconds);
-            WriteFloat(writer, OnlineMatchState.LaunchTimeoutSeconds);
-            WriteFloat(writer, OnlineLaunchRules.MinRpm);
-            WriteFloat(writer, OnlineLaunchRules.MaxRpm);
-            WriteFloat(writer, OnlineLaunchRules.MaxAngle);
-            WriteFloat(writer, OnlineLaunchRules.MaxAim);
-            writer.Write(OnlineControlRules.Quantization);
-            WriteFloat(writer, OnlineControlRules.SendIntervalSeconds);
-            WriteFloat(writer, OnlineControlRules.StaleSeconds);
+            // Protocol 4 is retained for historical catalog verification only.
+            // Freeze every historical wire constant; live protocol uses current tuning.
+            WriteFloat(writer, version >= 5 ? BattleSimulation.FixedDelta : 1f / 240f);
+            WriteFloat(writer, version >= 5 ? BattleMatch.DefaultTimeoutSeconds : 60f);
+            WriteFloat(writer, version >= 5 ? OnlineMatchState.LaunchTimeoutSeconds : 30f);
+            WriteFloat(writer, version >= 5 ? OnlineLaunchRules.MinRpm : 650f);
+            WriteFloat(writer, version >= 5 ? OnlineLaunchRules.MaxRpm : 1250f);
+            WriteFloat(writer, version >= 5 ? OnlineLaunchRules.MaxAngle : 25f);
+            WriteFloat(writer, version >= 5 ? OnlineLaunchRules.MaxAim : 45f);
+            writer.Write(version >= 5 ? OnlineControlRules.Quantization : 127);
+            WriteFloat(writer, version >= 5 ? OnlineControlRules.SendIntervalSeconds : .1f);
+            WriteFloat(writer, version >= 5 ? OnlineControlRules.StaleSeconds : .35f);
+            if (version >= 5)
+            {
+                writer.Write(OnlineMatchState.MinCapacity);
+                writer.Write(OnlineMatchState.MaxCapacity);
+                writer.Write(OnlineMatchState.ImpactCapacity);
+                WriteFloat(writer, BattleMatch.SpinOutRpm);
+                WriteFloat(writer, BattleMatch.TimeoutTieRpm);
+                WriteTuningFields(writer, BattleTuning.Current);
+            }
 
             var ids = new HashSet<string>(StringComparer.Ordinal);
             writer.Write(catalog.Parts.Length);
@@ -96,6 +108,30 @@ namespace BeybladeCombat
             // BinaryWriter writes IEEE 754 little-endian bytes independent of culture;
             // normalize signed zero, which has the same simulation meaning.
             writer.Write(value == 0f ? 0f : value);
+        }
+
+        // Hash actual serialized configuration in stable ordinal order, including future
+        // profile fields. Unsupported field types fail closed instead of being omitted.
+        private static void WriteTuningFields(BinaryWriter writer, object instance)
+        {
+            if (instance == null) throw new ArgumentException("Missing battle tuning configuration.");
+            var fields = instance.GetType().GetFields(BindingFlags.Instance | BindingFlags.Public | BindingFlags.NonPublic);
+            Array.Sort(fields, (a, b) => StringComparer.Ordinal.Compare(a.Name, b.Name));
+            foreach (var field in fields)
+            {
+                if (field.IsStatic || field.IsNotSerialized ||
+                    (!field.IsPublic && !field.IsDefined(typeof(UnityEngine.SerializeField), false))) continue;
+                writer.Write(field.Name);
+                var type = field.FieldType;
+                object value = field.GetValue(instance);
+                if (type == typeof(float)) WriteFloat(writer, (float)value);
+                else if (type == typeof(int)) writer.Write((int)value);
+                else if (type == typeof(bool)) writer.Write((bool)value);
+                else if (type.IsEnum) writer.Write(Convert.ToInt32(value));
+                else if (type.IsValueType && type.IsSerializable) WriteTuningFields(writer, value);
+                else throw new ArgumentException("Unsupported battle tuning field: " + field.Name);
+            }
+            writer.Write("");
         }
 
         internal static bool TokenMatches(byte[] expected, byte[] actual)

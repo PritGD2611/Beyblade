@@ -9,24 +9,29 @@ namespace BeybladeCombat
     {
         public BattleMatch Match { get; }
         public int Round { get; }
-        public int BladeA { get; }
-        public int RatchetA { get; }
-        public int TipA { get; }
-        public int BladeB { get; }
-        public int RatchetB { get; }
-        public int TipB { get; }
-        public SpinDirection DirectionA { get; }
-        public SpinDirection DirectionB { get; }
+        public IReadOnlyList<OnlineLoadout> Loadouts { get; }
+        public int BladeA => Loadouts[0].Blade;
+        public int RatchetA => Loadouts[0].Ratchet;
+        public int TipA => Loadouts[0].Tip;
+        public int BladeB => Loadouts[1].Blade;
+        public int RatchetB => Loadouts[1].Ratchet;
+        public int TipB => Loadouts[1].Tip;
+        public SpinDirection DirectionA => Loadouts[0].Direction;
+        public SpinDirection DirectionB => Loadouts[1].Direction;
         public int StadiumIndex { get; }
 
         internal OnlineCompletedMatch(BattleMatch match, int round, int bladeA, int ratchetA, int tipA,
             SpinDirection directionA, int bladeB, int ratchetB, int tipB, SpinDirection directionB,
             int stadiumIndex)
+            : this(match, round, new[] { new OnlineLoadout(bladeA, ratchetA, tipA, directionA),
+                new OnlineLoadout(bladeB, ratchetB, tipB, directionB) }, stadiumIndex) { }
+
+        internal OnlineCompletedMatch(BattleMatch match, int round, OnlineLoadout[] loadouts, int stadiumIndex)
         {
             if (match == null || !match.Finished) throw new ArgumentException("A finished host match is required.", nameof(match));
+            if (loadouts == null || loadouts.Length != match.Count) throw new ArgumentException("Loadouts must match the completed roster.", nameof(loadouts));
             Match = match; Round = round;
-            BladeA = bladeA; RatchetA = ratchetA; TipA = tipA; DirectionA = directionA;
-            BladeB = bladeB; RatchetB = ratchetB; TipB = tipB; DirectionB = directionB;
+            Loadouts = Array.AsReadOnly((OnlineLoadout[])loadouts.Clone());
             StadiumIndex = stadiumIndex;
         }
     }

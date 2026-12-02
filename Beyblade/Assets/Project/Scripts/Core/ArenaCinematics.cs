@@ -19,6 +19,7 @@ namespace BeybladeCombat
         bool initialized;
         Camera punchedCamera;
         bool dynamicMode = true;
+        bool followLocal;
         bool resultShowcase;
         float observedSpeed, topRadiusA = .35f, topRadiusB = .35f;
         ArenaCameraProfile.Tuning tuning;
@@ -39,6 +40,12 @@ namespace BeybladeCombat
             dynamicMode = dynamic;
             ClearShake();
             if (phase == ArenaCameraPhase.Battle) initialized = false;
+        }
+        public void SetFollowLocal(bool enabled)
+        {
+            if(followLocal==enabled)return;
+            followLocal=enabled;
+            if(phase==ArenaCameraPhase.Battle)initialized=false;
         }
 
         /// <summary>Observe actual translational speeds (world units/s) and radii (world units).</summary>
@@ -191,7 +198,8 @@ namespace BeybladeCombat
                         desiredTarget = Vector3.ClampMagnitude(midpoint * .22f, radius * .14f);
                         if (dynamicBattle)
                         {
-                            desiredTarget = Vector3.ClampMagnitude(midpoint * tuning.MidpointFollow,
+                            Vector3 followPoint=followLocal?(localSlot==1?b:a):midpoint;
+                            desiredTarget = Vector3.ClampMagnitude(followPoint * tuning.MidpointFollow,
                                 radius * tuning.MaxFollow);
                             desiredTarget.y = .08f * radius;
                             offset = new Vector3(0f, tuning.Height, -tuning.Back);

@@ -109,6 +109,91 @@ namespace BeybladeCombat.Tests
             finally { DestroyCatalog(catalog); }
         }
 
+        [Test]
+        public void EverySerializedTuningFloatAffectsProtocolFiveFingerprint()
+        {
+            var catalog = Create();
+            var tuning = RuntimeType("BattleTuning").GetProperty("Current").GetValue(null);
+            try
+            {
+                string baseline = Fingerprint(catalog);
+                int tested = 0;
+                foreach (var field in tuning.GetType().GetFields(BindingFlags.Public | BindingFlags.Instance))
+                {
+                    object old = field.GetValue(tuning);
+                    if (field.FieldType == typeof(float))
+                    {
+                        try
+                        {
+                            field.SetValue(tuning, (float)old + .001f);
+                            Assert.That(Fingerprint(catalog), Is.Not.EqualTo(baseline), field.Name);
+                            tested++;
+                        }
+                        finally { field.SetValue(tuning, old); }
+                    }
+                    else if (field.FieldType.IsValueType)
+                    {
+                        foreach (var nested in field.FieldType.GetFields(BindingFlags.Public | BindingFlags.Instance))
+                        {
+                            if (nested.FieldType != typeof(float)) continue;
+                            var changed = field.GetValue(tuning);
+                            nested.SetValue(changed, (float)nested.GetValue(changed) + .001f);
+                            try
+                            {
+                                field.SetValue(tuning, changed);
+                                Assert.That(Fingerprint(catalog), Is.Not.EqualTo(baseline), field.Name + "." + nested.Name);
+                                tested++;
+                            }
+                            finally { field.SetValue(tuning, old); }
+                        }
+                    }
+                }
+                Assert.That(tested, Is.GreaterThan(30));
+                Assert.That(Fingerprint(catalog), Is.EqualTo(baseline));
+            }
+            finally { DestroyCatalog(catalog); }
+        }
+
+        [Test]
+        public void LaunchStrengthIsBoundToResolvedArchetype()
+        {
+            var catalog = Create();
+            try
+            {
+                var loadoutType = RuntimeType("OnlineLoadout");
+                var stock = loadoutType.GetMethod("Stock", BindingFlags.NonPublic | BindingFlags.Static)
+                    .Invoke(null, new object[] { catalog });
+                object[] resolve = { catalog, Activator.CreateInstance(RuntimeType("TopSpec")) };
+                Assert.That(loadoutType.GetMethod("TryResolve").Invoke(stock, resolve), Is.True);
+                var spec = resolve[1];
+                const float quality = .8f;
+                float rpm = (float)RuntimeType("BattleTuning").GetMethod("LaunchRpm").Invoke(null, new[] { spec, (object)quality });
+                var validate = RuntimeType("OnlineLaunchRules").GetMethod("TryValidateForSpec");
+                object[] Request(float proposed, float q) => new[] { (object)proposed, 8f, 0f, q, spec,
+                    Activator.CreateInstance(RuntimeType("LaunchSignature")) };
+                var valid = Request(rpm, quality);
+                Assert.That(validate.Invoke(null, valid), Is.True);
+                Assert.That(valid[5].GetType().GetField("Rpm").GetValue(valid[5]), Is.EqualTo(rpm));
+                Assert.That(validate.Invoke(null, Request(rpm + 20, quality)), Is.False);
+                Assert.That(validate.Invoke(null, Request(1250f, quality)), Is.False);
+                Assert.That(validate.Invoke(null, Request(float.NaN, quality)), Is.False);
+                Assert.That(validate.Invoke(null, Request(rpm, 2f)), Is.False);
+            }
+            finally { DestroyCatalog(catalog); }
+        }
+
+        [Test]
+        public void SnapshotRoundTripPreservesIndexedCombatTelemetry()
+        {
+            var state = Activator.CreateInstance(RuntimeType("TopState"));
+            foreach (var pair in new[] { ("Rpm", 7000f), ("LastHitImpulse", .37f), ("RpmDecayPerSecond", 42f),
+                ("TimeAlive", 55f), ("StaggerSeconds", .18f), ("HitMomentum", .6f) })
+                state.GetType().GetField(pair.Item1).SetValue(state, pair.Item2);
+            var snapshotType = RuntimeType("NetworkTopSnapshot");
+            var snapshot = snapshotType.GetMethod("From").Invoke(null, new[] { state });
+            Assert.That(snapshotType.GetMethod("ToState").Invoke(snapshot, null), Is.EqualTo(state));
+        }
+
         static void Swap(Array array)
         {
             var first = array.GetValue(0);

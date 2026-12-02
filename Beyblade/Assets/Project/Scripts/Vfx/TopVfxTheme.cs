@@ -11,7 +11,7 @@ namespace BeybladeCombat.Vfx
         [SerializeField, Range(0f, .25f)] float _metallicLift = .08f;
         [SerializeField, Range(0f, .25f)] float _smoothnessLift = .06f;
         [SerializeField, Range(0f, 1f)] float _coreGain = .35f;
-        [SerializeField, Min(1f)] float _fullGlowRpm = 1250f;
+        [SerializeField, Range(.25f, 2f)] float _fullGlowReferenceScale = 1f;
         [SerializeField, Range(.05f, 1f)] float _fatigueStability = .38f;
         [SerializeField, Range(0f, .15f)] float _fatigueFlicker = .08f;
         public float AccentGain => _accentGain;
@@ -25,7 +25,8 @@ namespace BeybladeCombat.Vfx
         public Vector3 Evaluate(float rpm, float stability, float stress, float rotation, bool terminal, bool staticMotion)
         {
             if (terminal) return new Vector3(0f, 0f, 1f);
-            float spin = Mathf.Clamp01(Finite(rpm, 0f) / Mathf.Max(1f, _fullGlowRpm));
+            float reference = Mathf.Max(1f, Finite(BattleTuning.Current.ReferenceRpm, 7000f));
+            float spin = Mathf.Clamp01(Finite(rpm, 0f) / (reference * Mathf.Clamp(_fullGlowReferenceScale,.25f,2f)));
             float fatigue = Mathf.Max(
                 1f - Mathf.Clamp01(Finite(stability, 1f) / Mathf.Max(.05f, _fatigueStability)),
                 Mathf.InverseLerp(.68f, 1f, Finite(stress, 0f))) * Mathf.Clamp01(spin * 5f);

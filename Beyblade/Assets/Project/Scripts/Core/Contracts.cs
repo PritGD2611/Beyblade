@@ -7,7 +7,7 @@ namespace BeybladeCombat
     public enum PartKind { Blade, Ratchet, Tip }
     public enum Difficulty { Easy, Normal, Hard }
     public enum MatchMode { Practice, SinglePlayer, Career, Online }
-    public enum FinishReason { None, SpinOut, RingOut, Burst, Timeout, Draw }
+    public enum FinishReason { None, SpinOut, RingOut, Burst, Timeout, Draw, Disconnect }
 
     /// <summary>Mass in kg, radius and centre of mass height in metres; other properties are dimensionless multipliers.</summary>
     [Serializable] public struct TopSpec
@@ -39,11 +39,16 @@ namespace BeybladeCombat
         // most recent landing impulse (N.s), and cumulative landing count.
         public float GyroSupport, ControlEnergySpent, LandingImpulse;
         public int LandingCount;
+        // Authoritative contact telemetry and short-lived steering/momentum state.
+        public float LastHitImpulse, RpmDecayPerSecond, TimeAlive, StaggerSeconds, HitMomentum;
     }
     public struct Impact
     {
         public Vector2 Point;
         public float Impulse;
         public int A, B;
+        // AttackerSlot is -1 for walls or contested collisions.
+        public int AttackerSlot;
+        public float NormalImpulse, RpmLossA, RpmLossB;
     }
 }

@@ -70,26 +70,41 @@ namespace BeybladeCombat.Tests
                 launch.GetType().GetField("Rpm").SetValue(launch, 1150f);
                 object direction = Enum.Parse(Api("SpinDirection"), "Right");
                 object loadout = Activator.CreateInstance(Api("OnlineLoadout"), new object[] { 1, 2, 3, direction });
-                foreach (string name in new[] { "_launchA", "_launchB", "_pendingLaunchA", "_pendingLaunchB" })
-                    Field(name).SetValue(state, launch);
-                foreach (string name in new[] { "_pendingLoadoutA", "_pendingLoadoutB" })
-                    Field(name).SetValue(state, loadout);
-                Field("_pendingReadyA").SetValue(state, true);
-                Field("_pendingReadyB").SetValue(state, false);
+                Array Values(string name) => (Array)Field(name).GetValue(state);
+                for (int i = 0; i < 8; i++)
+                {
+                    Values("_launches").SetValue(launch, i);
+                    Values("_pendingLaunch").SetValue(launch, i);
+                    Values("_pendingLoadout").SetValue(loadout, i);
+                    Values("_pendingReady").SetValue(i % 2 == 0, i);
+                    Values("_pendingRematch").SetValue(true, i);
+                }
                 Field("_pendingStadium").SetValue(state, 2);
-                Field("_pendingRematchA").SetValue(state, true);
-                Field("_pendingRematchB").SetValue(state, true);
+                Field("_pendingStart").SetValue(state, true);
                 type.GetMethod("ClearRoundRequests", BindingFlags.Instance | BindingFlags.NonPublic).Invoke(state, null);
                 var neutral = Activator.CreateInstance(Api("LaunchSignature"));
-                Assert.That(Field("_launchA").GetValue(state), Is.EqualTo(neutral));
-                Assert.That(Field("_launchB").GetValue(state), Is.EqualTo(neutral));
-                foreach (string name in new[] { "_pendingLaunchA", "_pendingLaunchB", "_pendingLoadoutA",
-                    "_pendingLoadoutB", "_pendingReadyA", "_pendingReadyB", "_pendingStadium" })
-                    Assert.That(Field(name).GetValue(state), Is.Null, name);
-                Assert.That(Field("_pendingRematchA").GetValue(state), Is.False);
-                Assert.That(Field("_pendingRematchB").GetValue(state), Is.False);
+                for (int i = 0; i < 8; i++)
+                {
+                    Assert.That(Values("_launches").GetValue(i), Is.EqualTo(neutral));
+                    foreach (string name in new[] { "_pendingLaunch", "_pendingLoadout", "_pendingReady" })
+                        Assert.That(Values(name).GetValue(i), Is.Null, name);
+                    Assert.That(Values("_pendingRematch").GetValue(i), Is.False);
+                }
+                Assert.That(Field("_pendingStadium").GetValue(state), Is.Null);
+                Assert.That(Field("_pendingStart").GetValue(state), Is.False);
             }
             finally { Object.DestroyImmediate(go); }
+        }
+
+        [TestCase(1, false)]
+        [TestCase(2, true)]
+        [TestCase(4, true)]
+        [TestCase(8, true)]
+        [TestCase(9, false)]
+        public void RoomCapacityValidation(int capacity, bool expected)
+        {
+            Assert.That(Api("OnlineMatchState").GetMethod("ValidCapacity").Invoke(null, new object[] { capacity }),
+                Is.EqualTo(expected));
         }
     }
 }

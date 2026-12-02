@@ -109,7 +109,12 @@ namespace BeybladeCombat
                 var run = next.Tournament;
                 if (!IsActive(run) || run.RunId != runId || run.RoundIndex != roundIndex) return false;
                 if (report.HasValue && run.CurrentRound.StadiumId != stadiumId) return false;
-                if (!RecordMatchCore(next, matchId, win, quality, burst, MatchMode.Career, stability)) return false;
+                if (report.HasValue && report.Value.Count > 2 &&
+                    report.Value.Count != run.CurrentRound.EffectiveCompetitorCount) return false;
+                if (!RecordMatchCore(next, matchId, win, quality, burst, MatchMode.Career, stability,
+                    report.HasValue ? EvidenceCount(report.Value) : 0,
+                    report.HasValue ? PlayerPlacement(report.Value) : 0,
+                    report.HasValue ? PlayerKnockouts(report.Value) : 0)) return false;
                 if (report.HasValue) RecordScenario(next, report.Value, stadiumId, quality, MatchMode.Career);
                 var ids = new string[run.MatchIds.Length + 1];
                 Array.Copy(run.MatchIds, ids, run.MatchIds.Length);
@@ -274,6 +279,7 @@ namespace BeybladeCombat
             if (rounds == null || rounds.Length != 3) return false;
             foreach (var round in rounds)
                 if (round == null || !ValidId(round.Name) || !ValidId(round.StadiumId) ||
+                    (round.CompetitorCount != 0 && (round.CompetitorCount < 2 || round.CompetitorCount > 8)) ||
                     !ValidId(round.OpponentId) || !Enum.IsDefined(typeof(Difficulty), round.Difficulty) ||
                     (!string.IsNullOrEmpty(round.OpponentRatchetId) && !ValidId(round.OpponentRatchetId)) ||
                     (!string.IsNullOrEmpty(round.OpponentTipId) && !ValidId(round.OpponentTipId)) ||

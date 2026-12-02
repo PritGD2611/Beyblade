@@ -60,7 +60,8 @@ namespace BeybladeCombat
                 ValidLabStadium(catalog, p.StadiumId) &&
                 (p.DirectionA == SpinDirection.Left || p.DirectionA == SpinDirection.Right) &&
                 (p.DirectionB == SpinDirection.Left || p.DirectionB == SpinDirection.Right) &&
-                LabRange(p.RpmA, 650f, 1250f) && LabRange(p.RpmB, 650f, 1250f) &&
+                LabRange(p.RpmA, 650f, UnityEngine.Mathf.Max(8000f,BattleTuning.Current.MaxLaunchRpm)) &&
+                LabRange(p.RpmB, 650f, UnityEngine.Mathf.Max(8000f,BattleTuning.Current.MaxLaunchRpm)) &&
                 Unit(p.QualityA) && Unit(p.QualityB) &&
                 LabRange(p.TiltA, 0f, 25f) && LabRange(p.TiltB, 0f, 25f) &&
                 LabRange(p.AimA, -45f, 45f) && LabRange(p.AimB, -45f, 45f) &&
