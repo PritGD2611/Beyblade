@@ -1,0 +1,26 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 932c948e729b4ca8b44003b62ef6bc8b, type: 3}
+  m_Name: SpecialMoveProfile
+  m_EditorClassIdentifier:
+  _automatic: 1
+  _minimumImpulse: 0.16
+  _cooldown: 25
+  _lowDetail: 0
+  _setupEnd: 0.4
+  _chargeEnd: 1.2
+  _eruptionEnd: 1.8
+  _revealStart: 2
+  _releaseStart: 3.2
+  _duration: 3.8
+  _lightningStart: 1.4
+  _lightningEnd: 2.4

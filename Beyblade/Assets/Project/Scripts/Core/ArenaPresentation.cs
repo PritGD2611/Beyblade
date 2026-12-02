@@ -31,6 +31,7 @@ namespace BeybladeCombat
         TopTeamMarkers _teamMarkers;
         ImpactVfxController _impactVfx;
         ImpactParticles _impactParticles;
+        SpecialMoveCinematic _powerSurge;
         CosmeticDefinition _cosmetic;
         public bool CameraShake=true;
         readonly ArenaCinematics _cinematics = new();
@@ -132,6 +133,8 @@ namespace BeybladeCombat
             _hasPose=false;
             _visualSpecA=_catalog.Assemble(a[0],a[1],a[2],SpinDirection.Right);
             _visualSpecB=_catalog.Assemble(b[0],b[1],b[2],SpinDirection.Right);
+            _powerSurge=_stage.gameObject.AddComponent<SpecialMoveCinematic>();
+            _powerSurge.Initialize(_a,_b,_visualSpecA.Radius*WorldScale,_visualSpecB.Radius*WorldScale,a[0].Id,b[0].Id);
             _teamMarkers=_stage.gameObject.AddComponent<TopTeamMarkers>();
             _teamMarkers.Initialize(_camera,_a,_b,_visualSpecA.Radius*WorldScale,_visualSpecB.Radius*WorldScale);
             _teamMarkers.SetLocalSlot(_localSlot);
@@ -215,6 +218,7 @@ namespace BeybladeCombat
         /// <summary>Choose a presentation phase; winner is the authoritative slot, or -1 for a draw.</summary>
         public void SetCameraPhase(ArenaCameraPhase phase,int winner=-1)
         {
+            if(phase!=ArenaCameraPhase.Battle&&_powerSurge)_powerSurge.Cancel();
             if(phase!=_cinematics.Phase)ClearImpactPresentation();
             if(phase!=ArenaCameraPhase.Battle) ResetCinematicVolume();
             if(phase!=ArenaCameraPhase.Results)SetResultInspection(false);
@@ -346,6 +350,7 @@ namespace BeybladeCombat
         {
             if(ReducedMotion==enabled)return;
             ReducedMotion=enabled;
+            if(enabled&&_powerSurge)_powerSurge.Cancel();
             if(_impactVfx)_impactVfx.SetReducedMotion(enabled);
             if(_impactParticles)_impactParticles.SetReducedMotion(enabled);
             ClearImpactPresentation();
@@ -376,6 +381,7 @@ namespace BeybladeCombat
                 ClearImpactPresentation();
             }
             _hasReplayTime=true;_replayTime=Mathf.Max(0,seconds);
+            if(_powerSurge)_powerSurge.Cancel();
             if(_surfaceVfx)_surfaceVfx.ResetTransient();
             UpdateTopPresentationMode();
             ClearCues();
@@ -391,6 +397,7 @@ namespace BeybladeCombat
         {
             if(_presentationPaused==paused)return;
             _presentationPaused=paused;
+            if(paused&&_powerSurge)_powerSurge.Cancel();
             UpdateSurfaceMode();
             UpdateTopPresentationMode();
             if(_atmosphere)_atmosphere.SetStatic(paused||ReducedMotion||_terminalLab||_cinematics.Phase==ArenaCameraPhase.Replay||_cinematics.Phase==ArenaCameraPhase.Results);
@@ -411,6 +418,7 @@ namespace BeybladeCombat
         {
             if(_terminalLab==finished)return;
             _terminalLab=finished;
+            if(finished&&_powerSurge)_powerSurge.Cancel();
             UpdateSurfaceMode();
             UpdateTopPresentationMode();
             if(_atmosphere)_atmosphere.SetStatic(finished||ReducedMotion||_presentationPaused||_cinematics.Phase==ArenaCameraPhase.Replay||_cinematics.Phase==ArenaCameraPhase.Results);
@@ -457,6 +465,7 @@ namespace BeybladeCombat
         }
         public void SetLocalSlot(int slot)
         {
+            if(_powerSurge&&_localSlot!=(slot==1?1:0))_powerSurge.Cancel();
             if(_localSlot!=(slot==1?1:0))ClearImpactPresentation();
             _localSlot=slot==1?1:0;
             if(_effects)_effects.SetLocalSlot(_localSlot);
@@ -600,6 +609,7 @@ namespace BeybladeCombat
             _effects.Impact(contact,impact.Impulse,direction,wall,slot);
             if(_impactVfx)_impactVfx.Trigger(contact,new Vector3(pos.x,floor+.04f,pos.y),impact.Impulse,_effects.TintForSlot(slot),_effects.TintForSlot(wall?slot:1-slot),wall);
             if(_impactParticles)_impactParticles.Emit(contact,direction,impact.Impulse,wall,floor);
+            if(PowerSurgeAllowed&&_powerSurge&&LiveSurgeSlot(slot))_powerSurge.ObserveImpact(impact.Impulse,wall,slot);
             if(CameraShake&&!ReducedMotion&&_cinematics.Phase==ArenaCameraPhase.Battle&&!_terminalLab)
             {
                 _cinematics.Impact(impact.Impulse);
@@ -613,6 +623,16 @@ namespace BeybladeCombat
             if(_venue&&_venue.Post)_venue.Post.ClearImpact();
             _cinematics.ClearShake();
         }
+        bool PowerSurgeAllowed=>_stage&&_stage.gameObject.activeInHierarchy&&_hasPose&&!StaticTopPresentation;
+        bool LiveSurgeSlot(int slot)
+        {
+            if(slot!=0&&slot!=1)return false;
+            var state=slot==0?_lastA:_lastB;return !state.Burst&&!state.Out&&state.Rpm>0;
+        }
+        /// <summary>Manual presentation preview; no gameplay event, attack or progression change.</summary>
+        public bool TryPowerSurge(int slot,int variantOverride=-1,bool low=false)
+            =>PowerSurgeAllowed&&_powerSurge&&LiveSurgeSlot(slot)&&_powerSurge.Begin(slot,variantOverride,low);
+        public void CancelPowerSurge(){if(_powerSurge)_powerSurge.Cancel();}
         public void LaunchEffects()
         {
             if(!_stage||!_stage.gameObject.activeInHierarchy||_presentationPaused||
@@ -648,6 +668,21 @@ namespace BeybladeCombat
         {
             if(!_stage||!_stage.gameObject.activeInHierarchy||!_a||!_b)return;
             float dt=Time.unscaledDeltaTime;
+            if(_powerSurge)
+            {
+                bool allowed=PowerSurgeAllowed;
+                if(_powerSurge.Active&&!LiveSurgeSlot(_powerSurge.ActiveSlot))allowed=false;
+                if(_powerSurge.PendingSlot>=0&&!LiveSurgeSlot(_powerSurge.PendingSlot))allowed=false;
+#if UNITY_EDITOR || DEVELOPMENT_BUILD
+                var keyboard=UnityEngine.InputSystem.Keyboard.current;
+                if(allowed&&!_powerSurge.Active&&keyboard!=null)
+                {
+                    if(keyboard.f8Key.wasPressedThisFrame)TryPowerSurge(_localSlot,1);
+                    else if(keyboard.f9Key.wasPressedThisFrame)TryPowerSurge(_localSlot,2);
+                }
+#endif
+                _powerSurge.Tick(dt,allowed);
+            }
             if(_surfaceVfx)_surfaceVfx.Tick(dt);
             if(_impactVfx)_impactVfx.Tick(dt);
             if(!CameraShake&&_venue&&_venue.Post)_venue.Post.ClearImpact();
@@ -876,6 +911,7 @@ namespace BeybladeCombat
         }
         public void SetVisible(bool visible)
         {
+            if(!visible&&_powerSurge)_powerSurge.Cancel();
             if(!visible)ClearImpactPresentation();
             if(!visible)SetResultInspection(false);
             if(_stage)_stage.gameObject.SetActive(visible);

@@ -1,5 +1,11 @@
 # VFX upgrade changelog
 
+## Phase 5 — 2026-12-03
+
+- Added data-driven, skippable 3.8-second Power Surge with isolated private camera/volume, render-only copy of the selected top, procedural HDR energy column, spiral ribbons, glyphs, radial crown, lightning, localized flash and element reveal/release.
+- Authored Fire Phoenix, Storm Dragon and Astral Wings variants. Fixed 48-ribbon pool and reusable render target; read-only strong-contact observer with cooldown and optional audio events. Editor/development F8/F9 preview; no new attack, damage, simulation slowdown or save/network changes.
+- Corrected Unity initialization of the material-property block, beam/creature overlap, upper wing framing, and 125% HUD inset layout/speed-line clipping after actual captures. Native suites pass 235 EditMode and 57 PlayMode; initial full-HD standalone 941 assertions passed. Refined evidence in `QA/Phase5Evidence.md`.
+
 ## Phase 4 — 2026-12-03
 
 - Added editable impact and particle profiles, three impulse tiers, pooled HDR core, additive floor shockwave and heavy vertical ring, directional wall accents, bounded heat sparks and floor dust. Eight contact slots, 72 sparks and 18 dust puffs; existing authored accents and ribbon capacity retained.

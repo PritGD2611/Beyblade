@@ -118,6 +118,67 @@ namespace BeybladeCombat.Tests
         }
 
         [UnityTest]
+        public IEnumerator PowerSurgeRendersOriginalVariantsAndRestoresWithoutSimulationChanges()
+        {
+            Build("standard");yield return null;Phase("Battle");
+            Call(arena,"Render",State(new Vector2(-.12f,.05f),0),State(new Vector2(.13f,-.04f),0));
+            yield return null;
+            var surge=Get(arena,"_powerSurge");Assert.NotNull(surge);
+            var a=Stage.Find("Player");var b=Stage.Find("Opponent");var posA=a.position;var posB=b.position;
+            var mainMask=camera.cullingMask;var mainTarget=camera.targetTexture;int volumeMask=VolumeMask(cameraData);float scale=Time.timeScale;
+            var captures=System.IO.Path.GetFullPath(System.IO.Path.Combine(Application.dataPath,"../docs/vfx/QA/Phase5SurgeCaptures"));
+            var variant=Call(surge,"ResolveVariant",0,-1);Assert.AreEqual("Fire Phoenix",Get(variant,"Name"));
+            Assert.AreEqual("Astral Wings",Get(Call(surge,"ResolveVariant",1,-1),"Name"));
+            Assert.IsTrue((bool)Call(arena,"TryPowerSurge",0,1,false));
+            Assert.IsTrue((bool)Get(surge,"Active"));Assert.AreEqual(mainMask,camera.cullingMask);Assert.AreEqual(mainTarget,camera.targetTexture);
+            Assert.AreEqual(volumeMask,VolumeMask(cameraData));Assert.AreEqual(scale,Time.timeScale);
+            var studio=(GameObject)Get(surge,"_stage");var overlay=(GameObject)Get(surge,"_overlay");
+            var privateCamera=(Camera)Get(surge,"_camera");var rt=(RenderTexture)Get(surge,"View");
+            Assert.AreEqual(1<<29,privateCamera.cullingMask);Assert.AreSame(rt,privateCamera.targetTexture);Assert.IsTrue(rt.IsCreated());
+            Assert.AreEqual(0,studio.GetComponentsInChildren<Collider>(true).Length);Assert.AreEqual(0,studio.GetComponentsInChildren<Rigidbody>(true).Length);
+            Assert.IsFalse(overlay.GetComponent<CanvasGroup>().blocksRaycasts);
+            var cloned=studio.transform.Find("Render-only top 0");
+            CollectionAssert.AreEqual(a.GetComponentsInChildren<MeshFilter>(true).Select(x=>x.sharedMesh),cloned.GetComponentsInChildren<MeshFilter>(true).Select(x=>x.sharedMesh));
+            int count=studio.GetComponentsInChildren<Transform>(true).Length;
+            var pixels=new Texture2D(rt.width,rt.height,TextureFormat.RGB24,false);
+            var old=RenderTexture.active;
+            try
+            {
+                foreach(var example in new[]{(name:"setup",t:.19f),(name:"charge",t:.95f),(name:"eruption",t:1.48f),(name:"phoenix",t:2.72f),(name:"release",t:3.43f)})
+                {
+                    float delta=Mathf.Max(0,example.t-(float)Get(surge,"Elapsed"));Call(surge,"Advance",delta);
+                    yield return null;yield return null;
+                    Assert.IsTrue((bool)Get(surge,"Active"),example.name);
+                    RenderTexture.active=rt;pixels.ReadPixels(new Rect(0,0,rt.width,rt.height),0,0);pixels.Apply();
+                    if(System.IO.Directory.Exists(captures))System.IO.File.WriteAllBytes(System.IO.Path.Combine(captures,example.name+".png"),pixels.EncodeToPNG());
+                    RenderTexture.active=old;
+                    if(example.name=="phoenix"&&System.IO.Directory.Exists(captures))
+                    {ScreenCapture.CaptureScreenshot(System.IO.Path.Combine(captures,"phoenix-overlay.png"));yield return null;}
+                }
+                Call(surge,"Advance",1f);Assert.IsFalse((bool)Get(surge,"Active"));Assert.IsFalse(privateCamera.enabled);Assert.IsFalse(overlay.activeSelf);
+                Assert.IsTrue((bool)Call(arena,"TryPowerSurge",1,2,false));Assert.AreSame(rt,Get(surge,"View"));
+                Assert.AreEqual(count,studio.GetComponentsInChildren<Transform>(true).Length);
+                Call(surge,"Advance",2.65f);yield return null;yield return null;
+                Assert.AreEqual("Storm Dragon",Get(surge,"VariantName"));
+                RenderTexture.active=rt;pixels.ReadPixels(new Rect(0,0,rt.width,rt.height),0,0);pixels.Apply();
+                if(System.IO.Directory.Exists(captures))System.IO.File.WriteAllBytes(System.IO.Path.Combine(captures,"dragon.png"),pixels.EncodeToPNG());
+                RenderTexture.active=old;
+                Call(arena,"SetPresentationPaused",true);Assert.IsFalse((bool)Get(surge,"Active"));Assert.IsFalse(studio.activeSelf);
+                Call(arena,"SetPresentationPaused",false);
+                Assert.IsTrue((bool)Call(arena,"TryPowerSurge",0,0,true));Call(surge,"Advance",2.45f);yield return null;
+                Assert.AreEqual("Astral Wings",Get(surge,"VariantName"));
+                Call(arena,"SetReducedMotion",true);Assert.IsFalse((bool)Get(surge,"Active"));
+                Assert.IsFalse((bool)Call(arena,"TryPowerSurge",0,1,false));Call(arena,"SetReducedMotion",false);
+                Assert.IsTrue((bool)Call(arena,"TryPowerSurge",0,1,false));Phase("Replay");Assert.IsFalse((bool)Get(surge,"Active"));
+                Phase("Battle");Assert.IsTrue((bool)Call(arena,"TryPowerSurge",0,1,false));Call(arena,"SetVisible",false);
+                Assert.IsFalse((bool)Get(surge,"Active"));Assert.AreEqual(scale,Time.timeScale);Assert.AreEqual(posA,a.position);Assert.AreEqual(posB,b.position);
+                Assert.AreEqual(mainMask,camera.cullingMask);Assert.AreEqual(mainTarget,camera.targetTexture);
+                LogAssert.NoUnexpectedReceived();
+            }
+            finally{RenderTexture.active=old;Object.Destroy(pixels);}
+        }
+
+        [UnityTest]
         public IEnumerator ImpactPresentationIsBoundedAndClearsAtLifecycleBoundaries()
         {
             float radius=Build("standard");yield return null;

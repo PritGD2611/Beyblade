@@ -4,6 +4,7 @@ using System.Collections.Generic;
 using System.IO;
 using System.Linq;
 using UnityEngine;
+using BeybladeCombat.Vfx;
 
 namespace BeybladeCombat
 {
@@ -215,6 +216,9 @@ namespace BeybladeCombat
                         " slots=" + contact.A + "/" + contact.B + " captureAge=" + age);
                     impactCaptured = true;
                     yield return CapturePrestige("13-live-impact-125-hc");
+                    // A controlled cosmetic preview in a real running match. No injected
+                    // solver contacts, time changes, rewards, or simulated match results.
+                    yield return VisualSurgePreview(liveArena,live);
                 }
                 yield return null;
             }
@@ -275,8 +279,34 @@ namespace BeybladeCombat
             while (visualScreenshots.Any(path => !CompletePrestigePng(path)) &&
                 Time.realtimeSinceStartup < pngDeadline) yield return null;
             foreach (string path in visualScreenshots) CheckPrestigePng(path);
-            Check(visualScreenshots.Count == 43, "all baseline and Career visual checkpoints captured");
+            Check(visualScreenshots.Count == 47, "all baseline, Career and controlled Surge visual checkpoints captured");
             CheckNormalSettings();
+        }
+
+        IEnumerator VisualSurgePreview(ArenaPresentation arena,BattleMatch match)
+        {
+            var surge=Field<SpecialMoveCinematic>(arena,"_powerSurge");
+            var camera=Camera.main;int mask=camera.cullingMask;var target=camera.targetTexture;
+            float scale=Time.timeScale,simBefore=match.Simulation.Elapsed;
+            arena.CancelPowerSurge();
+            try
+            {
+                Check(arena.TryPowerSurge(0,1,false),"controlled live cosmetic Phoenix preview starts");
+                Check(surge.Active&&surge.VariantName=="Fire Phoenix","standalone original Phoenix active");
+                surge.Advance(.18f);yield return CapturePrestige("40-surge-spotlight-controlled");
+                surge.Advance(Mathf.Max(0,1.48f-surge.Elapsed));yield return CapturePrestige("41-surge-pillar-controlled");
+                surge.Advance(Mathf.Max(0,2.72f-surge.Elapsed));yield return CapturePrestige("42-surge-phoenix-controlled");
+                var view=surge.View;arena.CancelPowerSurge();
+                Check(!surge.Active,"controlled surge cancels without changing live match");
+                Check(arena.TryPowerSurge(1,2,false)&&surge.VariantName=="Storm Dragon","standalone original Dragon active");
+                Check(ReferenceEquals(view,surge.View),"standalone surge render target reused");
+                surge.Advance(2.65f);yield return CapturePrestige("43-surge-dragon-controlled");
+                Check(surge.Active&&camera.cullingMask==mask&&camera.targetTexture==target&&Time.timeScale==scale,
+                    "surge preview retains live camera and simulation time scale");
+                Check(match.Simulation.Elapsed>=simBefore&&!match.Finished,"real simulation continues during controlled cinematic preview");
+            }
+            finally{arena.CancelPowerSurge();}
+            Check(!surge.Active,"controlled surge returns to live view");
         }
 
         IEnumerator VerifyResultsPaging(string capture)
