@@ -25,6 +25,7 @@ namespace BeybladeCombat
         ArenaEffects _effects;
         ArenaAtmosphere _atmosphere;
         ArenaVenue _venue;
+        ArenaSurfaceVfx _surfaceVfx;
         CosmeticDefinition _cosmetic;
         public bool CameraShake=true;
         readonly ArenaCinematics _cinematics = new();
@@ -88,19 +89,22 @@ namespace BeybladeCombat
             _visualBank=stadium.Id=="attack"?.065f:stadium.Id=="bank"?.055f:.040f;
             _stage = new GameObject("Arena Presentation").transform;
             _stage.SetParent(transform,false);
-            if(_catalog.ArenaEnvironment) Instantiate(_catalog.ArenaEnvironment,_stage).transform.localScale*=WorldScale;
-            if(_catalog.ArenaPodium) Instantiate(_catalog.ArenaPodium,_stage).transform.localScale*=WorldScale;
+            _surfaceVfx = _stage.gameObject.AddComponent<ArenaSurfaceVfx>();
+            _surfaceVfx.Initialize(stadium.Id,_stadium.Radius*WorldScale);
+            if(_catalog.ArenaEnvironment) {var env=Instantiate(_catalog.ArenaEnvironment,_stage);env.transform.localScale*=WorldScale;_surfaceVfx.Apply(env,false);}
+            if(_catalog.ArenaPodium) {var podium=Instantiate(_catalog.ArenaPodium,_stage);podium.transform.localScale*=WorldScale;_surfaceVfx.Apply(podium,false);}
             BuildDressing(stadium.Id);
+            var dressingRoot=_stage.Find("Arena dressing");if(dressingRoot)_surfaceVfx.Apply(dressingRoot.gameObject,false);
             var venueRoot=new GameObject("Arena Venue");
             venueRoot.transform.SetParent(_stage,false);
             _venue = venueRoot.AddComponent<ArenaVenue>();
-            _venue.Initialize(_camera,_stadium.Radius*WorldScale,_catalog.ArenaEnvironment!=null);
+            _venue.Initialize(_camera,_stadium.Radius*WorldScale,_catalog.ArenaEnvironment!=null,_surfaceVfx);
             var atmosphereRoot = new GameObject("Arena Atmosphere");
             atmosphereRoot.transform.SetParent(_stage,false);
             _atmosphere = atmosphereRoot.AddComponent<ArenaAtmosphere>();
             _atmosphere.Initialize(_stadium.Radius*WorldScale,ReducedMotion);
-            if (stadium.Model) Instantiate(stadium.Model,_stage).transform.localScale *= WorldScale;
-            else BuildDebugBowl();
+            if (stadium.Model) {var bowl=Instantiate(stadium.Model,_stage);bowl.transform.localScale*=WorldScale;_surfaceVfx.Apply(bowl,true);}
+            else {BuildDebugBowl();var fallback=_stage.Find("Unassigned stadium art");if(fallback)_surfaceVfx.Apply(fallback.gameObject,true,true);}
             _a = CreateTop(a,"Player",out _partsA); _b = CreateTop(b,"Opponent",out _partsB);
             _renderersA=_a.GetComponentsInChildren<Renderer>(true);
             _renderersB=_b.GetComponentsInChildren<Renderer>(true);
@@ -144,6 +148,9 @@ namespace BeybladeCombat
                 _launcherB.transform.rotation=Quaternion.Euler(0,180,0)*_launcherB.transform.rotation;
             }
             _cinematics.Reset(stadium.Spec.Radius*WorldScale);
+            _surfaceVfx.SetStatic(ReducedMotion);
+            _surfaceVfx.Observe(_a.position,_b.position,true,true);
+            _surfaceVfx.Tick(0);
             _cinematics.Tick(_camera,_a.position,_b.position,_localSlot,ReducedMotion,CameraShake,0);
         }
         void BuildDressing(string stadiumId)
@@ -217,6 +224,7 @@ namespace BeybladeCombat
             }
             else _resultWinner=-2;
             _cinematics.SetPhase(phase,winner);
+            UpdateSurfaceMode();
             if(_atmosphere)_atmosphere.SetStatic(ReducedMotion||_presentationPaused||_terminalLab||phase==ArenaCameraPhase.Replay||phase==ArenaCameraPhase.Results);
         }
         /// <summary>Visual-only entry point for a future Power Surge controller. Never changes match time.</summary>
@@ -306,6 +314,7 @@ namespace BeybladeCombat
         {
             if(ReducedMotion==enabled)return;
             ReducedMotion=enabled;
+            UpdateSurfaceMode();
             if(_atmosphere)_atmosphere.SetStatic(enabled||_presentationPaused||_terminalLab||_cinematics.Phase==ArenaCameraPhase.Replay||_cinematics.Phase==ArenaCameraPhase.Results);
             if(enabled)ResetCinematicVolume();
             _cinematics.ClearShake();
@@ -326,6 +335,7 @@ namespace BeybladeCombat
             if(float.IsNaN(seconds)||float.IsInfinity(seconds))return;
             if(_hasReplayTime&&seconds<_replayTime&&_effects)_effects.Clear();
             _hasReplayTime=true;_replayTime=Mathf.Max(0,seconds);
+            if(_surfaceVfx)_surfaceVfx.ResetTransient();
             ClearCues();
         }
         public void SetReplayPaused(bool paused)
@@ -339,6 +349,7 @@ namespace BeybladeCombat
         {
             if(_presentationPaused==paused)return;
             _presentationPaused=paused;
+            UpdateSurfaceMode();
             if(_atmosphere)_atmosphere.SetStatic(paused||ReducedMotion||_terminalLab||_cinematics.Phase==ArenaCameraPhase.Replay||_cinematics.Phase==ArenaCameraPhase.Results);
             if(paused)
             {
@@ -356,6 +367,7 @@ namespace BeybladeCombat
         {
             if(_terminalLab==finished)return;
             _terminalLab=finished;
+            UpdateSurfaceMode();
             if(_atmosphere)_atmosphere.SetStatic(finished||ReducedMotion||_presentationPaused||_cinematics.Phase==ArenaCameraPhase.Replay||_cinematics.Phase==ArenaCameraPhase.Results);
             if(finished)
             {
@@ -366,6 +378,11 @@ namespace BeybladeCombat
             }
         }
         public void ClearReplayTime(){_hasReplayTime=false;_replayPaused=false;}
+        void UpdateSurfaceMode()
+        {
+            if(_surfaceVfx)_surfaceVfx.SetStatic(ReducedMotion||_presentationPaused||_terminalLab||
+                _cinematics.Phase==ArenaCameraPhase.Replay||_cinematics.Phase==ArenaCameraPhase.Results);
+        }
         public void SetCosmetic(CosmeticDefinition cosmetic)=>_cosmetic=cosmetic;
         public void SetLocalSlot(int slot)
         {
@@ -493,6 +510,7 @@ namespace BeybladeCombat
             float height=SurfaceHeight(pos.magnitude)+.12f;
             if(wall)height+=Mathf.Max(0,_stadium.WallHeight)*WorldScale*.35f;
             if(_presentationPaused)return;
+            if(_surfaceVfx)_surfaceVfx.Impact(pos,impact.Impulse);
             if(impact.Impulse>=.012f)
             {
                 if(_cueA!=null&&_cueA.Kind==CueKind.Launch&&_cueA.Line)_cueA.Line.enabled=false;
@@ -537,6 +555,7 @@ namespace BeybladeCombat
         {
             if(!_stage||!_stage.gameObject.activeInHierarchy||!_a||!_b)return;
             float dt=Time.unscaledDeltaTime;
+            if(_surfaceVfx)_surfaceVfx.Tick(dt);
             AdvanceCue(_cueA,dt);AdvanceCue(_cueB,dt);
             if(ResultInspectionActive){UpdateInspection();return;}
             if(_presentationPaused)return;
@@ -654,6 +673,7 @@ namespace BeybladeCombat
             if(_launcherB)_launcherB.SetActive(false);
             RenderTop(_a,_partsA,_basesA,a,0,ref _burstA,ref _burstAgeA);
             RenderTop(_b,_partsB,_basesB,b,1,ref _burstB,ref _burstAgeB);
+            if(_surfaceVfx)_surfaceVfx.Observe(_a.position,_b.position,!a.Out&&!a.Burst,!b.Out&&!b.Burst);
             if(_launchIgnitionPending)
             {
                 _launchIgnitionPending=false;

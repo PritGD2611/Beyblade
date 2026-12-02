@@ -109,6 +109,60 @@ namespace BeybladeCombat.Tests
         void Phase(string phase,int winner=-1)=>Call(arena,"SetCameraPhase",Enum.Parse(GameType("ArenaCameraPhase"),phase),winner);
 
         [UnityTest]
+        public IEnumerator AllArenaThemesBindRealMeshesAndBoundSurfaceEffects()
+        {
+            var shader=Resources.Load<Shader>("BCSArenaSurface");
+            Assert.NotNull(shader);Assert.IsTrue(shader.isSupported);
+            var colors=new System.Collections.Generic.HashSet<Color>();
+            string captures=System.IO.Path.GetFullPath(System.IO.Path.Combine(Application.dataPath,"../docs/vfx/QA/Phase2ThemeCaptures"));
+            foreach(string id in new[]{"standard","attack","bank"})
+            {
+                Build(id);yield return null;
+                var surface=Get(arena,"_surfaceVfx");
+                var floor=(Material)Call(surface,"MaterialFor",0);
+                Assert.NotNull(floor);Assert.AreSame(shader,floor.shader);
+                Assert.IsTrue(colors.Add(floor.GetColor("_Primary")),"Arena palettes must differ");
+                var stadium=Definition("Stadiums",id);
+                var source=(GameObject)Get(stadium,"Model");
+                var bowl=Stage.Find(source.name+"(Clone)");Assert.NotNull(bowl);
+                CollectionAssert.AreEquivalent(source.GetComponentsInChildren<MeshFilter>(true).Select(f=>f.sharedMesh),
+                    bowl.GetComponentsInChildren<MeshFilter>(true).Select(f=>f.sharedMesh));
+                Assert.IsTrue(bowl.GetComponentsInChildren<MeshRenderer>(true).SelectMany(r=>r.sharedMaterials).Contains(floor));
+                Assert.IsFalse(source.GetComponentsInChildren<MeshRenderer>(true).SelectMany(r=>r.sharedMaterials).Any(m=>m&&m.shader==shader));
+                Assert.IsFalse(Stage.Find("Player").GetComponentsInChildren<MeshRenderer>(true).SelectMany(r=>r.sharedMaterials).Any(m=>m&&m.shader==shader));
+                Phase("Battle");Call(arena,"Render",State(new Vector2(-.12f,.08f),0),State(new Vector2(.14f,-.05f),0));
+                for(int i=0;i<10;i++)Call(surface,"Impact",new Vector2(i*.03f,0),.09f);
+                Assert.AreEqual(4,(int)Get(surface,"ActiveRipples"));
+                Call(surface,"Impact",new Vector2(float.NaN,0),.09f);
+                Call(surface,"Tick",0f);
+                Assert.That(floor.GetVector("_TopA").w,Is.EqualTo(1f));
+                if(System.IO.Directory.Exists(captures))
+                {
+                    var rt=new RenderTexture(960,540,24,RenderTextureFormat.ARGB32);
+                    var oldTarget=camera.targetTexture;var oldActive=RenderTexture.active;var oldAspect=camera.aspect;
+                    var pixels=new Texture2D(960,540,TextureFormat.RGB24,false);
+                    try
+                    {
+                        camera.targetTexture=rt;camera.aspect=960f/540f;
+                        yield return null;yield return null;
+                        RenderTexture.active=rt;pixels.ReadPixels(new Rect(0,0,960,540),0,0);pixels.Apply();
+                        System.IO.File.WriteAllBytes(System.IO.Path.Combine(captures,id+".png"),pixels.EncodeToPNG());
+                    }
+                    finally {camera.targetTexture=oldTarget;camera.aspect=oldAspect;RenderTexture.active=oldActive;rt.Release();Object.Destroy(rt);Object.Destroy(pixels);}
+                }
+                for(int i=0;i<10;i++)Call(surface,"Tick",.1f);
+                Assert.AreEqual(0,(int)Get(surface,"ActiveRipples"));
+                Call(surface,"Impact",Vector2.zero,.09f);Call(arena,"SetReducedMotion",true);
+                Assert.AreEqual(0,(int)Get(surface,"ActiveRipples"));
+                Call(surface,"Impact",Vector2.zero,.09f);Assert.AreEqual(0,(int)Get(surface,"ActiveRipples"));
+                Call(arena,"SetReducedMotion",false);Phase("Replay");
+                Call(surface,"Impact",Vector2.zero,.09f);Assert.AreEqual(0,(int)Get(surface,"ActiveRipples"));
+                Call(arena,"SetVisible",false);Assert.AreEqual(0,(int)Get(surface,"ActiveRipples"));
+            }
+            LogAssert.NoUnexpectedReceived();
+        }
+
+        [UnityTest]
         public IEnumerator VenueIsStaticBatchedOutsidePlayfieldAndScopedToStage()
         {
             cameraData.GetType().GetProperty("renderPostProcessing").SetValue(cameraData,false);

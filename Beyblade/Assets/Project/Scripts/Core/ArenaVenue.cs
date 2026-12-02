@@ -20,7 +20,7 @@ namespace BeybladeCombat
         internal VolumeBlender Post => _post;
         internal static float InnerRadius(float radius) => Mathf.Max(6.25f, radius + 1.35f);
 
-        internal void Initialize(Camera camera, float radius, bool hasAuthoredEnvironment)
+        internal void Initialize(Camera camera, float radius, bool hasAuthoredEnvironment,ArenaSurfaceVfx surface)
         {
             radius = Mathf.Max(.5f, radius);
             var steel = new Batch();
@@ -83,9 +83,17 @@ namespace BeybladeCombat
             // the authored arena or alter the actual bowl mesh.
             if (!hasAuthoredEnvironment)
                 steel.Arc(0, Mathf.Max(15f, rim + 3), Floor - .12f, 0, 360);
-            Create("Venue • dark alloy stage and stands", steel, new Color(.035f,.067f,.10f), Color.black, .65f, .58f);
-            Create("Venue • cyan LED circuits", cyan, new Color(.035f,.23f,.32f), new Color(.035f,.70f,1.0f)*2.1f, .3f, .25f);
-            Create("Venue • amber LED circuits", amber, new Color(.39f,.16f,.025f), new Color(1f,.32f,.025f)*1.8f, .3f, .25f);
+            // Extra recessed panel marks and fastener-like light ticks use the existing four batches.
+            for(int i=0;i<24;i++)
+            {
+                float a=i*15f+2f;
+                steel.Arc(rim+.20f,rim+.29f,Floor+.012f,a,a+1.1f);
+                steel.Arc(rim+.20f,rim+.29f,Floor+.012f,a+8f,a+9.1f);
+                ice.Arc(rim+1.08f,rim+1.14f,Floor+.008f,a+3f,a+4.2f);
+            }
+            Create("Venue • dark alloy stage and stands", steel, new Color(.035f,.067f,.10f), Color.black, .65f, .58f,surface.MaterialFor(1));
+            Create("Venue • primary LED circuits", cyan, new Color(.035f,.23f,.32f), new Color(.035f,.70f,1.0f)*2.1f, .3f, .25f,surface.MaterialFor(3));
+            Create("Venue • secondary LED circuits", amber, new Color(.39f,.16f,.025f), new Color(1f,.32f,.025f)*1.8f, .3f, .25f,surface.MaterialFor(2));
             Create("Venue • ice white micro accents", ice, new Color(.18f,.32f,.42f), new Color(.53f,.79f,1f)*1.25f, .2f, .25f);
             // Finite-range lights cannot illuminate the remote equipment preview.
             // Culling mask also excludes the reserved preview layer.
@@ -197,12 +205,13 @@ namespace BeybladeCombat
             probe.cullingMask=1<<GeometryLayer;
         }
 
-        void Create(string label, Batch batch, Color color, Color emission, float metallic, float smoothness)
+        void Create(string label, Batch batch, Color color, Color emission, float metallic, float smoothness,Material themed=null)
         {
             if (batch.vertices.Count == 0) return;
             var shader = Shader.Find("Universal Render Pipeline/Lit") ?? Shader.Find("Standard");
             if (!shader) return;
-            var mat = new Material(shader) { name = label, color = color };
+            var mat = themed?themed:new Material(shader) { name = label, color = color };
+            if(!themed) {
             materials.Add(mat);
             if (mat.HasProperty("_Metallic")) mat.SetFloat("_Metallic",metallic);
             if (mat.HasProperty("_Smoothness")) mat.SetFloat("_Smoothness",smoothness);
@@ -211,6 +220,7 @@ namespace BeybladeCombat
                 mat.EnableKeyword("_EMISSION");
                 mat.SetColor("_EmissionColor", emission);
                 mat.globalIlluminationFlags = MaterialGlobalIlluminationFlags.None;
+            }
             }
             var mesh = new Mesh { name = label };
             mesh.SetVertices(batch.vertices);

@@ -1,5 +1,11 @@
 # VFX upgrade changelog
 
+## Phase 2 — 2026-12-03
+
+- Added original procedural URP arena alloy shader, four data-driven theme assets, and stage-local material rebinding with safe fallback. Brushed metal, hex/radial floor circuits, top proximity response, four capped impact ripples, flowing rim channels and themed venue LEDs.
+- Preserved imported mesh identity, physical geometry, gameplay and network contracts. Added venue panel/fastener detail to the existing four mesh batches.
+- Corrected a new shader metadata GUID import issue and an older regression's stock-shader-only expectation; refined overly broad rim emission after direct capture inspection. Final native tests: 206 EditMode, 48 PlayMode. Windows build succeeded with zero errors/warnings; 913 standalone assertions at 1920×1080 and 43 actual captures. See `QA/Phase2Evidence.md`.
+
 ## Phase 1 — 2026-12-03
 
 - Added separate editable Battle, Menu and Cinematic URP profiles, bounded unscaled `VolumeBlender`, camera-owned SMAA and exact cleanup; PC HDR grading, three revised spotlights and 32px HDR reflection with RGBA32 fallback.
