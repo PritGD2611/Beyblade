@@ -1,0 +1,6 @@
+Beyblade/docs/display/**/*.png filter=lfs diff=lfs merge=lfs -text
+Beyblade/Documentation/QA/**/*.png filter=lfs diff=lfs merge=lfs -text
+Beyblade/docs/multi-bey/**/*.png filter=lfs diff=lfs merge=lfs -text
+Beyblade/docs/vfx/**/*.png filter=lfs diff=lfs merge=lfs -text
+**/CareerOutcomeValidation.json filter=lfs diff=lfs merge=lfs -text
+**/IndependentAudit.json filter=lfs diff=lfs merge=lfs -text

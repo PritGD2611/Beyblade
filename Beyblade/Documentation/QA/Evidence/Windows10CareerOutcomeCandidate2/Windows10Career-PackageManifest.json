@@ -1,0 +1,992 @@
+﻿{
+    "Directory":  "D:\\Unity\\Beyblade\\Beyblade\\Builds\\Windows10Career",
+    "Files":  197,
+    "Bytes":  128876719,
+    "Entries":  [
+                    {
+                        "Path":  "Beyblade_BurstDebugInformation_DoNotShip\\Data\\Plugins\\x86_64\\lib_burst_generated.txt",
+                        "Bytes":  338400,
+                        "SHA256":  "45D11CEF5860165E46B2E52841700F91E724B69B0E60DCB762B3C573E6B1370F"
+                    },
+                    {
+                        "Path":  "BeybladeCombatSimulator.exe",
+                        "Bytes":  667648,
+                        "SHA256":  "3D2B0639CCC2E3BF326257F74AFCF6832808836A9BDB66B01473FE4D4D093889"
+                    },
+                    {
+                        "Path":  "BeybladeCombatSimulator_Data\\app.info",
+                        "Bytes":  23,
+                        "SHA256":  "B0D77AB42F7EEB6D37C7FCC73FD1C22D69A7596A51DFD812CC667ECDC25A745F"
+                    },
+                    {
+                        "Path":  "BeybladeCombatSimulator_Data\\boot.config",
+                        "Bytes":  156,
+                        "SHA256":  "D83C91AEB2B113ABAEE94D084D2D5C91175324DA126A98BC60CCF62E613936A1"
+                    },
+                    {
+                        "Path":  "BeybladeCombatSimulator_Data\\globalgamemanagers",
+                        "Bytes":  345108,
+                        "SHA256":  "10203679316EF24778CE6F3D7BB7F2B6E1A31DD8F6A7D55A34460E2F572E7785"
+                    },
+                    {
+                        "Path":  "BeybladeCombatSimulator_Data\\globalgamemanagers.assets",
+                        "Bytes":  1045944,
+                        "SHA256":  "EF004004AB1D7FCFB9BA3CF47ABFF56AE39F582C737F21B3236D21F01C7EB84D"
+                    },
+                    {
+                        "Path":  "BeybladeCombatSimulator_Data\\globalgamemanagers.assets.resS",
+                        "Bytes":  6174944,
+                        "SHA256":  "26B24BBD0BDB7017ECBAC3B829C0ED7C4848BC343AF5702E96EBDB75A7258B04"
+                    },
+                    {
+                        "Path":  "BeybladeCombatSimulator_Data\\level0",
+                        "Bytes":  1152,
+                        "SHA256":  "83CC2D618C49DB55E610F72B85F4EC659ACFCF82A4E11280926524958FEC60BE"
+                    },
+                    {
+                        "Path":  "BeybladeCombatSimulator_Data\\level1",
+                        "Bytes":  8972,
+                        "SHA256":  "96207E5BAC64B7E2BA7F70F81832B0A9E47728E5F3901B088350CE1EB6E219B1"
+                    },
+                    {
+                        "Path":  "BeybladeCombatSimulator_Data\\Managed\\Assembly-CSharp.dll",
+                        "Bytes":  756224,
+                        "SHA256":  "374BCBCCAD926D4CD9B147CFAE10840DADE849A5E6842B59C91AED23EEB2CCAC"
+                    },
+                    {
+                        "Path":  "BeybladeCombatSimulator_Data\\Managed\\Fusion.Common.dll",
+                        "Bytes":  169472,
+                        "SHA256":  "7628925202FA7A75FF14085AB703DF9D79F8812172FAC5A6685218CA6E2E03A5"
+                    },
+                    {
+                        "Path":  "BeybladeCombatSimulator_Data\\Managed\\Fusion.Log.dll",
+                        "Bytes":  39424,
+                        "SHA256":  "5AF3B227A210867242026131F202113BFA7975EF94F51DC8D5E4CA6FFD1ECC4B"
+                    },
+                    {
+                        "Path":  "BeybladeCombatSimulator_Data\\Managed\\Fusion.Realtime.dll",
+                        "Bytes":  19968,
+                        "SHA256":  "E742D16A467EE7D38523778AC3327D6310A996F3DB5CA552F929F88202991B1E"
+                    },
+                    {
+                        "Path":  "BeybladeCombatSimulator_Data\\Managed\\Fusion.Runtime.dll",
+                        "Bytes":  1001472,
+                        "SHA256":  "3D2D22A5A710E66A37BB4B7A84B8E7BB0D8D9A4DA6ADAE0A003BA66B99D5DD9F"
+                    },
+                    {
+                        "Path":  "BeybladeCombatSimulator_Data\\Managed\\Fusion.Sockets.dll",
+                        "Bytes":  186368,
+                        "SHA256":  "D3ED442481DDDD7DA3D58450F8198CE5C18D9E9B51312F2B9CAFB14FD7B827DE"
+                    },
+                    {
+                        "Path":  "BeybladeCombatSimulator_Data\\Managed\\Fusion.Unity.dll",
+                        "Bytes":  458240,
+                        "SHA256":  "A8D40C06CD20009FB8FBF33559A21764829D6B2FC7D8F36576910D053159EDF8"
+                    },
+                    {
+                        "Path":  "BeybladeCombatSimulator_Data\\Managed\\glTFast.dll",
+                        "Bytes":  328704,
+                        "SHA256":  "CA7E0ECE82F35DBEA179D1A07C3B50338FD00C2E7C090BD12803EFD0F4B0B19C"
+                    },
+                    {
+                        "Path":  "BeybladeCombatSimulator_Data\\Managed\\glTFast.Documentation.Examples.dll",
+                        "Bytes":  32256,
+                        "SHA256":  "4555716BC7F585D7CC7C0AF5D082832739258A6847B9A62A4D42A608DAADBB2B"
+                    },
+                    {
+                        "Path":  "BeybladeCombatSimulator_Data\\Managed\\glTFast.dots.dll",
+                        "Bytes":  4096,
+                        "SHA256":  "4FE0C37CD347F21ACA136BEDB34047075365B103CD3A0D40DF53C0297D40D878"
+                    },
+                    {
+                        "Path":  "BeybladeCombatSimulator_Data\\Managed\\glTFast.Export.dll",
+                        "Bytes":  96256,
+                        "SHA256":  "9CF406585CF367E1C48AE2A87D20B0F88B38E4CD57DF5366A7B7A250A691E66B"
+                    },
+                    {
+                        "Path":  "BeybladeCombatSimulator_Data\\Managed\\glTFast.Newtonsoft.dll",
+                        "Bytes":  18944,
+                        "SHA256":  "4D218AA68D9E1F9F99558E1C785FA86C54F1C3293BF3C11275434B3D1184B96B"
+                    },
+                    {
+                        "Path":  "BeybladeCombatSimulator_Data\\Managed\\Mono.Security.dll",
+                        "Bytes":  241152,
+                        "SHA256":  "095361BDEC0D4CEDEB86E32584F51E02AE9F74F0BCF105FE34347C12EE09544E"
+                    },
+                    {
+                        "Path":  "BeybladeCombatSimulator_Data\\Managed\\mscorlib.dll",
+                        "Bytes":  4632064,
+                        "SHA256":  "C18CE37D14AC391AD399BBE0A6C784937895B6B2A5F7187D5D275B6C04C4BF50"
+                    },
+                    {
+                        "Path":  "BeybladeCombatSimulator_Data\\Managed\\NanoSockets.dll",
+                        "Bytes":  8192,
+                        "SHA256":  "22B6B68D81C58D0D41E45D0011896FF62BFCA0FF9C508F0D2872A215119E4091"
+                    },
+                    {
+                        "Path":  "BeybladeCombatSimulator_Data\\Managed\\netstandard.dll",
+                        "Bytes":  90112,
+                        "SHA256":  "6AE62E082DC494A2433984177F60CA4DB5FAE69B1F360A8B33754172B310B8C5"
+                    },
+                    {
+                        "Path":  "BeybladeCombatSimulator_Data\\Managed\\Newtonsoft.Json.dll",
+                        "Bytes":  691712,
+                        "SHA256":  "A56146202232958F46BD6A28B5A7DA166AEA123EE0D646735A46E5C341DFBF1F"
+                    },
+                    {
+                        "Path":  "BeybladeCombatSimulator_Data\\Managed\\Photon.Realtime.dll",
+                        "Bytes":  152576,
+                        "SHA256":  "B35868823CF61AF36B3DBE2FD619C27E71E95C6AAEAAF9B0BEDB875922F95CB1"
+                    },
+                    {
+                        "Path":  "BeybladeCombatSimulator_Data\\Managed\\PhotonClient.dll",
+                        "Bytes":  194560,
+                        "SHA256":  "468A958795B14CA39ABCA05A5050EE8D8914289A998CF3810235FA58DB08B2B0"
+                    },
+                    {
+                        "Path":  "BeybladeCombatSimulator_Data\\Managed\\System.ComponentModel.Composition.dll",
+                        "Bytes":  257024,
+                        "SHA256":  "84B56A5E6893447F11823E8D35951AA28C4B6FEA9EFF73460174B4B063562033"
+                    },
+                    {
+                        "Path":  "BeybladeCombatSimulator_Data\\Managed\\System.Configuration.dll",
+                        "Bytes":  124928,
+                        "SHA256":  "15CCFF56F202331AEB5E28E24138EF5496B6072DB48582ED5C08CE1D519F5D65"
+                    },
+                    {
+                        "Path":  "BeybladeCombatSimulator_Data\\Managed\\System.Core.dll",
+                        "Bytes":  1113088,
+                        "SHA256":  "D7ACDD810B2BE97861665B5EBD8D8FCC9C38B613AE0EBF9A2CA961305BE97B49"
+                    },
+                    {
+                        "Path":  "BeybladeCombatSimulator_Data\\Managed\\System.Data.DataSetExtensions.dll",
+                        "Bytes":  29696,
+                        "SHA256":  "8C47BF3E74D016131D0AE8EEFE2B7668E46BB4F672CB6239CC6F2F4368B74A36"
+                    },
+                    {
+                        "Path":  "BeybladeCombatSimulator_Data\\Managed\\System.Data.dll",
+                        "Bytes":  2125312,
+                        "SHA256":  "5B3EADB7E34F34648516B3DF01AA05C0BC9A4B55F51367CE355E70E13CDF1CCD"
+                    },
+                    {
+                        "Path":  "BeybladeCombatSimulator_Data\\Managed\\System.dll",
+                        "Bytes":  2641920,
+                        "SHA256":  "335DA294B98BC7A2B7B1BEF3AD47C2023C366660E800F1FBD23E52F525A59464"
+                    },
+                    {
+                        "Path":  "BeybladeCombatSimulator_Data\\Managed\\System.Drawing.dll",
+                        "Bytes":  489984,
+                        "SHA256":  "9A20D5903CF2FBFB1673568D50FA0205150B9268ADDBE57E8284BAA06F5137D6"
+                    },
+                    {
+                        "Path":  "BeybladeCombatSimulator_Data\\Managed\\System.EnterpriseServices.dll",
+                        "Bytes":  44544,
+                        "SHA256":  "B0E80A549EC87249DC2E637B862A81661D09E57680BBB73793DA1FF74D3E4134"
+                    },
+                    {
+                        "Path":  "BeybladeCombatSimulator_Data\\Managed\\System.IO.Compression.dll",
+                        "Bytes":  114688,
+                        "SHA256":  "86DFF7ECFBEC819D4EBC128B15525B8D0D818350B8A0A510ABD3D7E7468475DA"
+                    },
+                    {
+                        "Path":  "BeybladeCombatSimulator_Data\\Managed\\System.IO.Compression.FileSystem.dll",
+                        "Bytes":  18432,
+                        "SHA256":  "76EEB7A027A1060E57323E4EFD28A9C8597837F6F2FF6B78C7C7D78DDF076A28"
+                    },
+                    {
+                        "Path":  "BeybladeCombatSimulator_Data\\Managed\\System.IO.Hashing.dll",
+                        "Bytes":  50488,
+                        "SHA256":  "AC7AC3E83805B0B621C48B90543DC733C9A89106835278618357D6187E3DA74E"
+                    },
+                    {
+                        "Path":  "BeybladeCombatSimulator_Data\\Managed\\System.Memory.dll",
+                        "Bytes":  4608,
+                        "SHA256":  "C4F030A2CBA7DA7CDCF493257C24560E203D355904AEE490D645A935842F834A"
+                    },
+                    {
+                        "Path":  "BeybladeCombatSimulator_Data\\Managed\\System.Net.Http.dll",
+                        "Bytes":  122880,
+                        "SHA256":  "FBC291E820BE4628CA2CCF67D2D93809CAC12135726639BE39D11FF39796274D"
+                    },
+                    {
+                        "Path":  "BeybladeCombatSimulator_Data\\Managed\\System.Numerics.dll",
+                        "Bytes":  119296,
+                        "SHA256":  "B890A4CA4551337FD57C917DC7AB5E08556155ED0F1AE3F86D82EAD4E9990A88"
+                    },
+                    {
+                        "Path":  "BeybladeCombatSimulator_Data\\Managed\\System.Runtime.CompilerServices.Unsafe.dll",
+                        "Bytes":  18024,
+                        "SHA256":  "01748200F2400C742AA689F1F5101BD6298EFDFD92C00C18F4FA473847235BA9"
+                    },
+                    {
+                        "Path":  "BeybladeCombatSimulator_Data\\Managed\\System.Runtime.dll",
+                        "Bytes":  12288,
+                        "SHA256":  "E0A7334B7BA419AAAB6BD3BB6992D693E689341A9178172C9BF99C2AA6A085BD"
+                    },
+                    {
+                        "Path":  "BeybladeCombatSimulator_Data\\Managed\\System.Runtime.Serialization.dll",
+                        "Bytes":  934400,
+                        "SHA256":  "5AE1E07F3DA222777BD1442666BDBC8188550680A5CBE1E2E66B59E7749D91F0"
+                    },
+                    {
+                        "Path":  "BeybladeCombatSimulator_Data\\Managed\\System.Security.dll",
+                        "Bytes":  320000,
+                        "SHA256":  "D2AEE18D6CEEBE5D65F38D6CB0E05EDDE11CDEF2DCFE2EEDA3150311E9BC2DDE"
+                    },
+                    {
+                        "Path":  "BeybladeCombatSimulator_Data\\Managed\\System.ServiceModel.Internals.dll",
+                        "Bytes":  215040,
+                        "SHA256":  "22C0CCF71190679F48AAF0898D80B5081A3BEBD446CD18A10C6A517031C24D48"
+                    },
+                    {
+                        "Path":  "BeybladeCombatSimulator_Data\\Managed\\System.Transactions.dll",
+                        "Bytes":  35328,
+                        "SHA256":  "76AB09BE75F53CCF0A11511E7AD9A651AE1CE9D613B9B76D2430FD9A00E0DBC9"
+                    },
+                    {
+                        "Path":  "BeybladeCombatSimulator_Data\\Managed\\System.Xml.dll",
+                        "Bytes":  3160064,
+                        "SHA256":  "4337D9C85F5821C50354FB38AA8932AAA189A795235F3BF5903665FE734CD8A8"
+                    },
+                    {
+                        "Path":  "BeybladeCombatSimulator_Data\\Managed\\System.Xml.Linq.dll",
+                        "Bytes":  136704,
+                        "SHA256":  "366267298E4279C54A7EE29C39E4255989920EE3B09EFFDDF972C836EF41372B"
+                    },
+                    {
+                        "Path":  "BeybladeCombatSimulator_Data\\Managed\\Unity.AI.Navigation.dll",
+                        "Bytes":  24576,
+                        "SHA256":  "9D70847EBB6420DD5D7CA84CD49C152FF50B855F2FB9D8595C2E87F3F6A7CFFB"
+                    },
+                    {
+                        "Path":  "BeybladeCombatSimulator_Data\\Managed\\Unity.Burst.dll",
+                        "Bytes":  304640,
+                        "SHA256":  "EB897D2A33A32DCF7914A6476AE57F5E766A008EA68630585631B367DB715B62"
+                    },
+                    {
+                        "Path":  "BeybladeCombatSimulator_Data\\Managed\\Unity.Burst.Unsafe.dll",
+                        "Bytes":  5632,
+                        "SHA256":  "9D9C1FF52411DECBEE5D9F0D1CD61EBEAA222077AA77A52101EA3DEBAFAE98E2"
+                    },
+                    {
+                        "Path":  "BeybladeCombatSimulator_Data\\Managed\\Unity.Collections.dll",
+                        "Bytes":  453632,
+                        "SHA256":  "84965526245BC82E0A89E899721A9EE345A1D4900CC1D609C26D09C18BC37CF2"
+                    },
+                    {
+                        "Path":  "BeybladeCombatSimulator_Data\\Managed\\Unity.Collections.LowLevel.ILSupport.dll",
+                        "Bytes":  5120,
+                        "SHA256":  "FF50383F807F9692E4913B97E47D86FEFCB8FAA33D6D48CD3E3FD6FC7FFB448D"
+                    },
+                    {
+                        "Path":  "BeybladeCombatSimulator_Data\\Managed\\Unity.InputSystem.dll",
+                        "Bytes":  1136640,
+                        "SHA256":  "3C86EDD30973D62D6D0D99B7F6F8D3FCBD7C25D68ED88775078A0647A41CB6A9"
+                    },
+                    {
+                        "Path":  "BeybladeCombatSimulator_Data\\Managed\\Unity.InputSystem.ForUI.dll",
+                        "Bytes":  16384,
+                        "SHA256":  "FD37E577C62469A8D9A9200985D31D1656CDADFDD0D0FEAA00C38B095377C2A3"
+                    },
+                    {
+                        "Path":  "BeybladeCombatSimulator_Data\\Managed\\Unity.InternalAPIEngineBridge.004.dll",
+                        "Bytes":  4608,
+                        "SHA256":  "58CE6BFF5C9F33B24FAA38D59596AEEC37C9E984D6ADAB021699FDC4901CEFEF"
+                    },
+                    {
+                        "Path":  "BeybladeCombatSimulator_Data\\Managed\\Unity.Mathematics.dll",
+                        "Bytes":  752640,
+                        "SHA256":  "846859E9D474D72030E1844221089691684ABF8F8DAED439082345924DFCCC30"
+                    },
+                    {
+                        "Path":  "BeybladeCombatSimulator_Data\\Managed\\Unity.Multiplayer.Center.Common.dll",
+                        "Bytes":  10752,
+                        "SHA256":  "10AF3097F5611C1ED3B1BB551927E64B4AA24609A8E1934ACC9332D5FE05240F"
+                    },
+                    {
+                        "Path":  "BeybladeCombatSimulator_Data\\Managed\\Unity.Pipeline.Attributes.dll",
+                        "Bytes":  13312,
+                        "SHA256":  "9D1D674596ED25ABADA6A123226A8455C2786F6639C26CDAB5A2BF517BF61332"
+                    },
+                    {
+                        "Path":  "BeybladeCombatSimulator_Data\\Managed\\Unity.RenderPipeline.Universal.ShaderLibrary.dll",
+                        "Bytes":  9216,
+                        "SHA256":  "0535C62F05A6DDD3C982425E35E3E871009ACB8FC6BA9EBC39971AE3DF090AE7"
+                    },
+                    {
+                        "Path":  "BeybladeCombatSimulator_Data\\Managed\\Unity.RenderPipelines.Core.Runtime.dll",
+                        "Bytes":  1200640,
+                        "SHA256":  "AA017C6CED2EF818C19E4C427718C17BC3E772BCB39BCDC8BDB8E4563A44F56B"
+                    },
+                    {
+                        "Path":  "BeybladeCombatSimulator_Data\\Managed\\Unity.RenderPipelines.Core.Runtime.Shared.dll",
+                        "Bytes":  5632,
+                        "SHA256":  "D7E4740D2E243E2E3060E006F879129110331BF6D3C263284E70BCB6DE865C2D"
+                    },
+                    {
+                        "Path":  "BeybladeCombatSimulator_Data\\Managed\\Unity.RenderPipelines.Core.ShaderLibrary.dll",
+                        "Bytes":  4608,
+                        "SHA256":  "E2A6D221F8F0681B443D1585BA9DEEA3B01F31623720FDFEA12006564C39F099"
+                    },
+                    {
+                        "Path":  "BeybladeCombatSimulator_Data\\Managed\\Unity.RenderPipelines.GPUDriven.Runtime.dll",
+                        "Bytes":  235008,
+                        "SHA256":  "5C9B736ABAFC2566FF352068067B0A1659CBFEF0411EBFDA90609FAC82866328"
+                    },
+                    {
+                        "Path":  "BeybladeCombatSimulator_Data\\Managed\\Unity.RenderPipelines.ShaderGraph.ShaderGraphLibrary.dll",
+                        "Bytes":  4608,
+                        "SHA256":  "1723D72018CC9F4D69952780FCA2FA95B5367B54EC62FE797651480722A8261C"
+                    },
+                    {
+                        "Path":  "BeybladeCombatSimulator_Data\\Managed\\Unity.RenderPipelines.Universal.2D.Runtime.dll",
+                        "Bytes":  232960,
+                        "SHA256":  "F74BBA3D1021FEB71714E40DD4A9901BF95D9562AC050E7E0E235F37A91D9771"
+                    },
+                    {
+                        "Path":  "BeybladeCombatSimulator_Data\\Managed\\Unity.RenderPipelines.Universal.Config.Runtime.dll",
+                        "Bytes":  5632,
+                        "SHA256":  "C6C207293C96C961BE54D80A501A30D29FB34E696365AEFD6D005EE00C68217D"
+                    },
+                    {
+                        "Path":  "BeybladeCombatSimulator_Data\\Managed\\Unity.RenderPipelines.Universal.Runtime.dll",
+                        "Bytes":  758784,
+                        "SHA256":  "4801FD12A31FD16149AD7E11BBDE6D76823FBA73256CCF3F100BFEB466E34489"
+                    },
+                    {
+                        "Path":  "BeybladeCombatSimulator_Data\\Managed\\Unity.RenderPipelines.Universal.Shaders.dll",
+                        "Bytes":  4608,
+                        "SHA256":  "7692BC4E51CB93C9C41736262B98BF22C6E3772ADFA8C8E97AB7CC37DD25FC17"
+                    },
+                    {
+                        "Path":  "BeybladeCombatSimulator_Data\\Managed\\Unity.TextMeshPro.dll",
+                        "Bytes":  446464,
+                        "SHA256":  "D7CFF91025E7A99E906601268C81BD3FEFAECBC46F0C46DC72B427103B30AF6B"
+                    },
+                    {
+                        "Path":  "BeybladeCombatSimulator_Data\\Managed\\Unity.Timeline.dll",
+                        "Bytes":  134144,
+                        "SHA256":  "2A6395F1799B5B322D800E40951AA06A48A73A72F3773A78DEAD6C0F088E0397"
+                    },
+                    {
+                        "Path":  "BeybladeCombatSimulator_Data\\Managed\\Unity.UnifiedRayTracing.Runtime.dll",
+                        "Bytes":  101376,
+                        "SHA256":  "CA2E5701729B3CC67A54527BA4101A9B4F511B3BD73351B45653C8FF395D6A60"
+                    },
+                    {
+                        "Path":  "BeybladeCombatSimulator_Data\\Managed\\Unity.VisualScripting.Antlr3.Runtime.dll",
+                        "Bytes":  86016,
+                        "SHA256":  "ED7CE205F66EAFE39BBB5D084D42E7FE11CB4B386FF208E5D5110891BE0B7B37"
+                    },
+                    {
+                        "Path":  "BeybladeCombatSimulator_Data\\Managed\\Unity.VisualScripting.Core.dll",
+                        "Bytes":  629760,
+                        "SHA256":  "5563BE40317D28E5CA2A0A94B60E7C69A239AF6AB219C852AF78BD57F9E8AB28"
+                    },
+                    {
+                        "Path":  "BeybladeCombatSimulator_Data\\Managed\\Unity.VisualScripting.DocCodeExamples.dll",
+                        "Bytes":  7168,
+                        "SHA256":  "9F1FD0E6160422EA5BF1E04D9595B18579EDD86E109C2CC5EBC64EA191B4A218"
+                    },
+                    {
+                        "Path":  "BeybladeCombatSimulator_Data\\Managed\\Unity.VisualScripting.Flow.dll",
+                        "Bytes":  407552,
+                        "SHA256":  "186B388E7E64B936C8E7ABA2BA084C9023A533B2EF8D41CF6C1B2F2D822C3B01"
+                    },
+                    {
+                        "Path":  "BeybladeCombatSimulator_Data\\Managed\\Unity.VisualScripting.State.dll",
+                        "Bytes":  32256,
+                        "SHA256":  "84B914F714661BC991F3E09E90C44602FFF2039768448D01C79545E96E5F8A20"
+                    },
+                    {
+                        "Path":  "BeybladeCombatSimulator_Data\\Managed\\UnityEngine.AccessibilityModule.dll",
+                        "Bytes":  50088,
+                        "SHA256":  "FAEE4C3C0F0EFFFA4BA2DEE02E9A4BA77A6904638196EA1E8D0467B28F4AFD2B"
+                    },
+                    {
+                        "Path":  "BeybladeCombatSimulator_Data\\Managed\\UnityEngine.AdaptivePerformanceModule.dll",
+                        "Bytes":  123304,
+                        "SHA256":  "DE3A550C0F8FD16EF144C18B555DE7A56407E90D41B5C2F01BE4477364876611"
+                    },
+                    {
+                        "Path":  "BeybladeCombatSimulator_Data\\Managed\\UnityEngine.AIModule.dll",
+                        "Bytes":  77232,
+                        "SHA256":  "5CD8D3A10BA6C13B349D79358A2D9388EB974E9BCFDB77070477A8F88EB12A23"
+                    },
+                    {
+                        "Path":  "BeybladeCombatSimulator_Data\\Managed\\UnityEngine.AMDModule.dll",
+                        "Bytes":  21936,
+                        "SHA256":  "0C99E330796227AB0780ED4C8CE042FB6395D1BB36EB893CD53CC252820594DF"
+                    },
+                    {
+                        "Path":  "BeybladeCombatSimulator_Data\\Managed\\UnityEngine.AndroidJNIModule.dll",
+                        "Bytes":  121256,
+                        "SHA256":  "C847176484083FB8899D76C1198F69DC894EEA77332F31471B8B67C0C7AFAD2F"
+                    },
+                    {
+                        "Path":  "BeybladeCombatSimulator_Data\\Managed\\UnityEngine.AnimationModule.dll",
+                        "Bytes":  225192,
+                        "SHA256":  "4E7DE7812ED755CC64273BBD8D03FB0F77ECC7FFD21D2C83CA5B7D3A9E9D5F31"
+                    },
+                    {
+                        "Path":  "BeybladeCombatSimulator_Data\\Managed\\UnityEngine.ARModule.dll",
+                        "Bytes":  25520,
+                        "SHA256":  "8C40A32B6CF299424CC3F5C8207B219BD36042DE945E3608B13E2D7CCF439075"
+                    },
+                    {
+                        "Path":  "BeybladeCombatSimulator_Data\\Managed\\UnityEngine.AssetBundleModule.dll",
+                        "Bytes":  41904,
+                        "SHA256":  "655E1321551A8CED35F9DACFC0EBFEE24F1F30147E004009F181FAEFB0B8F952"
+                    },
+                    {
+                        "Path":  "BeybladeCombatSimulator_Data\\Managed\\UnityEngine.AudioModule.dll",
+                        "Bytes":  142248,
+                        "SHA256":  "54077E7F448C60C2CF491101381987B4FACADCA7238B4BBFB01629122398DA5B"
+                    },
+                    {
+                        "Path":  "BeybladeCombatSimulator_Data\\Managed\\UnityEngine.ClothModule.dll",
+                        "Bytes":  36272,
+                        "SHA256":  "2F36B3125FA3B02ACB0592895E951B36834406938C5984B1ACCB58A568EA5072"
+                    },
+                    {
+                        "Path":  "BeybladeCombatSimulator_Data\\Managed\\UnityEngine.ClusterInputModule.dll",
+                        "Bytes":  27560,
+                        "SHA256":  "1E6B92B5AB2212FE4D1E0D7EDCC76702E692CC392BF5E9FCBF74F5D9D361BD32"
+                    },
+                    {
+                        "Path":  "BeybladeCombatSimulator_Data\\Managed\\UnityEngine.ClusterRendererModule.dll",
+                        "Bytes":  26544,
+                        "SHA256":  "3A75A6C91D958E8AD9BFD2544503085631A622A626D1D2B2A45A3D8ECE927750"
+                    },
+                    {
+                        "Path":  "BeybladeCombatSimulator_Data\\Managed\\UnityEngine.ContentLoadModule.dll",
+                        "Bytes":  32176,
+                        "SHA256":  "02EABF10912554B73D88FEB42046400D996C200E1B4195BF930270F36FD3DB5A"
+                    },
+                    {
+                        "Path":  "BeybladeCombatSimulator_Data\\Managed\\UnityEngine.CoreModule.dll",
+                        "Bytes":  1982384,
+                        "SHA256":  "3B6223E7AE23EACDD1D0D9DF86FCB347CB15ADC87082E7E7859039620FDCC8B8"
+                    },
+                    {
+                        "Path":  "BeybladeCombatSimulator_Data\\Managed\\UnityEngine.CrashReportingModule.dll",
+                        "Bytes":  26536,
+                        "SHA256":  "D765DFBD1AD4DCC4467353D3B7D17BB42F142EE2D3BD03C1C3918B1983D1E93B"
+                    },
+                    {
+                        "Path":  "BeybladeCombatSimulator_Data\\Managed\\UnityEngine.DirectorModule.dll",
+                        "Bytes":  41384,
+                        "SHA256":  "9F9174A69FC311FB454282DEA0CC49D54EC7B91FF769FA3A14E65CBED51473B9"
+                    },
+                    {
+                        "Path":  "BeybladeCombatSimulator_Data\\Managed\\UnityEngine.dll",
+                        "Bytes":  196520,
+                        "SHA256":  "A3CD4B3BB8D4ED8BA0A2953BC6F6F40AFCB3C0EA6D7357F20275C671E9B97AAA"
+                    },
+                    {
+                        "Path":  "BeybladeCombatSimulator_Data\\Managed\\UnityEngine.DSPGraphModule.dll",
+                        "Bytes":  31664,
+                        "SHA256":  "87823181E86940E87254DEAEA615B1DED78F7D2BF9BB08E4B969DACB44151345"
+                    },
+                    {
+                        "Path":  "BeybladeCombatSimulator_Data\\Managed\\UnityEngine.GameCenterModule.dll",
+                        "Bytes":  45488,
+                        "SHA256":  "E383967B049AAADA9CBC6CC90710F2D4431D0E1BABC54B13DF1A99E1A839CCD7"
+                    },
+                    {
+                        "Path":  "BeybladeCombatSimulator_Data\\Managed\\UnityEngine.GIModule.dll",
+                        "Bytes":  24488,
+                        "SHA256":  "886690177866479D4FF528C64CDF92445BDE42D5DBF883EEBC3F969CCE3232A0"
+                    },
+                    {
+                        "Path":  "BeybladeCombatSimulator_Data\\Managed\\UnityEngine.GraphicsStateCollectionSerializerModule.dll",
+                        "Bytes":  14256,
+                        "SHA256":  "87A7222E0D72449C75F92B7BAC4F1EBE222B8FBCE052AC95AA7686EAD18CCAD1"
+                    },
+                    {
+                        "Path":  "BeybladeCombatSimulator_Data\\Managed\\UnityEngine.GridModule.dll",
+                        "Bytes":  30120,
+                        "SHA256":  "817B6C3F4C793466CA4A9D1CDD98AD953881CEADB21307BA048EEE5BEC0B46CA"
+                    },
+                    {
+                        "Path":  "BeybladeCombatSimulator_Data\\Managed\\UnityEngine.HierarchyCoreModule.dll",
+                        "Bytes":  109488,
+                        "SHA256":  "208553BEBF583FFD670A54171C65B030BE327D4064AE631702D9A7519E9C870C"
+                    },
+                    {
+                        "Path":  "BeybladeCombatSimulator_Data\\Managed\\UnityEngine.HierarchyModule.dll",
+                        "Bytes":  102320,
+                        "SHA256":  "BDF61D435CC99D0B9F5EF1D24AFE173B74C46E697A5E995266D1E259BC8433AD"
+                    },
+                    {
+                        "Path":  "BeybladeCombatSimulator_Data\\Managed\\UnityEngine.HotReloadModule.dll",
+                        "Bytes":  24496,
+                        "SHA256":  "4D4B2CE02889E5F8558991D7F936299BE366BAC6CBF02ABA37259E8463E5D8F4"
+                    },
+                    {
+                        "Path":  "BeybladeCombatSimulator_Data\\Managed\\UnityEngine.IdentifiersModule.dll",
+                        "Bytes":  14760,
+                        "SHA256":  "ECE1F97F5B16251915EDEDF03A97A485CCC8FAE5569D25FD04C818C059CB9D95"
+                    },
+                    {
+                        "Path":  "BeybladeCombatSimulator_Data\\Managed\\UnityEngine.ImageConversionModule.dll",
+                        "Bytes":  31144,
+                        "SHA256":  "98423878BB9FBD39F9FF7E81294F954636B6289B111680999CC7817E9B0E310B"
+                    },
+                    {
+                        "Path":  "BeybladeCombatSimulator_Data\\Managed\\UnityEngine.IMGUIModule.dll",
+                        "Bytes":  213936,
+                        "SHA256":  "9413C33CD105974A1E6BFB5586AE0C4A2A49018957088D24E37E6F7F36254716"
+                    },
+                    {
+                        "Path":  "BeybladeCombatSimulator_Data\\Managed\\UnityEngine.InputForUIModule.dll",
+                        "Bytes":  57776,
+                        "SHA256":  "EC783C465CA98AB5AF25D52DA8364CF6BDCE30131E1FC581FF8D4349302599C3"
+                    },
+                    {
+                        "Path":  "BeybladeCombatSimulator_Data\\Managed\\UnityEngine.InputLegacyModule.dll",
+                        "Bytes":  45480,
+                        "SHA256":  "30DD9DC2C579B4BF7B3A0EE1B2CFEB803590CFB1C2F9FDCC7E05C2DADE76C6C6"
+                    },
+                    {
+                        "Path":  "BeybladeCombatSimulator_Data\\Managed\\UnityEngine.InputModule.dll",
+                        "Bytes":  28080,
+                        "SHA256":  "EE5260258B2D00E490A326C5FFC7BF27E0ECF1CD0D80045A864A601999618895"
+                    },
+                    {
+                        "Path":  "BeybladeCombatSimulator_Data\\Managed\\UnityEngine.InsightsModule.dll",
+                        "Bytes":  14248,
+                        "SHA256":  "83974691F94D3E8CF7CB3008F1E888AE0AA7E7CC734C75A4DC56A2C8CF4EA694"
+                    },
+                    {
+                        "Path":  "BeybladeCombatSimulator_Data\\Managed\\UnityEngine.JSONSerializeModule.dll",
+                        "Bytes":  27048,
+                        "SHA256":  "4B162E35A2C263237AD330D0887079360F1ECCF8F8EF02F9279E8FE0C6922CD8"
+                    },
+                    {
+                        "Path":  "BeybladeCombatSimulator_Data\\Managed\\UnityEngine.LocalizationModule.dll",
+                        "Bytes":  26544,
+                        "SHA256":  "85A39B795DDF6FDD82FAA1BCBB69FFDD59CA1E476E231B0CE9C6E57CAB9072B7"
+                    },
+                    {
+                        "Path":  "BeybladeCombatSimulator_Data\\Managed\\UnityEngine.MarshallingModule.dll",
+                        "Bytes":  83376,
+                        "SHA256":  "FD6DD1B04BEE5881CEDB33D35B9E00631E43D368E3784D51ECBD2842F692DDA1"
+                    },
+                    {
+                        "Path":  "BeybladeCombatSimulator_Data\\Managed\\UnityEngine.MultiplayerModule.dll",
+                        "Bytes":  17840,
+                        "SHA256":  "CE39A6CEA24E6FD859FFF26135772DDACF25E277913EB8824363320CC70D8DAA"
+                    },
+                    {
+                        "Path":  "BeybladeCombatSimulator_Data\\Managed\\UnityEngine.NVIDIAModule.dll",
+                        "Bytes":  40368,
+                        "SHA256":  "3E9C3EB27390084C8FB6BCDAB05961EE87795E4C3E11D836CBD650B8B3C33023"
+                    },
+                    {
+                        "Path":  "BeybladeCombatSimulator_Data\\Managed\\UnityEngine.ParticleSystemModule.dll",
+                        "Bytes":  171440,
+                        "SHA256":  "C30E4B2D1DB6339ED97E3810BA62100ED9770FF521477435092176D60C00838D"
+                    },
+                    {
+                        "Path":  "BeybladeCombatSimulator_Data\\Managed\\UnityEngine.PerformanceReportingModule.dll",
+                        "Bytes":  25000,
+                        "SHA256":  "7D21769F88F0CF05440753050EA4CF53A8A9D61FC8D2391FF6CD436D839FE47A"
+                    },
+                    {
+                        "Path":  "BeybladeCombatSimulator_Data\\Managed\\UnityEngine.Physics2DModule.dll",
+                        "Bytes":  573864,
+                        "SHA256":  "214EC757EBD0B8BE019F151B215BA8AAA5B478FC7EBB5D6E36286D05731C4B5D"
+                    },
+                    {
+                        "Path":  "BeybladeCombatSimulator_Data\\Managed\\UnityEngine.PhysicsBackendPhysXModule.dll",
+                        "Bytes":  14248,
+                        "SHA256":  "825DF46C82EA5FFEDFC75DEFB31048025F4CD094757B547CBB78FD90EA0B5D25"
+                    },
+                    {
+                        "Path":  "BeybladeCombatSimulator_Data\\Managed\\UnityEngine.PhysicsModule.dll",
+                        "Bytes":  181672,
+                        "SHA256":  "7A128168CDC103114A595445A6CC2791FE003615C4B9DD654F5C9EF57FFF18E3"
+                    },
+                    {
+                        "Path":  "BeybladeCombatSimulator_Data\\Managed\\UnityEngine.PropertiesModule.dll",
+                        "Bytes":  149424,
+                        "SHA256":  "8FBFC63FAE28E63E9D0FD282F81F27A882F7A0B76A602E411EEE696BF51ACDD4"
+                    },
+                    {
+                        "Path":  "BeybladeCombatSimulator_Data\\Managed\\UnityEngine.RenderAs2DModule.dll",
+                        "Bytes":  25512,
+                        "SHA256":  "13F226AF984B3FBB0C6C2B1EACC8F49AAACEA3273CB3B7C3268E6FBFC133BE45"
+                    },
+                    {
+                        "Path":  "BeybladeCombatSimulator_Data\\Managed\\UnityEngine.RuntimeInitializeOnLoadManagerInitializerModule.dll",
+                        "Bytes":  24488,
+                        "SHA256":  "296D7B9817D344882A9E3DCB3FE834D9D8DE4136B6ECBB4355E755074C644160"
+                    },
+                    {
+                        "Path":  "BeybladeCombatSimulator_Data\\Managed\\UnityEngine.ScreenCaptureModule.dll",
+                        "Bytes":  26024,
+                        "SHA256":  "39A893EA5C247149D015FE61C740D9D311676682D099D958B9CD7648AC222497"
+                    },
+                    {
+                        "Path":  "BeybladeCombatSimulator_Data\\Managed\\UnityEngine.ShaderRuntimeModule.dll",
+                        "Bytes":  25512,
+                        "SHA256":  "F617F9353FEA1A497D0B144686D4147F16FB9C2F3DCE878BA261EB016F3B5C82"
+                    },
+                    {
+                        "Path":  "BeybladeCombatSimulator_Data\\Managed\\UnityEngine.ShaderVariantAnalyticsModule.dll",
+                        "Bytes":  24496,
+                        "SHA256":  "2341E1A7885FADF58277E7ADDCB2BC49D5D6A0B99107A2C7A90BB9F82ED20D33"
+                    },
+                    {
+                        "Path":  "BeybladeCombatSimulator_Data\\Managed\\UnityEngine.SharedInternalsModule.dll",
+                        "Bytes":  37808,
+                        "SHA256":  "4D02713A2CD8C1A16D8EE2E63D9FA4C470765FBC36B6C4AFEB01CC30389DCDF0"
+                    },
+                    {
+                        "Path":  "BeybladeCombatSimulator_Data\\Managed\\UnityEngine.SpriteMaskModule.dll",
+                        "Bytes":  28584,
+                        "SHA256":  "B6BA0F14BB66821905B1B6A3515AA5DABD96625F119D5E5A71BE42D6531D5155"
+                    },
+                    {
+                        "Path":  "BeybladeCombatSimulator_Data\\Managed\\UnityEngine.SpriteShapeModule.dll",
+                        "Bytes":  31656,
+                        "SHA256":  "CD1F5457BCF1BEDF3A88DBEAE5059C48EEF2E9AE218E222EBDFD2704992BB5E8"
+                    },
+                    {
+                        "Path":  "BeybladeCombatSimulator_Data\\Managed\\UnityEngine.StreamingModule.dll",
+                        "Bytes":  25512,
+                        "SHA256":  "33E2EB71FEAF96EB67681ABA429BBEF96F659BBA516B3A3DC06FC46EE908678C"
+                    },
+                    {
+                        "Path":  "BeybladeCombatSimulator_Data\\Managed\\UnityEngine.SubstanceModule.dll",
+                        "Bytes":  29096,
+                        "SHA256":  "00A0DB7A26E1FA2E4F847F63180982EA5A521EE0ABEC119F9F6F04362CFFDAF2"
+                    },
+                    {
+                        "Path":  "BeybladeCombatSimulator_Data\\Managed\\UnityEngine.SubsystemsModule.dll",
+                        "Bytes":  41904,
+                        "SHA256":  "2D897F0A81F3CD8CB98FF097E2D127D12E09270A56A12B9F34A6CB40A89F3EBC"
+                    },
+                    {
+                        "Path":  "BeybladeCombatSimulator_Data\\Managed\\UnityEngine.TerrainModule.dll",
+                        "Bytes":  133040,
+                        "SHA256":  "0FF1BC5DA4947917FFA1CF2140C02B637B5065D226A95EB93961D50FB9B991E0"
+                    },
+                    {
+                        "Path":  "BeybladeCombatSimulator_Data\\Managed\\UnityEngine.TerrainPhysicsModule.dll",
+                        "Bytes":  25520,
+                        "SHA256":  "B910CACEF4163BA64742DF1EF3D485F0D25A960DBDB80F658F3F3B77062AAA56"
+                    },
+                    {
+                        "Path":  "BeybladeCombatSimulator_Data\\Managed\\UnityEngine.TextCoreFontEngineModule.dll",
+                        "Bytes":  81840,
+                        "SHA256":  "EB4168B63B2C7E2E44C374B85E20513CC1C3A74AD12A89DB4ABD676421DAC9B0"
+                    },
+                    {
+                        "Path":  "BeybladeCombatSimulator_Data\\Managed\\UnityEngine.TextCoreTextEngineModule.dll",
+                        "Bytes":  329640,
+                        "SHA256":  "59FC954D5DAC0B7D13675BBB87B72FCD51EBC704CB0FF6C01E5AA46FCFE7D972"
+                    },
+                    {
+                        "Path":  "BeybladeCombatSimulator_Data\\Managed\\UnityEngine.TextRenderingModule.dll",
+                        "Bytes":  39344,
+                        "SHA256":  "909494B6B84D83C57CD1E89508C3EF1C486263EE0D49BC9D0BCEC5824126D87A"
+                    },
+                    {
+                        "Path":  "BeybladeCombatSimulator_Data\\Managed\\UnityEngine.TilemapModule.dll",
+                        "Bytes":  57776,
+                        "SHA256":  "70130AE6FC4BCAC918236AF008C83760C151BD7CD46978E2737BB465C2FC8036"
+                    },
+                    {
+                        "Path":  "BeybladeCombatSimulator_Data\\Managed\\UnityEngine.TLSModule.dll",
+                        "Bytes":  31144,
+                        "SHA256":  "2722933E4FD992E3FB51AA66B5D337DBCD4A6F4C81ECD86D8CD0A1345168255E"
+                    },
+                    {
+                        "Path":  "BeybladeCombatSimulator_Data\\Managed\\UnityEngine.UI.dll",
+                        "Bytes":  276480,
+                        "SHA256":  "7E0F9C7BD911227DD76CE5BDAEA2465BC3D9C74B5520CAD88A0F33962CCE185E"
+                    },
+                    {
+                        "Path":  "BeybladeCombatSimulator_Data\\Managed\\UnityEngine.UIElementsModule.dll",
+                        "Bytes":  2419120,
+                        "SHA256":  "2F4B7B25BC6A7B6A3BD54A7F36E6DAC83224A6B13E0491686B7426FA3A1ED8FD"
+                    },
+                    {
+                        "Path":  "BeybladeCombatSimulator_Data\\Managed\\UnityEngine.UIModule.dll",
+                        "Bytes":  49576,
+                        "SHA256":  "FD3C15C8DC117383DB88C9BA7B65497D0076F08CABB12012C4A18EBE1C275680"
+                    },
+                    {
+                        "Path":  "BeybladeCombatSimulator_Data\\Managed\\UnityEngine.UmbraModule.dll",
+                        "Bytes":  24496,
+                        "SHA256":  "E5EE90C7140DF5A1DCA35F96968FB68303113D86FBD2930C05A0FF69A2B43584"
+                    },
+                    {
+                        "Path":  "BeybladeCombatSimulator_Data\\Managed\\UnityEngine.UnityAnalyticsCommonModule.dll",
+                        "Bytes":  35760,
+                        "SHA256":  "F7BCD1A06A35A887461DF82A1752A1149D3310B0C65AE27B88842E0C903E5426"
+                    },
+                    {
+                        "Path":  "BeybladeCombatSimulator_Data\\Managed\\UnityEngine.UnityAnalyticsModule.dll",
+                        "Bytes":  60840,
+                        "SHA256":  "7C1878067BFA2C157A67344F3F98DF0BC5266D80A18A361BF023164A3AA8D9FF"
+                    },
+                    {
+                        "Path":  "BeybladeCombatSimulator_Data\\Managed\\UnityEngine.UnityConnectModule.dll",
+                        "Bytes":  27560,
+                        "SHA256":  "7E2EEB551B07E4A01A9C8630115A62A92DC7037C450C6788467C623A62710BC0"
+                    },
+                    {
+                        "Path":  "BeybladeCombatSimulator_Data\\Managed\\UnityEngine.UnityConsentModule.dll",
+                        "Bytes":  16304,
+                        "SHA256":  "A9321E160FE8C1CC28A7650C1C92205976D6DC949470702FB16A0B8787AFE9A0"
+                    },
+                    {
+                        "Path":  "BeybladeCombatSimulator_Data\\Managed\\UnityEngine.UnityCurlModule.dll",
+                        "Bytes":  26032,
+                        "SHA256":  "633ED55121ACB60B11E28B950B6FB86EBB08CD96C354F576C20290DD67C0D8B4"
+                    },
+                    {
+                        "Path":  "BeybladeCombatSimulator_Data\\Managed\\UnityEngine.UnityWebRequestAssetBundleModule.dll",
+                        "Bytes":  28584,
+                        "SHA256":  "2A1B4199F5F35C5DB633156FAA841D65A5D6DFA9297902322023CFE28B0DF3BB"
+                    },
+                    {
+                        "Path":  "BeybladeCombatSimulator_Data\\Managed\\UnityEngine.UnityWebRequestAudioModule.dll",
+                        "Bytes":  28080,
+                        "SHA256":  "FDF9C304E5289815E06E88D9C4215572013E087566826CA21E06585D1721FF78"
+                    },
+                    {
+                        "Path":  "BeybladeCombatSimulator_Data\\Managed\\UnityEngine.UnityWebRequestModule.dll",
+                        "Bytes":  69032,
+                        "SHA256":  "562414725A262FD20DA3E61A5E69ED785CB25F7C815B53646AA09D14E6A0E698"
+                    },
+                    {
+                        "Path":  "BeybladeCombatSimulator_Data\\Managed\\UnityEngine.UnityWebRequestTextureModule.dll",
+                        "Bytes":  27568,
+                        "SHA256":  "B3DCB4772F6D27E3900B40DFD03EAF5673ED1132635F05468201C11D676B8865"
+                    },
+                    {
+                        "Path":  "BeybladeCombatSimulator_Data\\Managed\\UnityEngine.UnityWebRequestWWWModule.dll",
+                        "Bytes":  36272,
+                        "SHA256":  "9C0A0DFF43F2C3D4B5FD598D9168D57A9EFE2506417EA91CE7D5BF6BC6210D58"
+                    },
+                    {
+                        "Path":  "BeybladeCombatSimulator_Data\\Managed\\UnityEngine.VectorGraphicsModule.dll",
+                        "Bytes":  252336,
+                        "SHA256":  "EC03EA1BEAE2D76D2FA5B2816AEED4586C6C37EE62F82C57D43420B7BE9D4F56"
+                    },
+                    {
+                        "Path":  "BeybladeCombatSimulator_Data\\Managed\\UnityEngine.VehiclesModule.dll",
+                        "Bytes":  31144,
+                        "SHA256":  "CC494A383A65B1D5D541F77989C82B753C6A4E30C55B38C4E7D9BDD0C8ADEA80"
+                    },
+                    {
+                        "Path":  "BeybladeCombatSimulator_Data\\Managed\\UnityEngine.VFXModule.dll",
+                        "Bytes":  78248,
+                        "SHA256":  "8218B8D38F6E34EE46665EEFAD706C2130E5F2A2D1003BC9D7D63114BFAF2CFA"
+                    },
+                    {
+                        "Path":  "BeybladeCombatSimulator_Data\\Managed\\UnityEngine.VideoModule.dll",
+                        "Bytes":  49072,
+                        "SHA256":  "F869F21429453047A10396165D6041767AB0180BCB97960AD7F1788D1A04261A"
+                    },
+                    {
+                        "Path":  "BeybladeCombatSimulator_Data\\Managed\\UnityEngine.VirtualTexturingModule.dll",
+                        "Bytes":  42928,
+                        "SHA256":  "60022312143A56BC43F92AD32CF4704C7F639472C8ADF62DDCA5B904E4B598E7"
+                    },
+                    {
+                        "Path":  "BeybladeCombatSimulator_Data\\Managed\\UnityEngine.VRModule.dll",
+                        "Bytes":  31656,
+                        "SHA256":  "6AB27900FBB9582C44B34C597506C33B94C78C6F9F5DD9B5A12486408401224E"
+                    },
+                    {
+                        "Path":  "BeybladeCombatSimulator_Data\\Managed\\UnityEngine.WindModule.dll",
+                        "Bytes":  26544,
+                        "SHA256":  "DD37BFF40E08F479B189D8043981629E4A2ED6DCA7EA7FCAE25DC6C0D6891089"
+                    },
+                    {
+                        "Path":  "BeybladeCombatSimulator_Data\\Managed\\UnityEngine.XRModule.dll",
+                        "Bytes":  87976,
+                        "SHA256":  "806FB2B97FE902ED2B3870B1D67F78FF5D795CEECA8677C0E6AD20A15A5D9C1D"
+                    },
+                    {
+                        "Path":  "BeybladeCombatSimulator_Data\\Managed\\websocket-sharp.dll",
+                        "Bytes":  247296,
+                        "SHA256":  "85A7E343C4109C08C7A8011D6064B68E0537147917C609DDCF043EBAACECA7F0"
+                    },
+                    {
+                        "Path":  "BeybladeCombatSimulator_Data\\Plugins\\x86_64\\lib_burst_generated.dll",
+                        "Bytes":  573440,
+                        "SHA256":  "A70AA336CCB99860868E74FD154D655899FC16C5E3E520D5624C8490B3A39818"
+                    },
+                    {
+                        "Path":  "BeybladeCombatSimulator_Data\\Plugins\\x86_64\\nanosockets.dll",
+                        "Bytes":  96768,
+                        "SHA256":  "037985BD36C9B6984E8680E9F508491A7056F010BDB7207E32F07AA149EAAF00"
+                    },
+                    {
+                        "Path":  "BeybladeCombatSimulator_Data\\resources.assets",
+                        "Bytes":  4194168,
+                        "SHA256":  "28F168A7AEA142F2EE217BDAF212E03A25B9B2FE5E27AA8B339CA0B77CEE6DC1"
+                    },
+                    {
+                        "Path":  "BeybladeCombatSimulator_Data\\resources.assets.resS",
+                        "Bytes":  15045120,
+                        "SHA256":  "1BE0223A4E8E3CB55A48487A78FCC6771E5FCF4A0E95CFB1BA4362D709378D82"
+                    },
+                    {
+                        "Path":  "BeybladeCombatSimulator_Data\\Resources\\unity default resources",
+                        "Bytes":  5923140,
+                        "SHA256":  "0F926ECA5A119BA2C41320348B29B8DDF4D59242CDF43D40A4C77F3044EECF8F"
+                    },
+                    {
+                        "Path":  "BeybladeCombatSimulator_Data\\Resources\\unity_builtin_extra",
+                        "Bytes":  397516,
+                        "SHA256":  "31732DBBFAAF047C81A15027D3E24E616530DC58C6421CEB7C5C677D43680333"
+                    },
+                    {
+                        "Path":  "BeybladeCombatSimulator_Data\\RuntimeInitializeOnLoads.json",
+                        "Bytes":  6530,
+                        "SHA256":  "0C2FF7D09479DFE2456D82B581A410617892D4CB221A6D10FDC348233D7C3F5F"
+                    },
+                    {
+                        "Path":  "BeybladeCombatSimulator_Data\\ScriptingAssemblies.json",
+                        "Bytes":  4816,
+                        "SHA256":  "07C1182DE00DC47774F24C2B85D24745DB52CE1C8EA15F4AFD8525736EAD89A6"
+                    },
+                    {
+                        "Path":  "BeybladeCombatSimulator_Data\\sharedassets0.assets",
+                        "Bytes":  7920,
+                        "SHA256":  "05331C5BBE431BC6E9C187D8E88A0C2FBF0D6B47009A7AC25C1C1591B89A860B"
+                    },
+                    {
+                        "Path":  "BeybladeCombatSimulator_Data\\sharedassets0.assets.resS",
+                        "Bytes":  524288,
+                        "SHA256":  "393EFE6399536384AA91BDFC4E64F244B4D3E1FBB6A4FF145C483FFEE64CCB36"
+                    },
+                    {
+                        "Path":  "BeybladeCombatSimulator_Data\\sharedassets1.assets",
+                        "Bytes":  3735396,
+                        "SHA256":  "84EAE23E5862DBC41C43905C3B000A74E93F84C0E47E3A8D38AE58E0A0FF4B97"
+                    },
+                    {
+                        "Path":  "D3D12\\D3D12Core.dll",
+                        "Bytes":  4725304,
+                        "SHA256":  "625BD40005B1C3708695D5256ECF230D278E6B8EDBA5A88AF70F3D91324F3052"
+                    },
+                    {
+                        "Path":  "MonoBleedingEdge\\EmbedRuntime\\mono-2.0-bdwgc.dll",
+                        "Bytes":  7828904,
+                        "SHA256":  "D9AEF2E4EF3B6755D659B329377B4D7FB9001249CE1AC1340E6CFCBA92544C4B"
+                    },
+                    {
+                        "Path":  "MonoBleedingEdge\\EmbedRuntime\\MonoPosixHelper.dll",
+                        "Bytes":  611248,
+                        "SHA256":  "1F2D8C2391494216A1505B702DEEB75D1B75024C09B6009C290000DE8155A9A2"
+                    },
+                    {
+                        "Path":  "MonoBleedingEdge\\etc\\mono\\2.0\\Browsers\\Compat.browser",
+                        "Bytes":  1605,
+                        "SHA256":  "8A1082057AC5681DCD4E9C227ED7FB8EB42AC1618963B5DE3B65739DD77E2741"
+                    },
+                    {
+                        "Path":  "MonoBleedingEdge\\etc\\mono\\2.0\\DefaultWsdlHelpGenerator.aspx",
+                        "Bytes":  60575,
+                        "SHA256":  "751861040B69EA63A3827507B7C8DA9C7F549DC181C1C8AF4B7CA78CC97D710A"
+                    },
+                    {
+                        "Path":  "MonoBleedingEdge\\etc\\mono\\2.0\\machine.config",
+                        "Bytes":  29066,
+                        "SHA256":  "E91782A27FA39FC6C1D6EE8B08529F5D35052310D0006034B878EB04B8F2AF30"
+                    },
+                    {
+                        "Path":  "MonoBleedingEdge\\etc\\mono\\2.0\\settings.map",
+                        "Bytes":  2622,
+                        "SHA256":  "49C6160F9D54AF4270A3B4E997FC4A8301F79B9E2070118FA46DDBCBBC44F9A2"
+                    },
+                    {
+                        "Path":  "MonoBleedingEdge\\etc\\mono\\2.0\\web.config",
+                        "Bytes":  11635,
+                        "SHA256":  "CF2B54339E069B9E42F7D6795EECBF562C50C1011F4CA8F65F578FE52D97FF92"
+                    },
+                    {
+                        "Path":  "MonoBleedingEdge\\etc\\mono\\4.0\\Browsers\\Compat.browser",
+                        "Bytes":  1605,
+                        "SHA256":  "8A1082057AC5681DCD4E9C227ED7FB8EB42AC1618963B5DE3B65739DD77E2741"
+                    },
+                    {
+                        "Path":  "MonoBleedingEdge\\etc\\mono\\4.0\\DefaultWsdlHelpGenerator.aspx",
+                        "Bytes":  60575,
+                        "SHA256":  "751861040B69EA63A3827507B7C8DA9C7F549DC181C1C8AF4B7CA78CC97D710A"
+                    },
+                    {
+                        "Path":  "MonoBleedingEdge\\etc\\mono\\4.0\\machine.config",
+                        "Bytes":  33598,
+                        "SHA256":  "E60AEC2C5115D65B3ACB3C55EA21576DBD770F579166C017125571E46AE560ED"
+                    },
+                    {
+                        "Path":  "MonoBleedingEdge\\etc\\mono\\4.0\\settings.map",
+                        "Bytes":  2622,
+                        "SHA256":  "CE1DB1AD8A9512073164E3ECCDC193F7EDA036E1A9733CAEC4635DE21B2865C8"
+                    },
+                    {
+                        "Path":  "MonoBleedingEdge\\etc\\mono\\4.0\\web.config",
+                        "Bytes":  18802,
+                        "SHA256":  "E38BB8CC68FE5B4EDECDFD288D094B9E8CED7629039B2A347682ABA0D8BD7492"
+                    },
+                    {
+                        "Path":  "MonoBleedingEdge\\etc\\mono\\4.5\\Browsers\\Compat.browser",
+                        "Bytes":  1605,
+                        "SHA256":  "8A1082057AC5681DCD4E9C227ED7FB8EB42AC1618963B5DE3B65739DD77E2741"
+                    },
+                    {
+                        "Path":  "MonoBleedingEdge\\etc\\mono\\4.5\\DefaultWsdlHelpGenerator.aspx",
+                        "Bytes":  60575,
+                        "SHA256":  "751861040B69EA63A3827507B7C8DA9C7F549DC181C1C8AF4B7CA78CC97D710A"
+                    },
+                    {
+                        "Path":  "MonoBleedingEdge\\etc\\mono\\4.5\\machine.config",
+                        "Bytes":  34056,
+                        "SHA256":  "EE950004B576FB28DC85F4B0435ED04BF96612DE2E8B53BE84D07AFE85A0DE6C"
+                    },
+                    {
+                        "Path":  "MonoBleedingEdge\\etc\\mono\\4.5\\settings.map",
+                        "Bytes":  2622,
+                        "SHA256":  "CE1DB1AD8A9512073164E3ECCDC193F7EDA036E1A9733CAEC4635DE21B2865C8"
+                    },
+                    {
+                        "Path":  "MonoBleedingEdge\\etc\\mono\\4.5\\web.config",
+                        "Bytes":  18811,
+                        "SHA256":  "C4CBDDD4FD9347B58CC5A72B36DC4BA1AD2BB699E65869D05CD3FB9865F0D824"
+                    },
+                    {
+                        "Path":  "MonoBleedingEdge\\etc\\mono\\browscap.ini",
+                        "Bytes":  311984,
+                        "SHA256":  "4DDD50F31FB968F30BEDEFC253A46DC3F2890192D05CDAA9E0A64A056EEE807E"
+                    },
+                    {
+                        "Path":  "MonoBleedingEdge\\etc\\mono\\config",
+                        "Bytes":  3815,
+                        "SHA256":  "5776169973A26A387B8B3E5C0F2301A7AB9A6DD7C7D3EFA22A96ABC47FBF8662"
+                    },
+                    {
+                        "Path":  "MonoBleedingEdge\\etc\\mono\\mconfig\\config.xml",
+                        "Bytes":  25817,
+                        "SHA256":  "0C56E34C69124510FA8C19E7B4C2CA6C1C4FF460AE19F798DD0CA035809E396D"
+                    },
+                    {
+                        "Path":  "UnityCrashHandler64.exe",
+                        "Bytes":  1609640,
+                        "SHA256":  "C0BF87E17767F609D0F7855C1FF66B4E8945EB6FFAB451CB0A6EE4DF86DE2B34"
+                    },
+                    {
+                        "Path":  "UnityPlayer.dll",
+                        "Bytes":  35794864,
+                        "SHA256":  "B9F19AEF68D27042174D130D05681B92A87F4842E206CB6693805B45C092872E"
+                    }
+                ]
+}

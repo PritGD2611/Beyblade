@@ -1,0 +1,64 @@
+﻿{
+    "Status":  "PASS",
+    "Scope":  "Envelope, ledger, ownership, grant uniqueness, history, replay terminal/state and migration integrity only",
+    "Roots":  [
+                  {
+                      "Root":  "D:\\Unity\\Beyblade\\Beyblade\\Documentation\\QA\\Evidence\\Windows10CareerOutcomeCandidate2\\Outcome1000\\IsolatedData",
+                      "Primary":  {
+                                      "Name":  "profile.json",
+                                      "SHA256":  "29411645647A37824FC1972E92CE321F2CB453F48B8858CCF2D0D3D46E973148",
+                                      "Revision":  14,
+                                      "Balance":  1387,
+                                      "Experience":  466,
+                                      "Transactions":  10,
+                                      "Processed":  4,
+                                      "Titles":  1,
+                                      "Achievements":  4,
+                                      "Owned":  7
+                                  },
+                      "Backup":  {
+                                     "Name":  "profile.json.bak",
+                                     "SHA256":  "85EFB4125BB9FE8EBAED52A5E68489AF53EA2D963104B6719BC9F5AAAE5B2039",
+                                     "Revision":  13,
+                                     "Balance":  1387,
+                                     "Experience":  466,
+                                     "Transactions":  10,
+                                     "Processed":  4,
+                                     "Titles":  1,
+                                     "Achievements":  4,
+                                     "Owned":  7
+                                 },
+                      "ReplayCount":  4,
+                      "ReplayFrames":  983,
+                      "Replays":  [
+                                      {
+                                          "Name":  "replay-326b3df59e8042a3a9b4462ad58d00fe.json",
+                                          "Frames":  32,
+                                          "Collisions":  4,
+                                          "SHA256":  "3BE7AE966C83320899A8AE0060BF20019BA157BA10B0FAC46A1318CEB6240774"
+                                      },
+                                      {
+                                          "Name":  "replay-a5d6926cb50b4af38dc3f30890062fa8.json",
+                                          "Frames":  227,
+                                          "Collisions":  8,
+                                          "SHA256":  "45D63B69FA047740A1F0568F38F96EBC932F36D6462C78AD2A1E5EA86D65611A"
+                                      },
+                                      {
+                                          "Name":  "replay-c93c65127428448f8e3e8b482a54e41f.json",
+                                          "Frames":  229,
+                                          "Collisions":  6,
+                                          "SHA256":  "579FB3278A48C5475D98C2BBE88540D72D0E7C370F50D176AA319A91528D31A2"
+                                      },
+                                      {
+                                          "Name":  "replay-d7e05fa1da4045f394227766e0debcd2.json",
+                                          "Frames":  495,
+                                          "Collisions":  5,
+                                          "SHA256":  "9AE919A298315A170864E8368A7E1534A93ADC3FB0C6E475B34D08D291EDD0E7"
+                                      }
+                                  ],
+                      "MigrationFixtures":  [
+
+                                            ]
+                  }
+              ]
+}

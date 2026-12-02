@@ -1,0 +1,16 @@
+{
+    "status":  "FailedOrIncomplete",
+    "startedUtc":  "2026-12-01T19:14:19.1964236Z",
+    "wrapperPid":  34700,
+    "playerPid":  11328,
+    "executable":  "D:\\Unity\\Beyblade\\Beyblade\\Builds\\Windows10CareerOutcomeCandidate\\BeybladeCombatSimulator.exe",
+    "exeSha256":  "3D2B0639CCC2E3BF326257F74AFCF6832808836A9BDB66B01473FE4D4D093889",
+    "assemblySha256":  "8C791CC82F7F3C8778196BC15EF740F249ABBC4726864BF5B6F38571258971AA",
+    "mode":  "career-outcome",
+    "resolution":  "1000x600",
+    "exitCode":  1,
+    "terminalMarker":  "CAREER_OUTCOME_QA FAILURE assertions=141 phase=real Elite loss with blocked profile replacement System.InvalidOperationException: visible unscrolled action raycast: Retry tournament save",
+    "root":  "C:/Users/Prit/AppData/LocalLow/DefaultCompany/Beyblade\\CareerOutcomeQA\\e053683096c4476fb508028822a96fe0",
+    "error":  null,
+    "finishedUtc":  "2026-12-01T19:16:24.9182499Z"
+}

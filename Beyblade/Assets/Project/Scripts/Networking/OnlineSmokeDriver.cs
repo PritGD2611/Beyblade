@@ -23,7 +23,8 @@ namespace BeybladeCombat
         internal static bool IsRequested => !Application.isEditor &&
             Args.Count(a => a == "--bcs-online-qa") == 1 &&
             !Args.Any(a => string.Equals(a, "-offline-qa", StringComparison.OrdinalIgnoreCase) ||
-                string.Equals(a, "-visual-qa", StringComparison.OrdinalIgnoreCase)) &&
+                string.Equals(a, "-visual-qa", StringComparison.OrdinalIgnoreCase) ||
+                string.Equals(a, "-career-outcome-qa", StringComparison.OrdinalIgnoreCase)) &&
             Args.Count(a => Roles.Contains(a)) == 1 &&
             Roles.Any(role => Array.IndexOf(Args, role) is int i && i >= 0 && i + 1 < Args.Length &&
                 (role == "--bcs-smoke-host" ? ValidRoom(Args[i + 1]) :

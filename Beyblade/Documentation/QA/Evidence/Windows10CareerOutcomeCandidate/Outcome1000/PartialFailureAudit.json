@@ -1,0 +1,51 @@
+﻿{
+    "Status":  "PARTIAL_FAILURE_ARCHIVE_INTEGRITY",
+    "Scope":  "Failed compact raycast gate; no successful outcome acceptance",
+    "PrimaryHash":  "B1792F57481D9448A4AF97F380DF60A22163E6C0F1BE5407669B02A2985B49AD",
+    "BackupHash":  "DFF743CA62EC98A146F123D674F7059C89540884BBD652D460E0B5CD1BB08665",
+    "PrimaryRevision":  11,
+    "BackupRevision":  10,
+    "Balance":  1360,
+    "XP":  435,
+    "CareerWins":  3,
+    "CareerLosses":  0,
+    "TournamentStatus":  0,
+    "RoundIndex":  0,
+    "UncommittedLoss":  {
+                            "Id":  "3b38d171eb3c441ca6ca6dcd5478ed16",
+                            "Winner":  1,
+                            "Duration":  49.35416793823242,
+                            "HasMeasuredReport":  true,
+                            "SHA256":  "5D67AF85D287A19338A59CBA9E8E2A3642E779432C671478A99A10C082F1F4FC"
+                        },
+    "Replays":  [
+                    {
+                        "Id":  "3b38d171eb3c441ca6ca6dcd5478ed16",
+                        "Winner":  1,
+                        "Duration":  49.35416793823242,
+                        "HasMeasuredReport":  true,
+                        "SHA256":  "5D67AF85D287A19338A59CBA9E8E2A3642E779432C671478A99A10C082F1F4FC"
+                    },
+                    {
+                        "Id":  "475c62edb2ca4b18a10094741fa4cbe8",
+                        "Winner":  0,
+                        "Duration":  22.70416831970215,
+                        "HasMeasuredReport":  true,
+                        "SHA256":  "E0DAAF9469F60A3DF0BF4BAB3E207337B464B3C5C6D023E067535498CC060653"
+                    },
+                    {
+                        "Id":  "80a0d9ac7d6b44a3b69c3f09900e4bc6",
+                        "Winner":  0,
+                        "Duration":  22.512500762939454,
+                        "HasMeasuredReport":  true,
+                        "SHA256":  "6C51921EC90C6942E36226810BCDE3A9C432C5FBDC4FAE6C15B3C123441E7E73"
+                    },
+                    {
+                        "Id":  "f702fdbcf31743f681f5de14eabf6635",
+                        "Winner":  0,
+                        "Duration":  3.0416667461395265,
+                        "HasMeasuredReport":  true,
+                        "SHA256":  "5C267BCC756F552392D309077EF797F7FF1494C3D774A166A8EAC6CC00736271"
+                    }
+                ]
+}

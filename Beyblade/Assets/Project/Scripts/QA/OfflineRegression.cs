@@ -21,15 +21,17 @@ namespace BeybladeCombat
             arg => string.Equals(arg, "-offline-qa", StringComparison.OrdinalIgnoreCase));
         static readonly bool VisualRequested = Array.Exists(Environment.GetCommandLineArgs(),
             arg => string.Equals(arg, "-visual-qa", StringComparison.OrdinalIgnoreCase));
-        static readonly bool Requested = OfflineRequested || VisualRequested;
+        static readonly bool OutcomeRequested = Array.Exists(Environment.GetCommandLineArgs(),
+            arg => string.Equals(arg, "-career-outcome-qa", StringComparison.OrdinalIgnoreCase));
+        static readonly bool Requested = OfflineRequested || VisualRequested || OutcomeRequested;
         static readonly string RunId = Guid.NewGuid().ToString("N");
         public static bool IsRequested => Requested;
-        static string QaFolder => VisualRequested ? "VisualQA" : "OfflineQA";
+        static string QaFolder => OutcomeRequested ? "CareerOutcomeQA" : VisualRequested ? "VisualQA" : "OfflineQA";
         public static string RootPath => Path.Combine(Application.persistentDataPath, QaFolder, RunId);
         public static string ProfilePath => Path.Combine(RootPath, "profile.json");
         public static string ReplayPath => Path.Combine(RootPath, "Replays");
         public static string InputPreferenceKey => "BeybladeCombat." + QaFolder + "." + RunId;
-        static string Prefix => VisualRequested ? "VISUAL_QA" : "OFFLINE_QA";
+        static string Prefix => OutcomeRequested ? "CAREER_OUTCOME_QA" : VisualRequested ? "VISUAL_QA" : "OFFLINE_QA";
         const float BattleDeadlineSeconds = 180f;
         const float GlobalDeadlineSeconds = 6600f;
         readonly List<string> screenshots = new List<string>();
@@ -158,12 +160,15 @@ namespace BeybladeCombat
             displayWidth = Screen.width; displayHeight = Screen.height;
             displayMode = Screen.fullScreenMode; graphicsQuality = QualitySettings.GetQualityLevel();
             LogHardware();
+            CheckQuiet(!OutcomeRequested || (!OfflineRequested && !VisualRequested &&
+                !Array.Exists(Environment.GetCommandLineArgs(), arg => string.Equals(arg, "--bcs-online-qa", StringComparison.OrdinalIgnoreCase))),
+                "career outcome QA cannot run alongside another QA mode");
             CheckQuiet(!VisualRequested || (!OfflineRequested &&
                 !Array.Exists(Environment.GetCommandLineArgs(), arg => string.Equals(arg, "--bcs-online-qa", StringComparison.OrdinalIgnoreCase))),
                 "visual QA cannot run alongside another QA mode");
             Check(!profile.IsReadOnly && profile.History.Length == 0 && archive.List().Length == 0, "fresh isolated state");
             Check(profile.Inventory.Length >= 7 && profile.Balance > 0, "starter inventory and balance");
-            if (!VisualRequested)
+            if (!VisualRequested && !OutcomeRequested)
             {
                 phase = "isolated save migration";
                 TestMigration();
@@ -186,6 +191,11 @@ namespace BeybladeCombat
                 " virtualDevice=" + keyboard.deviceId + " enabled=" + keyboard.enabled);
             yield return null;
 
+            if (OutcomeRequested)
+            {
+                yield return CareerOutcomeScenario();
+                yield break;
+            }
             if (VisualRequested)
             {
                 yield return VisualPrestigeScenario();
@@ -1649,6 +1659,8 @@ namespace BeybladeCombat
             };
             var hits = new List<RaycastResult>();
             events.RaycastAll(pointer, hits);
+            if(OutcomeRequested) Debug.Log(Prefix + " RAYCAST action=" + caption + " at=" + pointer.position +
+                " hits=" + string.Join(",",hits.Take(4).Select(h=>h.gameObject.name)));
             Check(hits.Count > 0 && hits[0].gameObject.transform.IsChildOf(button.transform),
                 "visible unscrolled action raycast: " + caption);
             pointer.pointerCurrentRaycast = hits[0];
@@ -2333,7 +2345,7 @@ namespace BeybladeCombat
         {
             if (ScreenName != "Launch") yield return Click("Prepare launch");
             Check(ScreenName == "Launch", "launch screen entered");
-            if (!VisualRequested && screenshots.Count == 0) yield return Capture("01-launch");
+            if (!VisualRequested && !OutcomeRequested && screenshots.Count == 0) yield return Capture("01-launch");
             if (upright)
             {
                 yield return HoldUntil(new[] { input.GetKey(CombatAction.TiltDown) },
@@ -2365,7 +2377,7 @@ namespace BeybladeCombat
                 Check(actual.Quality >= .23f && actual.Quality <= .27f &&
                     Mathf.Abs(actual.Angle - 8f) < .01f && Mathf.Abs(actual.Aim) < .01f,
                     "intentional objective miss uses real low-quality timing and neutral pose");
-            if (!VisualRequested && screenshots.Count == 1 && ScreenName == "Battle") yield return Capture("02-battle");
+            if (!VisualRequested && !OutcomeRequested && screenshots.Count == 1 && ScreenName == "Battle") yield return Capture("02-battle");
         }
 
         IEnumerator ValidateTacticalInput()

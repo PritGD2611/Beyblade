@@ -43,7 +43,11 @@ internal static class TenthPassValidation
             else if (command == "play") Run(TestMode.PlayMode);
             else if (command == "play-isolation") Run(TestMode.PlayMode, true);
             else if (command == "play-career-refined") Run(TestMode.PlayMode, false, "PlayModeCareerRefined");
+            else if (command == "edit-career-outcome") Run(TestMode.EditMode, false, "EditModeCareerOutcome");
+            else if (command == "play-career-outcome") Run(TestMode.PlayMode, false, "PlayModeCareerOutcome");
             else if (command == "build") Build();
+            else if (command == "build-career-outcome") Build("Builds/Windows10CareerOutcomeCandidate/BeybladeCombatSimulator.exe");
+            else if (command == "build-career-outcome2") Build("Builds/Windows10CareerOutcomeCandidate2/BeybladeCombatSimulator.exe");
             else Log("Unknown validation command: "+command);
         } catch (Exception e) { SessionState.EraseString(Stage); Log(e.ToString()); Debug.LogException(e); }
     }
@@ -73,9 +77,8 @@ internal static class TenthPassValidation
         }
     }
     public static void BuildFromCommandLine() => Build();
-    static void Build()
+    static void Build(string destination="Builds/Windows10Career/BeybladeCombatSimulator.exe")
     {
-        const string destination="Builds/Windows10Career/BeybladeCombatSimulator.exe";
         if (File.Exists(destination)) throw new InvalidOperationException("Candidate exists; archive it before rebuilding.");
         Directory.CreateDirectory(Path.GetDirectoryName(destination));
         var scenes=EditorBuildSettings.scenes.Where(s=>s.enabled).Select(s=>s.path).ToArray();

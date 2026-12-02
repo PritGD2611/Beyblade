@@ -1,0 +1,396 @@
+﻿{
+    "Status":  "PASS",
+    "Kind":  "VisualQA",
+    "Root":  "C:\\Users\\Prit\\AppData\\LocalLow\\DefaultCompany\\Beyblade\\VisualQA\\44b8174de7de496a8398cda12d1dc44f",
+    "Log":  {
+                "Path":  "D:\\Unity\\Beyblade\\Beyblade\\Documentation\\QA\\Evidence\\Windows10CareerOutcomeCandidate2\\FinalVisual1000\\Player.log",
+                "Assertions":  913,
+                "Matches":  4,
+                "SHA256":  "A9249F048998F5FED7485454B033A49FC5B909904F7B6CBB53A2CBD505EB846D"
+            },
+    "Scope":  "Disk and completion log",
+    "ProfileSHA256":  "81F79314CA2C3323730CEDF93250E18CD5B71A509636C377E92196E61283F9BC",
+    "Balance":  960,
+    "Experience":  435,
+    "Wins":  3,
+    "Losses":  0,
+    "CareerWins":  3,
+    "CareerLosses":  0,
+    "Transactions":  11,
+    "Purchases":  [
+                      {
+                          "Id":  "208f0b773ef746efba5375c860de712a",
+                          "Type":  "Purchase",
+                          "Reason":  "blade_inferno",
+                          "TimestampUtc":  "2026-12-01T19:37:13.9343925Z",
+                          "Amount":  -220,
+                          "PreviousBalance":  1360,
+                          "NewBalance":  1140
+                      },
+                      {
+                          "Id":  "5afdbce6db674abe8539d914096aa5fc",
+                          "Type":  "Purchase",
+                          "Reason":  "ratchet_anchor",
+                          "TimestampUtc":  "2026-12-01T19:37:13.9779717Z",
+                          "Amount":  -180,
+                          "PreviousBalance":  1140,
+                          "NewBalance":  960
+                      }
+                  ],
+    "ProcessedMatches":  3,
+    "Claims":  0,
+    "Achievements":  4,
+    "Titles":  [
+                   {
+                       "RunId":  "eeda494276354c7aad57ce075f39a50e",
+                       "TournamentId":  "rookie_cup"
+                   }
+               ],
+    "EncounterClears":  [
+
+                        ],
+    "LabSlots":  0,
+    "Replays":  4,
+    "ReplayBytes":  724990,
+    "Archives":  [
+                     {
+                         "Name":  "replay-04cca96f5ca94fadaa8f3c0282c2a8fb.json",
+                         "Mode":  0,
+                         "Winner":  0,
+                         "Collisions":  7,
+                         "SHA256":  "8E5280BE0208DED76FD93313F0EE721C38DFA6B82C12DD30ED1DA64A3BBB2176"
+                     },
+                     {
+                         "Name":  "replay-2c592416e947427f83405c5e6d3fee1f.json",
+                         "Mode":  2,
+                         "Winner":  0,
+                         "Collisions":  8,
+                         "SHA256":  "D2932DDBD1EBDCAA34CD14A0AB1EDDD87B1CFF7E3423D858A9DA4038231E4BD2"
+                     },
+                     {
+                         "Name":  "replay-5456bb7387bc41fdbda4e28a0dfaea15.json",
+                         "Mode":  2,
+                         "Winner":  0,
+                         "Collisions":  4,
+                         "SHA256":  "2C4B6BF1B8C8B3DD20844B757FBBA5F3E1497B73C29F67FD2CC22664D6D98990"
+                     },
+                     {
+                         "Name":  "replay-8130a519320d4ade97e6e05625d14e89.json",
+                         "Mode":  2,
+                         "Winner":  0,
+                         "Collisions":  6,
+                         "SHA256":  "D41D38E60BE80D1A65A160F605D9D8A450B656B24E3143DA5E832726DA6D6F5D"
+                     }
+                 ],
+    "EncounterReplays":  [
+
+                         ],
+    "MigratedFixtures":  [
+
+                         ],
+    "FutureFixtureVersion":  null,
+    "Screenshots":  43,
+    "Pngs":  [
+                 {
+                     "Name":  "01-home-100.png",
+                     "Width":  1000,
+                     "Height":  600,
+                     "Bytes":  199234,
+                     "SHA256":  "218FA52A5F50B9B2876AB50665668152ED5E38743B2FE61C3C449F21A265D989"
+                 },
+                 {
+                     "Name":  "02-customize-original-100.png",
+                     "Width":  1000,
+                     "Height":  600,
+                     "Bytes":  131841,
+                     "SHA256":  "B6D584799CAC116AF8D89C9033EA3A13A71CC7C5B599BBC967F23F6BAB42AC9D"
+                 },
+                 {
+                     "Name":  "03-shop-100.png",
+                     "Width":  1000,
+                     "Height":  600,
+                     "Bytes":  69070,
+                     "SHA256":  "E3EDEE11D0CC95366322CB08A1F2770C16A22EC7D1AA17D74122FC34CA8F3872"
+                 },
+                 {
+                     "Name":  "04-shop-inspect-blade_inferno.png",
+                     "Width":  1000,
+                     "Height":  600,
+                     "Bytes":  96196,
+                     "SHA256":  "AB708F346AC3B555C8168205EA5F067DE7631929FD21F7FE8CFE785297EF3B11"
+                 },
+                 {
+                     "Name":  "04-shop-inspect-ratchet_anchor.png",
+                     "Width":  1000,
+                     "Height":  600,
+                     "Bytes":  97918,
+                     "SHA256":  "D63F80DC8B06A597F04833DCDA3ABAC631B335CD2CB3B488CF81BC7AAEC68EAC"
+                 },
+                 {
+                     "Name":  "05-customize-purchased-100.png",
+                     "Width":  1000,
+                     "Height":  600,
+                     "Bytes":  125752,
+                     "SHA256":  "97ACD9845CF8BBD2BD71F7E55397B1726CFD7BD8C5D6D55EF5D8F56C35EE792F"
+                 },
+                 {
+                     "Name":  "06-settings-100.png",
+                     "Width":  1000,
+                     "Height":  600,
+                     "Bytes":  138667,
+                     "SHA256":  "53AAA90554CC9C73838783D5B393579C68A268BDF390D440DCE4E2740D332E38"
+                 },
+                 {
+                     "Name":  "07-accessibility-125-hc.png",
+                     "Width":  1000,
+                     "Height":  600,
+                     "Bytes":  53385,
+                     "SHA256":  "1FDB57CCB7ED2E7EF8461DDCA3E0AE25E1BC0210CBF18E9D9E944403D328699B"
+                 },
+                 {
+                     "Name":  "08-home-125-hc.png",
+                     "Width":  1000,
+                     "Height":  600,
+                     "Bytes":  192072,
+                     "SHA256":  "2A6BD1C8DE4456CD92E18BF6CDE7FF3C237C19DF446D1309C9686FCB8F5E8695"
+                 },
+                 {
+                     "Name":  "09-customize-125-hc.png",
+                     "Width":  1000,
+                     "Height":  600,
+                     "Bytes":  133705,
+                     "SHA256":  "3297A5B5CA9A685A3E4E99D8CDE780807AD9318EA280DF6621754A298AA1DCA8"
+                 },
+                 {
+                     "Name":  "10-shop-125-hc.png",
+                     "Width":  1000,
+                     "Height":  600,
+                     "Bytes":  70254,
+                     "SHA256":  "4DB382D9730BCD81A8CD5897DC69255422CB75CE6FE7AD2647EA012B074F23A5"
+                 },
+                 {
+                     "Name":  "11-launch-125-hc.png",
+                     "Width":  1000,
+                     "Height":  600,
+                     "Bytes":  362102,
+                     "SHA256":  "2EAF77D9BF79E11FD2E56867DCB9CF1D15CBC4697EF5393F7D56BB10B071249B"
+                 },
+                 {
+                     "Name":  "12-live-launch-125-hc.png",
+                     "Width":  1000,
+                     "Height":  600,
+                     "Bytes":  306832,
+                     "SHA256":  "83DE52C4C1B1DA35AF56B2231977AE2973166FC4E9226559333C38826F67E138"
+                 },
+                 {
+                     "Name":  "13-live-impact-125-hc.png",
+                     "Width":  1000,
+                     "Height":  600,
+                     "Bytes":  293638,
+                     "SHA256":  "9EB938BF22E363DCBE0DDAA1F16DBB3F741F2AE930636B67E4BC6E86520E99AD"
+                 },
+                 {
+                     "Name":  "14-results-125-hc.png",
+                     "Width":  1000,
+                     "Height":  600,
+                     "Bytes":  73718,
+                     "SHA256":  "B8E4A37E10A9F614F9D06DA683A648C8E090653ECC51E951FA919237D29995C2"
+                 },
+                 {
+                     "Name":  "15-arena-inspection-125-hc.png",
+                     "Width":  1000,
+                     "Height":  600,
+                     "Bytes":  483098,
+                     "SHA256":  "3F353A99A8B9C29EFB71BD70F879CB2D6A834881FFE9978891131EE94688909E"
+                 },
+                 {
+                     "Name":  "16-replay-inspection-125-hc.png",
+                     "Width":  1000,
+                     "Height":  600,
+                     "Bytes":  279718,
+                     "SHA256":  "416F5F6BE2201AB58B981ED7B42D7A4F0DF7227FF4F6F1F33DC36AC542D9D82E"
+                 },
+                 {
+                     "Name":  "17-burst-lab-setup-100.png",
+                     "Width":  1000,
+                     "Height":  600,
+                     "Bytes":  114773,
+                     "SHA256":  "73E52469F998821086A0EC600419642F902774318BA0D071FA2F4B7EB4A32C42"
+                 },
+                 {
+                     "Name":  "18-live-lab-impact-100.png",
+                     "Width":  1000,
+                     "Height":  600,
+                     "Bytes":  393910,
+                     "SHA256":  "E0673CED92BAB94344957C400C87B1DDFD90CFA62B64F81568A65EC48EC4AF9C"
+                 },
+                 {
+                     "Name":  "19-authoritative-burst-100.png",
+                     "Width":  1000,
+                     "Height":  600,
+                     "Bytes":  375523,
+                     "SHA256":  "397136E1BBCAF3A1BCB436AC02F52F9BF0C702BDC9CED2EAF7946B9417EA8EB6"
+                 },
+                 {
+                     "Name":  "20-career-100.png",
+                     "Width":  1000,
+                     "Height":  600,
+                     "Bytes":  151079,
+                     "SHA256":  "4CAB194A9E9BF7D8E80A111C0A8DE290420A92C2805F661316740C099CD6D9AD"
+                 },
+                 {
+                     "Name":  "21-tournaments-100.png",
+                     "Width":  1000,
+                     "Height":  600,
+                     "Bytes":  208614,
+                     "SHA256":  "D6EBEC92B18F93DDB485393493DB626B3A5E9EB888A4A53532396AC2D8CD4421"
+                 },
+                 {
+                     "Name":  "blade-blade_nova.png",
+                     "Width":  1000,
+                     "Height":  600,
+                     "Bytes":  118563,
+                     "SHA256":  "56988DC8FEA0408D27CFBB96148261E3CDE097A5BE047705700E2FEA9FBEDAB5"
+                 },
+                 {
+                     "Name":  "blade-blade_zephyr.png",
+                     "Width":  1000,
+                     "Height":  600,
+                     "Bytes":  120497,
+                     "SHA256":  "4C1F9DFA6A8F49DBD5C87853BAA1E4CB00573F1D2EEF9BBAAED0F22F5A819AAA"
+                 },
+                 {
+                     "Name":  "blade-blade_frostbite.png",
+                     "Width":  1000,
+                     "Height":  600,
+                     "Bytes":  119266,
+                     "SHA256":  "5E1D94A44A5B43F5C365098BBD1FA74FEFB1661777B89E31EF80CAC5E5B67295"
+                 },
+                 {
+                     "Name":  "blade-blade_aegis.png",
+                     "Width":  1000,
+                     "Height":  600,
+                     "Bytes":  119603,
+                     "SHA256":  "BB494BD629F0225931DD1CAB362B650CA0B4FFCB41BAFFD50BA47CD6968A2269"
+                 },
+                 {
+                     "Name":  "blade-blade_solaris.png",
+                     "Width":  1000,
+                     "Height":  600,
+                     "Bytes":  118952,
+                     "SHA256":  "DA7E7A14486BBBF6E6569D5C2DDCF5858FB131AE3039CF9DB2F412D53CB7619A"
+                 },
+                 {
+                     "Name":  "blade-blade_ember.png",
+                     "Width":  1000,
+                     "Height":  600,
+                     "Bytes":  118845,
+                     "SHA256":  "1CAFCCA49BE263DE63CF515767503EB638481F175C1876C6EBD5AFE8302F493E"
+                 },
+                 {
+                     "Name":  "blade-blade_tempest.png",
+                     "Width":  1000,
+                     "Height":  600,
+                     "Bytes":  118073,
+                     "SHA256":  "4471391585177381C721AF07FCB6221E6003E94898290E29179FA0788C7315AE"
+                 },
+                 {
+                     "Name":  "blade-blade_obsidian.png",
+                     "Width":  1000,
+                     "Height":  600,
+                     "Bytes":  120076,
+                     "SHA256":  "861C936E1AA4B09BB63D7569AEA69997E6F1D329B94DC94F911BED65FBF4CFF9"
+                 },
+                 {
+                     "Name":  "blade-blade_inferno.png",
+                     "Width":  1000,
+                     "Height":  600,
+                     "Bytes":  119494,
+                     "SHA256":  "FD47082B0D99218EB58BB47FF2A1EFB03F8FBB0B994E3C189451A9BA641E8F1E"
+                 },
+                 {
+                     "Name":  "blade-blade_venom.png",
+                     "Width":  1000,
+                     "Height":  600,
+                     "Bytes":  119290,
+                     "SHA256":  "F128024D79EB40EF085A702BE5CA013972729273B0D3AD5535A1597AA3552558"
+                 },
+                 {
+                     "Name":  "14a-results-graph-paged-125-hc.png",
+                     "Width":  1000,
+                     "Height":  600,
+                     "Bytes":  51771,
+                     "SHA256":  "DEA1768B17BD05B8FC076383948D2BCB0ADC89277C55A71B2FC2980B34A4BA35"
+                 },
+                 {
+                     "Name":  "22-career-setup-100.png",
+                     "Width":  1000,
+                     "Height":  600,
+                     "Bytes":  132147,
+                     "SHA256":  "A7DDB41AD63D57AEEEE74C0956D26ACDA7D7560F18400318F6904A685DCD08A9"
+                 },
+                 {
+                     "Name":  "23-active-bracket-100.png",
+                     "Width":  1000,
+                     "Height":  600,
+                     "Bytes":  221754,
+                     "SHA256":  "B170CE3A0C3A02A7AA55CDAE879E92098B4F15E3B500F140843B2F38E5FBF185"
+                 },
+                 {
+                     "Name":  "24-rival-equipment-100.png",
+                     "Width":  1000,
+                     "Height":  600,
+                     "Bytes":  204855,
+                     "SHA256":  "F6525C0E0F05627E26D43B38FB008AF4D09E617A4EBB0601FB7588C9529342DB"
+                 },
+                 {
+                     "Name":  "25-career-battle-100.png",
+                     "Width":  1000,
+                     "Height":  600,
+                     "Bytes":  389782,
+                     "SHA256":  "8C5C7672737A484A66CAF6D58C89D2B744641E31F6FB7CEB3748EFDE8AA73D6F"
+                 },
+                 {
+                     "Name":  "26-career-debrief-100.png",
+                     "Width":  1000,
+                     "Height":  600,
+                     "Bytes":  253367,
+                     "SHA256":  "7BEF21D88DCAD364672119CF819ADDF87B5800297B75E39B8D6D9F2C9686F3C8"
+                 },
+                 {
+                     "Name":  "27-career-debrief-graph-100.png",
+                     "Width":  1000,
+                     "Height":  600,
+                     "Bytes":  230390,
+                     "SHA256":  "E532372B251F29A2B449F296EB92EB6E7674904EBB9E7B3BD19E14276C9D6116"
+                 },
+                 {
+                     "Name":  "28-champion-debrief-100.png",
+                     "Width":  1000,
+                     "Height":  600,
+                     "Bytes":  266953,
+                     "SHA256":  "3FE91D40298A75063E75E582C82B50A6D4A0681467F5016F246A5E64AE9EE515"
+                 },
+                 {
+                     "Name":  "29-champion-bracket-100.png",
+                     "Width":  1000,
+                     "Height":  600,
+                     "Bytes":  200555,
+                     "SHA256":  "E4986D579029E4E95CE8A70484747C21EF8EAC99E4E2A8F1529E6C1F96A6F019"
+                 },
+                 {
+                     "Name":  "30-reduced-motion-settings.png",
+                     "Width":  1000,
+                     "Height":  600,
+                     "Bytes":  44430,
+                     "SHA256":  "B3CEB192658A2F645D53E4AF1F20585E880E4D671E85CE83BFBBB7F5C2504B90"
+                 },
+                 {
+                     "Name":  "31-reduced-motion-home.png",
+                     "Width":  1000,
+                     "Height":  600,
+                     "Bytes":  202657,
+                     "SHA256":  "3F9E654D5D44CCCA9541DBA03D2983FDB7F11AA89310D9D7FCD73399BB836EA2"
+                 }
+             ]
+}

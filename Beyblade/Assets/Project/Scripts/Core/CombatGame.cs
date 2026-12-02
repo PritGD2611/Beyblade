@@ -280,7 +280,7 @@ namespace BeybladeCombat
             if(_encounter!=null){RecordEncounterResult();_careerResultCommitted=_encounterCommitted;}
             else if(_tournamentRound!=null)
             {
-                _careerResultCommitted=_profile.RecordTournamentRound(_tournamentRunId,_tournamentRoundIndex,_matchId,_launch.Quality,_match.Report,_stadium.Id);
+                _careerResultCommitted=CommitTournamentResult();
                 if(!_careerResultCommitted)
                     _notice="Tournament result could not be saved.";
             }
@@ -294,6 +294,26 @@ namespace BeybladeCombat
                 _profile.ActiveTournament?.Status==TournamentStatus.Champion&&_profile.ActiveTournament.RunId==_tournamentRunId)
                 _arena.ChampionshipEffects();
         }
+        bool CommitTournamentResult()
+        {
+            if(_mode!=MatchMode.Career||_tournamentRound==null||_match==null||!_match.Finished)return false;
+            var run=_profile.ActiveTournament;
+            if(run==null||run.Status!=TournamentStatus.Active||run.RunId!=_tournamentRunId||run.RoundIndex!=_tournamentRoundIndex)return false;
+            return _profile.RecordTournamentRound(_tournamentRunId,_tournamentRoundIndex,_matchId,_launch.Quality,_match.Report,_stadium.Id);
+        }
+        void RetryTournamentResult()
+        {
+            // Retry only the current measured, completed result. Never step the
+            // simulation, allocate a match ID or re-save/reward its replay.
+            if(_screen!=ScreenMode.Results||_careerResultCommitted||_tournamentRound==null||_match==null||!_match.Finished)return;
+            _careerResultCommitted=CommitTournamentResult();
+            _notice=_careerResultCommitted?"":"Tournament result could not be saved.";
+            bool crowned=_careerResultCommitted&&_match.Winner==0&&_profile.ActiveTournament?.Status==TournamentStatus.Champion&&
+                _profile.ActiveTournament.RunId==_tournamentRunId;
+            if(crowned)_audio.CareerCue(true);
+            Results();
+            if(crowned)_arena.ChampionshipEffects();
+        }
         void Results()
         {
             _arena.Render(_match.Simulation.A,_match.Simulation.B);
@@ -302,11 +322,14 @@ namespace BeybladeCombat
             string title=_match.Winner==0?"VICTORY":_match.Winner==1?"DEFEAT":"DRAW";
             var tournament=_tournamentRound!=null?_profile.ActiveTournament:null;
             var context=_encounter!=null?"\n"+EncounterResultText():tournament==null?"":$"\n{tournament.Name}: {tournament.Status} ({tournament.RoundIndex}/{tournament.Rounds.Length})";
-            if(_mode==MatchMode.Career&&!_careerResultCommitted&&_tournamentRound!=null)context+="\nTournament result could not be saved.";
+            bool pendingTournament=_mode==MatchMode.Career&&!_careerResultCommitted&&_tournamentRound!=null&&
+                tournament?.Status==TournamentStatus.Active&&tournament.RunId==_tournamentRunId&&tournament.RoundIndex==_tournamentRoundIndex;
+            if(_mode==MatchMode.Career&&!_careerResultCommitted&&_tournamentRound!=null)context+="\nTournament result could not be saved."+
+                (pendingTournament?" Retry saves this completed match without replaying it.":"");
             Show(ScreenMode.Results,title,
                 $"{_match.Reason}  •  {report.Duration:F1}s\nLaunch {_launch.Quality:P0}  |  Initial RPM {_launch.Rpm:F0}\nCollisions {report.CollisionCount}  •  Peak impulse {report.PeakImpulse:F3} N·s\nYour final RPM {report.A.FinalRpm:F0} / rival {report.B.FinalRpm:F0}\nAverage stability {report.A.AverageStability:P0} / {report.B.AverageStability:P0}\nScraping {report.A.ScrapingTime:F1}s / {report.B.ScrapingTime:F1}s\nReward +{_profile.Balance-_balanceBefore} SUPI"+context,
                 (_encounter!=null?new[]{"Rematch","Replay","Match analytics","Configure","Encounters","Main menu"}:
-                new[]{tournament==null?"Rematch":tournament.Status==TournamentStatus.Active?"Next tournament round":"Tournaments","Replay","Match analytics",tournament==null?"Configure":"Career","Main menu"}));
+                new[]{tournament==null?"Rematch":pendingTournament?"Retry tournament save":tournament.Status==TournamentStatus.Active?"Next tournament round":"Tournaments","Replay","Match analytics",tournament==null?"Configure":"Career","Main menu"}));
             _hud.ShowResultsGraph(_match.Replay);
             if(_mode==MatchMode.Career)
                 _hud.ShowCareerResults(report,_launch.Quality,_launch.Rpm,_profile.Balance-_balanceBefore,_profile.Experience-_careerXpBefore,_profile.Level,_profile.CareerTier,_profile.CareerWins,_profile.CareerLosses,_profile.Balance,_opponent[0].DisplayName,_stadium.DisplayName,context,_careerResultCommitted,
@@ -502,6 +525,7 @@ namespace BeybladeCombat
                 case "Start career match":_encounter=null;_tournamentRunId=null;_tournamentRound=null;_mode=MatchMode.Career;Configuration();break;
                 case "Tournaments":Tournaments();break;
                 case "Next tournament round":NextTournamentRound();break;
+                case "Retry tournament save":RetryTournamentResult();break;
                 case "Tournament battle":Intro();break;
                 case "Abandon tournament":
                     var run=_profile.ActiveTournament;if(run!=null)_profile.AbandonTournament(run.RunId);_tournamentRound=null;_tournamentRunId=null;Tournaments();break;

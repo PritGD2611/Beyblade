@@ -1,0 +1,113 @@
+﻿{
+    "Status":  "PASS",
+    "Scope":  "Actual isolated standalone loss, blocked-save retry, elimination, Escape and abandonment; independent archive validator also required",
+    "Root":  "C:\\Users\\Prit\\AppData\\LocalLow\\DefaultCompany\\Beyblade\\CareerOutcomeQA\\6750d2c255f2490d904c2a2ab64f601d",
+    "Resolution":  "1920x1080",
+    "AssemblySHA256":  "8E3A4AAD799B735A8BE22420C74100E11E56C9BA4FE2F03213169E9DF049155B",
+    "Assertions":  227,
+    "Matches":  4,
+    "LossMatch":  "CAREER_OUTCOME_QA MATCH mode=Career difficulty=Normal winner=1 reason=SpinOut simulationSeconds=49.33 frames=8192 meanFps=771.59 meanFrameMs=1.296 p95FrameMs=1.879 substeps=11838 meanSubstepUs=5.515 peakCallMs=0.161",
+    "EliteRun":  "9f0bee6ec2cd45e48f853504e293b9c3",
+    "LossId":  "e1a3b0c8baaa480eb0ce3ca85dec75d6",
+    "AbandonRun":  "42ebeb6d171248028b4afad79c303e1f",
+    "UnfinishedMatch":  "233e04b1f9ed440392024ae94c1dfee9",
+    "ReplaySHA256":  "E6799BDF4FF0209B5C2A57DEAA62EC1B956A74E642B70D7FED50DB449703E83F",
+    "LossSUPI":  27,
+    "LossXP":  31,
+    "Balance":  1387,
+    "XP":  466,
+    "Screenshots":  8,
+    "Pngs":  [
+                 {
+                     "Name":  "01-rookie-earned",
+                     "Width":  1920,
+                     "Height":  1080,
+                     "SHA256":  "3475E82DF0A919A41F1A66F53B2131048B3412394BBDB2D04A074AFBDCA06ED3"
+                 },
+                 {
+                     "Name":  "02-elite-rival",
+                     "Width":  1920,
+                     "Height":  1080,
+                     "SHA256":  "85E014016A9A964FA0D4A5A84A96B0BF2F7473708732B6BE7CC0CEB563EF87C4"
+                 },
+                 {
+                     "Name":  "03-elite-loss-save-blocked",
+                     "Width":  1920,
+                     "Height":  1080,
+                     "SHA256":  "A9B1BD0CF6E6D64F99B2DEC1746B4624F2DCC55B6557B3E8EB7E16CA488D5B50"
+                 },
+                 {
+                     "Name":  "04-elite-loss-committed",
+                     "Width":  1920,
+                     "Height":  1080,
+                     "SHA256":  "179D49C80E99F487F3CFC68F77DEF2F2A54374C2665A8E0CE7D1811B1E14095A"
+                 },
+                 {
+                     "Name":  "05-elite-eliminated-bracket",
+                     "Width":  1920,
+                     "Height":  1080,
+                     "SHA256":  "9761CB6DDCA6DE223CDDF43D29937130E0D1C7D83BE488989BF7FCF38D60F3C5"
+                 },
+                 {
+                     "Name":  "06-elite-active-before-abandon",
+                     "Width":  1920,
+                     "Height":  1080,
+                     "SHA256":  "53795458A7B99C7AB126080BD51032B403C2A0341DB3EBDDF1AD6CFECB52C36E"
+                 },
+                 {
+                     "Name":  "07-elite-abandoned-bracket",
+                     "Width":  1920,
+                     "Height":  1080,
+                     "SHA256":  "FC15F1A2CFBBDCC7650D2253378FE0813CAE6836F3D25F0807AAE3911A65CBBA"
+                 },
+                 {
+                     "Name":  "08-return-home",
+                     "Width":  1920,
+                     "Height":  1080,
+                     "SHA256":  "74CCD83265FC15F33E64E138BE2C007F23F231AB4E91D31C8A4F36024979635C"
+                 }
+             ],
+    "CheckpointHashes":  [
+                             {
+                                 "Path":  "C:\\Users\\Prit\\AppData\\LocalLow\\DefaultCompany\\Beyblade\\CareerOutcomeQA\\6750d2c255f2490d904c2a2ab64f601d\\OutcomeCheckpoints\\before-blocked-loss\\profile.json",
+                                 "SHA256":  "2EF639209272EA4F1DFFE62A93DA320A88AB2719D5A48EA6D54D6B8882FA9E09"
+                             },
+                             {
+                                 "Path":  "C:\\Users\\Prit\\AppData\\LocalLow\\DefaultCompany\\Beyblade\\CareerOutcomeQA\\6750d2c255f2490d904c2a2ab64f601d\\OutcomeCheckpoints\\before-blocked-loss\\profile.json.bak",
+                                 "SHA256":  "B4A7AC544C5F8A505B61AB3823FDAD64CBEE0BEF5632D1E926F712C78FE0754F"
+                             },
+                             {
+                                 "Path":  "C:\\Users\\Prit\\AppData\\LocalLow\\DefaultCompany\\Beyblade\\CareerOutcomeQA\\6750d2c255f2490d904c2a2ab64f601d\\OutcomeCheckpoints\\after-blocked-retry\\profile.json",
+                                 "SHA256":  "2EF639209272EA4F1DFFE62A93DA320A88AB2719D5A48EA6D54D6B8882FA9E09"
+                             },
+                             {
+                                 "Path":  "C:\\Users\\Prit\\AppData\\LocalLow\\DefaultCompany\\Beyblade\\CareerOutcomeQA\\6750d2c255f2490d904c2a2ab64f601d\\OutcomeCheckpoints\\after-blocked-retry\\profile.json.bak",
+                                 "SHA256":  "B4A7AC544C5F8A505B61AB3823FDAD64CBEE0BEF5632D1E926F712C78FE0754F"
+                             },
+                             {
+                                 "Path":  "C:\\Users\\Prit\\AppData\\LocalLow\\DefaultCompany\\Beyblade\\CareerOutcomeQA\\6750d2c255f2490d904c2a2ab64f601d\\OutcomeCheckpoints\\committed-elimination\\profile.json",
+                                 "SHA256":  "56A4B68766DA7D3634325942F79FF8BBD017145046DD1769FF0396CEDF7FD280"
+                             },
+                             {
+                                 "Path":  "C:\\Users\\Prit\\AppData\\LocalLow\\DefaultCompany\\Beyblade\\CareerOutcomeQA\\6750d2c255f2490d904c2a2ab64f601d\\OutcomeCheckpoints\\committed-elimination\\profile.json.bak",
+                                 "SHA256":  "2EF639209272EA4F1DFFE62A93DA320A88AB2719D5A48EA6D54D6B8882FA9E09"
+                             },
+                             {
+                                 "Path":  "C:\\Users\\Prit\\AppData\\LocalLow\\DefaultCompany\\Beyblade\\CareerOutcomeQA\\6750d2c255f2490d904c2a2ab64f601d\\OutcomeCheckpoints\\committed-abandonment\\profile.json",
+                                 "SHA256":  "5B79DB2B4DC10755DD04F432A05CB5FC06D195A3FB5FBB622EF8A44F62F42023"
+                             },
+                             {
+                                 "Path":  "C:\\Users\\Prit\\AppData\\LocalLow\\DefaultCompany\\Beyblade\\CareerOutcomeQA\\6750d2c255f2490d904c2a2ab64f601d\\OutcomeCheckpoints\\committed-abandonment\\profile.json.bak",
+                                 "SHA256":  "EFB1FD00BD5F5DEDEF9D5130CE67578D803F67F9E367B89B0603A54232A7A88D"
+                             },
+                             {
+                                 "Path":  "C:\\Users\\Prit\\AppData\\LocalLow\\DefaultCompany\\Beyblade\\CareerOutcomeQA\\6750d2c255f2490d904c2a2ab64f601d\\profile.json",
+                                 "SHA256":  "5B79DB2B4DC10755DD04F432A05CB5FC06D195A3FB5FBB622EF8A44F62F42023"
+                             },
+                             {
+                                 "Path":  "C:\\Users\\Prit\\AppData\\LocalLow\\DefaultCompany\\Beyblade\\CareerOutcomeQA\\6750d2c255f2490d904c2a2ab64f601d\\profile.json.bak",
+                                 "SHA256":  "EFB1FD00BD5F5DEDEF9D5130CE67578D803F67F9E367B89B0603A54232A7A88D"
+                             }
+                         ],
+    "LogSHA256":  "93A70106A5947995543D0FC1455637E18BEB37F614002FD45D47111E7C750BAA"
+}

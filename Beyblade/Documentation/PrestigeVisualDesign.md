@@ -143,3 +143,8 @@ The refined build is now accepted for the documented scope: 228 native tests; 69
 
 Tenth-pass actual final player 913 assertions/43 PNGs per resolution, independently validated. Direct pixel review confirms readable gold title/committed rewards, cyan navigation, live imported rival and actual contact/burst, high contrast and reduced-motion pose. At compact scale secondary reports require scroll; actual keyboard PageDown/PageUp works and primary actions stay visible. Full HD title/reveal and graph inspected, compact Elite/defeat/draw inspected. Stylized live reveal, not a full scripted cinematic. See QA/Evidence/Windows10Career/Acceptance.md.
 
+
+## Tenth-pass supplemental Full HD outcome acceptance
+
+Unchanged Windows10Career exact binary: additional complete 1920x1080 offline PASS 3145 assertions / 30 actual matches / exit 0 / 29 correct PNGs; independent disk, outcome and archive integrity PASS, 58 archived files hash-matched. Actual Elite champion, terminal bracket, defeat/first clear, zero-reward draw and achievements inspected at Full HD; previous compact-only limitation superseded. Aggregate exact-final-binary graphical executions 8116 assertions / 68 matches / 144 captures, native and Photon gates retained. No production rebuild. Standalone Elite elimination and voluntary abandonment remain unexercised separately (native measured loss/atomic-write/retry/elimination/abandonment PASS); documented scope acceptance unchanged, not unconditional all-branch certification. See QA/Evidence/Windows10Career/FullHDOutcomeAcceptance.md and SupplementalOutcomeIdentity.json.
+
