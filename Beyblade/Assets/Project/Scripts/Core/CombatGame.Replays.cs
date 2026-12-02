@@ -80,6 +80,7 @@ namespace BeybladeCombat
         void StartPlayback(MatchReplay replay,StadiumDefinition stadium,TopPart[] a,TopPart[] b,CosmeticDefinition cosmetic,bool archive,SpinDirection directionA,SpinDirection directionB)
         {
             _preview.Hide();_arena.SetLocalSlot(0);_arena.SetCosmetic(cosmetic);_arena.Build(stadium,a,b);_arena.SetVisible(true);
+            _arena.SetSpinDirections(directionA,directionB);
             _simulationDebug.Configure(Spec(a,directionA),Spec(b,directionB),stadium.Spec,10,_arena.DebugSurfaceHeight);
             _playback=replay;_archivePlayback=archive;_replaySpeed=1;_replayPaused=false;_replayInspect=false;_screen=ScreenMode.Replay;
             _audio.EnterReplay();

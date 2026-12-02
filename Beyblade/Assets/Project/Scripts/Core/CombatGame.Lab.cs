@@ -207,6 +207,7 @@ namespace BeybladeCombat
             _labExperiment=LabExperiment.Start(CaptureLabPreset(),_labMatch);
             _labMatch.Simulation.Collided+=OnImpact;
             _arena.SetLocalSlot(0);_arena.SetCosmetic(null);_arena.Build(_labStadium,_labA,_labB);_arena.SetVisible(true);
+            _arena.SetSpinDirections(sa.Direction,sb.Direction);
             _arena.SetCameraPhase(ArenaCameraPhase.Battle);
             _simulationDebug.Configure(a,b,_labStadium.Spec,10,_arena.DebugSurfaceHeight);
             _simulationDebug.ResetTiming();_simulationDebug.SetVisible(true);

@@ -1,5 +1,11 @@
 # VFX upgrade changelog
 
+## Phase 3 — 2026-12-03
+
+- Added three modular part VFX themes and stage-owned URP PBR top materials with original colors, narrow emissive inlays, team edges, RPM glow and fatigue response.
+- Extended the existing ribbon pool to 52 fixed renderers (40 transient, 12 spin); sampled curved wakes and grounded streaks, signed air spirals, capped history and seek cleanup. Added two 12-particle grounded scrape pools and floating single/double team chevrons. No simulation or catalog changes.
+- Final native regression: 214 EditMode and 52 PlayMode passed. Windows candidate built with zero errors/warnings; 913 standalone visual assertions and 43 screenshots. Initial test failures and corrections documented in `QA/Phase3Evidence.md`.
+
 ## Phase 2 — 2026-12-03
 
 - Added original procedural URP arena alloy shader, four data-driven theme assets, and stage-local material rebinding with safe fallback. Brushed metal, hex/radial floor circuits, top proximity response, four capped impact ripples, flowing rim channels and themed venue LEDs.

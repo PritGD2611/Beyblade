@@ -108,6 +108,80 @@ namespace BeybladeCombat.Tests
         }
         void Phase(string phase,int winner=-1)=>Call(arena,"SetCameraPhase",Enum.Parse(GameType("ArenaCameraPhase"),phase),winner);
 
+        object SpinPose(Vector2 position,Vector2 velocity,float rpm,float stability,float rotation,float scraping,bool grounded=true)
+        {
+            var state=State(position,grounded?0:.035f);
+            var t=state.GetType();
+            t.GetField("Velocity").SetValue(state,velocity);
+            t.GetField("Rpm").SetValue(state,rpm);
+            t.GetField("Stability").SetValue(state,stability);
+            t.GetField("Rotation").SetValue(state,rotation);
+            t.GetField("Grounded").SetValue(state,grounded);
+            t.GetField("ScrapingTime").SetValue(state,scraping);
+            t.GetField("BurstStress").SetValue(state,1-stability);
+            return state;
+        }
+
+        [UnityTest]
+        public IEnumerator TopPresentationKeepsImportedGeometryAndRespectsBattleLifecycle()
+        {
+            Build("standard");yield return null;
+            var player=Stage.Find("Player");var opponent=Stage.Find("Opponent");
+            var playerMeshes=player.GetComponentsInChildren<MeshFilter>(true).Select(x=>x.sharedMesh).ToArray();
+            var rivalMeshes=opponent.GetComponentsInChildren<MeshFilter>(true).Select(x=>x.sharedMesh).ToArray();
+            var renderers=(Renderer[])Get(arena,"_renderersA");
+            Assert.That(renderers.All(r=>r.transform.IsChildOf(player)),Is.True);
+            Assert.NotNull(Get(arena,"_topMaterials"));Assert.NotNull(Get(arena,"_contactSparks"));Assert.NotNull(Get(arena,"_teamMarkers"));
+            var direction=GameType("SpinDirection");
+            Call(arena,"SetSpinDirections",Enum.Parse(direction,"Left"),Enum.Parse(direction,"Right"));
+            Assert.AreEqual(-1f,(float)Get(arena,"_spinSignA"));Assert.AreEqual(1f,(float)Get(arena,"_spinSignB"));
+            Phase("Battle");
+            for(int i=0;i<12;i++)
+            {
+                Call(arena,"Render",SpinPose(new Vector2(-.20f+i*.008f,.06f+i*.002f),new Vector2(.8f,.2f),1250,.94f,-i*24,0),
+                    SpinPose(new Vector2(.18f-i*.006f,-.05f),new Vector2(-.6f,0),630,.22f,i*13,i*.025f));
+                yield return null;
+            }
+            CollectionAssert.AreEqual(playerMeshes,player.GetComponentsInChildren<MeshFilter>(true).Select(x=>x.sharedMesh));
+            CollectionAssert.AreEqual(rivalMeshes,opponent.GetComponentsInChildren<MeshFilter>(true).Select(x=>x.sharedMesh));
+            var positionA=player.position;var positionB=opponent.position;
+            var captureDir=System.IO.Path.GetFullPath(System.IO.Path.Combine(Application.dataPath,"../docs/vfx/QA/Phase3TopCaptures"));
+            if(System.IO.Directory.Exists(captureDir))
+            {
+                var rt=new RenderTexture(1280,720,24,RenderTextureFormat.ARGB32);
+                var oldTarget=camera.targetTexture;var oldActive=RenderTexture.active;var oldAspect=camera.aspect;
+                var pixels=new Texture2D(1280,720,TextureFormat.RGB24,false);
+                try
+                {
+                    camera.targetTexture=rt;camera.aspect=1280f/720f;
+                    yield return null;yield return null;
+                    RenderTexture.active=rt;pixels.ReadPixels(new Rect(0,0,1280,720),0,0);pixels.Apply();
+                    System.IO.File.WriteAllBytes(System.IO.Path.Combine(captureDir,"spin-and-fatigue.png"),pixels.EncodeToPNG());
+                }
+                finally {camera.targetTexture=oldTarget;camera.aspect=oldAspect;RenderTexture.active=oldActive;rt.Release();Object.Destroy(rt);Object.Destroy(pixels);}
+            }
+            Call(arena,"SetPresentationPaused",true);
+            Assert.AreEqual(positionA,player.position);Assert.AreEqual(positionB,opponent.position);
+            Call(arena,"SetReducedMotion",true);
+            Call(arena,"SetPresentationPaused",false);
+            Phase("Replay");Call(arena,"SetReplayTime",1f);
+            Call(arena,"Render",SpinPose(new Vector2(-.1f,0),Vector2.zero,800,.8f,30,0),SpinPose(new Vector2(.1f,0),Vector2.zero,600,.4f,40,.2f));
+            var effects=(Component)Get(arena,"_effects");
+            Assert.That(effects.GetComponentsInChildren<LineRenderer>(true).Where(l=>l.name.StartsWith("Energy slot ")).All(l=>!l.gameObject.activeSelf),Is.True);
+            Call(arena,"SetVisible",false);Assert.IsFalse(Stage.gameObject.activeInHierarchy);
+            var materialController=(Component)Get(arena,"_topMaterials");
+            var shader=Resources.Load<Shader>("BCSTopAlloy");
+            var clones=player.GetComponentsInChildren<MeshRenderer>(true).SelectMany(r=>r.sharedMaterials)
+                .Where(m=>m&&m.shader==shader).Distinct().ToArray();
+            Assert.That(clones.Length,Is.GreaterThan(0));
+            Object.Destroy(materialController);
+            yield return null;yield return null;
+            Assert.That(clones.All(m=>m==null),Is.True,"Runtime destruction releases owned top materials");
+            Assert.That(player.GetComponentsInChildren<MeshRenderer>(true).SelectMany(r=>r.sharedMaterials)
+                .All(m=>m&&m.shader!=shader),Is.True,"Runtime cleanup restores original material slots");
+            LogAssert.NoUnexpectedReceived();
+        }
+
         [UnityTest]
         public IEnumerator AllArenaThemesBindRealMeshesAndBoundSurfaceEffects()
         {

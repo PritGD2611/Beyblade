@@ -118,6 +118,9 @@ namespace BeybladeCombat
         }
         public void RenderSpinEffects(int slot,Vector3 position,float radius,float rotation,float rpm,float stability,Color tint,bool live)
             =>_energy?.Spin(slot,position,radius,rotation,rpm,stability,tint,live&&!_reducedMotion);
+        /// <summary>Presentation-only motion history sampled from an authoritative top snapshot.</summary>
+        public void RenderSpinMotion(int slot,Vector3 position,Vector3 groundPosition,float radius,float rotation,float signedRpm,float stability,Vector2 velocity,bool grounded,Color tint,bool live)
+            =>_energy?.SpinMotion(slot,position,groundPosition,radius,rotation,signedRpm,stability,velocity,grounded,tint,live&&!_reducedMotion);
         public void LaunchIgnition(Vector3 position,int slot,float radius)
         {
             if(_reducedMotion||float.IsNaN(radius)||float.IsInfinity(radius))return;

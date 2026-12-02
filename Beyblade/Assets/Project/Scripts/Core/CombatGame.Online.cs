@@ -177,6 +177,7 @@ namespace BeybladeCombat
             _onlineA=a;_onlineB=b;
             _arena.SetLocalSlot(m.LocalSlot);_arena.SetCosmetic(EquippedCosmetic);
             _arena.Build(stadium,a,b);_arena.SetVisible(true);
+            _arena.SetSpinDirections(m.DirectionA,m.DirectionB);
             _simulationDebug.Configure(Spec(a,m.DirectionA),Spec(b,m.DirectionB),stadium.Spec,10,_arena.DebugSurfaceHeight);
         }
     }

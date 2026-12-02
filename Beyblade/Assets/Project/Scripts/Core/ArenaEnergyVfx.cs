@@ -7,7 +7,8 @@ namespace BeybladeCombat
     // colliders, and never use random state or read/write the combat solver.
     internal sealed class ArenaEnergyVfx
     {
-        const int Steps=25, BurstCapacity=40;
+        const int Steps=25, BurstCapacity=40, SpinLines=6;
+        const float WakeLife=.34f, FloorLife=.56f;
         enum Shape { Arc, Streak }
         sealed class Ribbon
         {
@@ -19,11 +20,41 @@ namespace BeybladeCombat
             public float Opacity;
             public float Age,Life,Radius,EndRadius,Angle,Sweep,Width,Length;
         }
+        // A fixed ring of real sampled poses, newest-first when rendered. The
+        // floor history is independent so airborne travel cannot paint a mark.
+        sealed class History
+        {
+            readonly Vector3[] _points=new Vector3[Steps];
+            readonly float[] _times=new float[Steps];
+            int _head;
+            public int Count {get;private set;}
+            int Index(int age)=>(_head-age+Steps)%Steps;
+            public Vector3 Point(int age)=>_points[Index(age)];
+            public float Time(int age)=>_times[Index(age)];
+            public void Clear()=>Count=0;
+            public void Add(Vector3 point,float time,float minDistance)
+            {
+                if(Count>0&&(point-Point(0)).sqrMagnitude<minDistance*minDistance)return;
+                _head=(_head+1)%Steps;
+                _points[_head]=point;_times[_head]=time;
+                Count=Mathf.Min(Count+1,Steps);
+            }
+            public void Expire(float time,float life)
+            {
+                while(Count>0&&time-Time(Count-1)>=life)Count--;
+            }
+        }
         readonly Ribbon[] _pool=new Ribbon[BurstCapacity];
-        readonly LineRenderer[,] _spin=new LineRenderer[2,3];
+        readonly LineRenderer[,] _spin=new LineRenderer[2,SpinLines];
         readonly Vector3[] _previous=new Vector3[2];
         readonly float[] _previousRotation=new float[2],_previousRpm=new float[2];
         readonly bool[] _hasPrevious=new bool[2];
+        readonly History[] _wakeHistory={new History(),new History()};
+        readonly History[] _floorHistory={new History(),new History()};
+        readonly bool[] _motionLive=new bool[2],_wasGrounded=new bool[2];
+        readonly float[] _speed=new float[2],_power=new float[2],_radius=new float[2];
+        readonly Color[] _tint=new Color[2];
+        float _clock;
         Material _material;
         public bool Ready=>_material!=null;
         public ArenaEnergyVfx(Transform parent)
@@ -35,7 +66,7 @@ namespace BeybladeCombat
             _material=new Material(shader){name="Runtime additive energy ribbons"};
             for(int i=0;i<_pool.Length;i++)_pool[i]=new Ribbon{Line=Create(parent,"Energy transient "+i)};
             for(int slot=0;slot<2;slot++)
-                for(int i=0;i<3;i++)_spin[slot,i]=Create(parent,"Energy slot "+slot+" ribbon "+i);
+                for(int i=0;i<SpinLines;i++)_spin[slot,i]=Create(parent,"Energy slot "+slot+" ribbon "+i);
         }
         LineRenderer Create(Transform parent,string name)
         {
@@ -81,6 +112,7 @@ namespace BeybladeCombat
         public void Spin(int slot,Vector3 position,float radius,float rotation,float rpm,float stability,Color tint,bool live)
         {
             if(!Ready||slot<0||slot>1)return;
+            if(_motionLive[slot])HideSpin(slot);
             if(!live||!Valid(position)||!Finite(rpm)||!Finite(rotation)||!Finite(radius)||
                 !Finite(stability)||Mathf.Abs(rpm)<100)
             {
@@ -103,6 +135,7 @@ namespace BeybladeCombat
                 line.gameObject.SetActive(true);
             }
             var wake=_spin[slot,2];
+            if(wake.positionCount!=Steps)wake.positionCount=Steps;
             // A render frame can repeat the same fixed-step snapshot (especially
             // at high render rates). Keep its existing wake until a new pose
             // arrives; do not flicker off every intervening render.
@@ -132,10 +165,107 @@ namespace BeybladeCombat
             _previous[slot]=position;_previousRotation[slot]=rotation;_previousRpm[slot]=rpm;
             _hasPrevious[slot]=true;
         }
+        /// <summary>Render only observed motion; velocity is in visual world units/s and RPM is signed by spin direction.</summary>
+        public void SpinMotion(int slot,Vector3 position,Vector3 groundPosition,float radius,float rotation,float rpm,
+            float stability,Vector2 velocity,bool grounded,Color tint,bool live)
+        {
+            if(!Ready||slot<0||slot>1)return;
+            if(!live||!Valid(position)||!Valid(groundPosition)||!Finite(rotation)||!Finite(rpm)||
+                !Finite(radius)||!Finite(stability)||!Finite(velocity.x)||!Finite(velocity.y)||Mathf.Abs(rpm)<100)
+            {HideSpin(slot);return;}
+
+            radius=Mathf.Clamp(radius,.12f,.85f);
+            tint=Palette(tint);
+            float power=Mathf.Clamp01((Mathf.Abs(rpm)-100)/1150f);
+            float speed=Mathf.Clamp01(velocity.magnitude/5f);
+            // A seek, teleport or API switch must not connect unrelated poses.
+            if(!_motionLive[slot]||(_hasPrevious[slot]&&
+                (position-_previous[slot]).sqrMagnitude>radius*radius*9f))HideSpin(slot);
+            _motionLive[slot]=true;
+            _radius[slot]=radius;_speed[slot]=speed;_power[slot]=power;_tint[slot]=tint;
+            Vector3 center=position+Vector3.up*.11f;
+            float sign=rpm<0?-1f:1f;
+            for(int i=0;i<2;i++)
+            {
+                var line=_spin[slot,i];
+                line.widthMultiplier=(.018f+.044f*power)*(i==0?1:.58f);
+                Colors(line,i==0?tint:Color.Lerp(tint,Color.white,.35f),(.16f+.57f*power)*(i==0?1:.58f));
+                Arc(line,center,radius*(1.22f+i*.20f),-rotation+180*i,
+                    (65+power*75)*sign,(1-Mathf.Clamp01(stability))*.065f);
+                line.gameObject.SetActive(true);
+            }
+
+            // Air ribbons wind up and out around the actual spinning top. The
+            // authoritative angle supplies phase, so RPM sets their angular speed.
+            for(int i=0;i<2;i++)
+            {
+                var air=_spin[slot,4+i];
+                air.widthMultiplier=.012f+.018f*power;
+                Colors(air,Color.Lerp(tint,Color.white,.72f),.06f+.27f*power,true);
+                for(int j=0;j<Steps;j++)
+                {
+                    float t=(float)j/(Steps-1);
+                    float a=(-rotation+i*180f+sign*t*(100+80*power))*Mathf.Deg2Rad;
+                    float r=radius*(1.06f+.52f*t);
+                    air.SetPosition(j,position+new Vector3(Mathf.Cos(a)*r,.08f+radius*(.28f+.38f*t),Mathf.Sin(a)*r));
+                }
+                air.gameObject.SetActive(true);
+            }
+
+            _wakeHistory[slot].Expire(_clock,WakeLife);
+            _floorHistory[slot].Expire(_clock,FloorLife);
+            _wakeHistory[slot].Add(center,_clock,.022f);
+            if(grounded)
+            {
+                if(!_wasGrounded[slot])_floorHistory[slot].Clear();
+                _floorHistory[slot].Add(groundPosition+Vector3.up*.025f,_clock,.035f);
+            }
+            _wasGrounded[slot]=grounded;
+            _previous[slot]=position;_hasPrevious[slot]=true;
+            DrawHistory(slot);
+        }
+        void DrawHistory(int slot)
+        {
+            float speed=_speed[slot],power=_power[slot],radius=_radius[slot];
+            DrawTrace(_spin[slot,2],_wakeHistory[slot],_tint[slot],WakeLife,
+                radius*(1.6f+4.6f*speed),(.020f+.056f*speed)*(.45f+.55f*power),.26f+.45f*power);
+            DrawTrace(_spin[slot,3],_floorHistory[slot],_tint[slot],FloorLife,
+                radius*(2.1f+6.0f*speed),.014f+.025f*speed,.22f+.31f*power);
+        }
+        void DrawTrace(LineRenderer line,History history,Color tint,float life,float maxLength,float width,float opacity)
+        {
+            if(history.Count<2){line.gameObject.SetActive(false);return;}
+            // Walk the measured polyline; its length, not an extrapolation of
+            // current velocity, defines where the ribbon can appear.
+            float length=0;
+            int count=1;
+            Vector3 tail=history.Point(0);
+            for(int i=1;i<history.Count;i++)
+            {
+                Vector3 next=history.Point(i);
+                float segment=Vector3.Distance(tail,next);
+                count++;
+                if(length+segment>=maxLength)
+                {
+                    tail=Vector3.Lerp(tail,next,(maxLength-length)/Mathf.Max(segment,.00001f));
+                    break;
+                }
+                length+=segment;tail=next;
+            }
+            float age=Mathf.Clamp01((_clock-history.Time(0))/life);
+            if(line.positionCount!=count)line.positionCount=count;
+            line.widthMultiplier=width*(1-age*.65f);
+            Colors(line,tint,opacity*(1-age)*(1-age),true);
+            for(int i=0;i<count-1;i++)line.SetPosition(i,history.Point(i));
+            line.SetPosition(count-1,tail);
+            line.gameObject.SetActive(true);
+        }
         void HideSpin(int slot)
         {
             _hasPrevious[slot]=false;
-            for(int i=0;i<3;i++)if(_spin[slot,i])_spin[slot,i].gameObject.SetActive(false);
+            _motionLive[slot]=false;_wasGrounded[slot]=false;
+            _wakeHistory[slot].Clear();_floorHistory[slot].Clear();
+            for(int i=0;i<SpinLines;i++)if(_spin[slot,i])_spin[slot,i].gameObject.SetActive(false);
         }
         public void StopSpin(int slot)
         {
@@ -239,7 +369,15 @@ namespace BeybladeCombat
         }
         public void Advance(float dt)
         {
-            if(!Ready)return;
+            if(!Ready||!Finite(dt)||dt<=0)return;
+            _clock+=dt;
+            for(int slot=0;slot<2;slot++)
+            {
+                if(!_motionLive[slot])continue;
+                _wakeHistory[slot].Expire(_clock,WakeLife);
+                _floorHistory[slot].Expire(_clock,FloorLife);
+                DrawHistory(slot);
+            }
             foreach(var r in _pool)
             {
                 if(!r.Line.gameObject.activeSelf)continue;
@@ -257,6 +395,7 @@ namespace BeybladeCombat
         {
             if(!Ready)return;
             for(int s=0;s<2;s++)HideSpin(s);
+            _clock=0;
             foreach(var r in _pool)if(r.Line)r.Line.gameObject.SetActive(false);
         }
         public void Dispose()

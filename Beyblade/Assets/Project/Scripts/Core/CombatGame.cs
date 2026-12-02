@@ -178,6 +178,7 @@ namespace BeybladeCombat
             _arena.SetCosmetic(EquippedCosmetic);
             _arena.SetLocalSlot(0);
             _arena.Build(_stadium,_selected,_opponent); _arena.SetVisible(true);
+            _arena.SetSpinDirections(_direction,_opponentDirection);
             _simulationDebug.Configure(Spec(_selected,_direction),Spec(_opponent,_opponentDirection),_stadium.Spec,10,_arena.DebugSurfaceHeight);
             Show(ScreenMode.Intro,_stadium.DisplayName.ToUpperInvariant()+"  /  "+_mode,
                 $"YOU: {_selected[0].DisplayName}\nRIVAL: {string.Join(" / ",_opponent.Select(p=>p.DisplayName))} ({_opponentDirection}, {difficulty})\n\n{LaunchControls()}. Aim for the highlighted timing target to launch. Strong timing increases initial RPM and stability. {BattleControls()}"+(fixedRound==null?"":"\n"+fixedRound.Brief)+(_encounter==null?"":$"\n{_encounter.Name}: {_encounter.ObjectiveDescription}"),
@@ -198,6 +199,7 @@ namespace BeybladeCombat
             var a=Spec(_selected,_direction);var b=Spec(_opponent,_opponentDirection);
             var difficulty=CurrentDifficulty();
             _launchB=OpponentAI.ChooseLaunch(b,a,_stadium.Spec,difficulty);
+            _arena.SetSpinDirections(_launch.Direction,_launchB.Direction);
             _match=new BattleMatch(a,b,_stadium.Spec,_launch,_launchB);
             _match.SetOpponentPolicy(OpponentAI.CreateAdaptivePolicy(b,a,_stadium.Spec,difficulty),OpponentAI.DecisionIntervalTicks(difficulty));
             _match.Simulation.Collided+=OnImpact;
