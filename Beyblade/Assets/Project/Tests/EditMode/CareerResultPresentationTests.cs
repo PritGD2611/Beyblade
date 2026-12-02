@@ -1,3 +1,4 @@
+using System;
 using NUnit.Framework;
 
 namespace BeybladeCombat.Tests
@@ -66,6 +67,19 @@ namespace BeybladeCombat.Tests
             var capped = Snapshot(1, "Burst", 0, 0, true);
             Assert.That(Text(capped, "Outcome"), Is.EqualTo("DEFEAT"));
             Assert.That(Text(capped, "SaveStatus"), Is.EqualTo("CAREER RESULT SAVED"));
+        }
+
+        [Test]
+        public void EightCompetitorLossShowsActualPlacementAndKnockouts()
+        {
+            var report=Report(7,"RingOut");
+            report.GetType().GetField("ExtraAnalytics").SetValue(report,Array.CreateInstance(GameApi.Type("TopMatchAnalytics"),6));
+            report.GetType().GetField("Placements").SetValue(report,new[]{3,8,7,6,5,4,2,1});
+            report.GetType().GetField("Knockouts").SetValue(report,new[]{2,0,0,0,1,0,1,3});
+            var result=GameApi.New("CareerResultPresentation",report,.95f,7123f,30,15,8,3,14,6,2191,true);
+            Assert.AreEqual("DEFEAT",Text(result,"Outcome"));
+            Assert.AreEqual("#3 OF 8",Text(result,"Placement"));
+            Assert.AreEqual("2",Text(result,"Knockouts"));
         }
     }
 }

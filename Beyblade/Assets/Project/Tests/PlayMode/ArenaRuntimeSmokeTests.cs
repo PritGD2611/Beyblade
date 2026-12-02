@@ -206,6 +206,66 @@ namespace BeybladeCombat.Tests
             LogAssert.NoUnexpectedReceived();
         }
 
+        [UnityTest]
+        public IEnumerator EightCompetitorsFitCameraAndRetainActualSurvivors()
+        {
+            var parts=Parts("blade_ember","ratchet_standard","tip_ball");
+            var stadium=((Array)Get(catalog,"Stadiums")).GetValue(0);
+            var loadouts=Array.CreateInstance(parts.GetType(),8);
+            for(int i=0;i<8;i++)loadouts.SetValue(parts,i);
+            Call(arena,"SetLocalSlot",6);
+            Call(arena,"Build",stadium,loadouts);
+            Assert.AreEqual(8,Get(arena,"VisualCount"));
+            Phase("Battle");
+            var states=Array.CreateInstance(GameType("TopState"),8);
+            var eliminated=new bool[8];
+            float radius=(float)Get(Get(stadium,"Spec"),"Radius");
+            for(int i=0;i<8;i++)
+            {
+                float angle=i*Mathf.PI/4f;
+                states.SetValue(Make("TopState",("Position",new Vector2(Mathf.Cos(angle),Mathf.Sin(angle))*radius*.75f),
+                    ("Rpm",7000f),("Stability",.9f),("Grounded",true)),i);
+            }
+            Call(arena,"Render",states,eliminated);
+            yield return null;
+            var roots=new Transform[8];
+            roots[0]=Player;roots[1]=Opponent;
+            for(int i=2;i<8;i++)roots[i]=Stage.Find("Competitor "+(i+1));
+            Assert.That(roots.All(x=>x!=null));
+            Assert.That(Stage.GetComponentsInChildren<TextMesh>(false).Count(x=>x.name=="Competitor number"),Is.EqualTo(8));
+            foreach(var root in roots)
+            {
+                var p=camera.WorldToViewportPoint(root.position);
+                Assert.That(p.x,Is.InRange(.20f,.80f));
+                Assert.That(p.y,Is.InRange(.18f,.82f));
+                Assert.That(p.z,Is.GreaterThan(camera.nearClipPlane));
+            }
+            Call(arena,"SetFollowLocal",true);
+            yield return null;
+            foreach(var root in roots)
+            {
+                var p=camera.WorldToViewportPoint(root.position);
+                Assert.That(p.x,Is.InRange(.20f,.80f));
+                Assert.That(p.y,Is.InRange(.18f,.82f));
+            }
+            eliminated[6]=true;
+            Call(arena,"Render",states,eliminated);
+            yield return null;
+            Assert.IsFalse(Stage.Find("Slot 7 marker").GetComponent<LineRenderer>().enabled);
+            Assert.IsTrue(Stage.Find("Slot 8 marker").GetComponent<LineRenderer>().enabled);
+            Call(arena,"PresentMatchResult",7,EnumValue("FinishReason","SpinOut"));
+            yield return null;
+            Call(arena,"SetResultInspection",true,7);
+            yield return null;
+            Assert.AreEqual(7,Get(arena,"ResultInspectionSlot"));
+            Call(arena,"SetLocalSlot",0);
+            Call(arena,"Build",stadium,parts,parts);
+            yield return null;
+            Assert.AreEqual(2,Get(arena,"VisualCount"));
+            Assert.That(Stage.GetComponentsInChildren<TextMesh>(true).Count(x=>x.name=="Competitor number"),Is.Zero);
+            LogAssert.NoUnexpectedReceived();
+        }
+
         sealed class ImpactForwarder
         {
             public Component Arena;

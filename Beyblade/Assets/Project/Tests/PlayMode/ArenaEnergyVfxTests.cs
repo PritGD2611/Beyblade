@@ -86,6 +86,15 @@ namespace BeybladeCombat.Tests
                     "Arcs must remain outside the blade");
             }
             var first=cool.GetPosition(0);float wide=cool.widthMultiplier;
+            var tuning=TypeOf("BattleTuning").GetProperty("Current").GetValue(null);
+            float reference=(float)tuning.GetType().GetField("ReferenceRpm").GetValue(tuning);
+            Spin(0,a,0,reference);
+            float fullWidth=cool.widthMultiplier;
+            Assert.Greater(fullWidth,wide,"Legacy explicit RPM remains visible below full intensity.");
+            Spin(0,a,0,reference*.5f);
+            Assert.That(cool.widthMultiplier,Is.GreaterThan(wide).And.LessThan(fullWidth));
+            Spin(0,a,0,reference*2f);
+            Assert.That(cool.widthMultiplier,Is.EqualTo(fullWidth).Within(.0001f));
             Spin(0,a,90,400);
             Assert.That(Vector3.Distance(cool.GetPosition(0),first),Is.GreaterThan(.1f));
             Assert.That(cool.widthMultiplier,Is.LessThan(wide));

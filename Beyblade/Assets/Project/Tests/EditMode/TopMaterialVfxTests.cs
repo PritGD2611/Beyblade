@@ -11,6 +11,7 @@ namespace BeybladeCombat.Tests
         static Type ThemeType => Type.GetType("BeybladeCombat.Vfx.TopVfxTheme, Assembly-CSharp", true);
         static Type ControllerType => Type.GetType("BeybladeCombat.Vfx.TopMaterialVfx, Assembly-CSharp", true);
         static Type StateType => Type.GetType("BeybladeCombat.TopState, Assembly-CSharp", true);
+        static float ReferenceRpm => GameApi.Get<float>(GameApi.Type("BattleTuning").GetProperty("Current").GetValue(null),"ReferenceRpm");
 
         [TestCase("Blade")]
         [TestCase("Ratchet")]
@@ -23,17 +24,19 @@ namespace BeybladeCombat.Tests
             Vector3 Response(float rpm, float stability, float stress, float rotation, bool terminal, bool frozen) =>
                 (Vector3)evaluate.Invoke(theme, new object[] { rpm, stability, stress, rotation, terminal, frozen });
             Vector3 idle = Response(0,1,0,90,false,false);
-            Vector3 healthy = Response(1250,1,0,90,false,false);
-            Vector3 fatigue = Response(1250,.1f,.95f,90,false,false);
-            Vector3 frozen = Response(1250,.1f,.95f,90,false,true);
+            Vector3 healthy = Response(ReferenceRpm,1,0,90,false,false);
+            Vector3 fatigue = Response(ReferenceRpm,.1f,.95f,90,false,false);
+            Vector3 frozen = Response(ReferenceRpm,.1f,.95f,90,false,true);
             Assert.That(idle, Is.EqualTo(new Vector3(0,0,1)));
             Assert.That(healthy, Is.EqualTo(new Vector3(1,0,1)));
+            Assert.That(Response(1250f,1,0,90,false,false).x, Is.EqualTo(1250f/ReferenceRpm).Within(.0001f));
+            Assert.That(Response(ReferenceRpm*.5f,1,0,90,false,false).x, Is.EqualTo(.5f).Within(.0001f));
             Assert.That(fatigue.y, Is.GreaterThan(.65f));
             Assert.That(fatigue.z, Is.InRange(.85f,.9999f));
             Assert.That(frozen, Is.EqualTo(new Vector3(fatigue.x,fatigue.y,1)));
             Assert.That(Response(1250,.1f,1,90,true,false), Is.EqualTo(idle));
             Assert.That(Response(float.PositiveInfinity,float.NaN,float.NaN,float.NaN,false,false), Is.EqualTo(idle));
-            Assert.That(Response(16000,1,0,0,false,false), Is.EqualTo(healthy));
+            Assert.That(Response(ReferenceRpm*2,1,0,0,false,false), Is.EqualTo(healthy));
         }
 
         [Test]
@@ -75,7 +78,7 @@ namespace BeybladeCombat.Tests
                 Assert.That(am.GetColor("_TeamColor").r,Is.GreaterThan(am.GetColor("_TeamColor").b));
                 Assert.That(bm.GetColor("_TeamColor").b,Is.GreaterThan(bm.GetColor("_TeamColor").r));
                 object state = Activator.CreateInstance(StateType);
-                StateType.GetField("Rpm").SetValue(state,1250f);
+                StateType.GetField("Rpm").SetValue(state,ReferenceRpm);
                 StateType.GetField("Stability").SetValue(state,.1f);
                 StateType.GetField("Rotation").SetValue(state,90f);
                 ControllerType.GetMethod("Observe").Invoke(controller,new[] {state,Activator.CreateInstance(StateType),(object)1,false});

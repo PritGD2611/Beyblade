@@ -24,7 +24,7 @@ namespace BeybladeCombat.Tests
         {
             var arena = GameApi.Make("StadiumSpec", ("Radius", 2f), ("WallHeight", .055f),
                 ("Friction", friction), ("Banking", 0f), ("Restitution", .62f), ("EscapeSpeed", 8f));
-            return GameApi.New("BattleSimulation", top, Top(), arena, Launch(1000f, angle, quality), Launch(0f));
+            return GameApi.New("BattleSimulation", top, Top(), arena, Launch(7000f, angle, quality), Launch(0f));
         }
 
         static object State(object sim, string side = "A") => GameApi.Get(sim, side);
@@ -37,15 +37,15 @@ namespace BeybladeCombat.Tests
         }
 
         [Test]
-        public void FreeSpin_ThousandRpmDecayHasEarlyEnduranceAndLateStop()
+        public void FreeSpin_SevenThousandRpmDecayHasEarlyEnduranceAndLateStop()
         {
             var sim = Solo(Top());
             float last = Value(sim, "Rpm");
-            Assert.That(last, Is.EqualTo(1000f));
+            Assert.That(last, Is.EqualTo(7000f));
             float lastMomentum = Value(sim, "AngularMomentum");
             float at20 = 0f, at50 = 0f;
             int stop = 0;
-            for (int sec = 1; sec <= 90; sec++)
+            for (int sec = 1; sec <= 300; sec++)
             {
                 Advance(sim, 1);
                 float rpm = Value(sim, "Rpm");
@@ -61,11 +61,11 @@ namespace BeybladeCombat.Tests
                 lastMomentum = momentum;
             }
 
-            // Illustrative design trajectory: 850 @20s, 400 @50s, stop ~70s.
-            // Broad bands admit deliberate tuning without accepting a rapid collapse or infinite spin.
-            Assert.That(at20, Is.InRange(700f, 950f));
-            Assert.That(at50, Is.InRange(275f, 525f));
-            Assert.That(stop, Is.InRange(55, 85));
+            // Balance profile: verify early reserves and natural stop on the new
+            // launch scale. Dedicated type-duration trials cover Attack and Stamina.
+            Assert.That(at20, Is.InRange(5500f, 6600f));
+            Assert.That(at50, Is.InRange(4000f, 5800f));
+            Assert.That(stop, Is.InRange(120, 240));
             Assert.That(Value(sim, "ScrapingTime"), Is.GreaterThan(0f));
             Assert.That(Value(sim, "Energy"), Is.EqualTo(0f));
             Assert.That(GameApi.Get<Vector2>(State(sim), "Velocity"), Is.EqualTo(Vector2.zero));

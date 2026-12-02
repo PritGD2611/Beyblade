@@ -21,6 +21,101 @@ namespace BeybladeCombat.Tests
         }
 
         [UnityTest]
+        public IEnumerator DuelTelemetryRetainsContactsBeforeRosterAndBetweenF3Toggles()
+        {
+            var root=new GameObject("Duel telemetry test");
+            try
+            {
+                var hud=root.AddComponent(Resolve("BeybladeCombat.GameHud"));
+                Call(hud,"Initialize",(Action<string>)(_=>{}));
+                Call(hud,"ResetIndexedTelemetry");
+                var topType=Resolve("BeybladeCombat.TopState");
+                var states=Array.CreateInstance(topType,2);
+                var names=new[]{"Player","Rival"};
+                var eliminated=new bool[2];
+                void State(int slot,float rpm)
+                {
+                    var value=Activator.CreateInstance(topType);
+                    topType.GetField("Rpm").SetValue(value,rpm);
+                    topType.GetField("Stability").SetValue(value,.9f);
+                    states.SetValue(value,slot);
+                }
+                void Contact(float impulse)
+                {
+                    var impact=Activator.CreateInstance(Resolve("BeybladeCombat.Impact"));
+                    impact.GetType().GetField("Impulse").SetValue(impact,impulse);
+                    impact.GetType().GetField("A").SetValue(impact,0);
+                    impact.GetType().GetField("B").SetValue(impact,1);
+                    Call(hud,"RecordImpact",impact);
+                }
+                State(0,7200f);State(1,6900f);
+                Call(hud,"ShowBattle",states.GetValue(0),states.GetValue(1),1f,"LIVE");
+                Contact(.125f);
+                Call(hud,"ShowBattle",states,eliminated,names,0,2f,"LIVE",true);
+                var roster=root.GetComponentsInChildren<RectTransform>(false).Single(x=>x.name=="Competitor roster");
+                var textType=Resolve("UnityEngine.UI.Text");
+                string Telemetry(int slot)=>(string)textType.GetProperty("text").GetValue(roster.Find("Competitor "+(slot+1)+"/Telemetry").GetComponent(textType));
+                Assert.That(Telemetry(0),Does.Contain(.125f.ToString("F3")+" Ns"));
+                Assert.That(Telemetry(1),Does.Contain(.125f.ToString("F3")+" Ns"));
+                State(0,7100f);State(1,6850f);
+                Call(hud,"ShowBattle",states,eliminated,names,0,3f,"LIVE",true);
+                Assert.That(Telemetry(0),Does.Contain("-100 RPM/s"));
+                Assert.That(Telemetry(1),Does.Contain("-50 RPM/s"));
+                Call(hud,"ShowBattle",states.GetValue(0),states.GetValue(1),3f,"LIVE");
+                Contact(.250f);
+                State(0,7000f);State(1,6800f);
+                Call(hud,"ShowBattle",states,eliminated,names,0,4f,"LIVE",true);
+                Assert.That(Telemetry(0),Does.Contain("-100 RPM/s").And.Contain(.250f.ToString("F3")+" Ns").And.Contain("4s"));
+                Assert.That(Telemetry(1),Does.Contain("-50 RPM/s"));
+            }
+            finally{Object.Destroy(root);}
+            yield return null;
+        }
+
+        [UnityTest]
+        public IEnumerator EightSlotRosterShowsSpectatingAndRestoresLegacyCards()
+        {
+            var root=new GameObject("Indexed HUD test");
+            try
+            {
+                var hud=root.AddComponent(Resolve("BeybladeCombat.GameHud"));
+                Call(hud,"Initialize",(Action<string>)(_=>{}));
+                var topType=Resolve("BeybladeCombat.TopState");
+                var states=Array.CreateInstance(topType,8);
+                var gone=new bool[8];
+                var names=Enumerable.Range(1,8).Select(i=>"Rival "+i).ToArray();
+                for(int i=0;i<8;i++)
+                {
+                    var state=Activator.CreateInstance(topType);
+                    topType.GetField("Rpm").SetValue(state,7500f-i*100);
+                    topType.GetField("Stability").SetValue(state,.9f);
+                    topType.GetField("BurstStress").SetValue(state,.2f);
+                    states.SetValue(state,i);
+                }
+                Call(hud,"ShowBattle",states,gone,names,6,1f,"LIVE",true);
+                yield return null;
+                var roster=root.GetComponentsInChildren<RectTransform>(false).Single(x=>x.name=="Competitor roster");
+                var textType=Resolve("UnityEngine.UI.Text");
+                string Label(Transform target)=>(string)textType.GetProperty("text").GetValue(target.GetComponent(textType));
+                Assert.AreEqual("8/8 REMAINING",Label(roster.Find("Remaining competitors")));
+                var local=roster.Find("Competitor 7");
+                Assert.That(Label(local.Find("Identity")),Does.Contain("YOU"));
+                Assert.AreEqual(6900f.ToString("N0")+" RPM",Label(local.Find("RPM")));
+                Assert.That(Label(local.Find("Telemetry")),Does.Contain("RPM/s"));
+                gone[6]=true;
+                Call(hud,"ShowBattle",states,gone,names,6,1.2f,"LIVE",true);
+                Assert.That(Label(roster.Find("Remaining competitors")),Does.Contain("7/8 REMAINING").And.Contain("SPECTATING"));
+                Assert.AreEqual("ELIMINATED",Label(local.Find("RPM")));
+                Assert.Less(local.GetComponent<CanvasGroup>().alpha,1f);
+                Call(hud,"ShowBattle",states.GetValue(0),states.GetValue(1),2f,"LIVE");
+                Assert.IsFalse(roster.gameObject.activeSelf);
+                Assert.IsTrue(root.GetComponentsInChildren<RectTransform>(false).Any(x=>x.name=="PLAYER 01"));
+            }
+            finally{Object.Destroy(root);}
+            yield return null;
+        }
+
+        [UnityTest]
         public IEnumerator ExactTelemetryAndStaticModesPreserveLiveActionContract()
         {
             var root=new GameObject("Battle HUD polish test");

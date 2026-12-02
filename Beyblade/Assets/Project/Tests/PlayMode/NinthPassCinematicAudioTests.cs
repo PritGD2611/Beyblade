@@ -132,9 +132,9 @@ namespace BeybladeCombat.Tests
         public IEnumerator WhooshRespondsToMotionWithinGainBudget_AndRespectsExistingLifecycle()
         {
             var spin=Voice("_spin");var contact=Voice("_contactVoice");var cue=Voice("_source");
-            var dead=State(1200,Vector2.right,new Vector2(5,0),outside:true);
-            var still=State(900,new Vector2(-.3f,0),Vector2.zero);
-            var moving=State(900,new Vector2(-.3f,0),new Vector2(2.5f,0));
+            var dead=State(7000,Vector2.right,new Vector2(5,0),outside:true);
+            var still=State(5250,new Vector2(-.3f,0),Vector2.zero);
+            var moving=State(5250,new Vector2(-.3f,0),new Vector2(2.5f,0));
             Call(audio,"Launch");Motion(still,dead);
             float quiet=spin.volume;
             Assert.That(spin.pitch,Is.EqualTo(1).Within(.001f));
@@ -143,9 +143,9 @@ namespace BeybladeCombat.Tests
             Assert.That(spin.volume,Is.GreaterThan(quiet));
             Assert.That(spin.volume,Is.LessThanOrEqualTo(.25f*.5f));
             Assert.That(spin.pitch,Is.EqualTo(1).Within(.001f),"Motion must not fake RPM");
-            Motion(State(900,new Vector2(.3f,0),new Vector2(2.5f,0)),dead);
+            Motion(State(5250,new Vector2(.3f,0),new Vector2(2.5f,0)),dead);
             Assert.That(spin.panStereo,Is.GreaterThan(0));
-            Motion(State(900,new Vector2(float.NaN,0),new Vector2(float.NaN,0)),dead);
+            Motion(State(5250,new Vector2(float.NaN,0),new Vector2(float.NaN,0)),dead);
             Assert.That(spin.volume,Is.EqualTo(quiet).Within(.001f));
             Assert.That(spin.panStereo,Is.Zero);
             Call(audio,"Impact",.15f);

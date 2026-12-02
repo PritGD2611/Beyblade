@@ -32,7 +32,7 @@ namespace BeybladeCombat.Tests
             var handler = Delegate.CreateDelegate(ev.EventHandlerType, capture,
                 typeof(Capture).GetMethod(nameof(Capture.Receive)).MakeGenericMethod(GameApi.Type("Impact")));
             ev.AddEventHandler(sim, handler);
-            try { GameApi.Step(match, 60f); }
+            try { GameApi.Step(match, GameApi.Get<float>(match, "TimeoutSeconds")); }
             finally { ev.RemoveEventHandler(sim, handler); }
             Assert.That(GameApi.Get<bool>(match, "Finished"), Is.True);
             Assert.That(capture.Impacts.Count, Is.GreaterThan(0));

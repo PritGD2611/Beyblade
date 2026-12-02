@@ -63,7 +63,7 @@ namespace BeybladeCombat.Tests
             // Exactly attainable via the normal launch charge, default tilt, zero aim,
             // owned starter parts, left spin and neutral (no-key) battle steering.
             const float quality=.95f;
-            object launch=GameApi.Make("LaunchSignature",("Rpm",Mathf.Lerp(650f,1250f,quality)),
+            object launch=GameApi.Make("LaunchSignature",("Rpm",GameApi.Call(GameApi.Type("BattleTuning"),"LaunchRpm",a,quality)),
                 ("Angle",8f),("Aim",0f),("Quality",quality),("Direction",GameApi.Enum("SpinDirection","Left")));
             Type ai=GameApi.Type("OpponentAI");
             object enemyLaunch=GameApi.Call(ai,"ChooseLaunch",b,a,stadium,difficulty);
@@ -71,10 +71,10 @@ namespace BeybladeCombat.Tests
             object policy=GameApi.Call(ai,"CreateAdaptivePolicy",b,a,stadium,difficulty);
             int cadence=(int)GameApi.Call(ai,"DecisionIntervalTicks",difficulty);
             GameApi.Call(match,"SetOpponentPolicy",policy,cadence);
-            GameApi.Step(match,60f);
+            GameApi.Step(match,GameApi.Get<float>(match,"TimeoutSeconds"));
             Assert.That(GameApi.Get<bool>(match,"Finished"),Is.True);
             object report=GameApi.Get(match,"Report");
-            Assert.That(GameApi.Get<float>(report,"Duration"),Is.GreaterThan(0f).And.LessThanOrEqualTo(60.001f));
+            Assert.That(GameApi.Get<float>(report,"Duration"),Is.GreaterThan(0f).And.LessThanOrEqualTo(GameApi.Get<float>(match,"TimeoutSeconds")+.001f));
             Assert.That(GameApi.Get(report,"Reason").ToString(),Is.Not.EqualTo("None"));
             Assert.That(GameApi.Get<int>(report,"Winner"),Is.InRange(-1,1));
             return report;

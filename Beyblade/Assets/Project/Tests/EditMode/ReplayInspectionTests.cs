@@ -42,6 +42,22 @@ namespace BeybladeCombat.Tests
                     Assert.That((float)b, Is.EqualTo(f).Within(Math.Max(.00001f, Math.Abs(f) * .00001f)), field.Name);
                 else if (field.FieldType == GameApi.Type("TopMatchAnalytics"))
                     CompareFields(a, b);
+                else if (field.FieldType.IsArray)
+                {
+                    // JsonUtility may restore an absent optional array as empty.
+                    // Compare every element when present, preserving the full indexed report.
+                    var left = a as Array;
+                    var right = b as Array;
+                    int length = left?.Length ?? 0;
+                    Assert.That(right?.Length ?? 0, Is.EqualTo(length), field.Name + " length");
+                    for (int i = 0; i < length; i++)
+                    {
+                        if (field.FieldType.GetElementType() == GameApi.Type("TopMatchAnalytics"))
+                            CompareFields(left.GetValue(i), right.GetValue(i));
+                        else
+                            Assert.That(right.GetValue(i), Is.EqualTo(left.GetValue(i)), field.Name + "[" + i + "]");
+                    }
+                }
                 else
                     Assert.That(b, Is.EqualTo(a), field.Name);
             }

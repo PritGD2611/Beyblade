@@ -60,7 +60,7 @@ namespace BeybladeCombat.Tests
             var b=Assemble(S(round,"OpponentId"),S(round,"OpponentRatchetId"),S(round,"OpponentTipId"),GameApi.Get(round,"RivalDirection"));
             var difficulty=GameApi.Get(round,"Difficulty");
             const float quality=.95f;
-            var launch=GameApi.Make("LaunchSignature",("Rpm",Mathf.Lerp(650,1250,quality)),("Angle",8f),
+            var launch=GameApi.Make("LaunchSignature",("Rpm",GameApi.Call(GameApi.Type("BattleTuning"),"LaunchRpm",a,quality)),("Angle",8f),
                 ("Aim",0f),("Quality",quality),("Direction",direction));
             var ai=GameApi.Type("OpponentAI");
             var match=GameApi.New("BattleMatch",a,b,stadium,launch,GameApi.Call(ai,"ChooseLaunch",b,a,stadium,difficulty));
@@ -73,7 +73,7 @@ namespace BeybladeCombat.Tests
                 GameApi.Step(match,.5f);
                 GameApi.Call(sim,"SetControl",0,Vector2.zero);
             }
-            GameApi.Step(match,60f);
+            GameApi.Step(match,GameApi.Get<float>(match,"TimeoutSeconds"));
             Assert.That(GameApi.Get<bool>(match,"Finished"),Is.True);
             var report=GameApi.Get(match,"Report");
             Assert.That(I(report,"Winner"),Is.Zero,S(round,"Name")+"/"+ratchet+"/"+direction);

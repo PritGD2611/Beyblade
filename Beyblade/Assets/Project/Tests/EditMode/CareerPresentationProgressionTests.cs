@@ -139,13 +139,13 @@ namespace BeybladeCombat.Tests
                     Part(S(round,"OpponentTipId")), GameApi.Get(round,"RivalDirection"));
                 var stadium = GameApi.Get(Items(catalog,"Stadiums").Single(s => S(s,"Id") == S(round,"StadiumId")),"Spec");
                 var difficulty = GameApi.Get(round,"Difficulty");
-                var launch = GameApi.Make("LaunchSignature", ("Rpm",Mathf.Lerp(650,1250,quality)), ("Angle",tilt),
+                var launch = GameApi.Make("LaunchSignature", ("Rpm",GameApi.Call(GameApi.Type("BattleTuning"),"LaunchRpm",a,quality)), ("Angle",tilt),
                     ("Aim",0f), ("Quality",quality), ("Direction",direction));
                 var ai = GameApi.Type("OpponentAI");
                 var match = GameApi.New("BattleMatch",a,b,stadium,launch,GameApi.Call(ai,"ChooseLaunch",b,a,stadium,difficulty));
                 GameApi.Call(match,"SetOpponentPolicy",GameApi.Call(ai,"CreateAdaptivePolicy",b,a,stadium,difficulty),
                     (int)GameApi.Call(ai,"DecisionIntervalTicks",difficulty));
-                GameApi.Step(match,60.1f);
+                GameApi.Step(match,GameApi.Get<float>(match,"TimeoutSeconds")+.1f);
                 Assert.That(GameApi.Get<bool>(match,"Finished"),Is.True);
                 var result = GameApi.Get(match,"Report");
                 Assert.That(GameApi.Get<float>(result,"Duration"),Is.GreaterThan(0f));

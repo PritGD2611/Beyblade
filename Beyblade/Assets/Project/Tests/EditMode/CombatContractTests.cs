@@ -204,9 +204,10 @@ namespace BeybladeCombat.Tests
         public void Match_ReachesTerminalResultAndDoesNotChangeAfterFinishing()
         {
             var match = GameApi.Battle("BattleMatch");
-            for (int i = 0; i < 120 * 180 && !GameApi.Get<bool>(match, "Finished"); i++)
+            float timeout = GameApi.Get<float>(match, "TimeoutSeconds");
+            for (int i = 0; i <= 120 * timeout && !GameApi.Get<bool>(match, "Finished"); i++)
                 GameApi.Step(match);
-            Assert.That(GameApi.Get<bool>(match, "Finished"), Is.True, "Match did not finish within 180 simulated seconds.");
+            Assert.That(GameApi.Get<bool>(match, "Finished"), Is.True, "Match did not finish within its configured time limit.");
             string reason = GameApi.Get(match, "Reason").ToString();
             int winner = GameApi.Get<int>(match, "Winner");
             Assert.That(reason, Is.Not.EqualTo("None"));
