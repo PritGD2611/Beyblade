@@ -11,12 +11,16 @@ namespace BeybladeCombat.Vfx
         internal const int BurstCount = 12;
         PreviewStudioProfile.Tuning _tuning;
         readonly Mesh[] _meshes = new Mesh[4];
+        // Alternate particle batches are created only once per tier, on demand.
+        readonly Mesh[] _orbitVariants = new Mesh[4], _burstVariants = new Mesh[4];
         readonly Material[] _materials = new Material[4];
         readonly MeshRenderer[] _renderers = new MeshRenderer[4];
+        readonly MeshFilter[] _filters = new MeshFilter[4];
         Transform _orbit, _burst;
         float _clock, _swap;
         Color _tint;
         bool _contrast;
+        bool _swapEnabled;
         public float SwapRemaining => _swap;
 
         public void Build(Transform stage, Color accent)
@@ -32,6 +36,7 @@ namespace BeybladeCombat.Vfx
             _orbit = Add(stage, shader, 2, "Studio orbit motes", () => MakeMotes(OrbitCount, false));
             _burst = Add(stage, shader, 3, "Studio equipment swap burst", () => MakeMotes(BurstCount, true));
             SetContrast(_contrast);
+            ApplyQuality();
             Tick(0f, true);
         }
 
@@ -51,7 +56,9 @@ namespace BeybladeCombat.Vfx
             var node = new GameObject(name, typeof(MeshFilter), typeof(MeshRenderer));
             node.layer = PreviewShowcaseGeometry.ObjectLayer;
             node.transform.SetParent(parent, false);
-            node.GetComponent<MeshFilter>().sharedMesh = _meshes[index];
+            var filter = node.GetComponent<MeshFilter>();
+            filter.sharedMesh = _meshes[index];
+            _filters[index] = filter;
             var renderer = node.GetComponent<MeshRenderer>();
             renderer.sharedMaterial = _materials[index];
             PreviewShowcaseGeometry.Configure(renderer);
@@ -78,11 +85,51 @@ namespace BeybladeCombat.Vfx
                 if (_materials[i])
                     _materials[i].SetColor("_Tint", Color.Lerp(_tint, Color.white, value ? .28f : .08f));
             if (value) ClearSwap();
+            ApplyGains();
+        }
+
+        public void ApplyQuality()
+        {
+            if (!_orbit || !_burst) return;
+            int tier = (int)VfxQualitySettings.Tier;
+            int orbitCount = VfxQualitySettings.Budget(4, 8, OrbitCount, 24);
+            int burstCount = VfxQualitySettings.Budget(0, 6, BurstCount, 18);
+            _filters[2].sharedMesh = SelectBatch(_orbitVariants, _meshes[2], tier, orbitCount, false);
+            if (burstCount > 0)
+                _filters[3].sharedMesh = SelectBatch(_burstVariants, _meshes[3], tier, burstCount, true);
+            _swapEnabled = burstCount > 0;
+            _renderers[1].enabled = tier >= (int)VfxQualityTier.High;
+            _renderers[0].enabled = VfxQualitySettings.Tier != VfxQualityTier.Low;
+            // Tier changes cancel a running swap so its old budget never leaks
+            // into the newly selected presentation.
+            ClearSwap();
+            ApplyGains();
+        }
+
+        static Mesh SelectBatch(Mesh[] variants, Mesh baseline, int tier, int count, bool burst)
+        {
+            if (tier == (int)VfxQualityTier.High) return baseline;
+            if (!variants[tier])
+            {
+                var mesh = MakeMotes(count, burst);
+                mesh.name = burst ? "Studio tier swap batch" : "Studio tier orbit batch";
+                mesh.UploadMeshData(true);
+                variants[tier] = mesh;
+            }
+            return variants[tier];
+        }
+
+        void ApplyGains()
+        {
+            if (!_orbit || !_burst) return;
+            _materials[0].SetFloat("_Gain", _tuning.Reflection * (_contrast ? .5f : 1f));
+            _materials[1].SetFloat("_Gain", _tuning.Cone * (_contrast ? .4f : 1f));
+            _materials[2].SetFloat("_Gain", _tuning.Orbit * (_contrast ? .8f : 1f));
         }
 
         public void TriggerSwap()
         {
-            if (!_burst || _contrast) return;
+            if (!_burst || _contrast || !_swapEnabled) return;
             _swap = _tuning.SwapSeconds;
             Tick(0f, false);
         }
@@ -98,6 +145,7 @@ namespace BeybladeCombat.Vfx
         public void Tick(float dt, bool staticMotion)
         {
             if (!_orbit || !_burst) return;
+            bool wasSwapping = _swap > 0f;
             if (staticMotion)
             {
                 _clock = 0f;
@@ -109,12 +157,12 @@ namespace BeybladeCombat.Vfx
                 _swap = Mathf.Max(0f, _swap - Mathf.Max(0f, dt));
             }
             _orbit.localRotation = Quaternion.Euler(0, _clock, 0);
+            // Idle frames rotate one transform; no repeated material writes.
+            if (!wasSwapping && _swap <= 0f) return;
             float pulse = _swap / _tuning.SwapSeconds;
             pulse *= pulse;
             _materials[0].SetFloat("_Gain", Mathf.Min(.6f,
                 _tuning.Reflection * (_contrast ? .5f : 1f) + pulse * .26f));
-            _materials[1].SetFloat("_Gain", _tuning.Cone * (_contrast ? .4f : 1f));
-            _materials[2].SetFloat("_Gain", _tuning.Orbit * (_contrast ? .8f : 1f));
             _renderers[3].enabled = _swap > 0f;
             float progress = 1f - _swap / _tuning.SwapSeconds;
             _burst.localScale = Vector3.one * Mathf.Lerp(.50f, 1f, progress);
@@ -125,13 +173,19 @@ namespace BeybladeCombat.Vfx
         {
             ClearSwap();
             _orbit = _burst = null;
-            for (int i = 0; i < _renderers.Length; i++) _renderers[i] = null;
+            for (int i = 0; i < _renderers.Length; i++)
+            {
+                _renderers[i] = null;
+                _filters[i] = null;
+            }
         }
 
         public void Dispose()
         {
             ClearStage();
             foreach (var mesh in _meshes) if (mesh) Object.Destroy(mesh);
+            foreach (var mesh in _orbitVariants) if (mesh) Object.Destroy(mesh);
+            foreach (var mesh in _burstVariants) if (mesh) Object.Destroy(mesh);
             foreach (var material in _materials) if (material) Object.Destroy(material);
         }
 

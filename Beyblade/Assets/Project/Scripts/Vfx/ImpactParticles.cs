@@ -72,14 +72,23 @@ namespace BeybladeCombat.Vfx
                 _renderer.enabled = false;
             }
 
-            internal void Spawn(Particle p)
+            internal void Trim(int budget)
             {
+                budget=Mathf.Clamp(budget,0,Particles.Length);
+                for(int i=0;i<Particles.Length&&Count>budget;i++)
+                    Expire((_next+i)%Particles.Length);
+            }
+
+            internal void Spawn(Particle p,int budget)
+            {
+                if(budget<=0)return;
                 // Prefer a free slot; a saturated pool replaces the oldest ring slot without expanding.
                 int index = _next;
                 for (int i = 0; i < Particles.Length; i++)
                 {
                     int candidate = (_next + i) % Particles.Length;
-                    if (Particles[candidate].Life <= 0f) { index = candidate; break; }
+                    bool free=Particles[candidate].Life<=0f;
+                    if(free==(Count<budget)){index=candidate;break;}
                 }
                 if (Particles[index].Life <= 0f) Count++;
                 Particles[index] = p;
@@ -185,6 +194,8 @@ namespace BeybladeCombat.Vfx
         internal bool Ready => _sparks != null && _dust != null;
         internal int ActiveSparkCount => _sparks?.Count ?? 0;
         internal int ActiveDustCount => _dust?.Count ?? 0;
+        internal int SparkBudget => VfxQualitySettings.Budget(18,36,SparkCapacity,SparkCapacity);
+        internal int DustBudget => VfxQualitySettings.Budget(0,8,DustCapacity,DustCapacity);
         internal int BounceCount { get; private set; }
 
         /// <summary>Allocate the two bounded visual batches once per arena.</summary>
@@ -267,6 +278,7 @@ namespace BeybladeCombat.Vfx
                 !Finite(direction) || !Finite(impulse) || !Finite(floorY) || impulse < MinimumImpulse)
                 return;
             float strength = Mathf.Clamp01(impulse / .14f);
+            _sparks?.Trim(SparkBudget);_dust?.Trim(DustBudget);
             direction.y = 0f;
             if (wall && RadialDistance(position) > .001f)
                 direction = new Vector3(-position.x, 0f, -position.z);
@@ -274,7 +286,7 @@ namespace BeybladeCombat.Vfx
             Vector3 tangent = Vector3.Cross(Vector3.up, direction);
             float floor = FloorAt(position, floorY);
             position.y = Mathf.Max(position.y, floor + FloorClearance);
-            int count = _profile.Count(impulse);
+            int count = Mathf.Max(1,Mathf.CeilToInt(_profile.Count(impulse)*VfxQualitySettings.Scale(.33f,.65f,1f,1f)));
             if (_sparks != null)
             {
                 for (int i = 0; i < count; i++)
@@ -292,11 +304,11 @@ namespace BeybladeCombat.Vfx
                         Width = Mathf.Lerp(.016f, .034f, strength) * Mathf.Lerp(.8f, 1.2f, Next()),
                         Life = Mathf.Lerp(.30f, .48f, Next()),
                         Floor = floorY
-                    });
+                    },SparkBudget);
                 }
             }
-            if (_dust == null) return;
-            int dustCount = impulse < .025f ? 1 : impulse < .075f ? 2 : 3;
+            if (_dust == null||DustBudget==0) return;
+            int dustCount = Mathf.Min(VfxQualitySettings.Budget(0,2,3,3),impulse < .025f ? 1 : impulse < .075f ? 2 : 3);
             for (int i = 0; i < dustCount; i++)
             {
                 float side = Next() * 2f - 1f;
@@ -311,7 +323,7 @@ namespace BeybladeCombat.Vfx
                     Life = Mathf.Lerp(.24f, .36f, Next()),
                     Floor = floorY,
                     Twist = Next() * Mathf.PI * 2f
-                });
+                },DustBudget);
             }
         }
 
@@ -373,6 +385,7 @@ namespace BeybladeCombat.Vfx
         internal void Advance(float dt)
         {
             if (!_initialized || _reducedMotion || !isActiveAndEnabled || !Finite(dt) || dt < 0f) return;
+            _sparks?.Trim(SparkBudget);_dust?.Trim(DustBudget);
             // A long frame expires old effects quickly without an unbounded visual catch-up.
             if (dt >= .5f) { Clear(); return; }
             int steps = Mathf.Min(60, Mathf.CeilToInt(dt / MaxStep));

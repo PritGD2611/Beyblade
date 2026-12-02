@@ -1,5 +1,13 @@
 # VFX upgrade changelog
 
+## Phase 8 — 2026-12-03
+
+- Added session-local Low/Medium/High/Ultra VFX budgets and independent post-processing preference without changing the existing persisted renderer setting or simulation contracts.
+- Integrated tier-dependent atmosphere, scrape, ribbon, contact, finish, Surge, lighting and equipment-studio budgets; retained bounded pools and moved Surge preparation out of the collision callback.
+- Added an isolated developer VFX testbed with all effect triggers, quality/post/camera controls, two original catalog assemblies and exact restoration on return. Normal release menus require explicit `-vfxTestbed` opt-in.
+- Corrected compact HUD text row height/fit and a new native fixture's premature canvas measurement. Final native 262 EditMode and 74 PlayMode passed; both standalone visual resolutions passed 1,117 assertions with 66 screenshots each. See `QA/Phase8Evidence.md` for measured performance and release gate status.
+- Full offline regression passed 3,145 assertions, 30 real matches and 25 captures; independent archive audits passed. Independent-client cloud smoke passed on an unchanged-binary fresh-room retry after the first attempt failed with Photon GameNotFound during reconnect. Six-role disk validation passed.
+
 ## Phase 7 — 2026-12-03
 
 - Added compact glass-gradient HUD, smoothed decorative meters with exact telemetry, RPM ticks, stability warning, stress colors, icon-labelled actions, and optional contact-driven HUD feedback.

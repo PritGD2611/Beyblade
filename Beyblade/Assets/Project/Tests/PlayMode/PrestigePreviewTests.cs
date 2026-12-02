@@ -300,5 +300,74 @@ namespace BeybladeCombat.Tests
             }
             yield return null;
         }
+
+        [UnityTest]
+        public IEnumerator QualityChangesReduceRealStudioWorkWithoutReplacingTheAssembly()
+        {
+            var quality = GameType("Vfx.VfxQualitySettings");
+            var tier = GameType("Vfx.VfxQualityTier");
+            var oldTier = quality.GetProperty("Tier").GetValue(null);
+            var oldPost = (bool)quality.GetProperty("PostFxEnabled").GetValue(null);
+            void SetTier(string name) => quality.GetMethod("SetTier").Invoke(null, new[] { Enum.Parse(tier, name) });
+            Initialize();
+            try
+            {
+                SetTier("High");
+                var parts = CatalogAssembly(out _);
+                var rt = (RenderTexture)Call("ShowParts", parts);
+                var root = Field<Transform>(preview, "_root");
+                var stage = Field<Transform>(preview, "_stage");
+                var camera = Field<Camera>(preview, "_camera");
+                var orbit = stage.Find("Studio orbit motes").GetComponent<MeshFilter>();
+                var cone = stage.Find("Studio soft light cone").GetComponent<MeshRenderer>();
+                var reflection = stage.Find("Studio reflection approximation").GetComponent<MeshRenderer>();
+                var burst = stage.Find("Studio equipment swap burst").GetComponent<MeshRenderer>();
+                var high = orbit.sharedMesh;
+                int highWidth = rt.width, highHeight = rt.height;
+                Assert.That(high.vertexCount, Is.EqualTo(64));
+                Assert.That(cone.enabled, Is.True);
+                Assert.That(reflection.enabled, Is.True);
+
+                SetTier("Low");
+                var low = orbit.sharedMesh;
+                Assert.That(low.vertexCount, Is.EqualTo(16));
+                Assert.That(cone.enabled, Is.False);
+                Assert.That(reflection.enabled, Is.False);
+                Assert.That(burst.enabled, Is.False);
+                Assert.That(rt.width, Is.LessThan(highWidth));
+                Assert.That(rt.height, Is.LessThan(highHeight));
+                Assert.That(rt.antiAliasing, Is.EqualTo(1));
+                Assert.That(camera.targetTexture, Is.SameAs(rt));
+                Assert.That(Field<Transform>(preview, "_root"), Is.SameAs(root));
+                Assert.That(Field<Transform>(preview, "_stage"), Is.SameAs(stage));
+                Assert.That(root.childCount, Is.EqualTo(3));
+
+                SetTier("Medium");
+                Assert.That(orbit.sharedMesh.vertexCount, Is.EqualTo(32));
+                Assert.That(cone.enabled, Is.False);
+                SetTier("Ultra");
+                Assert.That(orbit.sharedMesh.vertexCount, Is.EqualTo(96));
+                Assert.That(cone.enabled, Is.True);
+                SetTier("High");
+                Assert.That(orbit.sharedMesh, Is.SameAs(high));
+                Assert.That(rt.width, Is.EqualTo(highWidth));
+                Assert.That(rt.height, Is.EqualTo(highHeight));
+                Call("Hide");
+                SetTier("Low");
+                Assert.That(Call("ShowParts", parts.Clone()), Is.SameAs(rt));
+                Assert.That(Field<Transform>(preview, "_root"), Is.SameAs(root));
+                Assert.That(orbit.sharedMesh, Is.SameAs(low));
+                Assert.That(rt.width, Is.LessThan(highWidth));
+                CheckFraming(camera, stage);
+                Call("Hide");
+            }
+            finally
+            {
+                if (host) { host.SetActive(false); Object.Destroy(host); }
+                quality.GetMethod("SetTier").Invoke(null, new[] { oldTier });
+                quality.GetMethod("SetPostFx").Invoke(null, new object[] { oldPost });
+            }
+            yield return null;
+        }
     }
 }

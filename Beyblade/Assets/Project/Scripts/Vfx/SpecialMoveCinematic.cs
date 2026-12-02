@@ -21,6 +21,7 @@ namespace BeybladeCombat.Vfx
         SpiritVariant _variant;
         GameObject _stage,_overlay;
         Camera _camera;
+        UniversalAdditionalCameraData _cameraData;
         Light _key,_rim;
         RenderTexture _view;
         SurgeEnergyRig _energy;
@@ -39,6 +40,17 @@ namespace BeybladeCombat.Vfx
         public Texture View=>_view;
         public int ActiveSlot=>Active?_slot:-1;
         public int PendingSlot=>_pending;
+        public bool Prepared=>_ready;
+        public int ActiveRibbonCount=>Active&&_energy?_energy.ActiveRibbonCount:0;
+        public int ActiveSpeedLineCount
+        {
+            get
+            {
+                int count=0;
+                if(Active)foreach(var line in _speedLines)if(line&&line.enabled&&line.color.a>0)count++;
+                return count;
+            }
+        }
         public string VariantName=>_variant?_variant.Name:string.Empty;
         public event Action<SpiritVariant> OnSpecialStart,OnSpecialEnd;
 
@@ -67,12 +79,14 @@ namespace BeybladeCombat.Vfx
             if(!_initialized||Active||_pending>=0||_cooldown>0||slot<0||slot>1||!_profile.Accepts(impulse,wall))return;
             _pending=slot;
         }
+        /// <summary>Prewarm the isolated studio outside the collision callback, without activating its camera or UI.</summary>
+        public bool Prepare()=>_initialized&&EnsureStage();
         /// <summary>Manual preview does not create gameplay events or rewards.</summary>
         public bool Begin(int slot,int variantOverride=-1,bool low=false)
         {
             if(!_initialized||Active||!isActiveAndEnabled||slot<0||slot>1||!_sources[slot])return false;
             var variant=ResolveVariant(slot,variantOverride);if(!variant)return false;
-            if(!EnsureStage())return false;
+            if(!_ready)return false;
             _slot=slot;_variant=variant;_low=low||_profile.LowDetail;_elapsed=0;_pending=-1;_startedFrame=Time.frameCount;
             _cooldown=_profile.Cooldown;
             // Reuse the render-only copies and one render target for every surge.
@@ -105,9 +119,9 @@ namespace BeybladeCombat.Vfx
             _camera.fieldOfView=42;_camera.aspect=16f/9f;_camera.depth=-20;
             _view=new RenderTexture(960,540,24,RenderTextureFormat.ARGB32){name="Power Surge isolated output",filterMode=FilterMode.Bilinear};
             if(!_view.Create())return false;_camera.targetTexture=_view;
-            var data=_camera.GetUniversalAdditionalCameraData();data.renderPostProcessing=true;data.volumeLayerMask=1<<RenderLayer;
-            data.requiresDepthOption=CameraOverrideOption.Off;data.requiresColorOption=CameraOverrideOption.Off;
-            data.antialiasing=AntialiasingMode.FastApproximateAntialiasing;
+            _cameraData=_camera.GetUniversalAdditionalCameraData();_cameraData.renderPostProcessing=true;_cameraData.volumeLayerMask=1<<RenderLayer;
+            _cameraData.requiresDepthOption=CameraOverrideOption.Off;_cameraData.requiresColorOption=CameraOverrideOption.Off;
+            _cameraData.antialiasing=AntialiasingMode.FastApproximateAntialiasing;
             var volumeNode=Node("Private cinematic volume",_stage.transform);_volume=volumeNode.gameObject.AddComponent<Volume>();
             _volume.isGlobal=true;_volume.priority=200;_volume.weight=1;
             var authored=Resources.Load<VolumeProfile>("Vfx/CinematicVolume");if(!authored)_ownedVolume=VfxVolumeProfiles.Create(VfxRenderProfile.Cinematic);
@@ -182,6 +196,7 @@ namespace BeybladeCombat.Vfx
         {
             if(!allow){Cancel();return;}if(float.IsNaN(dt)||float.IsInfinity(dt)||dt<0)return;
             _cooldown=Mathf.Max(0,_cooldown-dt);
+            if(!_ready&&!Prepare())return;
             if(!Active&&_pending>=0){int slot=_pending;_pending=-1;Begin(slot);return;}
             if(!Active)return;
             if(Time.frameCount!=_startedFrame&&SkipPressed()){Cancel();return;}
@@ -204,6 +219,11 @@ namespace BeybladeCombat.Vfx
         {
             float t=_elapsed;float charge=SpecialMoveProfile.Progress(t,_profile.SetupEnd,_profile.ChargeEnd);
             float reveal=SpecialMoveProfile.Progress(t,_profile.RevealStart,_profile.ReleaseStart),release=SpecialMoveProfile.Progress(t,_profile.ReleaseStart,_profile.Duration);
+            bool minimum=VfxQualitySettings.Tier==VfxQualityTier.Low;
+            bool post=VfxQualitySettings.PostFxEnabled&&!minimum;
+            _cameraData.renderPostProcessing=post;
+            _cameraData.antialiasing=post?AntialiasingMode.FastApproximateAntialiasing:AntialiasingMode.None;
+            _rim.enabled=!minimum;
             _energy.Pose(t,_profile,_variant,_low);
             _copies[_slot].localRotation=Quaternion.Euler(0,t*360f*(.5f+charge),0);
             float rise=SpecialMoveProfile.Progress(t,_profile.SetupEnd,_profile.ChargeEnd);
@@ -213,18 +233,20 @@ namespace BeybladeCombat.Vfx
             _camera.transform.localPosition=p;_camera.transform.localRotation=Quaternion.LookRotation(new Vector3(0,Mathf.Lerp(.45f,1.75f,cameraRise)-revealApproach*.19f,0)-p);
             _camera.fieldOfView=Mathf.Lerp(37,43,cameraRise)+revealApproach*1.5f-reveal*.5f;
             _key.intensity=5.5f+charge*2f;_rim.intensity=3.8f+reveal*3f;
-            _volume.weight=_low?.55f:Mathf.Lerp(.4f,1f,Mathf.Clamp01(t/Mathf.Max(.01f,_profile.SetupEnd)));
+            _volume.weight=post?(_low?.55f:Mathf.Lerp(.4f,1f,Mathf.Clamp01(t/Mathf.Max(.01f,_profile.SetupEnd)))):0;
             _group.alpha=Mathf.Min(Mathf.Clamp01(t/.12f),1-release);
             // One local white-to-element flash, not a strobing full-screen effect.
-            float flash=_low?0:Mathf.Max(0,1-Mathf.Abs(t-(_profile.EruptionEnd+.045f))/.065f)*.82f;
+            float flash=_low||minimum?0:Mathf.Max(0,1-Mathf.Abs(t-(_profile.EruptionEnd+.045f))/.065f)*.82f;
             _flash.color=Color.Lerp(Color.white,_variant.Secondary,Mathf.Clamp01((t-_profile.EruptionEnd)/.11f));_flash.canvasRenderer.SetAlpha(flash);
+            int speedBudget=_low?0:VfxQualitySettings.Budget(0,8,16,16);
             for(int i=0;i<_speedLines.Length;i++)
             {
-                var line=_speedLines[i];float a=i*2.399963f;float r=.68f+Mathf.Repeat(t*2+i*.17f,1)*.26f;
+                var line=_speedLines[i];line.enabled=i<speedBudget;if(!line.enabled)continue;
+                float a=i*2.399963f;float r=.68f+Mathf.Repeat(t*2+i*.17f,1)*.26f;
                 var rect=line.rectTransform;Vector2 direction=new Vector2(Mathf.Cos(a),Mathf.Sin(a));
                 Vector2 anchor=new Vector2(.5f+direction.x*r*.5f,.5f+direction.y*r*.5f);rect.anchorMin=rect.anchorMax=anchor;rect.anchoredPosition=Vector2.zero;
                 rect.localRotation=Quaternion.Euler(0,0,a*Mathf.Rad2Deg);rect.sizeDelta=new Vector2(75+130*reveal,2.5f);
-                Color c=_variant.Secondary;c.a=_low?0:reveal*(1-release)*.44f;line.color=c;
+                Color c=_variant.Secondary;c.a=reveal*(1-release)*.44f;line.color=c;
             }
         }
         /// <summary>Cancel the overlay, private camera and all transients immediately.</summary>

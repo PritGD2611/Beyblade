@@ -22,12 +22,18 @@ namespace BeybladeCombat.Vfx
         Material _material;
         TopContactSparkProfile _profile;
         bool _ownsProfile, _reducedMotion, _initialized;
+        VfxQualityTier _appliedTier;
+        int _particleBudget;
+        int _observationBudget;
+        float _rateScale;
 
         /// <summary>Allocate one reusable particle system per top, shared material and editable profile.</summary>
         internal void Initialize()
         {
             if (_initialized) return;
             _initialized = true;
+            _appliedTier=VfxQualitySettings.Tier;
+            ReadQualityBudget();
             var shader = Resources.Load<Shader>("BCSTopContactSpark");
             if (!shader || !shader.isSupported) return;
             _profile = Resources.Load<TopContactSparkProfile>("Vfx/TopContactSparkProfile");
@@ -62,7 +68,7 @@ namespace BeybladeCombat.Vfx
                 main.loop = true;
                 main.useUnscaledTime = true;
                 main.simulationSpace = ParticleSystemSimulationSpace.World;
-                main.maxParticles = MaxParticlesPerSlot;
+                main.maxParticles = _particleBudget;
                 main.startSpeed = 0f;
                 main.startLifetime = .18f;
                 main.startSize = _profile.Size;
@@ -94,10 +100,36 @@ namespace BeybladeCombat.Vfx
         static bool Finite(float value) => !float.IsNaN(value) && !float.IsInfinity(value);
         static bool Finite(Vector3 value) => Finite(value.x) && Finite(value.y) && Finite(value.z);
 
+        void ReadQualityBudget()
+        {
+            _particleBudget=VfxQualitySettings.Budget(4,8,MaxParticlesPerSlot,18);
+            _observationBudget=VfxQualitySettings.Budget(1,1,MaxPerObservation,3);
+            _rateScale=VfxQualitySettings.Scale(.4f,.7f,1f,1.4f);
+        }
+
+        void RefreshQuality()
+        {
+            if(!_initialized||_appliedTier==VfxQualitySettings.Tier)return;
+            _appliedTier=VfxQualitySettings.Tier;
+            ReadQualityBudget();
+            foreach(var slot in _slots)
+            {
+                // Preserve the authoritative scrape high-water mark: changing cosmetics
+                // cannot replay already-spent contact time.
+                slot.Credit=0;
+                if(!slot.System)continue;
+                slot.System.Clear(false);
+                var main=slot.System.main;
+                main.maxParticles=_particleBudget;
+            }
+        }
+        void Update()=>RefreshQuality();
+
         /// <summary>Consume a copied state and its ground point in render-world coordinates. The scrape counter
         /// is cumulative solver time; duplicates or backwards samples cannot manufacture contact.</summary>
         internal void Observe(int slot, TopState state, Vector3 groundPosition, bool live)
         {
+            RefreshQuality();
             if ((uint)slot >= (uint)_slots.Length) return;
             var track = _slots[slot];
             if (!track.System) return;
@@ -137,12 +169,12 @@ namespace BeybladeCombat.Vfx
             // The delta proves a real grounded scrape; speed and stability only tune its presentation.
             float intensity = Mathf.Clamp01(.4f * Mathf.InverseLerp(_profile.MinimumSpeed, 1.2f, speed) +
                                             .6f * (1f - Mathf.Clamp01(state.Stability)));
-            track.Credit += delta * _profile.Rate * Mathf.Lerp(.6f, 1f, intensity);
-            int count = Mathf.Min(MaxPerObservation, Mathf.FloorToInt(track.Credit));
+            track.Credit += delta * _profile.Rate * _rateScale * Mathf.Lerp(.6f, 1f, intensity);
+            int count = Mathf.Min(_observationBudget, Mathf.FloorToInt(track.Credit));
             if (count == 0) return;
             // Drop excess on slow frames rather than catching up with a fabricated shower.
             track.Credit -= Mathf.Floor(track.Credit);
-            count = Mathf.Min(count, MaxParticlesPerSlot - track.System.particleCount);
+            count = Mathf.Min(count, _particleBudget - track.System.particleCount);
             if (count <= 0) return;
             if (!track.System.isPlaying) track.System.Play(false);
 

@@ -10,7 +10,7 @@ namespace BeybladeCombat
     /// <summary>Application flow; simulation, presentation, and progression remain independent services.</summary>
     public sealed partial class CombatGame : MonoBehaviour
     {
-        enum ScreenMode { Menu, Configuration, Stadium, Intro, Launch, Battle, Results, Replay, Shop, Inventory, Career, Statistics, Settings, Online, ReplayLibrary, InputSettings, LabSetup, LabRunning, LabReport }
+        enum ScreenMode { Menu, Configuration, Stadium, Intro, Launch, Battle, Results, Replay, Shop, Inventory, Career, Statistics, Settings, Online, ReplayLibrary, InputSettings, LabSetup, LabRunning, LabReport, VfxTestbed }
         ScreenMode _screen;
         CombatCatalog _catalog;
         ProfileService _profile;
@@ -98,6 +98,7 @@ namespace BeybladeCombat
         }
         void Menu()
         {
+            if(_screen==ScreenMode.VfxTestbed)CloseVfxTestbed();
             if(OfflineRegression.IsRequested && _screen==ScreenMode.Battle)
                 Debug.Log("QA TRANSITION Battle->Menu frame="+Time.frameCount+" focus="+Application.isFocused+" keyboard="+(Keyboard.current?.deviceId.ToString()??"none")+" stack="+System.Environment.StackTrace);
             if(_screen==ScreenMode.Online){ArchiveOnlineMatches();_ = _online.LeaveAsync();}
@@ -237,6 +238,7 @@ namespace BeybladeCombat
         void Update()
         {
             if(_hud==null)return;
+            if(_screen==ScreenMode.VfxTestbed){UpdateVfxTestbed();return;}
             ArchiveOnlineMatches();
             var keyboard=Keyboard.current;
             if(UpdateInputCapture())return;
@@ -475,9 +477,9 @@ namespace BeybladeCombat
             var s=_profile.Settings;
             string cameraMode=_arena.DynamicCamera?"Dynamic":"Classic top-down";
             Show(ScreenMode.Settings,"Settings",$"Master {s.MasterVolume:P0} | Music {s.MusicVolume:P0} | SFX {s.EffectsVolume:P0}\nAI difficulty {_difficulty}\nQuality {QualitySettings.names[QualitySettings.GetQualityLevel()]}\nDisplay {UnityEngine.Screen.width}×{UnityEngine.Screen.height} / {UnityEngine.Screen.fullScreenMode}\nCamera shake: {(s.CameraShake?"On":"Off")}\nCamera: {cameraMode} (session only)\nKeyboard: arrows, SPACE, ESC, F3",
-                "Volume +","Volume -","Music +","Music -","SFX +","SFX -","Change difficulty","Cycle graphics quality","Cycle display mode","Cycle resolution","Toggle camera shake","Toggle camera mode","Accessibility","Keyboard controls","Main menu");
+                "Volume +","Volume -","Music +","Music -","SFX +","SFX -","Change difficulty","Cycle graphics quality","Cycle display mode","Cycle resolution","Toggle camera shake","Toggle camera mode","VFX quality","Accessibility","Keyboard controls","Main menu");
             _hud.ShowSettingsShowcase(
-                $"Quality: {QualitySettings.names[QualitySettings.GetQualityLevel()]}\n{UnityEngine.Screen.width}×{UnityEngine.Screen.height} • {UnityEngine.Screen.fullScreenMode}\nCamera shake: {(s.CameraShake?"On":"Off")} • AI: {_difficulty}\nCamera: {cameraMode} (session only)",
+                $"Quality: {QualitySettings.names[QualitySettings.GetQualityLevel()]} • VFX {VfxQualitySettings.Tier}\n{UnityEngine.Screen.width}×{UnityEngine.Screen.height} • {UnityEngine.Screen.fullScreenMode}\nCamera shake: {(s.CameraShake?"On":"Off")} • AI: {_difficulty}\nCamera: {cameraMode} (session only)",
                 $"Master {s.MasterVolume:P0}  •  Music {s.MusicVolume:P0}\nEffects {s.EffectsVolume:P0}",
                 $"HUD {s.HudScale:P0}  •  High contrast {(s.HighContrast?"On":"Off")}\nReduced motion {(s.ReducedMotion?"On":"Off")}",
                 $"{LaunchControls()}\n{BattleControls()}\n{ReplayControls()}");
@@ -493,6 +495,13 @@ namespace BeybladeCombat
             if(s.ResolutionWidth>0&&s.ResolutionHeight>0)
                 UnityEngine.Screen.SetResolution(s.ResolutionWidth,s.ResolutionHeight,s.DisplayMode>=0?(FullScreenMode)s.DisplayMode:UnityEngine.Screen.fullScreenMode);
             else if(s.DisplayMode>=0)UnityEngine.Screen.fullScreenMode=(FullScreenMode)s.DisplayMode;
+        }
+        void VfxQualityMenu()
+        {
+            var actions=new List<string>{"VFX Low","VFX Medium","VFX High","VFX Ultra","Toggle VFX post FX"};
+            if(IsVfxTestbedAvailable)actions.Add("VFX testbed");
+            actions.Add("Settings");actions.Add("Main menu");
+            Show(ScreenMode.Settings,"VFX quality",$"Current tier: {VfxQualitySettings.Tier}\nPost FX: {(VfxQualitySettings.PostFxEnabled?"On":"Off")}\nLow uses fewer effects; High is the verified visual baseline.\nSession only • no effect on physics or save data.",actions.ToArray());
         }
         void AccessibilitySettings()
         {
@@ -540,6 +549,7 @@ namespace BeybladeCombat
         }
         void HandleAction(string action)
         {
+            if(HandleVfxTestbedAction(action))return;
             if(OfflineRegression.IsRequested && (_screen==ScreenMode.Battle||action=="Exit"))
                 Debug.Log("QA HUD action="+action+" screen="+_screen+" frame="+Time.frameCount+" focus="+Application.isFocused+" keyboard="+(Keyboard.current?.deviceId.ToString()??"none"));
             _audio.UiClick();
@@ -600,6 +610,12 @@ namespace BeybladeCombat
                 case "Transaction history":
                     Show(ScreenMode.Statistics,"SUPI ledger",string.Join("\n",_profile.Transactions.AsEnumerable().Reverse().Take(30).Select(t=>$"{t.Type} | {t.Reason} | {t.Amount:+#;-#;0} SUPI → {t.NewBalance}")),"Statistics","Main menu");break;
                 case "Settings":Settings();break;
+                case "VFX quality":if(_screen==ScreenMode.Settings)VfxQualityMenu();break;
+                case "VFX Low":case "VFX Medium":case "VFX High":case "VFX Ultra":
+                    if(_screen==ScreenMode.Settings&&Enum.TryParse(action.Substring(4),out VfxQualityTier tier))
+                    {VfxQualitySettings.SetTier(tier);VfxQualityMenu();_hud.RestoreMenuActionFocus(action);}break;
+                case "Toggle VFX post FX":
+                    if(_screen==ScreenMode.Settings){VfxQualitySettings.SetPostFx(!VfxQualitySettings.PostFxEnabled);VfxQualityMenu();_hud.RestoreMenuActionFocus(action);}break;
                 case "Accessibility":AccessibilitySettings();break;
                 case "HUD scale +":case "HUD scale -":case "Toggle high contrast":case "Toggle reduced motion":EditAccessibility(action);break;
                 case "Toggle impact feedback":
@@ -803,6 +819,7 @@ namespace BeybladeCombat
         }
         void OnDestroy()
         {
+            if(_screen==ScreenMode.VfxTestbed)CloseVfxTestbed();
             StopLab();
             if(_match!=null)_match.Simulation.Collided-=OnImpact;
             if(_textKeyboard!=null)_textKeyboard.onTextInput-=OnRoomText;

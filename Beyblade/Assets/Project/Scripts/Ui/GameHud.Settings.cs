@@ -15,7 +15,7 @@ namespace BeybladeCombat
         private static readonly string[][] SettingsActions =
         {
             new[] { "Volume +", "Volume -", "Music +", "Music -", "SFX +", "SFX -" },
-            new[] { "Change difficulty", "Cycle graphics quality", "Cycle display mode", "Cycle resolution", "Toggle camera shake", "Toggle camera mode" },
+            new[] { "Change difficulty", "Cycle graphics quality", "Cycle display mode", "Cycle resolution", "Toggle camera shake", "Toggle camera mode", "VFX quality" },
             new[] { "Accessibility" },
             new[] { "Keyboard controls" }
         };

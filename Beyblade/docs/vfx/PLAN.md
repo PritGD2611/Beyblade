@@ -41,6 +41,8 @@ Hard limits are global concurrent effects, not per contact. Preallocate pools on
 
 Targets are provisional and hardware-dependent; 16.67ms total frame target at 60FPS on mid-range PC, not a guarantee. Choose High as candidate default only after profiling. Quality is local presentation config (separate versioned preference, not existing profile schema); preserve current reduced-motion/camera-shake/high-contrast settings. On weak systems prefer fewer particles/transparent layers over reduced gameplay readability. Low retains team markers, clash feedback and basic surge silhouette.
 
+Phase 8 implementation update: the actual per-effect caps in `VFX_GUIDE.md` supersede these provisional targets. The quality and post preferences are session-local, with High retaining the original baseline. `QA/Phase8Evidence.md` records the measured whole-frame and draw-call samples, not isolated incremental GPU costs. The testbed is an isolated runtime menu/arena equivalent, with release opt-in via `-vfxTestbed`.
+
 ## Risks and acceptance
 
 - Existing game uses unscaled time and host-authoritative physics; global timescale is not safe, even offline. No gameplay pause invented. Network/replay effects must follow recorded sequence and cleanup on round/reset/seek; no new events across network.

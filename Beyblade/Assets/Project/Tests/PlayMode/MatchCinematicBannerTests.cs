@@ -122,7 +122,7 @@ namespace BeybladeCombat.Tests
         {
             "Volume +", "Volume -", "Music +", "Music -", "SFX +", "SFX -",
             "Change difficulty", "Cycle graphics quality", "Cycle display mode", "Cycle resolution",
-            "Toggle camera shake", Toggle, "Accessibility", "Keyboard controls", "Main menu"
+            "Toggle camera shake", Toggle, "VFX quality", "Accessibility", "Keyboard controls", "Main menu"
         };
 
         GameObject _root, _freshArenaRoot;

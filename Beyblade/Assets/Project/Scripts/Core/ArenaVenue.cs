@@ -17,6 +17,7 @@ namespace BeybladeCombat
         readonly List<Material> materials = new();
         Cubemap reflection;
         VolumeBlender _post;
+        Light _rimLight;
         internal VolumeBlender Post => _post;
         internal static float InnerRadius(float radius) => Mathf.Max(6.25f, radius + 1.35f);
 
@@ -102,7 +103,7 @@ namespace BeybladeCombat
             float lightScale = radius*radius;
             Spot("Venue • blue key", new Vector3(-radius*1.35f, radius*1.55f, -radius*.85f),
                 new Color(.59f,.83f,1f), 2.3f*lightScale, radius*4.7f, 68f);
-            Spot("Venue • amber rim", new Vector3(radius*1.55f, radius*1.34f, radius*.65f),
+            _rimLight = Spot("Venue • amber rim", new Vector3(radius*1.55f, radius*1.34f, radius*.65f),
                 new Color(1f,.76f,.48f), 1.15f*lightScale, radius*4.7f, 68f);
             Spot("Venue • neutral overhead fill", new Vector3(0,radius*1.75f,-radius*.16f),
                 new Color(.96f,.98f,1f), 2.2f*lightScale, radius*4.4f, 75f);
@@ -112,9 +113,10 @@ namespace BeybladeCombat
             // No pipeline asset or global RenderSettings changes; no post on previews.
             _post = gameObject.AddComponent<VolumeBlender>();
             _post.Initialize(camera, VolumeLayer, VfxRenderProfile.Battle);
+            ApplyQuality();
         }
 
-        void Spot(string label, Vector3 position, Color tint, float intensity, float range, float angle)
+        Light Spot(string label, Vector3 position, Color tint, float intensity, float range, float angle)
         {
             var go = new GameObject(label,typeof(Light));
             go.layer = GeometryLayer;
@@ -131,7 +133,21 @@ namespace BeybladeCombat
             light.cullingMask = 1 << GeometryLayer;
             light.renderingLayerMask = 1;
             light.shadows = LightShadows.None;
+            return light;
         }
+
+        void ApplyQuality()
+        {
+            if (_rimLight) _rimLight.enabled = VfxQualitySettings.Tier != VfxQualityTier.Low;
+        }
+
+        void OnEnable()
+        {
+            VfxQualitySettings.Changed += ApplyQuality;
+            ApplyQuality();
+        }
+
+        void OnDisable() => VfxQualitySettings.Changed -= ApplyQuality;
 
         void CreateReflection(float radius)
         {

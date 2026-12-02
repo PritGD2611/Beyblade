@@ -51,6 +51,9 @@ namespace BeybladeCombat.Vfx
         float _flashCooldown;
         public bool Ready => _pool != null && _material && _quad;
         public int Capacity => _pool?.Length ?? 0;
+        public int ActiveBudget => Mathf.Min(Capacity,VfxQualitySettings.Budget(2,4,Capacity,Capacity));
+        public int VerticalBudget => VfxQualitySettings.Budget(0,1,MaxVerticalRings,MaxVerticalRings);
+        bool CoreAllowed => VfxQualitySettings.Budget(0,1,1,1)>0;
         public int ActiveCount
         {
             get
@@ -145,6 +148,7 @@ namespace BeybladeCombat.Vfx
             if(tier==ImpactTier.None) return tier;
             if(Ready)
             {
+                ApplyBudget();
                 Contact contact=RecentEquivalent(contactPoint,tier,wall)?null:Acquire(tier);
                 if(contact!=null)
                 {
@@ -160,10 +164,10 @@ namespace BeybladeCombat.Vfx
                     contact.FlashGain=_profile.FlashGain(tier);
                     // One brief local flash at a time. A dense solver contact batch cannot
                     // stack multiple white cores or continually restart an existing flash.
-                    contact.HasFlash=!_reducedMotion && _flashCooldown<=0f;
+                    contact.HasFlash=!_reducedMotion && CoreAllowed && _flashCooldown<=0f;
                     if(contact.HasFlash) _flashCooldown=Mathf.Max(_profile.FlashCooldown,_profile.FlashLifetime);
                     contact.HasVertical=!_reducedMotion && tier==ImpactTier.Heavy && !wall &&
-                        ActiveVerticalCount<MaxVerticalRings;
+                        ActiveVerticalCount<VerticalBudget;
                     Vector3 facing=_camera?_camera.transform.position-contactPoint:Vector3.forward;
                     facing.y=0;
                     contact.VerticalRotation=Quaternion.LookRotation(facing.sqrMagnitude>.0001f?facing:Vector3.forward,Vector3.up);
@@ -176,16 +180,39 @@ namespace BeybladeCombat.Vfx
 
         Contact Acquire(ImpactTier incoming)
         {
+            bool room=ActiveCount<ActiveBudget;
             Contact candidate=null;
             foreach(var item in _pool)
             {
-                if(!item.Active) return item;
+                if(!item.Active){if(room)return item;continue;}
                 if(candidate==null || (int)item.Tier<(int)candidate.Tier ||
                     (item.Tier==candidate.Tier && (item.Age>candidate.Age ||
                     (item.Age==candidate.Age && candidate.HasFlash&&!item.HasFlash)))) candidate=item;
             }
             // Light contacts cannot evict a heavy hit; drop cosmetic overflow instead.
             return candidate!=null && (int)candidate.Tier<=(int)incoming ? candidate : null;
+        }
+
+        void ApplyBudget()
+        {
+            int budget=ActiveBudget;
+            for(int count=ActiveCount;count>budget;count--)
+            {
+                Contact weakest=null;
+                foreach(var c in _pool)
+                    if(c.Active&&(weakest==null||(int)c.Tier<(int)weakest.Tier||
+                        (c.Tier==weakest.Tier&&c.Age>weakest.Age)))weakest=c;
+                if(weakest==null)break;
+                Reset(weakest);
+            }
+            int remainingVertical=VerticalBudget;
+            foreach(var c in _pool)
+            {
+                if(!c.Active)continue;
+                if(!CoreAllowed||_reducedMotion){c.HasFlash=false;c.Flash.Renderer.enabled=false;}
+                if(c.HasVertical&&(_reducedMotion||remainingVertical--<=0))
+                {c.HasVertical=false;c.Vertical.Renderer.enabled=false;}
+            }
         }
 
         bool RecentEquivalent(Vector3 point,ImpactTier tier,bool wall)
@@ -210,7 +237,9 @@ namespace BeybladeCombat.Vfx
         /// <summary>Advance only the visual clock. No gameplay or global time-scale changes.</summary>
         public void Tick(float unscaledDt)
         {
-            if(!Ready || !isActiveAndEnabled || !Finite(unscaledDt) || unscaledDt<=0f) return;
+            if(!Ready || !isActiveAndEnabled || !Finite(unscaledDt) || unscaledDt<0f) return;
+            ApplyBudget();
+            if(unscaledDt==0f)return;
             _flashCooldown=Mathf.Max(0f,_flashCooldown-unscaledDt);
             foreach(var item in _pool)
             {

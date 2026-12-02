@@ -37,6 +37,7 @@ namespace BeybladeCombat.Vfx
         readonly Piece[] _pieces=new Piece[MaxPieces];
         readonly Vector3[] _vertices=new Vector3[MaxPieces*4];
         readonly Color[] _colors=new Color[MaxPieces*4];
+        readonly int[] _indices=new int[MaxPieces*6];
         FinishVfxProfile _profile;
         bool _ownsProfile,_initialized,_begun,_reduced;
         Material _ringMaterial,_pieceMaterial;
@@ -54,6 +55,7 @@ namespace BeybladeCombat.Vfx
         public int LastWinner { get; private set; }=-2;
         public int Capacity=>MaxPieces;
         public int ActivePieceCount=>_visiblePieces;
+        public int PieceBudget=>VfxQualitySettings.Budget(0,Mathf.CeilToInt(MaxPieces*.5f),MaxPieces,MaxPieces);
         public Vector3 AnchorA=>_a;
         public Vector3 AnchorB=>_b;
         public int ActiveCount
@@ -96,16 +98,15 @@ namespace BeybladeCombat.Vfx
             _pieceMesh=new Mesh{name="Finish energy batch"};
             _pieceMesh.MarkDynamic();
             var uv=new Vector2[MaxPieces*4];
-            var indices=new int[MaxPieces*6];
             for(int i=0;i<MaxPieces;i++)
             {
                 int v=i*4,j=i*6;
                 uv[v]=Vector2.zero;uv[v+1]=Vector2.right;uv[v+2]=Vector2.one;uv[v+3]=Vector2.up;
-                indices[j]=v;indices[j+1]=v+1;indices[j+2]=v+2;
-                indices[j+3]=v;indices[j+4]=v+2;indices[j+5]=v+3;
+                _indices[j]=v;_indices[j+1]=v+1;_indices[j+2]=v+2;
+                _indices[j+3]=v;_indices[j+4]=v+2;_indices[j+5]=v+3;
             }
             _pieceMesh.SetVertices(_vertices);_pieceMesh.SetColors(_colors);
-            _pieceMesh.uv=uv;_pieceMesh.triangles=indices;
+            _pieceMesh.uv=uv;_pieceMesh.SetIndices(_indices,0,0,MeshTopology.Triangles,0,false);
             _pieceRenderer=CreateRenderer("Finish energy batch",_pieceMesh,_pieceMaterial);
             _pieceNode=_pieceRenderer.transform;
         }
@@ -180,7 +181,7 @@ namespace BeybladeCombat.Vfx
         /// <summary>Advance only local visual time; invalid or paused deltas do not animate.</summary>
         public void Tick(float dt)
         {
-            if(!Active||!isActiveAndEnabled||!Finite(dt)||dt<=0)return;
+            if(!Active||!isActiveAndEnabled||!Finite(dt)||dt<0)return;
             _age+=dt;
             if(_age>=_duration){StopVisuals();return;}
             Pose();
@@ -231,7 +232,12 @@ namespace BeybladeCombat.Vfx
         void PosePieces()
         {
             _visiblePieces=0;
-            if(_reduced||_pieceCount==0){_pieceRenderer.enabled=false;return;}
+            if(_reduced||_pieceCount==0||PieceBudget==0){_pieceRenderer.enabled=false;return;}
+            // Select a deterministic subset of each family, including delayed
+            // celebration pieces. Keep all authored entries in the fixed pool
+            // so switching tiers never reallocates or replays the result.
+            int losses=0,celebrations=0;
+            bool half=VfxQualitySettings.Budget(0,1,2,2)==1;
             Vector3 right=_camera?_camera.transform.right:Vector3.right;
             Vector3 up=_camera?_camera.transform.up:Vector3.up;
             Matrix4x4 toLocal=_pieceNode.worldToLocalMatrix;
@@ -239,6 +245,8 @@ namespace BeybladeCombat.Vfx
             for(int i=0;i<_pieceCount;i++)
             {
                 Piece p=_pieces[i];
+                int ordinal=p.Celebration?celebrations++:losses++;
+                if(half&&(ordinal&1)!=0)continue;
                 float age=_age-p.Delay;
                 if(age<0||age>=p.Lifetime)continue;
                 float t=age/p.Lifetime;
@@ -263,9 +271,9 @@ namespace BeybladeCombat.Vfx
             }
             _pieceRenderer.enabled=_visiblePieces>0;
             if(_visiblePieces==0)return;
-            for(int i=_visiblePieces*4;i<_vertices.Length;i++){_vertices[i]=Vector3.zero;_colors[i]=Color.clear;}
             _pieceMesh.SetVertices(_vertices,0,_vertices.Length,MeshUpdateFlags.DontRecalculateBounds);
             _pieceMesh.SetColors(_colors,0,_colors.Length,MeshUpdateFlags.DontRecalculateBounds);
+            _pieceMesh.SetIndices(_indices,0,_visiblePieces*6,MeshTopology.Triangles,0,false);
             bounds.Expand(.04f);_pieceMesh.bounds=bounds;
         }
 

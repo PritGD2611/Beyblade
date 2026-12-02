@@ -1,4 +1,4 @@
-# VFX guide — Phase 7 HUD, menus and equipment studio
+# VFX guide — Phase 8 quality tiers and developer testbed
 
 Open `Assets/Project/Scenes/CombatSimulator.unity` in the existing Unity Editor and enter Play Mode; use Practice or Single Player, select Circuit/Rift/Vortex and launch with the existing controls. F3 shows telemetry; Escape returns to menu. Existing Simulation Lab supports pause and inspection; replay comes from completed matches. Existing energy/contact effects are implemented in ArenaEffects and ArenaEnergyVfx; venue and camera are in ArenaVenue and ArenaCinematics. Phase 1 changes light, reflection, grading, AA and rear atmosphere, not spin/collision effects or gameplay rules.
 
@@ -62,3 +62,34 @@ In Accessibility, **Toggle impact feedback** enables/disables optional IMPACT/CR
 `ModelPreview` and `PreviewStudioVfx` add a glowing hex pedestal, soft analytic reflection and light cone, fixed 16 orbit motes and 12 swap-burst quads. `PreviewStudioProfile.asset` tunes reflection (.28), cone (.22), orbit speed (30 degrees/s), swap time (.32s). The original part meshes, assembled transforms and private preview camera remain; effects are reused and reduced motion/high contrast suppress the dynamic swap effect. Reflection is an authored approximation, not a planar mirror or ray-traced reflection. Existing UI audio remains the sole action audio path.
 
 Wide results show the actual final arena on the left 43% and preserve the result controls/data on the right. Compact displays below 1300 physical pixels or narrow effective canvas dimensions retain the full-width result and its Inspect arena action. The actual terminal pose is the camera focus; no simulated result is manufactured. Inspection, replay, hide and arena rebuild restore the previous camera viewport. See Phase 7 QA records for actual visual acceptance and limitations.
+
+## Phase 8 quality tiers
+
+Open Settings → VFX quality. High is the original verified baseline; Low, Medium and Ultra change presentation-only budgets. The setting is session-local, deliberately independent of the existing saved Unity renderer/display preference. The independent post FX switch controls the private camera volume stack; Low disables it even when the preference is On. Reduced motion and high contrast retain their existing precedence. Changes reuse the already allocated gameplay effect pools, except resizing the existing preview RenderTexture's backing storage when its resolution or MSAA changes.
+
+| Budget / active maximum | Low | Medium | High | Ultra |
+|---|---:|---:|---:|---:|
+| Atmosphere motes | 0 | 12 | 24 | 36 |
+| Scrape sparks per top | 4 | 8 | 12 | 18 |
+| Spin arc samples | 12 | 18 | 25 | 33 |
+| Blade arcs / airborne ribbons per top | 1 / 0 | 2 / 1 | 2 / 2 | 2 / 2 |
+| Simultaneous layered contacts | 2 | 4 | 8 | 8 |
+| Contact heat sparks / dust | 18 / 0 | 36 / 8 | 72 / 18 | 72 / 18 |
+| Legacy rings / spark groups / flashes | 3 / 3 / 1 | 5 / 6 / 2 | 8 / 12 / 4 | 8 / 12 / 4 |
+| Terminal pieces | 0 | 24 | 48 | 48 |
+| Surge ribbons / UI speed lines | 13 / 0 | 27 / 8 | 48 / 16 | 48 / 16 |
+| Preview orbit / swap quads | 4 / 0 | 8 / 6 | 16 / 12 | 24 / 18 |
+| Preview RT linear scale / requested MSAA | .667 / 1 | .833 / 2 | 1 / 4 | 1 / 4 |
+| Owned venue/preview lamps | 2 | 3 | 3 | 3 |
+| Private post processing | Off | On, lower AA | On | On |
+| Expected relative cost (not benchmark) | Lowest | Lower | Baseline | Slightly higher |
+
+Actual per-contact emission may be less than these maxima; physical pool allocations remain bounded at the original or documented Ultra capacity. Low disables rear shafts, floor trace, vertical impact flash, soft deck reflection and studio cone. Medium retains deck reflection without cone. High/Ultra preserve the original impact/Surge caps. `VfxQualitySettings.cs` is the central selector; individual authoring profiles retain their existing tuning values. No package, save schema, physics or network protocol change.
+
+### Developer VFX testbed (runtime scene equivalent)
+
+In Editor Play Mode or a development build, choose Settings → VFX quality → VFX testbed. To expose the same review-only menu in a normal Windows release, launch its executable with the exact command-line flag `-vfxTestbed`. Ordinary releases without this flag do not expose the entry. The arena contains two original catalog assemblies and a scrollable effect panel; the pinned Return action or Escape exits. Buttons: Light/Medium/Heavy impact, Wall hit, Sparks, Special Move: Astral Wings/Fire Phoenix/Storm Dragon, Burst, KO, Victory, Toggle quality tier, Toggle post FX, Toggle camera mode. All poses/impulses are explicitly labeled controlled presentation samples, not a simulated match or fabricated authoritative result. The testbed never grants progression or writes archives; camera, tier and post preference restore on exit. `CombatGame.VfxTestbed.cs` and `GameHud.VfxTestbed.cs` implement this isolated runtime equivalent instead of a duplicated scene. `ArenaPresentation` exposes restricted preview-only hooks. The normal live impact path remains authoritative and independent. The Surge rig is prepared during launch outside collision callbacks; testbed prepares it on explicit preview.
+
+### Profiling and limitations
+
+Standalone visual QA measures actual whole-frame time at each quality tier in the same testbed, with optional runtime profiler recorders for GC bytes, draw calls and SetPass calls when the platform exposes them. The effect pools/meshes use cached arrays and material ownership; static review does not establish zero GC for the whole player. Custom UI/arena shaders use per-material constants; imported renderers that use material property blocks may not qualify for SRP Batcher. There is no claim of measured instancing, GPU-only cost, atlas wins or universal low-end FPS without evidence. No additional realtime reflection probe, particle package or full-screen blur is introduced. See the final QA report for actual measurements and gates.

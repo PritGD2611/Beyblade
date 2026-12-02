@@ -17,6 +17,18 @@ namespace BeybladeCombat.Vfx
         MaterialPropertyBlock _block;
         internal bool Ready=>_energy&&_ribbon&&_beam;
         internal int RibbonCount=>48;
+        internal int ActiveRibbonCount
+        {
+            get
+            {
+                int count=_wave&&_wave.enabled?1:0;
+                foreach(var r in _air)if(r&&r.enabled)count++;
+                foreach(var r in _runes)if(r&&r.enabled)count++;
+                foreach(var r in _bolts)if(r&&r.enabled)count++;
+                foreach(var r in _rays)if(r&&r.enabled)count++;
+                return count;
+            }
+        }
 
         internal void Initialize()
         {
@@ -145,6 +157,10 @@ namespace BeybladeCombat.Vfx
         internal void Pose(float t,SpecialMoveProfile p,SpiritVariant v,bool low)
         {
             if(!Ready)return;float charge=P(t,p.SetupEnd,p.ChargeEnd),eruption=P(t,p.ChargeEnd,p.EruptionEnd),release=P(t,p.ReleaseStart,p.Duration);
+            int airBudget=Mathf.Min(low?2:_air.Length,VfxQualitySettings.Budget(2,3,5,5));
+            int runeBudget=VfxQualitySettings.Budget(4,8,12,12);
+            int boltBudget=Mathf.Min(low?3:_bolts.Length,VfxQualitySettings.Budget(0,3,6,6));
+            int rayBudget=Mathf.Min(low?12:_rays.Length,VfxQualitySettings.Budget(6,12,24,24));
             float reveal=P(t,p.RevealStart,p.ReleaseStart);bool charging=t<p.ChargeEnd,spirit=t>=p.RevealStart;
             float dissolve=1-release;Color blue=new Color(.06f,.48f,1f),white=new Color(.85f,.97f,1f);Color element=v.Primary,edge=v.Secondary;
             bool beam=t>p.SetupEnd+.15f&&t<p.RevealStart+.3f;
@@ -155,29 +171,29 @@ namespace BeybladeCombat.Vfx
             bool burst=t>=p.ChargeEnd&&t<p.RevealStart||t>=p.ReleaseStart;
             float burstPhase=t<p.RevealStart?eruption:release;
             _star.transform.localPosition=Vector3.up*.04f;_star.transform.localRotation=Quaternion.Euler(0,t*62,0);_star.transform.localScale=Vector3.one*Mathf.Lerp(.45f,1.9f,Mathf.Clamp01(burstPhase*2));
-            Draw(_star,burst,spirit?element:blue,white,2.8f*(1-burstPhase),t,1);
+            Draw(_star,burst&&VfxQualitySettings.Budget(0,1,1,1)>0,spirit?element:blue,white,2.8f*(1-burstPhase),t,1);
             for(int i=0;i<_air.Length;i++)
             {
                 var l=_air[i];bool revealRibbon=spirit&&i<3;
-                bool show=(t<p.RevealStart||revealRibbon)&&(!low||i<2);Style(l,show,revealRibbon?Color.Lerp(element,edge,.28f):Color.Lerp(white,blue,charge*.6f),revealRibbon?.34f*dissolve:(.25f+.55f*charge)*dissolve,revealRibbon?.034f:.025f+.035f*charge);
+                bool show=(t<p.RevealStart||revealRibbon)&&i<airBudget;Style(l,show,revealRibbon?Color.Lerp(element,edge,.28f):Color.Lerp(white,blue,charge*.6f),revealRibbon?.34f*dissolve:(.25f+.55f*charge)*dissolve,revealRibbon?.034f:.025f+.035f*charge);
                 if(show)for(int j=0;j<l.positionCount;j++)
                 {float f=j/(float)(l.positionCount-1),a=i*1.2566f+f*5.6f-t*(3+charge*7);float r=Mathf.Lerp(1.27f,.32f,f)*Mathf.Lerp(1,.73f,charge);
                     l.SetPosition(j,revealRibbon?Radial(a,Mathf.Lerp(1.6f,.38f,release)*(1-.15f*f),.35f+f*1.9f+i*.08f-release*.2f):Radial(a,r,.08f+f*.55f+i*.045f));}
             }
             for(int i=0;i<_runes.Length;i++)
             {
-                var l=_runes[i];bool show=t>=p.SetupEnd&&i<Mathf.CeilToInt(charge*12)&&t<p.Duration;Style(l,show,spirit?edge:blue,.75f*dissolve,.024f);
-                if(show){float a=i*Mathf.PI/6+t*.33f;l.SetPosition(0,Radial(a-.11f,.76f,.025f));l.SetPosition(1,Radial(a-.05f,.89f,.025f));l.SetPosition(2,Radial(a+.08f,.85f,.025f));l.SetPosition(3,Radial(a+.12f,.74f,.025f));l.SetPosition(4,Radial(a,.80f,.025f));}
+                var l=_runes[i];bool show=t>=p.SetupEnd&&i<Mathf.CeilToInt(charge*runeBudget)&&t<p.Duration;Style(l,show,spirit?edge:blue,.75f*dissolve,.024f);
+                if(show){float a=i*2*Mathf.PI/runeBudget+t*.33f;l.SetPosition(0,Radial(a-.11f,.76f,.025f));l.SetPosition(1,Radial(a-.05f,.89f,.025f));l.SetPosition(2,Radial(a+.08f,.85f,.025f));l.SetPosition(3,Radial(a+.12f,.74f,.025f));l.SetPosition(4,Radial(a,.80f,.025f));}
             }
             bool lightning=t>=p.LightningStart&&t<p.LightningEnd;
             for(int i=0;i<_bolts.Length;i++)
             {
-                var l=_bolts[i];bool show=lightning&&(!low||i<3);float phase=t*16+i*1.7f;Style(l,show,v.Lightning,.55f+.3f*Mathf.Sin(phase)*Mathf.Sin(phase),i<3?.036f:.018f);
+                var l=_bolts[i];bool show=lightning&&i<boltBudget;float phase=t*16+i*1.7f;Style(l,show,v.Lightning,.55f+.3f*Mathf.Sin(phase)*Mathf.Sin(phase),i<3?.036f:.018f);
                 if(show)for(int j=0;j<12;j++){float f=j/11f,a=i*2.09f+f*1.7f+t*2.3f;float r=.25f+Mathf.Sin(f*Mathf.PI)*.64f+.12f*Mathf.Sin(j*12.3f+Mathf.Floor(t*14)*3.4f+i);l.SetPosition(j,Radial(a,r,(i<3?3.2f:1.65f)*(1-f)+.03f));}
             }
             for(int i=0;i<_rays.Length;i++)
             {
-                var l=_rays[i];bool show=(burst||spirit)&&(!low||i<12);float a=i*2.39996f+t*.9f;float f=Mathf.Repeat(t*2.2f+i*.173f,1);float r=spirit?Mathf.Lerp(1.8f,.2f,release):Mathf.Lerp(.2f,1.6f,f);
+                var l=_rays[i];bool show=(burst||spirit)&&i<rayBudget;float a=i*2.39996f+t*.9f;float f=Mathf.Repeat(t*2.2f+i*.173f,1);float r=spirit?Mathf.Lerp(1.8f,.2f,release):Mathf.Lerp(.2f,1.6f,f);
                 Style(l,show,spirit?edge:white,(1-f)*dissolve*.72f,.016f+.015f*(1-f));if(show){var q=Radial(a,r,.12f+f*(spirit?1.7f:.65f));l.SetPosition(0,q);l.SetPosition(1,q+Radial(a,.12f+.2f*f,.05f));}
             }
             Style(_wave,burst,spirit?edge:blue,(1-burstPhase)*.9f,.05f*(1-burstPhase)+.012f);

@@ -10,7 +10,10 @@ namespace BeybladeCombat.Vfx
         ParticleSystem _motes;
         Mesh _shafts;
         Material _material;
+        MeshRenderer _shaftRenderer;
         bool _static;
+        VfxQualityTier _appliedTier;
+        bool _qualityApplied;
 
         internal void Initialize(float radius, bool reducedMotion)
         {
@@ -30,14 +33,14 @@ namespace BeybladeCombat.Vfx
             main.playOnAwake = false;
             main.loop = true;
             main.useUnscaledTime = true;
-            main.maxParticles = MaxMotes;
+            main.maxParticles = Mathf.Max(1,VfxQualitySettings.Budget(0,12,MaxMotes,36));
             main.startLifetime = new ParticleSystem.MinMaxCurve(3f, 6f);
             main.startSpeed = new ParticleSystem.MinMaxCurve(.04f, .14f);
             main.startSize = new ParticleSystem.MinMaxCurve(.035f, .085f);
             main.startColor = new ParticleSystem.MinMaxGradient(new Color(.25f,.65f,1f,.38f),new Color(1f,.63f,.25f,.30f));
             main.simulationSpace = ParticleSystemSimulationSpace.Local;
             var emission = _motes.emission;
-            emission.rateOverTime = 4f;
+            emission.rateOverTime = VfxQualitySettings.Scale(0f,2f,4f,6f);
             var shape = _motes.shape;
             shape.shapeType = ParticleSystemShapeType.Box;
             shape.scale = new Vector3(radius * 2.4f, 3.4f, 1.4f);
@@ -84,6 +87,7 @@ namespace BeybladeCombat.Vfx
             node.transform.SetParent(transform,false);
             node.GetComponent<MeshFilter>().sharedMesh = _shafts;
             var renderer = node.GetComponent<MeshRenderer>();
+            _shaftRenderer = renderer;
             renderer.sharedMaterial = _material;
             renderer.shadowCastingMode = ShadowCastingMode.Off;
             renderer.receiveShadows = false;
@@ -95,12 +99,31 @@ namespace BeybladeCombat.Vfx
         {
             _static = value;
             if (!_motes) return;
-            if (_static || !isActiveAndEnabled)
+            ApplyQuality();
+            if (_static || !isActiveAndEnabled || VfxQualitySettings.Tier==VfxQualityTier.Low)
             {
                 if (_motes.isPlaying || _motes.particleCount>0)
                     _motes.Stop(true,ParticleSystemStopBehavior.StopEmittingAndClear);
             }
             else if (!_motes.isPlaying) _motes.Play();
+        }
+        void ApplyQuality()
+        {
+            if (!_motes || (_qualityApplied && _appliedTier==VfxQualitySettings.Tier)) return;
+            _qualityApplied=true;
+            _appliedTier=VfxQualitySettings.Tier;
+            if (_motes.particleCount>0) _motes.Clear(false);
+            var main=_motes.main;
+            // Unity requires a positive native capacity, even when emission is disabled.
+            main.maxParticles=Mathf.Max(1,VfxQualitySettings.Budget(0,12,MaxMotes,36));
+            var emission=_motes.emission;
+            emission.rateOverTime=VfxQualitySettings.Scale(0f,2f,4f,6f);
+            emission.enabled=_appliedTier!=VfxQualityTier.Low;
+            if(_shaftRenderer)_shaftRenderer.enabled=_appliedTier!=VfxQualityTier.Low;
+        }
+        void Update()
+        {
+            if(!_qualityApplied||_appliedTier!=VfxQualitySettings.Tier)SetStatic(_static);
         }
         void OnEnable() => SetStatic(_static);
         void OnDisable() { if (_motes) _motes.Stop(true,ParticleSystemStopBehavior.StopEmittingAndClear); }

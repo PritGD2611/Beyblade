@@ -56,6 +56,7 @@ namespace BeybladeCombat.Vfx
         const float ImpactInterval = .28f;
         float _impactRemaining, _impactCooldown, _impactPeak;
         bool _menu;
+        bool _postActive;
 
         public bool IsAttached => _attached;
         public float CinematicWeight => _cinematicVolume ? _cinematicVolume.weight : 0f;
@@ -117,7 +118,7 @@ namespace BeybladeCombat.Vfx
         /// <summary>Brief, bounded heavy-contact post pulse. Impulse is in N·s.</summary>
         public void PulseImpact(float impulse)
         {
-            if (!_attached || !_impactVolume || _impactCooldown > 0f ||
+            if (!_attached || !_postActive || !_impactVolume || _impactCooldown > 0f ||
                 float.IsNaN(impulse) || float.IsInfinity(impulse) || impulse < .075f) return;
             _impactPeak = Mathf.Lerp(.28f, .65f, Mathf.InverseLerp(.075f, .14f, impulse));
             _impactRemaining = ImpactDuration;
@@ -152,7 +153,7 @@ namespace BeybladeCombat.Vfx
         /// <summary>Request a bounded unscaled blend. No timing or game-state side effects.</summary>
         public void SetCinematic(bool active, float seconds = .25f)
         {
-            if (!_attached || !_cinematicVolume) return;
+            if (!_attached || !_postActive || !_cinematicVolume) return;
             _target = active ? 1f : 0f;
             _blendSeconds = float.IsNaN(seconds) || float.IsInfinity(seconds) ? .25f : Mathf.Clamp(seconds, 0f, 2f);
             if (_blendSeconds == 0f) _cinematicVolume.weight = _target;
@@ -167,7 +168,7 @@ namespace BeybladeCombat.Vfx
 
         void Update()
         {
-            if (!_attached) return;
+            if (!_attached || !_postActive) return;
             AdvanceImpact(Time.unscaledDeltaTime);
             if (!_cinematicVolume || _cinematicVolume.weight == _target) return;
             _cinematicVolume.weight = Mathf.MoveTowards(_cinematicVolume.weight, _target,
@@ -182,19 +183,38 @@ namespace BeybladeCombat.Vfx
             _oldPost = _cameraData.renderPostProcessing;
             _oldAa = _cameraData.antialiasing;
             _oldQuality = _cameraData.antialiasingQuality;
-            _baseVolume.enabled = true;
-            if (_cinematicVolume) _cinematicVolume.enabled = true;
-            if (_impactVolume) _impactVolume.enabled = true;
-            _cameraData.volumeLayerMask = _cameraData.volumeLayerMask.value | bit;
-            _cameraData.renderPostProcessing = true;
+            _attached = true;
+            ApplyQuality();
+        }
+
+        void ApplyQuality()
+        {
+            if (!_attached || !_cameraData) return;
+            bool enabled = VfxQualitySettings.PostFxEnabled &&
+                VfxQualitySettings.Tier != VfxQualityTier.Low;
+            _postActive = enabled;
+            if (!enabled)
+            {
+                ResetCinematic();
+                ClearImpact();
+            }
+            _baseVolume.enabled = enabled;
+            if (_cinematicVolume) _cinematicVolume.enabled = enabled;
+            if (_impactVolume) _impactVolume.enabled = enabled;
+            int bit = 1 << _layer;
+            if (enabled) _cameraData.volumeLayerMask = _cameraData.volumeLayerMask.value | bit;
+            else if (_addBit) _cameraData.volumeLayerMask = _cameraData.volumeLayerMask.value & ~bit;
+            _cameraData.renderPostProcessing = enabled;
+            _cameraData.antialiasing = _oldAa;
+            _cameraData.antialiasingQuality = _oldQuality;
             // The preview already has supported MSAA on its render texture.
             // Only the live camera needs SMAA; existing AA choices remain intact.
-            if (!_menu && _oldAa == AntialiasingMode.None)
+            if (enabled && !_menu && _oldAa == AntialiasingMode.None)
             {
                 _cameraData.antialiasing = AntialiasingMode.SubpixelMorphologicalAntiAliasing;
-                _cameraData.antialiasingQuality = AntialiasingQuality.Medium;
+                _cameraData.antialiasingQuality = VfxQualitySettings.Tier == VfxQualityTier.Medium
+                    ? AntialiasingQuality.Low : AntialiasingQuality.Medium;
             }
-            _attached = true;
         }
 
         void Detach()
@@ -213,10 +233,19 @@ namespace BeybladeCombat.Vfx
                 _cameraData.antialiasingQuality = _oldQuality;
             }
             _attached = false;
+            _postActive = false;
         }
 
-        void OnEnable() => Attach();
-        void OnDisable() => Detach();
+        void OnEnable()
+        {
+            VfxQualitySettings.Changed += ApplyQuality;
+            Attach();
+        }
+        void OnDisable()
+        {
+            VfxQualitySettings.Changed -= ApplyQuality;
+            Detach();
+        }
 
         static void Release(Volume volume, VolumeProfile owned)
         {

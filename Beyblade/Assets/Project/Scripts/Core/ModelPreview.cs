@@ -39,6 +39,8 @@ namespace BeybladeCombat
         Vector3 _restPosition, _scaledCenter;
         float _aspect = 4f / 3f, _phase, _yaw, _ringYaw;
         bool _reducedMotion, _highContrast, _visible, _showcase, _renderScope, _partsPreview;
+        VfxQualityTier _previewTier = VfxQualityTier.High;
+        bool _textureQualityDirty;
         public Texture Texture => _texture;
 
         public void SetShowcase(GameObject pedestal, bool highContrast = false)
@@ -83,12 +85,15 @@ namespace BeybladeCombat
 
         void OnEnable()
         {
+            VfxQualitySettings.Changed += ApplyQuality;
             RenderPipelineManager.beginCameraRendering += BeginCameraRendering;
             RenderPipelineManager.endCameraRendering += EndCameraRendering;
+            ApplyQuality();
         }
 
         void OnDisable()
         {
+            VfxQualitySettings.Changed -= ApplyQuality;
             RenderPipelineManager.beginCameraRendering -= BeginCameraRendering;
             RenderPipelineManager.endCameraRendering -= EndCameraRendering;
             Hide();
@@ -113,7 +118,7 @@ namespace BeybladeCombat
             foreach (var renderer in _renderers)
                 if (renderer) renderer.forceRenderingOff = !enabled;
             if (_key) _key.enabled = enabled;
-            if (_rim) _rim.enabled = enabled;
+            if (_rim) _rim.enabled = enabled && _previewTier != VfxQualityTier.Low;
             if (_fill) _fill.enabled = enabled;
         }
 
@@ -156,11 +161,15 @@ namespace BeybladeCombat
 
         void ResizeTexture()
         {
+            _textureQualityDirty = false;
             // At 4:3 use 1024x768; widen to 1280 or increase height for portrait.
             int width = Mathf.Clamp(Mathf.RoundToInt(768f * _aspect), 640, 1280);
             int height = Mathf.Clamp(Mathf.RoundToInt(width / _aspect), 320, 1024);
+            float scale = VfxQualitySettings.Scale(.667f, .833f, 1f, 1f);
+            width = Mathf.Max(1, Mathf.RoundToInt(width * scale));
+            height = Mathf.Max(1, Mathf.RoundToInt(height * scale));
             var desc = new RenderTextureDescriptor(width, height, RenderTextureFormat.ARGB32, 24)
-            { msaaSamples = 4, useMipMap = false, autoGenerateMips = false };
+            { msaaSamples = VfxQualitySettings.Budget(1, 2, 4, 4), useMipMap = false, autoGenerateMips = false };
             int samples = Mathf.Max(1, SystemInfo.GetRenderTextureSupportedMSAASampleCount(desc));
             if (_texture.IsCreated() && _texture.width == width && _texture.height == height &&
                 _texture.antiAliasing == samples) return;
@@ -169,6 +178,20 @@ namespace BeybladeCombat
             _texture.antiAliasing = samples;
             _texture.Create();
             _camera.aspect = width / (float)height;
+        }
+
+        void ApplyQuality()
+        {
+            // Post-only changes are handled by VolumeBlender independently.
+            var tier = VfxQualitySettings.Tier;
+            if (_previewTier == tier) return;
+            _previewTier = tier;
+            _studioVfx.ApplyQuality();
+            if (_rim) _rim.enabled = _renderScope && tier != VfxQualityTier.Low;
+            _textureQualityDirty = true;
+            if (!_texture || !_visible) return;
+            ResizeTexture();
+            if (_stage) Frame();
         }
 
         Transform Node(string name, Transform parent)
@@ -320,7 +343,12 @@ namespace BeybladeCombat
 
         Texture ResumeStage()
         {
-            if (!_texture.IsCreated()) ResizeTexture();
+            ApplyQuality();
+            if (_textureQualityDirty || !_texture.IsCreated())
+            {
+                ResizeTexture();
+                Frame();
+            }
             _visible = true;
             _stage.gameObject.SetActive(true);
             _camera.enabled = isActiveAndEnabled;
@@ -365,6 +393,7 @@ namespace BeybladeCombat
             _stage.position = new Vector3(1000, 0, 1000);
             BuildStudioReflection();
             LiftImportedMaterialReadability();
+            if (_textureQualityDirty || !_texture.IsCreated()) ResizeTexture();
             Frame();
             ApplyPalette();
             _visible = true;

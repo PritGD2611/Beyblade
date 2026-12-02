@@ -46,6 +46,17 @@ namespace BeybladeCombat.Tests
                 var player=root.GetComponentsInChildren<RectTransform>(false).Single(x=>x.name=="PLAYER 01");
                 var fill=(RectTransform)player.Find("STABILITY/Bar/Fill");
                 Assert.AreEqual(.9f,fill.anchorMax.x,.0001f);
+                Canvas.ForceUpdateCanvases();
+                foreach(string meter in new[]{"STABILITY","BURST STRESS"})
+                foreach(string part in new[]{"Label","Value"})
+                {
+                    var rect=(RectTransform)player.Find(meter+"/"+part);
+                    var label=rect.GetComponent(textType);
+                    Assert.Greater(rect.rect.height,20f,"Meter text needs a complete line box.");
+                    var generator=textType.GetProperty("cachedTextGenerator").GetValue(label);
+                    int vertices=(int)generator.GetType().GetProperty("vertexCount").GetValue(generator);
+                    Assert.Greater(vertices,4,meter+"/"+part+" must render visible glyphs.");
+                }
                 Call(hud,"ShowBattleActions","Toggle telemetry","Main menu");
                 Assert.IsTrue((bool)Call(hud,"MoveLiveActionFocus",1));
                 Assert.IsTrue((bool)Call(hud,"ActivateFocusedLiveAction"));

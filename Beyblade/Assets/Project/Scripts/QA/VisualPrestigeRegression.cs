@@ -5,6 +5,7 @@ using System.IO;
 using System.Linq;
 using UnityEngine;
 using BeybladeCombat.Vfx;
+using Unity.Profiling;
 
 namespace BeybladeCombat
 {
@@ -172,6 +173,7 @@ namespace BeybladeCombat
             yield return Click("Toggle camera mode");
             Check(settingsArena.DynamicCamera&&cameraProfileBefore==ProfileFileSnapshot(),"actual Settings action restores Dynamic without saving profile");
             yield return CapturePrestige("06-settings-100");
+            yield return VisualQualityTestbed();
             yield return Click("Accessibility");
             string impactProfileBefore=ProfileFileSnapshot();
             var impactHud=Field<ImpactHudFeedback>(game,"_impactFeedback");
@@ -305,8 +307,111 @@ namespace BeybladeCombat
             while (visualScreenshots.Any(path => !CompletePrestigePng(path)) &&
                 Time.realtimeSinceStartup < pngDeadline) yield return null;
             foreach (string path in visualScreenshots) CheckPrestigePng(path);
-            Check(visualScreenshots.Count == 50, "all baseline, Career, controlled Surge and camera comparison visual checkpoints captured");
+            Check(visualScreenshots.Count == 66, "all baseline, Career, controlled Surge, camera and testbed visual checkpoints captured");
             CheckNormalSettings();
+        }
+
+        IEnumerator VisualQualityTestbed()
+        {
+            phase="visual quality tiers and isolated developer testbed";
+            var before=ProfileFileSnapshot();var ids=ArchivedIds();
+            var match=Field<BattleMatch>(game,"_match");
+            var arena=Field<ArenaPresentation>(game,"_arena");
+            float clock=match==null?0:match.Simulation.Elapsed,scale=Time.timeScale;
+            var normalRect=Camera.main.rect;
+            Check(VfxQualitySettings.Tier==VfxQualityTier.High&&VfxQualitySettings.PostFxEnabled,"default High VFX and post preference");
+            yield return Click("VFX quality");
+            foreach(var tier in new[]{VfxQualityTier.Low,VfxQualityTier.Medium,VfxQualityTier.Ultra,VfxQualityTier.High})
+            {
+                yield return Click("VFX "+tier);
+                Check(VfxQualitySettings.Tier==tier&&before==ProfileFileSnapshot(),"actual VFX menu selects session tier "+tier);
+            }
+            yield return Click("Toggle VFX post FX");
+            Check(!VfxQualitySettings.PostFxEnabled,"actual VFX post preference off");
+            yield return Click("Toggle VFX post FX");
+            Check(VfxQualitySettings.PostFxEnabled,"actual VFX post preference on");
+            yield return CapturePrestige("60-vfx-quality-settings");
+            yield return Click("VFX testbed");
+            Check(ScreenName=="VfxTestbed"&&arena.TestbedViewportActive&&Mathf.Approximately(Camera.main.rect.width,.62f),"explicit developer testbed opens dedicated arena viewport");
+            var impacts=Field<ImpactVfxController>(arena,"_impactVfx");
+            var finish=Field<FinishPresentationVfx>(arena,"_finishVfx");
+            var surge=Field<SpecialMoveCinematic>(arena,"_powerSurge");
+            int capacity=impacts.Capacity;
+            // Capture fixed synthetic preview poses, not match outcomes. Sample
+            // actual rendered frames with available runtime profiler counters.
+            for(int i=0;i<4;i++)
+            {
+                var tier=VfxQualitySettings.Tier;
+                yield return VisualQualitySample(tier);
+                yield return CapturePrestige("61-vfx-testbed-tier-"+tier.ToString().ToLowerInvariant());
+                yield return Click("Toggle quality tier");
+                Check(impacts.Capacity==capacity,"tier switch reuses the impact pool");
+            }
+            Check(VfxQualitySettings.Tier==VfxQualityTier.High,"testbed cycles all four tiers");
+            foreach(string action in new[]{"Light impact","Medium impact","Heavy impact","Wall hit"})
+            {
+                yield return Click(action);
+                Check(impacts.ActiveCount>0&&impacts.ActiveCount<=impacts.ActiveBudget&&!surge.Active,"controlled "+action+" uses bounded impact pool without automatic surge");
+                yield return CapturePrestige("62-testbed-"+action.ToLowerInvariant().Replace(' ','-'));
+            }
+            yield return Click("Sparks");
+            Check(Field<float>(game,"_vfxTestbedScrapeRemaining")>0,"controlled scraping preview runs");
+            yield return new WaitForSecondsRealtime(.22f);
+            yield return CapturePrestige("63-testbed-sparks");
+            foreach(string variant in new[]{"Astral Wings","Fire Phoenix","Storm Dragon"})
+            {
+                yield return Click("Special Move: "+variant);
+                Check(surge.Active&&surge.VariantName==variant,"actual testbed action reveals "+variant);
+                surge.Advance(Mathf.Max(0,2.65f-surge.Elapsed));
+                yield return CapturePrestige("64-testbed-"+variant.ToLowerInvariant().Replace(' ','-'));
+                arena.CancelPowerSurge();
+            }
+            foreach(var action in new[]{"Burst","KO","Victory"})
+            {
+                yield return Click(action);
+                var reason=action=="Burst"?FinishReason.Burst:action=="KO"?FinishReason.RingOut:FinishReason.SpinOut;
+                Check(finish.Active&&finish.LastWinner==0&&finish.LastReason==reason,"controlled "+action+" preview uses finish effect pool");
+                yield return CapturePrestige("65-testbed-"+action.ToLowerInvariant());
+            }
+            yield return Click("Toggle post FX");
+            Check(!VfxQualitySettings.PostFxEnabled,"testbed post toggle");
+            yield return Click("Toggle camera mode");
+            Check(!arena.DynamicCamera,"testbed camera toggle");
+            yield return Click("Toggle quality tier");
+            Check(VfxQualitySettings.Tier==VfxQualityTier.Ultra,"testbed tier changed before exit");
+            yield return Click("Return to VFX quality");
+            Check(ScreenName=="Settings"&&!arena.TestbedViewportActive&&Camera.main.rect==normalRect&&arena.DynamicCamera&&VfxQualitySettings.Tier==VfxQualityTier.High&&VfxQualitySettings.PostFxEnabled,"testbed exit restores original camera and session preferences");
+            Check(ReferenceEquals(match,Field<BattleMatch>(game,"_match"))&&(match==null||match.Simulation.Elapsed==clock)&&Time.timeScale==scale&&before==ProfileFileSnapshot()&&ids.SequenceEqual(ArchivedIds()),"isolated visual previews never run a match, modify profile or write a replay");
+            yield return Click("Settings");
+        }
+
+        static ProfilerRecorder OptionalRecorder(ProfilerCategory category,string name)
+        {
+            try{return ProfilerRecorder.StartNew(category,name,1);}catch{return default;}
+        }
+        IEnumerator VisualQualitySample(VfxQualityTier tier)
+        {
+            yield return new WaitForSecondsRealtime(.3f);
+            var meter=new FramePerformanceMeter();
+            var gc=OptionalRecorder(ProfilerCategory.Memory,"GC Allocated In Frame");
+            var draws=OptionalRecorder(ProfilerCategory.Render,"Draw Calls Count");
+            var passes=OptionalRecorder(ProfilerCategory.Render,"SetPass Calls Count");
+            long gcSum=0,gcPeak=0,drawSum=0,passSum=0;int gcN=0,drawN=0,passN=0;
+            try
+            {
+                float end=Time.realtimeSinceStartup+1f;
+                do
+                {
+                    yield return null;
+                    meter.Record(Time.unscaledDeltaTime);
+                    if(gc.Valid&&gc.Count>0){long v=gc.LastValue;gcSum+=v;gcPeak=Math.Max(gcPeak,v);gcN++;}
+                    if(draws.Valid&&draws.Count>0){drawSum+=draws.LastValue;drawN++;}
+                    if(passes.Valid&&passes.Count>0){passSum+=passes.LastValue;passN++;}
+                }while(Time.realtimeSinceStartup<end);
+                Check(meter.Count>0&&meter.MeanMs>0,"actual frame sample collected for "+tier);
+                Debug.Log(Prefix+$" VFX_PERF tier={tier} resolution={Screen.width}x{Screen.height} frames={meter.Count} meanMs={meter.MeanMs:F3} p95Ms={meter.Percentile(.95f):F3} gcMeanBytes={(gcN>0?(gcSum/(double)gcN).ToString("F1"):"unavailable")} gcPeakBytes={(gcN>0?gcPeak.ToString():"unavailable")} drawsMean={(drawN>0?(drawSum/(double)drawN).ToString("F1"):"unavailable")} setPassMean={(passN>0?(passSum/(double)passN).ToString("F1"):"unavailable")}");
+            }
+            finally{gc.Dispose();draws.Dispose();passes.Dispose();}
         }
 
         IEnumerator VisualCameraComparison(ArenaPresentation arena,BattleMatch match)

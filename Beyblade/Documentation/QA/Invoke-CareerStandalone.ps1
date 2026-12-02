@@ -17,7 +17,9 @@ Write-State
 try {
     if (Get-Process BeybladeCombatSimulator -ErrorAction SilentlyContinue) { throw 'Another player is active; refusing competing graphical QA.' }
     $width,$height=$Resolution.Split('x')
-    $p=Start-Process -FilePath $PlayerExe -WorkingDirectory (Split-Path $PlayerExe) -ArgumentList @("-$Mode-qa",'-screen-width',$width,'-screen-height',$height,'-screen-fullscreen','0','-logFile',('"'+$log+'"')) -PassThru
+    $playerArgs=@("-$Mode-qa",'-screen-width',$width,'-screen-height',$height,'-screen-fullscreen','0','-logFile',('"'+$log+'"'))
+    if($Mode -eq 'visual'){$playerArgs+='-vfxTestbed'}
+    $p=Start-Process -FilePath $PlayerExe -WorkingDirectory (Split-Path $PlayerExe) -ArgumentList $playerArgs -PassThru
     $state.playerPid=$p.Id; $state.status='Running'; Write-State
     $p.WaitForExit(); $p.Refresh()
     $state.exitCode=$p.ExitCode

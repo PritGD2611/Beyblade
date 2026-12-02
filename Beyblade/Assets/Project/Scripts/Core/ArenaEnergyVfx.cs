@@ -1,5 +1,6 @@
 using UnityEngine;
 using UnityEngine.Rendering;
+using BeybladeCombat.Vfx;
 
 namespace BeybladeCombat
 {
@@ -8,6 +9,7 @@ namespace BeybladeCombat
     internal sealed class ArenaEnergyVfx
     {
         const int Steps=25, BurstCapacity=40, SpinLines=6;
+        const int MaxHistorySteps=33;
         const float WakeLife=.34f, FloorLife=.56f;
         const float ImpactMinimum=.003f/.14f, ImpactMedium=.025f/.14f, ImpactHeavy=.075f/.14f;
         enum Shape { Arc, Streak }
@@ -25,20 +27,20 @@ namespace BeybladeCombat
         // floor history is independent so airborne travel cannot paint a mark.
         sealed class History
         {
-            readonly Vector3[] _points=new Vector3[Steps];
-            readonly float[] _times=new float[Steps];
+            readonly Vector3[] _points=new Vector3[MaxHistorySteps];
+            readonly float[] _times=new float[MaxHistorySteps];
             int _head;
             public int Count {get;private set;}
-            int Index(int age)=>(_head-age+Steps)%Steps;
+            int Index(int age)=>(_head-age+MaxHistorySteps)%MaxHistorySteps;
             public Vector3 Point(int age)=>_points[Index(age)];
             public float Time(int age)=>_times[Index(age)];
             public void Clear()=>Count=0;
-            public void Add(Vector3 point,float time,float minDistance)
+            public void Add(Vector3 point,float time,float minDistance,int budget)
             {
                 if(Count>0&&(point-Point(0)).sqrMagnitude<minDistance*minDistance)return;
-                _head=(_head+1)%Steps;
+                _head=(_head+1)%MaxHistorySteps;
                 _points[_head]=point;_times[_head]=time;
-                Count=Mathf.Min(Count+1,Steps);
+                Count=Mathf.Min(Count+1,budget);
             }
             public void Expire(float time,float life)
             {
@@ -57,9 +59,14 @@ namespace BeybladeCombat
         readonly Color[] _tint=new Color[2];
         float _clock;
         Material _material;
+        VfxQualityTier _appliedTier;
+        int _arcSteps,_arcCount,_airCount,_historyBudget;
+        bool _floorEnabled;
         public bool Ready=>_material!=null;
         public ArenaEnergyVfx(Transform parent)
         {
+            _appliedTier=VfxQualitySettings.Tier;
+            ReadSpinQuality();
             // Resources load guarantees the shader is a player-build dependency,
             // even though no catalog/material asset references this dynamic material.
             var shader=Resources.Load<Shader>("BCSAdditiveEnergyRibbon");
@@ -101,18 +108,37 @@ namespace BeybladeCombat
             end.a=streak?0:opacity*.04f;
             line.startColor=start;line.endColor=end;
         }
-        static void Arc(LineRenderer line,Vector3 center,float radius,float angle,float sweep,float wave=0)
+        static void Arc(LineRenderer line,Vector3 center,float radius,float angle,float sweep,float wave=0,int steps=Steps)
         {
-            for(int i=0;i<Steps;i++)
+            if(line.positionCount!=steps)line.positionCount=steps;
+            for(int i=0;i<steps;i++)
             {
-                float t=(float)i/(Steps-1),a=(angle+sweep*t)*Mathf.Deg2Rad;
+                float t=(float)i/(steps-1),a=(angle+sweep*t)*Mathf.Deg2Rad;
                 float r=radius*(1+wave*Mathf.Sin(t*13f));
                 line.SetPosition(i,center+new Vector3(Mathf.Cos(a)*r,0,Mathf.Sin(a)*r));
             }
         }
+        void ReadSpinQuality()
+        {
+            _arcSteps=VfxQualitySettings.Budget(12,18,Steps,33);
+            _arcCount=VfxQualitySettings.Budget(1,2,2,2);
+            _airCount=VfxQualitySettings.Budget(0,1,2,2);
+            _historyBudget=VfxQualitySettings.Budget(10,16,Steps,MaxHistorySteps);
+            _floorEnabled=VfxQualitySettings.Tier!=VfxQualityTier.Low;
+        }
+        void RefreshSpinQuality()
+        {
+            if(_appliedTier==VfxQualitySettings.Tier)return;
+            _appliedTier=VfxQualitySettings.Tier;
+            ReadSpinQuality();
+            // A tier transition clears only cosmetic pose history, not transient
+            // impact effects. The next authoritative observation starts a new trace.
+            for(int slot=0;slot<2;slot++)HideSpin(slot);
+        }
         public void Spin(int slot,Vector3 position,float radius,float rotation,float rpm,float stability,Color tint,bool live)
         {
             if(!Ready||slot<0||slot>1)return;
+            RefreshSpinQuality();
             if(_motionLive[slot])HideSpin(slot);
             if(!live||!Valid(position)||!Finite(rpm)||!Finite(rotation)||!Finite(radius)||
                 !Finite(stability)||Mathf.Abs(rpm)<100)
@@ -126,17 +152,17 @@ namespace BeybladeCombat
             // Two partial arcs outside the blade, not a filled disk above it.
             // Actual sampled angle drives the sweep; no independent ticking orbit.
             Vector3 center=position+Vector3.up*.11f;
-            for(int i=0;i<2;i++)
+            for(int i=0;i<_arcCount;i++)
             {
                 var line=_spin[slot,i];
                 line.widthMultiplier=(.021f+.048f*power)*(i==0?1:.65f);
                 Colors(line,i==0?tint:Color.Lerp(tint,Color.white,.32f),(.17f+.65f*power)*(i==0?1:.6f));
                 Arc(line,center,radius*(1.22f+i*.20f),-rotation+180*i,
-                    (65+power*75)*(rpm<0?-1:1),(1-steadiness)*.065f);
+                    (65+power*75)*(rpm<0?-1:1),(1-steadiness)*.065f,_arcSteps);
                 line.gameObject.SetActive(true);
             }
             var wake=_spin[slot,2];
-            if(wake.positionCount!=Steps)wake.positionCount=Steps;
+            if(wake.positionCount!=_arcSteps)wake.positionCount=_arcSteps;
             // A render frame can repeat the same fixed-step snapshot (especially
             // at high render rates). Keep its existing wake until a new pose
             // arrives; do not flicker off every intervening render.
@@ -154,9 +180,9 @@ namespace BeybladeCombat
                 Vector3 edge=Vector3.Cross(Vector3.up,backward);
                 wake.widthMultiplier=.025f+.06f*power;
                 Colors(wake,tint,.6f*power,true);
-                for(int i=0;i<Steps;i++)
+                for(int i=0;i<_arcSteps;i++)
                 {
-                    float t=(float)i/(Steps-1);
+                    float t=(float)i/(_arcSteps-1);
                     wake.SetPosition(i,center+backward*(radius+length*t)
                         +edge*(Mathf.Sin(t*Mathf.PI)*radius*.18f));
                 }
@@ -171,6 +197,7 @@ namespace BeybladeCombat
             float stability,Vector2 velocity,bool grounded,Color tint,bool live)
         {
             if(!Ready||slot<0||slot>1)return;
+            RefreshSpinQuality();
             if(!live||!Valid(position)||!Valid(groundPosition)||!Finite(rotation)||!Finite(rpm)||
                 !Finite(radius)||!Finite(stability)||!Finite(velocity.x)||!Finite(velocity.y)||Mathf.Abs(rpm)<100)
             {HideSpin(slot);return;}
@@ -186,26 +213,27 @@ namespace BeybladeCombat
             _radius[slot]=radius;_speed[slot]=speed;_power[slot]=power;_tint[slot]=tint;
             Vector3 center=position+Vector3.up*.11f;
             float sign=rpm<0?-1f:1f;
-            for(int i=0;i<2;i++)
+            for(int i=0;i<_arcCount;i++)
             {
                 var line=_spin[slot,i];
                 line.widthMultiplier=(.018f+.044f*power)*(i==0?1:.58f);
                 Colors(line,i==0?tint:Color.Lerp(tint,Color.white,.35f),(.16f+.57f*power)*(i==0?1:.58f));
                 Arc(line,center,radius*(1.22f+i*.20f),-rotation+180*i,
-                    (65+power*75)*sign,(1-Mathf.Clamp01(stability))*.065f);
+                    (65+power*75)*sign,(1-Mathf.Clamp01(stability))*.065f,_arcSteps);
                 line.gameObject.SetActive(true);
             }
 
             // Air ribbons wind up and out around the actual spinning top. The
             // authoritative angle supplies phase, so RPM sets their angular speed.
-            for(int i=0;i<2;i++)
+            for(int i=0;i<_airCount;i++)
             {
                 var air=_spin[slot,4+i];
                 air.widthMultiplier=.012f+.018f*power;
                 Colors(air,Color.Lerp(tint,Color.white,.72f),.06f+.27f*power,true);
-                for(int j=0;j<Steps;j++)
+                if(air.positionCount!=_arcSteps)air.positionCount=_arcSteps;
+                for(int j=0;j<_arcSteps;j++)
                 {
-                    float t=(float)j/(Steps-1);
+                    float t=(float)j/(_arcSteps-1);
                     float a=(-rotation+i*180f+sign*t*(100+80*power))*Mathf.Deg2Rad;
                     float r=radius*(1.06f+.52f*t);
                     air.SetPosition(j,position+new Vector3(Mathf.Cos(a)*r,.08f+radius*(.28f+.38f*t),Mathf.Sin(a)*r));
@@ -215,11 +243,11 @@ namespace BeybladeCombat
 
             _wakeHistory[slot].Expire(_clock,WakeLife);
             _floorHistory[slot].Expire(_clock,FloorLife);
-            _wakeHistory[slot].Add(center,_clock,.022f);
-            if(grounded)
+            _wakeHistory[slot].Add(center,_clock,.022f,_historyBudget);
+            if(grounded&&_floorEnabled)
             {
                 if(!_wasGrounded[slot])_floorHistory[slot].Clear();
-                _floorHistory[slot].Add(groundPosition+Vector3.up*.025f,_clock,.035f);
+                _floorHistory[slot].Add(groundPosition+Vector3.up*.025f,_clock,.035f,_historyBudget);
             }
             _wasGrounded[slot]=grounded;
             _previous[slot]=position;_hasPrevious[slot]=true;
@@ -230,8 +258,9 @@ namespace BeybladeCombat
             float speed=_speed[slot],power=_power[slot],radius=_radius[slot];
             DrawTrace(_spin[slot,2],_wakeHistory[slot],_tint[slot],WakeLife,
                 radius*(1.6f+4.6f*speed),(.020f+.056f*speed)*(.45f+.55f*power),.26f+.45f*power);
-            DrawTrace(_spin[slot,3],_floorHistory[slot],_tint[slot],FloorLife,
+            if(_floorEnabled)DrawTrace(_spin[slot,3],_floorHistory[slot],_tint[slot],FloorLife,
                 radius*(2.1f+6.0f*speed),.014f+.025f*speed,.22f+.31f*power);
+            else _spin[slot,3].gameObject.SetActive(false);
         }
         void DrawTrace(LineRenderer line,History history,Color tint,float life,float maxLength,float width,float opacity)
         {
@@ -420,7 +449,9 @@ namespace BeybladeCombat
         }
         public void Advance(float dt)
         {
-            if(!Ready||!Finite(dt)||dt<=0)return;
+            if(!Ready)return;
+            RefreshSpinQuality();
+            if(!Finite(dt)||dt<=0)return;
             _clock+=dt;
             for(int slot=0;slot<2;slot++)
             {

@@ -1419,11 +1419,18 @@ namespace BeybladeCombat
         {
             var row = Region(parent, title, new Vector2(0, 1), Vector2.one,
                 new Vector2(14, top - 28), new Vector2(-14, top + 4));
-            var label = Region(row, "Label", new Vector2(0, .47f), Vector2.one);
-            Label(label, title, 15, Muted, TextAnchor.MiddleLeft, true);
-            var value = Region(row, "Value", new Vector2(.65f, .47f), Vector2.one);
+            // Leave a full font line box above the track at both reference
+            // resolutions. The previous 16.96-unit text box could truncate all glyphs.
+            var label = Region(row, "Label", new Vector2(0, .30f), new Vector2(.65f,1),
+                Vector2.zero,new Vector2(-4,0));
+            var heading = Label(label, title, 15, Muted, TextAnchor.MiddleLeft, true);
+            FitText(heading,13,15);
+            heading.verticalOverflow=VerticalWrapMode.Overflow;
+            var value = Region(row, "Value", new Vector2(.65f, .30f), Vector2.one);
             var text = Label(value, "0%", 16, Ink, TextAnchor.MiddleRight, true);
-            var bar = Region(row, "Bar", Vector2.zero, new Vector2(1, .30f));
+            FitText(text,13,16);
+            text.verticalOverflow=VerticalWrapMode.Overflow;
+            var bar = Region(row, "Bar", Vector2.zero, new Vector2(1, .23f));
             Image(bar,Line,false);
             var fill=Region(bar,"Fill",Vector2.zero,new Vector2(0,1));
             var fillImage=Image(fill,color,false);
