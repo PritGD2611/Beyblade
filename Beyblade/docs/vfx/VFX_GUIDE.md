@@ -1,0 +1,5 @@
+# VFX guide — Phase 0 baseline
+
+No new effect or debug control is installed yet. Open `Assets/Project/Scenes/CombatSimulator.unity` in the existing Unity Editor and enter Play Mode; use Practice or Single Player, select Circuit/Rift/Vortex and launch with the existing controls. F3 shows telemetry; Escape returns to menu. Existing Simulation Lab supports pause and inspection; replay comes from completed matches. Existing energy/contact effects are implemented in ArenaEffects and ArenaEnergyVfx; venue, bloom and camera are in ArenaVenue and ArenaCinematics. Do not confuse existing effects with new planned ones.
+
+Before/after capture procedure: use identical stadium/loadouts, launch and display resolution (1000x600 and 1920x1080 minimum); capture normal battle, heavy contact, menu showcase and terminal outcome. Keep screenshots under `docs/vfx/screenshots/` or link to preserved evidence. Record build/commit, quality, camera mode and performance. Existing archived reference paths and limitations are in PROJECT_NOTES.md. Phase 1 will add volume tuning and isolation validation; later phases will add per-effect preview instructions and quality controls.
