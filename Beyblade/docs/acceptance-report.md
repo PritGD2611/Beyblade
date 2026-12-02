@@ -4,10 +4,10 @@ Status: **native verification passed; standalone release gates pending**. Baseli
 
 | PROMPT.md criterion | Status | Required evidence |
 |---|---|---|
-| [ ] Configurable 6,000–8,000 launch RPM for all types | Pending | Actual catalog/launch tuning coverage, player/AI launch values and HUD captures |
+| [x] Configurable 6,000–8,000 launch RPM for all types | Native + standalone launch passed | Type-specific modular mapping tests and actual 2/4/8 player/AI launch snapshots; readable HUD captures |
 | [x] Average 1v1 duration 90–180 s; calm Attack 120–180 s, Stamina 180–300 s | Native passed | Four trials mean 124.13 s; isolated Attack 154.50 s and Stamina 254.00 s; Integrated2 measurements and Integrated3 passing suite |
-| [ ] Attack knockback and clean-hit RPM advantage | Pending | Deterministic clean-hit vs glancing/control trials and real PlayMode displacement, stagger/RPM/impulse samples, presentation capture |
-| [ ] Defense/Stamina/Balance roles | Pending | Matched contact/endurance fixtures and type-specific comparisons |
+| [x] Attack knockback and clean-hit RPM advantage | Native passed | `BattleContactSolverTests` and `MultiBeyImpactRuntimeTests.AttackKnocksStaminaFartherThanReverseAndLosesLessRpmOnCleanHit` passed; subjective feel remains manual |
+| [x] Defense/Stamina/Balance roles | Native passed | Type-specific launch and endurance fixtures, defense absorption/reflection and matched contact tests passed |
 | [ ] Normal 2–8, default 4 | Pending | Count selector 2–8, actual match completion at 2/4/8, rematch and next arena |
 | [ ] Career 4+ with placement rewards and preserved saves | Pending | Actual 4-player and later 8-player stages; placement/reward idempotency, old save fixture and archive audit |
 | [ ] Online configurable 2–8; host start, join/leave and authority | Pending | Actual independent 2/4/8 clients, partial lobby start, mid-round departure, match completion and per-client replicated states; if unavailable retain explicit manual gap |
@@ -57,7 +57,15 @@ These imply roughly 702–744 FPS at 1080p and 896–1,006 FPS at 1000×600 for 
 - Rebaked the Fusion network prefab for protocol 5. Added a focused standalone QA route for comparable 2/4/8 Normal frame samples, per-slot initial RPM, HUD, camera, replay/archive, Career placement, and disk reload checks. The release-flavoured runtime compiler and Editor script compilation both succeeded after adding that route.
 
 - Source commits: `fa3bc0e` (implementation) and `5fd722f` (tests and standalone wrappers). Windows candidate `Builds/WindowsMultiBeyCandidate/BeybladeCombatSimulator.exe`; build `build_776ebc659761`, 128,908,451 bytes, 55.815 seconds, zero build warnings/errors. EXE SHA-256 `3D2B0639CCC2E3BF326257F74AFCF6832808836A9BDB66B01473FE4D4D093889`; managed assembly SHA-256 `842C6F8DBA8FFE70CF49248BA7BC9B21BC4D5D2627051F31183FE0CE600F5768`. Full build report `docs/multi-bey/QA/BuildCandidate.txt`.
-- First standalone candidate checkpoint: `Standalone1000`, actual Normal count cycle 2–8 and high-quality launch, 2-body first ten seconds at 1,051.77 FPS / 0.951 ms mean / 1.259 ms p95 on RTX 5060 Laptop GPU (D3D12), telemetry and follow/group actions verified. Screenshots copied into the evidence directory. Match completion and subsequent competitor counts still pending at this checkpoint.
+- Standalone candidate `Standalone1000`: actual Normal count cycle 2–8 and high-quality launch. Completed two-body (139.13s, winner slot 1, 70 contacts) and four-body (146.88s, winner slot 1, 476 contacts) matches, archive reload, indexed measured report, reward and replay seek checks. Eight-body match entered and all eight launch snapshots passed. Telemetry and follow/group camera actions verified at all three counts. Independent disk audit of the two completed matches passed (ledger, profile backup, ownership, archive checksums, terminal states and indexed placements). Eight-body and Career terminal results pending at this checkpoint.
+
+| Comparable early live sample (first 10 simulation seconds, 1000×600, same arena/loadout/Normal difficulty) | 2 | 4 | 8 |
+|---|---:|---:|---:|
+| Mean FPS (uncapped, RTX 5060 Laptop GPU, D3D12) | 1051.77 | 1059.65 | 927.92 |
+| Mean frame ms | .951 | .944 | 1.078 |
+| p95 frame ms | 1.259 | 1.284 | 1.475 |
+
+All three samples include 8,192 retained frame measurements and all entrants alive. Eight-body mean FPS is 11.8% below the same-candidate two-body sample; p95 is 17.2% higher. Historic 2-body evidence is shown above, not treated as a controlled eight-body baseline. 1080p and terminal match evidence remain separate gates.
 - Per-trial duration, type matchups, placement/finish reasons: native results retained above; standalone pending.
 - Standalone offline/visual logs, independent profile audit: pending.
 - Independent online 2/4/8-player logs and authority comparisons: pending.

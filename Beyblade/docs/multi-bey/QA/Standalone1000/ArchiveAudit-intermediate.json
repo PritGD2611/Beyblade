@@ -1,0 +1,78 @@
+﻿{
+    "Status":  "PASS",
+    "Scope":  "Envelope, ledger, ownership, grant uniqueness, history, replay terminal/state and migration integrity only",
+    "Roots":  [
+                  {
+                      "Root":  "C:\\Users\\Prit\\AppData\\LocalLow\\DefaultCompany\\Beyblade\\MultiBeyQA\\e32927008408447e887ab15dd66c2531",
+                      "Primary":  {
+                                      "Name":  "profile.json",
+                                      "SHA256":  "50ECECD5B74F360CB48FE2F9539F0A1880CF1C33BCEFBD841544C5233378B31A",
+                                      "Revision":  2,
+                                      "Balance":  682,
+                                      "Experience":  115,
+                                      "Transactions":  4,
+                                      "Processed":  2,
+                                      "Titles":  0,
+                                      "Achievements":  1,
+                                      "Owned":  7
+                                  },
+                      "Backup":  {
+                                     "Name":  "profile.json.bak",
+                                     "SHA256":  "28FFAE40EE5B320F3D8C85826EAEFDA535B94BA533E9F935CCB4215636206CA9",
+                                     "Revision":  1,
+                                     "Balance":  605,
+                                     "Experience":  50,
+                                     "Transactions":  3,
+                                     "Processed":  1,
+                                     "Titles":  0,
+                                     "Achievements":  1,
+                                     "Owned":  7
+                                 },
+                      "ReplayCount":  2,
+                      "ReplayFrames":  977,
+                      "Replays":  [
+                                      {
+                                          "Name":  "replay-178777f63f72487e971001a8f12d439b.json",
+                                          "Competitors":  4,
+                                          "Winner":  1,
+                                          "Duration":  146.87918090820313,
+                                          "Placements":  [
+                                                             3,
+                                                             1,
+                                                             4,
+                                                             2
+                                                         ],
+                                          "Knockouts":  [
+                                                            0,
+                                                            0,
+                                                            0,
+                                                            0
+                                                        ],
+                                          "Frames":  502,
+                                          "Collisions":  476,
+                                          "SHA256":  "A65242FC5850ADD716EA6C17CA661716828C80D8A20A9E575C6D20E22FAE73D0"
+                                      },
+                                      {
+                                          "Name":  "replay-54e873b24c4f48cbb0a6df7d173d7e1b.json",
+                                          "Competitors":  2,
+                                          "Winner":  1,
+                                          "Duration":  139.125,
+                                          "Placements":  [
+                                                             2,
+                                                             1
+                                                         ],
+                                          "Knockouts":  [
+                                                            0,
+                                                            0
+                                                        ],
+                                          "Frames":  475,
+                                          "Collisions":  70,
+                                          "SHA256":  "D0147BA5262BE8FF990507AB9279CFF8BB01F03D8A1428F4344DAD35260AB312"
+                                      }
+                                  ],
+                      "MigrationFixtures":  [
+
+                                            ]
+                  }
+              ]
+}
