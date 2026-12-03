@@ -220,10 +220,107 @@ namespace BeybladeCombat
         public static ResolutionOption[] EnumerateMonitorResolutions(
             MonitorOption monitor, Resolution native, IEnumerable<Resolution> currentMonitorFallback = null)
         {
-            var options = monitor.Width > 0 && monitor.Height > 0
-                ? BuildResolutions(monitor.Display.resolutions, native)
-                : Array.Empty<ResolutionOption>();
-            return options.Length != 0 ? options : BuildResolutions(currentMonitorFallback, native);
+            // Unity 6000.3 exposes this property but throws NotSupportedException on
+            // the Windows standalone backend. Never let catalog discovery abort startup.
+            return ResolveResolutionSources(native,
+                monitor.Width > 0 && monitor.Height > 0 ? (Func<IEnumerable<Resolution>>)(() => monitor.Display.resolutions) : null,
+                currentMonitorFallback,
+                () => EnumerateWindowsModes(monitor));
+        }
+
+        /// <summary>Pure injectable source selection; unsupported or empty sources fall through.</summary>
+        public static ResolutionOption[] ResolveResolutionSources(Resolution native,
+            Func<IEnumerable<Resolution>> perDisplay, IEnumerable<Resolution> currentMonitorFallback,
+            Func<IEnumerable<Resolution>> verifiedWindowsFallback)
+        {
+            var options = TryBuildSource(perDisplay, native);
+            if (options.Length != 0) return options;
+            options = BuildResolutions(currentMonitorFallback, native);
+            return options.Length != 0 ? options : TryBuildSource(verifiedWindowsFallback, native);
+        }
+
+        private static ResolutionOption[] TryBuildSource(Func<IEnumerable<Resolution>> source, Resolution native)
+        {
+            if (source == null) return Array.Empty<ResolutionOption>();
+            try { return BuildResolutions(source(), native); }
+            catch (NotSupportedException) { return Array.Empty<ResolutionOption>(); }
+        }
+
+        private static IEnumerable<Resolution> EnumerateWindowsModes(MonitorOption monitor)
+        {
+#if UNITY_STANDALONE_WIN && !UNITY_EDITOR
+            return WindowsModes(monitor);
+#else
+            return Array.Empty<Resolution>();
+#endif
+        }
+
+        /// <summary>Only accepts a one-to-one physical geometry match, or an exact GDI device name
+        /// with matching geometry. Ambiguity returns -1 rather than borrowing another display's modes.</summary>
+        public static int FindWindowsMonitorIndex(MonitorOption monitor, IReadOnlyList<MonitorOption> unityMonitors,
+            IReadOnlyList<WindowsMonitorInfo> windowsMonitors)
+        {
+            if (unityMonitors == null || windowsMonitors == null || monitor.Width <= 0 || monitor.Height <= 0)
+                return -1;
+            int match = -1, exactName = -1;
+            int geometryCount = 0, nameCount = 0;
+            for (int i = 0; i < windowsMonitors.Count; i++)
+            {
+                var candidate = windowsMonitors[i];
+                if (!MatchesWindowsGeometry(monitor, candidate)) continue;
+                match = i;
+                geometryCount++;
+                if (string.Equals(monitor.Display.name, candidate.DeviceName, StringComparison.OrdinalIgnoreCase))
+                {
+                    exactName = i;
+                    nameCount++;
+                }
+            }
+            if (nameCount == 1)
+            {
+                int reverseNames = 0;
+                foreach (var unity in unityMonitors)
+                    if (MatchesWindowsGeometry(unity, windowsMonitors[exactName]) &&
+                        string.Equals(unity.Display.name, windowsMonitors[exactName].DeviceName, StringComparison.OrdinalIgnoreCase))
+                        reverseNames++;
+                if (reverseNames == 1) return exactName;
+            }
+            if (geometryCount != 1) return -1;
+            int reverseMatches = 0;
+            foreach (var unity in unityMonitors)
+                if (MatchesWindowsGeometry(unity, windowsMonitors[match])) reverseMatches++;
+            return reverseMatches == 1 ? match : -1;
+        }
+
+        private static bool MatchesWindowsGeometry(MonitorOption unity, WindowsMonitorInfo windows)
+        {
+            var work = unity.Display.workArea;
+            return !string.IsNullOrEmpty(windows.DeviceName) && unity.Width > 0 && unity.Height > 0 &&
+                windows.Bounds.width == unity.Width && windows.Bounds.height == unity.Height &&
+                work.width > 0 && work.height > 0 && windows.WorkArea.width > 0 && windows.WorkArea.height > 0 &&
+                work.Equals(new RectInt(windows.WorkArea.x - windows.Bounds.x,
+                    windows.WorkArea.y - windows.Bounds.y, windows.WorkArea.width, windows.WorkArea.height));
+        }
+
+        /// <summary>Returns the uniquely mapped OS primary display, never an assumed list index.</summary>
+        public static bool TryGetWindowsPrimaryMonitor(IReadOnlyList<MonitorOption> monitors, out MonitorOption primary)
+        {
+            primary = default;
+#if UNITY_STANDALONE_WIN && !UNITY_EDITOR
+            var windows = ReadWindowsMonitors();
+            if (monitors == null) return false;
+            int count = 0;
+            foreach (var monitor in monitors)
+            {
+                int index = FindWindowsMonitorIndex(monitor, monitors, windows);
+                if (index < 0 || !windows[index].IsPrimary) continue;
+                primary = monitor;
+                count++;
+            }
+            if (count == 1) return true;
+            primary = default;
+#endif
+            return false;
         }
 
         /// <summary>
@@ -292,6 +389,117 @@ namespace BeybladeCombat
 #if UNITY_STANDALONE_WIN && !UNITY_EDITOR
         [DllImport("user32.dll", ExactSpelling = true)]
         private static extern uint GetDpiForWindow(IntPtr window);
+
+        [StructLayout(LayoutKind.Sequential)]
+        private struct NativeRect { public int Left, Top, Right, Bottom; }
+
+        [StructLayout(LayoutKind.Sequential, CharSet = CharSet.Unicode)]
+        private struct NativeMonitorInfo
+        {
+            public uint Size;
+            public NativeRect Bounds, WorkArea;
+            public uint Flags;
+            [MarshalAs(UnmanagedType.ByValTStr, SizeConst = 32)] public string DeviceName;
+        }
+
+        // DEVMODEW is 220 bytes (fixed Unicode character arrays and the display union).
+        // Only the documented display fields are read; dmSize is mandatory for enumeration.
+        [StructLayout(LayoutKind.Explicit, Size = 220)]
+        private struct NativeDisplayMode
+        {
+            [FieldOffset(68)] public ushort Size;
+            [FieldOffset(72)] public uint Fields;
+            [FieldOffset(168)] public uint BitsPerPixel;
+            [FieldOffset(172)] public uint Width;
+            [FieldOffset(176)] public uint Height;
+            [FieldOffset(184)] public uint Frequency;
+        }
+
+        [return: MarshalAs(UnmanagedType.Bool)]
+        private delegate bool MonitorCallback(IntPtr monitor, IntPtr hdc, IntPtr rect, IntPtr data);
+
+        [DllImport("user32.dll", ExactSpelling = true)]
+        [return: MarshalAs(UnmanagedType.Bool)]
+        private static extern bool EnumDisplayMonitors(IntPtr hdc, IntPtr clip, MonitorCallback callback, IntPtr data);
+        [DllImport("user32.dll", ExactSpelling = true, CharSet = CharSet.Unicode)]
+        [return: MarshalAs(UnmanagedType.Bool)]
+        private static extern bool GetMonitorInfoW(IntPtr monitor, ref NativeMonitorInfo info);
+        [DllImport("user32.dll", ExactSpelling = true, CharSet = CharSet.Unicode)]
+        [return: MarshalAs(UnmanagedType.Bool)]
+        private static extern bool EnumDisplaySettingsW(string deviceName, int modeNumber, ref NativeDisplayMode mode);
+        [DllImport("user32.dll", ExactSpelling = true)]
+        private static extern IntPtr SetThreadDpiAwarenessContext(IntPtr context);
+
+        private static RectInt ToRect(NativeRect rect) => new RectInt(rect.Left, rect.Top,
+            rect.Right - rect.Left, rect.Bottom - rect.Top);
+
+        private static List<WindowsMonitorInfo> ReadWindowsMonitors()
+        {
+            var result = new List<WindowsMonitorInfo>();
+            try
+            {
+                // Without physical coordinates a match is not reliable. Do not use virtualized geometry.
+                IntPtr prior = SetThreadDpiAwarenessContext(new IntPtr(-4));
+                if (prior == IntPtr.Zero) return result;
+                try
+                {
+                    bool complete = true;
+                    MonitorCallback callback = (handle, hdc, rect, data) =>
+                    {
+                        var info = new NativeMonitorInfo { Size = (uint)Marshal.SizeOf(typeof(NativeMonitorInfo)) };
+                        if (!GetMonitorInfoW(handle, ref info) || string.IsNullOrEmpty(info.DeviceName))
+                        {
+                            complete = false;
+                            return false;
+                        }
+                        result.Add(new WindowsMonitorInfo { DeviceName = info.DeviceName,
+                            Bounds = ToRect(info.Bounds), WorkArea = ToRect(info.WorkArea), IsPrimary = (info.Flags & 1u) != 0 });
+                        return true;
+                    };
+                    if (!EnumDisplayMonitors(IntPtr.Zero, IntPtr.Zero, callback, IntPtr.Zero) || !complete)
+                        result.Clear();
+                    GC.KeepAlive(callback);
+                }
+                finally { SetThreadDpiAwarenessContext(prior); }
+            }
+            catch (DllNotFoundException) { result.Clear(); }
+            catch (EntryPointNotFoundException) { result.Clear(); }
+            return result;
+        }
+
+        private static IEnumerable<Resolution> WindowsModes(MonitorOption monitor)
+        {
+            var result = new List<Resolution>();
+            if (monitor.Width <= 0 || monitor.Height <= 0) return result;
+            try
+            {
+                var layout = new List<DisplayInfo>();
+                Screen.GetDisplayLayout(layout);
+                var unity = BuildMonitors(layout, Screen.mainWindowDisplayInfo);
+                var windows = ReadWindowsMonitors();
+                int index = FindWindowsMonitorIndex(monitor, unity, windows);
+                if (index < 0) return result;
+                string device = windows[index].DeviceName;
+                // Verify that the mapped device's current display mode agrees with the physical bounds.
+                var current = new NativeDisplayMode { Size = (ushort)Marshal.SizeOf(typeof(NativeDisplayMode)) };
+                if (!EnumDisplaySettingsW(device, -1, ref current) || current.Width != (uint)monitor.Width ||
+                    current.Height != (uint)monitor.Height) return result;
+                const uint required = 0x00080000 | 0x00100000 | 0x00400000; // DM_PELSWIDTH | DM_PELSHEIGHT | DM_DISPLAYFREQUENCY
+                for (int i = 0; i < 16384; i++)
+                {
+                    var mode = new NativeDisplayMode { Size = (ushort)Marshal.SizeOf(typeof(NativeDisplayMode)) };
+                    if (!EnumDisplaySettingsW(device, i, ref mode)) break;
+                    if ((mode.Fields & required) != required || mode.Width == 0 || mode.Width > 32768 ||
+                        mode.Height == 0 || mode.Height > 32768 || mode.Frequency <= 1 || mode.BitsPerPixel < 24) continue;
+                    result.Add(new Resolution { width = (int)mode.Width, height = (int)mode.Height,
+                        refreshRateRatio = new RefreshRate { numerator = mode.Frequency, denominator = 1 } });
+                }
+            }
+            catch (DllNotFoundException) { result.Clear(); }
+            catch (EntryPointNotFoundException) { result.Clear(); }
+            catch (NotSupportedException) { result.Clear(); }
+            return result;
+        }
 #endif
 
         private static void AddMonitor(List<MonitorOption> result, Dictionary<string, int> nameCounts, DisplayInfo display)

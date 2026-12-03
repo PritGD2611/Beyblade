@@ -1,4 +1,5 @@
 using System;
+using System.Collections.Generic;
 using System.Linq;
 using System.Reflection;
 using NUnit.Framework;
@@ -79,6 +80,87 @@ namespace BeybladeCombat.Tests
             var fallback = (Array)Call("EnumerateMonitorResolutions", invalid, native, new[] { native });
             Assert.That(fallback.Length, Is.EqualTo(1));
             Assert.That(Native(fallback.GetValue(0)), Is.True);
+        }
+
+        [Test]
+        public void ResolutionCatalog_UnsupportedUnityGetterUsesCurrentModesBeforeWindows()
+        {
+            var native = Mode(1920, 1080);
+            Func<IEnumerable<Resolution>> unsupported = () => throw new NotSupportedException("DisplayInfo.resolutions is currently not supported on this platform.");
+            bool windowsCalled = false;
+            Func<IEnumerable<Resolution>> windows = () => { windowsCalled = true; return new[] { Mode(2560, 1440) }; };
+            var options = (Array)Call("ResolveResolutionSources", native, unsupported,
+                new[] { Mode(1920, 1080, 60000, 1001) }, windows);
+            Assert.That(options.Length, Is.EqualTo(1));
+            Assert.That(Width(options.GetValue(0)), Is.EqualTo(1920));
+            Assert.That(GameApi.Get<RefreshRate[]>(options.GetValue(0), "RefreshRates")[0].denominator, Is.EqualTo(1001u));
+            Assert.That(windowsCalled, Is.False);
+        }
+
+        [Test]
+        public void ResolutionCatalog_UnsupportedNoncurrentDisplayUsesOnlyVerifiedWindowsModes()
+        {
+            var native = Mode(2560, 1440);
+            Func<IEnumerable<Resolution>> unsupported = () => throw new NotSupportedException();
+            Func<IEnumerable<Resolution>> windows = () => new[] { Mode(2560, 1440, 75), Mode(1920, 1080, 60) };
+            var options = (Array)Call("ResolveResolutionSources", native, unsupported, null, windows);
+            Assert.That(options.Length, Is.EqualTo(2));
+            Assert.That(Native(options.GetValue(1)), Is.True);
+            Assert.That(GameApi.Get<RefreshRate[]>(options.GetValue(1), "RefreshRates")[0].numerator, Is.EqualTo(75u));
+            Assert.That(((Array)Call("ResolveResolutionSources", native, unsupported, null, null)).Length, Is.Zero);
+        }
+
+        [Test]
+        public void ResolutionCatalog_SupportedPerDisplaySourceTakesPrecedence()
+        {
+            var native = Mode(1920, 1080);
+            Func<IEnumerable<Resolution>> supported = () => new[] { Mode(1920, 1080, 144) };
+            Func<IEnumerable<Resolution>> unused = () => throw new InvalidOperationException("Windows source should not be consulted");
+            var options = (Array)Call("ResolveResolutionSources", native, supported, new[] { native }, unused);
+            Assert.That(GameApi.Get<RefreshRate[]>(options.GetValue(0), "RefreshRates")[0].numerator, Is.EqualTo(144u));
+        }
+
+        static Array WindowsMonitors(params (string name, RectInt bounds, RectInt work, bool primary)[] monitors)
+        {
+            var result = Array.CreateInstance(GameApi.Type("WindowsMonitorInfo"), monitors.Length);
+            for (int i = 0; i < monitors.Length; i++)
+            {
+                var m = monitors[i];
+                result.SetValue(GameApi.Make("WindowsMonitorInfo", ("DeviceName", m.name), ("Bounds", m.bounds),
+                    ("WorkArea", m.work), ("IsPrimary", m.primary)), i);
+            }
+            return result;
+        }
+
+        [Test]
+        public void WindowsMapping_RequiresUniquePhysicalGeometryAcrossBothLayouts()
+        {
+            var a = Monitor("Panel A", 1920, 1080, new RectInt(0, 0, 1920, 1032));
+            var b = Monitor("Panel B", 2560, 1440, new RectInt(0, 40, 2560, 1400));
+            var unity = (Array)Call("BuildMonitors", new[] { a, b }, a);
+            var windows = WindowsMonitors(("Device B", new RectInt(-2560, 100, 2560, 1440), new RectInt(-2560, 140, 2560, 1400), false),
+                ("Device A", new RectInt(0, 0, 1920, 1080), new RectInt(0, 0, 1920, 1032), true));
+            Assert.That(Call("FindWindowsMonitorIndex", unity.GetValue(0), unity, windows), Is.EqualTo(1));
+            Assert.That(Call("FindWindowsMonitorIndex", unity.GetValue(1), unity, windows), Is.EqualTo(0));
+
+            var duplicate = (Array)Call("BuildMonitors", new[] { a, a }, a);
+            Assert.That(Call("FindWindowsMonitorIndex", duplicate.GetValue(0), duplicate, windows), Is.EqualTo(-1));
+            var ambiguous = WindowsMonitors(("Device A", new RectInt(0, 0, 1920, 1080), new RectInt(0, 0, 1920, 1032), true),
+                ("Device C", new RectInt(1920, 0, 1920, 1080), new RectInt(1920, 0, 1920, 1032), false));
+            Assert.That(Call("FindWindowsMonitorIndex", unity.GetValue(0), unity, ambiguous), Is.EqualTo(-1));
+        }
+
+        [Test]
+        public void WindowsMapping_ExactDeviceNameCanDisambiguateButNotOverrideGeometry()
+        {
+            var a = Monitor("Device A", 1920, 1080, new RectInt(0, 0, 1920, 1032));
+            var b = Monitor("Device B", 1920, 1080, new RectInt(0, 0, 1920, 1032));
+            var unity = (Array)Call("BuildMonitors", new[] { a, b }, a);
+            var windows = WindowsMonitors(("Device B", new RectInt(-1920, 0, 1920, 1080), new RectInt(-1920, 0, 1920, 1032), false),
+                ("Device A", new RectInt(0, 0, 1920, 1080), new RectInt(0, 0, 1920, 1032), true));
+            Assert.That(Call("FindWindowsMonitorIndex", unity.GetValue(0), unity, windows), Is.EqualTo(1));
+            var wrong = WindowsMonitors(("Device A", new RectInt(0, 0, 2560, 1440), new RectInt(0, 0, 2560, 1400), true));
+            Assert.That(Call("FindWindowsMonitorIndex", unity.GetValue(0), unity, wrong), Is.EqualTo(-1));
         }
 
         [TestCase(1920, 1080, "16:9")]

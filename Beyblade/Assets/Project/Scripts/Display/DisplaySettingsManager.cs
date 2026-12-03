@@ -48,7 +48,12 @@ namespace BeybladeCombat
         float _nextPoll, _deadline, _windowSaveAt, _dpi;
         int _frameWidth, _frameHeight;
         bool _initialized, _verified, _windowSavePending, _wasFocused;
-        bool _hasVerified, _isolatedPersistence, _headless;
+        bool _hasVerified, _isolatedPersistence, _headless, _observeSession;
+        RectInt _latestNormalWindow;
+        string _latestNormalMonitorId;
+        bool _latestNormalValid;
+        int _lastNormalWidth, _lastNormalHeight;
+        Vector2Int _lastNormalPosition;
         string _persistenceKey = DisplayPersistence.Key;
         bool _snapshotInitialized;
         string _attemptFailure, _adjustment;
@@ -81,6 +86,7 @@ namespace BeybladeCombat
             }
             PreserveLaunchDisplay = _headless || preserveLaunchDisplay || Application.isEditor || HasScreenOverride(arguments) ||
                 ((HasFlag(arguments, "-display-native-qa") || !string.IsNullOrEmpty(isolatedPersistenceKey)) && !_isolatedPersistence);
+            _observeSession = !preserveLaunchDisplay && !Application.isEditor && !_headless;
             _wasFocused = Application.isFocused;
             if (_headless)
             {
@@ -102,6 +108,8 @@ namespace BeybladeCombat
             Confirmed = Chosen = FromActual(DisplayPersistence.Defaults());
             if (PreserveLaunchDisplay)
             {
+                _hasVerified = _observeSession;
+                if (_observeSession) CaptureConfirmedWindow();
                 SetStatus(_isolatedPersistence ? "Launch display preserved; using isolated QA preferences." :
                     "Launch display preserved; display changes are session only.");
                 return;
@@ -154,15 +162,18 @@ namespace BeybladeCombat
         {
             if (_headless) return default;
             int index = FindMonitor(monitorId);
-            return index >= 0 ? DesktopMode(_monitors[index]) : Screen.currentResolution;
+            return index >= 0 ? DesktopMode(_monitors[index]) :
+                string.IsNullOrEmpty(monitorId) ? Screen.currentResolution : default;
         }
 
         /// <summary>Changes graphics quality without resetting the user's frame pacing preferences.</summary>
         public void ApplyGraphicsQuality(int level)
         {
-            if (!_initialized || _headless || (PreserveLaunchDisplay && !_isolatedPersistence) || level < 0 || level >= QualitySettings.names.Length) return;
+            if (!_initialized || _headless || level < 0 || level >= QualitySettings.names.Length) return;
+            // Quality changes can reset vSync. Preserve the actual launch pacing even in CLI/QA sessions.
+            var timing = IsApplying || AwaitingConfirmation ? Chosen : Confirmed;
             if (QualitySettings.GetQualityLevel() != level) QualitySettings.SetQualityLevel(level);
-            ApplyTiming(IsApplying || AwaitingConfirmation ? Chosen : Confirmed);
+            ApplyTiming(timing);
             Observe();
         }
 
@@ -177,8 +188,41 @@ namespace BeybladeCombat
             }
             RefreshMonitors(false);
             Observe();
+            // A draft that changes only timing or framing must not normalize or resize
+            // the existing window (including intentionally oversized CLI test viewports).
+            if (!Risky(Chosen, request) || MatchesGeometry(Actual, request))
+            {
+                ApplyNonGeometry(request);
+                return;
+            }
             CaptureConfirmedWindow();
             Begin(request, Operation.Candidate, "Applying display settings.");
+        }
+
+        void ApplyNonGeometry(DisplayConfiguration request)
+        {
+            var normalized = DisplayPersistence.Normalize(request);
+            var previous = Confirmed;
+            ApplyTiming(normalized);
+            Observe();
+            if (Actual.VSync != normalized.VSync || Actual.FpsCap != normalized.FpsCap)
+            {
+                ApplyTiming(previous);
+                Observe();
+                SetStatus("Frame pacing request was not applied; previous settings restored.");
+                return;
+            }
+            // Keep the observed launch geometry; never call SetResolution or MoveMainWindowTo here.
+            CaptureConfirmedWindow();
+            var confirmed = Confirmed;
+            confirmed.VSync = Actual.VSync;
+            confirmed.FpsCap = Actual.FpsCap;
+            confirmed.LockAspect = normalized.LockAspect;
+            Confirmed = Chosen = confirmed;
+            _hasVerified = true;
+            _adjustment = "";
+            SetStatus(SaveConfirmed() ? "Frame pacing and camera framing verified; window unchanged." :
+                "Frame pacing and camera framing verified; preferences could not be saved.");
         }
 
         /// <summary>Commits only the verified candidate currently shown by the engine.</summary>
@@ -187,6 +231,7 @@ namespace BeybladeCombat
             if (!AwaitingConfirmation || IsApplying) return;
             RefreshMonitors(false);
             Observe();
+            if (Chosen.Mode == FullScreenMode.Windowed && !TryWindow(out _)) return;
             if (!Matches(Actual, Chosen))
             {
                 Revert();
@@ -279,6 +324,7 @@ namespace BeybladeCombat
                     {
                         _window = default;
                         _windowMonitorId = null;
+                        _latestNormalValid = false;
                     }
                     Commit(operation == Operation.Restore ? "Previous display settings restored." :
                            operation == Operation.Reset ? "Native display defaults restored." : "Display settings verified.");
@@ -356,6 +402,13 @@ namespace BeybladeCombat
             ApplyTiming(request);
             var rate = Rate(request);
             if (rate.denominator == 0) rate = new RefreshRate { numerator = 0, denominator = 1 };
+#if UNITY_STANDALONE_WIN && !UNITY_EDITOR
+            if (request.Mode == FullScreenMode.Windowed && Actual.Mode == FullScreenMode.Windowed && !alreadyApplied)
+            {
+                var window = WindowHandle();
+                if (window != IntPtr.Zero && IsZoomed(window)) ShowWindow(window, 9); // SW_RESTORE
+            }
+#endif
             if (!alreadyApplied)
                 Screen.SetResolution(request.Width, request.Height, request.Mode, rate);
 
@@ -368,7 +421,7 @@ namespace BeybladeCombat
             {
                 RefreshMonitors(false);
                 Observe();
-                if (Matches(Actual, request)) break;
+                if (Matches(Actual, request) && !IsNativeWindowUnavailable()) break;
                 if (Time.realtimeSinceStartup >= end)
                 {
                     _attemptFailure = "Requested " + Describe(request) + ", actual " + Describe(Actual);
@@ -404,12 +457,70 @@ namespace BeybladeCombat
                     }
                     var position = Screen.mainWindowPosition;
                     int tolerance = Mathf.CeilToInt(8 * Mathf.Max(1, _dpi / 96f));
+#if UNITY_STANDALONE_WIN && !UNITY_EDITOR
+                    if (!TryNativeWindow(out var outer, out var workArea))
+                    {
+                        _attemptFailure = "Native window geometry is unavailable";
+                        yield break;
+                    }
+                    if (outer.width > workArea.width || outer.height > workArea.height)
+                    {
+                        // The measured non-client frame can exceed the startup estimate.
+                        // Shrink the client by the observed excess, verify, then re-clamp the origin.
+                        request.Width -= Mathf.Max(0, outer.width - workArea.width);
+                        request.Height -= Mathf.Max(0, outer.height - workArea.height);
+                        if (request.Width <= 0 || request.Height <= 0)
+                        {
+                            _attemptFailure = "Native outer window " + outer + " exceeds desktop work area " + workArea;
+                            yield break;
+                        }
+                        Chosen = request;
+                        _adjustment = "Window size was clamped using the measured native frame.";
+                        Screen.SetResolution(request.Width, request.Height, request.Mode, rate);
+                        yield return null;
+                        yield return null;
+                        float resizeDeadline = Time.realtimeSinceStartup + SettleSeconds;
+                        while (true)
+                        {
+                            Observe();
+                            if (Matches(Actual, request) && TryNativeWindow(out outer, out workArea)) break;
+                            if (Time.realtimeSinceStartup >= resizeDeadline)
+                            {
+                                _attemptFailure = "Clamped window size was not applied";
+                                yield break;
+                            }
+                            yield return null;
+                        }
+                        position = Screen.mainWindowPosition;
+                    }
+                    var clamped = DisplayOptions.ClampWindow(new RectInt(rect.position, outer.size), workArea);
+                    if (!ContainsRect(workArea, outer) || !Near(outer.position, clamped.position, tolerance))
+                    {
+                        var correctedPosition = position + clamped.position - outer.position;
+                        var correction = Screen.MoveMainWindowTo(target.Display, correctedPosition);
+                        float correctionDeadline = Time.realtimeSinceStartup + SettleSeconds;
+                        while (correction != null && !correction.isDone && Time.realtimeSinceStartup < correctionDeadline)
+                            yield return null;
+                        yield return null;
+                        RefreshMonitors(true);
+                        Observe();
+                        if (!TryNativeWindow(out outer, out workArea) || !ContainsRect(workArea, outer) ||
+                            !Near(outer.position, clamped.position, tolerance) ||
+                            !Matches(Actual, request))
+                        {
+                            _attemptFailure = "Native window bounds or position did not match the corrected request";
+                            yield break;
+                        }
+                    }
+                    UnityEngine.Debug.Log("DISPLAY native outer window " + outer + " within " + workArea);
+#else
                     if (Mathf.Abs(position.x - rect.x) > tolerance || Mathf.Abs(position.y - rect.y) > tolerance)
                     {
                         _attemptFailure = "Window position requested " + rect.position + ", actual " + position;
                         yield break;
                     }
                     UnityEngine.Debug.Log("DISPLAY window position " + position + " within " + target.WorkArea);
+#endif
                 }
             }
 
@@ -436,8 +547,8 @@ namespace BeybladeCombat
                     return false;
                 }
                 result.MonitorId = null;
-                result.Width = result.Mode == FullScreenMode.FullScreenWindow ? desktop.width : Mathf.Max(1, result.Width);
-                result.Height = result.Mode == FullScreenMode.FullScreenWindow ? desktop.height : Mathf.Max(1, result.Height);
+                result.Width = result.Mode == FullScreenMode.FullScreenWindow ? desktop.width : (result.Width > 0 ? result.Width : 1280);
+                result.Height = result.Mode == FullScreenMode.FullScreenWindow ? desktop.height : (result.Height > 0 ? result.Height : 720);
                 SetRate(ref result, desktop.refreshRateRatio);
                 return result.Width > 0 && result.Height > 0;
             }
@@ -500,7 +611,7 @@ namespace BeybladeCombat
         {
             var value = DisplayPersistence.Defaults();
             value.LockAspect = lockAspect;
-            value.MonitorId = _currentMonitorId;
+            value.MonitorId = PrimaryMonitorId() ?? _currentMonitorId;
             if (TryResolve(value, out var resolved, out _)) return resolved;
             value.Width = Mathf.Max(1, Screen.currentResolution.width);
             value.Height = Mathf.Max(1, Screen.currentResolution.height);
@@ -550,11 +661,16 @@ namespace BeybladeCombat
             if (IsApplying) return;
             if (AwaitingConfirmation)
             {
+                // A minimized window cannot provide valid native geometry. Preserve the
+                // deadline and revert immediately on restore if it has expired.
+                if (IsNativeWindowUnavailable()) return;
                 if (now >= _deadline || !Matches(Actual, Chosen))
                     Revert();
                 return;
             }
-            if ((PreserveLaunchDisplay && !_isolatedPersistence) || Application.isEditor || !_hasVerified) return;
+            if ((!_observeSession && !_isolatedPersistence) || Application.isEditor || !_hasVerified) return;
+
+            CacheNormalWindow(polled);
 
             if (!string.IsNullOrEmpty(Confirmed.MonitorId) && !ContainsMonitor(Confirmed.MonitorId))
             {
@@ -570,6 +686,16 @@ namespace BeybladeCombat
             if (Actual.Mode != Confirmed.Mode)
             {
                 if (Actual.Width <= 0 || Actual.Height <= 0) return;
+                if (Confirmed.Mode == FullScreenMode.Windowed && _latestNormalValid)
+                {
+                    _window = _latestNormalWindow;
+                    _windowMonitorId = _latestNormalMonitorId;
+                    var previous = Confirmed;
+                    previous.Width = _window.width;
+                    previous.Height = _window.height;
+                    previous.MonitorId = _windowMonitorId;
+                    Confirmed = previous;
+                }
                 var external = ToggleTarget(Actual.Mode != FullScreenMode.Windowed);
                 Begin(external, Operation.Candidate, "System display mode changed.");
                 return;
@@ -620,6 +746,9 @@ namespace BeybladeCombat
             if (Confirmed.Mode != FullScreenMode.Windowed || !TryWindow(out var rect)) return;
             _window = rect;
             _windowMonitorId = _currentMonitorId;
+            _latestNormalWindow = rect;
+            _latestNormalMonitorId = _currentMonitorId;
+            _latestNormalValid = true;
             Confirmed = FromActual(Confirmed);
             _windowSavePending = false;
         }
@@ -627,11 +756,30 @@ namespace BeybladeCombat
         bool TryWindow(out RectInt window)
         {
             window = default;
-            if (Screen.fullScreenMode != FullScreenMode.Windowed || Screen.width <= 0 || Screen.height <= 0 ||
-                IsNativeWindowMaximizedOrMinimized()) return false;
+            if (Screen.fullScreenMode != FullScreenMode.Windowed || Screen.width <= 0 || Screen.height <= 0) return false;
             var position = Screen.mainWindowPosition;
+#if UNITY_STANDALONE_WIN && !UNITY_EDITOR
+            if (!TryNativeWindow(out var outer, out _)) return false;
+            // Store the engine client size and the real outer monitor-local origin separately.
+            position = outer.position;
+#endif
             window = new RectInt(position.x, position.y, Screen.width, Screen.height);
             return true;
+        }
+
+        void CacheNormalWindow(bool force)
+        {
+            if (Actual.Mode != FullScreenMode.Windowed || Confirmed.Mode != FullScreenMode.Windowed) return;
+            var position = Screen.mainWindowPosition;
+            if (!force && _lastNormalWidth == Actual.Width && _lastNormalHeight == Actual.Height &&
+                _lastNormalPosition == position) return;
+            if (!TryWindow(out var rect)) return;
+            _lastNormalWidth = Actual.Width;
+            _lastNormalHeight = Actual.Height;
+            _lastNormalPosition = position;
+            _latestNormalWindow = rect;
+            _latestNormalMonitorId = _currentMonitorId;
+            _latestNormalValid = true;
         }
 
         RectInt WindowRectFor(DisplayConfiguration request, MonitorOption monitor)
@@ -671,17 +819,47 @@ namespace BeybladeCombat
 #endif
         }
 
-        static bool IsNativeWindowMaximizedOrMinimized()
+        static bool IsNativeWindowUnavailable()
         {
 #if UNITY_STANDALONE_WIN && !UNITY_EDITOR
             IntPtr handle = WindowHandle();
-            return handle != IntPtr.Zero && (IsZoomed(handle) || IsIconic(handle));
+            return handle == IntPtr.Zero || !IsWindow(handle) || IsIconic(handle);
 #else
             return false;
 #endif
         }
 
 #if UNITY_STANDALONE_WIN && !UNITY_EDITOR
+        static bool Near(Vector2Int a, Vector2Int b, int tolerance) =>
+            Mathf.Abs(a.x - b.x) <= tolerance && Mathf.Abs(a.y - b.y) <= tolerance;
+
+        static bool ContainsRect(RectInt bounds, RectInt rect) => rect.width > 0 && rect.height > 0 &&
+            rect.xMin >= bounds.xMin && rect.yMin >= bounds.yMin && rect.xMax <= bounds.xMax && rect.yMax <= bounds.yMax;
+
+        static bool TryNativeWindow(out RectInt outer, out RectInt workArea)
+        {
+            outer = workArea = default;
+            var window = WindowHandle();
+            if (window == IntPtr.Zero || !IsWindow(window) || IsIconic(window) || IsZoomed(window) ||
+                !GetWindowRect(window, out var rect) || !GetClientRect(window, out var client) ||
+                rect.Right <= rect.Left || rect.Bottom <= rect.Top || client.Right <= client.Left || client.Bottom <= client.Top)
+                return false;
+            var monitor = MonitorFromWindow(window, 2); // MONITOR_DEFAULTTONEAREST
+            if (!TryMonitorInfo(monitor, out var info)) return false;
+            outer = RelativeRect(rect, info.Monitor);
+            workArea = RelativeRect(info.Work, info.Monitor);
+            return outer.width > 0 && outer.height > 0 && workArea.width > 0 && workArea.height > 0;
+        }
+
+        static RectInt RelativeRect(NativeRect rect, NativeRect monitor) => new RectInt(
+            rect.Left - monitor.Left, rect.Top - monitor.Top, rect.Right - rect.Left, rect.Bottom - rect.Top);
+
+        static bool TryMonitorInfo(IntPtr handle, out NativeMonitorInfo info)
+        {
+            info = new NativeMonitorInfo { Size = Marshal.SizeOf<NativeMonitorInfo>() };
+            return handle != IntPtr.Zero && GetMonitorInfo(handle, ref info);
+        }
+
         static IntPtr WindowHandle()
         {
             try
@@ -694,10 +872,25 @@ namespace BeybladeCombat
 
         [StructLayout(LayoutKind.Sequential)]
         struct NativeRect { public int Left, Top, Right, Bottom; }
+        [StructLayout(LayoutKind.Sequential)]
+        struct NativePoint { public int X, Y; }
+        [StructLayout(LayoutKind.Sequential, CharSet = CharSet.Unicode)]
+        struct NativeMonitorInfo
+        {
+            public int Size;
+            public NativeRect Monitor, Work;
+            public uint Flags;
+            [MarshalAs(UnmanagedType.ByValTStr, SizeConst = 32)] public string Device;
+        }
         [DllImport("user32.dll")] static extern bool GetWindowRect(IntPtr window, out NativeRect rect);
         [DllImport("user32.dll")] static extern bool GetClientRect(IntPtr window, out NativeRect rect);
         [DllImport("user32.dll")] static extern bool IsZoomed(IntPtr window);
         [DllImport("user32.dll")] static extern bool IsIconic(IntPtr window);
+        [DllImport("user32.dll")] static extern bool IsWindow(IntPtr window);
+        [DllImport("user32.dll")] static extern bool ShowWindow(IntPtr window, int command);
+        [DllImport("user32.dll")] static extern IntPtr MonitorFromWindow(IntPtr window, uint flags);
+        [DllImport("user32.dll")] static extern IntPtr MonitorFromPoint(NativePoint point, uint flags);
+        [DllImport("user32.dll", CharSet = CharSet.Unicode)] static extern bool GetMonitorInfo(IntPtr monitor, ref NativeMonitorInfo info);
 #endif
 
         void RefreshMonitors(bool force)
@@ -720,7 +913,7 @@ namespace BeybladeCombat
                 foreach (var id in _staleMonitorIds) _desktopModes.Remove(id);
             }
 
-            int index = DisplayOptions.FindMonitorIndex(_monitors, null, current);
+            int index = IdentifyCurrentMonitor(current);
             string currentId = index >= 0 ? _monitors[index].Id : null;
             bool monitorChanged = currentId != _currentMonitorId;
             _currentMonitorId = currentId;
@@ -788,11 +981,68 @@ namespace BeybladeCombat
 
         int FindMonitor(string id)
         {
-            for (int i = 0; i < _monitors.Length; i++)
-                if (_monitors[i].Id == id) return i;
+            if (!string.IsNullOrEmpty(id))
+            {
+                for (int i = 0; i < _monitors.Length; i++)
+                    if (_monitors[i].Id == id) return i;
+                return -1;
+            }
             for (int i = 0; i < _monitors.Length; i++)
                 if (_monitors[i].Id == _currentMonitorId) return i;
-            return _monitors.Length > 0 ? 0 : -1;
+            return -1;
+        }
+
+        int IdentifyCurrentMonitor(DisplayInfo current)
+        {
+            int match = -1;
+            for (int i = 0; i < _monitors.Length; i++)
+            {
+                if (!_monitors[i].Display.Equals(current)) continue;
+                if (match >= 0) { match = -1; break; }
+                match = i;
+            }
+            if (match >= 0) return match;
+            // The engine's current snapshot and layout can straddle a mode change.
+            // Only infer identity from a unique name; never label a guessed first display actual.
+            for (int i = 0; i < _monitors.Length; i++)
+            {
+                if (string.IsNullOrEmpty(current.name) || _monitors[i].Display.name != current.name) continue;
+                if (match >= 0) return -1;
+                match = i;
+            }
+            return match;
+        }
+
+        string PrimaryMonitorId()
+        {
+#if UNITY_STANDALONE_WIN && !UNITY_EDITOR
+            var primary = MonitorFromPoint(default, 1); // MONITOR_DEFAULTTOPRIMARY
+            if (!TryMonitorInfo(primary, out var info) || (info.Flags & 1) == 0) return null;
+            var window = WindowHandle();
+            if (window != IntPtr.Zero && MonitorFromWindow(window, 2) == primary && ContainsMonitor(_currentMonitorId))
+                return _currentMonitorId;
+            // Unity does not expose a Win32 HMONITOR. A device name match is strongest;
+            // otherwise only accept unambiguous monitor dimensions and local work area.
+            string match = null;
+            foreach (var option in _monitors)
+                if (string.Equals(option.Name, info.Device, StringComparison.OrdinalIgnoreCase))
+                {
+                    if (match != null) return null;
+                    match = option.Id;
+                }
+            if (match != null) return match;
+            var work = RelativeRect(info.Work, info.Monitor);
+            foreach (var option in _monitors)
+            {
+                if (option.Width != info.Monitor.Right - info.Monitor.Left ||
+                    option.Height != info.Monitor.Bottom - info.Monitor.Top || !option.WorkArea.Equals(work)) continue;
+                if (match != null) return null;
+                match = option.Id;
+            }
+            return match;
+#else
+            return null;
+#endif
         }
 
         bool ContainsMonitor(string id)

@@ -38,6 +38,15 @@ namespace BeybladeCombat
         public DisplayInfo Display;
     }
 
+    /// <summary>Physical Win32 monitor geometry, captured with per-monitor DPI awareness.</summary>
+    public struct WindowsMonitorInfo
+    {
+        public string DeviceName;
+        public RectInt Bounds;
+        public RectInt WorkArea;
+        public bool IsPrimary;
+    }
+
     /// <summary>Observed engine state; Dpi is effective window DPI, or zero when unknown.</summary>
     public struct DisplaySnapshot
     {
