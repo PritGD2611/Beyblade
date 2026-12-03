@@ -25,12 +25,12 @@ Use independent accounts/clients supported by the existing Fusion flow and isola
 
 Run 2/4/8 live presentations with the same venue, resolution, VFX quality, hardware, graphics API, frame cap and capture policy. Avoid concurrent processes and profile after loading; collect at least 30 seconds where viable and report actual sample duration/frames. Keep early finishes as separate outcomes instead of extending them artificially. At 1080p High, use mean frame ms/FPS and p95 frame ms; a useful local 60 FPS target is p95 ≤16.67 ms (not a universal hardware guarantee). Record measured physics substeps, mean µs/substep, peak call ms, GC allocations or recorder unavailable, and visible behavior under the maximum number of bodies. Repeat at 1000×600 for layout/capture parity. The historical Phase 8 two-body data is a separate reference with different match conditions; compare the candidate 2/4/8 directly.
 
-## Reproduce automated verification on Final1
+## Reproduce automated verification on the final player
 
 From the Unity project root in PowerShell, use a new output directory per invocation. The following commands exercise the real built player, not synthetic completion flags:
 
 ```powershell
-$player = 'Builds/WindowsMultiBeyFinal1/BeybladeCombatSimulator.exe'
+$player = 'Builds/WindowsMultiBeyFinal2/BeybladeCombatSimulator.exe'
 powershell -NoProfile -ExecutionPolicy Bypass -File Documentation/QA/Invoke-CareerStandalone.ps1 -PlayerExe $player -OutputDir docs/multi-bey/QA/Repeat1920 -Mode multi-bey -Resolution 1920x1080
 powershell -NoProfile -ExecutionPolicy Bypass -File Documentation/QA/Invoke-CareerStandalone.ps1 -PlayerExe $player -OutputDir docs/multi-bey/QA/Repeat1000 -Mode multi-bey -Resolution 1000x600
 powershell -NoProfile -ExecutionPolicy Bypass -File Documentation/QA/Invoke-IndexedOnlineSmoke.ps1 -PlayerExe $player -OutputDir docs/multi-bey/QA/RepeatIndexed
@@ -39,3 +39,17 @@ powershell -NoProfile -ExecutionPolicy Bypass -File Documentation/QA/Invoke-Onli
 ```
 
 Run graphical scenarios sequentially, with the foreground player focused for keyboard checks. For a controlled performance comparison do not run native tests or headless clients concurrently. Use actual terminal markers, exit codes, per-peer logs, screenshot inspection and archive/profile audit; see `docs/acceptance-report.md` for candidate-specific results. Automated contact/audio tests do not replace a person's subjective assessment of impact feel or listening to sounds.
+
+Final1 supplied the graphical and live-network evidence; Final2 contains identical production gameplay code with a QA-only authoritative replay comparison correction. To reproduce only the affected playback stage of the retained recovery run on the original machine, use a fresh output directory and the actual retained host archive ID (do not fabricate an archive or substitute a different match):
+
+```powershell
+$player = (Resolve-Path 'Builds/WindowsMultiBeyFinal2/BeybladeCombatSimulator.exe').Path
+$out = Join-Path (Get-Location) 'docs/multi-bey/QA/RepeatRetainedPlayback'
+New-Item -ItemType Directory -Path $out -ErrorAction Stop | Out-Null
+$proc = Start-Process -FilePath $player -ArgumentList @('-batchmode','-nographics','-logFile',('"'+(Join-Path $out 'Player.log')+'"'),'--bcs-smoke-replay','08445e75ea8b45569bd55080613a690b') -PassThru -Wait
+$proc.ExitCode | Set-Content (Join-Path $out 'Exit.txt')
+if ($proc.ExitCode -ne 0) { throw "Playback failed: $($proc.ExitCode)" }
+powershell -NoProfile -ExecutionPolicy Bypass -File Documentation/QA/Validate-MultiBeyRecoveryEvidence.ps1 -EvidenceDir docs/multi-bey/QA/Final1Recovery -ReplayLog (Join-Path $out 'Player.log') -ReplayExitFile (Join-Path $out 'Exit.txt')
+```
+
+This read-only evidence validator does not relabel the original failed orchestrator; a fresh full recovery invocation on Final2 can be performed using the preceding command if a single continuous passing orchestrator execution is required. Manual checks above remain a checklist for a human session, not claims of completed human playtesting.

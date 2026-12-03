@@ -15,6 +15,8 @@
 - Add direct Next arena navigation, extended rematch and changed-venue tests, partial-capacity smoke, real indexed Career and legacy persistence integration coverage.
 - Keep first post-contact rendered pose visible before 30–60 ms presentation-only hold; prioritize heavy impact sound over a same-frame light sound. Resize and separate projected slot labels, reduce excessive follow zoom, and improve scaled roster readability. Dense labels may be omitted if all bounded candidate positions overlap; matching slot rings and HUD remain.
 
+- Complete 408-case native regression, actual 1080p standalone and partial-room verification; correct replay QA structural comparison after live recovery, and validate retained network stages plus separate successful Final2 playback without relabeling the failed orchestrator.
+
 ## Tuning reference
 
 All values below are the serialized `Assets/Project/Resources/BattleTuning.asset` defaults; use its inspector ranges in `BattleTuning.cs`. Changing gameplay tuning requires protocol-5 fingerprint agreement, native balance tests and fresh online verification.

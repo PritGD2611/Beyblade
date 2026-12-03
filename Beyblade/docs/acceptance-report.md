@@ -1,6 +1,6 @@
 # Multi-Bey acceptance report
 
-Status: **Final1 native, 1080p standalone, partial-capacity and indexed matrix verified; final recovery and 1000×600 follow-up pending**. Baseline commit `27766a8` (WindowsVfxPhase8). A test written or a feature implemented does not mark a criterion passed. Evidence below is tied to the named candidate; subsequent changes need a new build and affected regression gates.
+Status: **Final1 native, 1080p standalone, indexed/partial online and combined recovery evidence verified; final 1000×600 follow-up running**. Baseline commit `27766a8` (WindowsVfxPhase8). A test written or a feature implemented does not mark a criterion passed. Evidence below is tied to the named candidate; subsequent changes need a new build and affected regression gates.
 
 | PROMPT.md criterion | Status | Required evidence |
 |---|---|---|
@@ -8,9 +8,9 @@ Status: **Final1 native, 1080p standalone, partial-capacity and indexed matrix v
 | [x] Average 1v1 duration 90–180 s; calm Attack 120–180 s, Stamina 180–300 s | Native passed | Four trials mean 124.13 s; isolated Attack 154.50 s and Stamina 254.00 s; Integrated2 measurements and Integrated3 passing suite |
 | [x] Attack knockback and clean-hit RPM advantage | Native passed | `BattleContactSolverTests` and `MultiBeyImpactRuntimeTests.AttackKnocksStaminaFartherThanReverseAndLosesLessRpmOnCleanHit` passed; subjective feel remains manual |
 | [x] Defense/Stamina/Balance roles | Native passed | Type-specific launch and endurance fixtures, defense absorption/reflection and matched contact tests passed |
-| [x] Normal 2–8, default 4 | Native and checkpoint standalone passed | 21 actual original/rematch/changed-arena matches across 2–8; checkpoint 2/4/8 standalone completed. Final1 graphical follow-up remains separate. |
-| [x] Career 4+ with placement rewards and preserved saves | Native and checkpoint standalone passed | Actual Rookie 4/4/4 and strict Masters 6/7/8 titles, ordinary tier-five 8-slot match, real controlled KO award, migration/backup/replay/duplicate rejection. |
-| [ ] Online configurable 2–8; host start, join/leave and authority | Pending | Actual independent 2/4/8 clients, partial lobby start, mid-round departure, match completion and per-client replicated states; if unavailable retain explicit manual gap |
+| [x] Normal 2–8, default 4 | Native and Final1 standalone passed | 21 actual original/rematch/changed-arena matches across 2–8; Final1 1080p actual 2/4/8 and changed arena/rematch completed. |
+| [x] Career 4+ with placement rewards and preserved saves | Native and Final1 standalone passed | Actual Rookie 4/4/4 and strict Masters 6/7/8 titles, ordinary tier-five 8-slot match, real controlled KO award, migration/backup/replay/duplicate rejection. |
+| [x] Online configurable 2–8; host start, join/leave and authority | Indexed matrix, Final1 partial and combined recovery passed | Real independent 2/4/8 completion, four-slot departure, partial eight-capacity room, complete Prestige rematch and recovery; Final2 replay-only follow-up and retained-stage validation passed. Original recovery orchestrator exit 1 retained. |
 | [x] Eight-top stable frame rate before/after | Measured on test hardware | Final1 1080p isolated 2/4/8 early live samples; eight-top 611.19 FPS / 2.764 ms p95 with all eight alive, plus 30s sample. Checkpoint 1000×600 and historical two-top reference retained separately. |
 | [ ] HUD, camera and elimination feedback for N=2–8 | Pending | Live captures at 1000×600 and 1920×1080; local highlight, spectator view, all alive within frame and eliminated panels |
 | [ ] No regressions, tests pass, changelog | Pending | Full EditMode/PlayMode XML, zero new build warnings/errors, full offline and online regression, disk/replay audit, changelog |
@@ -148,5 +148,18 @@ The 30s values use the last 8,192 retained frames rather than an unbounded whole
 | Normal accessibility | 8 | 140.14 | 1 | 19.334 |
 
 Independent read-only `ArchiveAudit-final.json`: PASS, seven processed IDs, nine transactions, balance 1,001 SUPI, 395 XP, seven checked replays and 3,887 frames, valid primary and backup plus v1/v2/v3/future migration fixtures. The auditor validates checksum, ledger consistency, ownership, reward uniqueness, replay terminal state and indexed placements, not whether the player won. Current 1000×600 Final1 run remains separate from the earlier passing checkpoint at that resolution.
+
+
+### Final complete native regression
+
+`Native-FinalComplete/status.json` records a single combined native run: **408/408 passed**, 326 EditMode and 82 PlayMode, zero failures, skipped or inconclusive, 176.9s runner duration. Retained PlayMode XML and the individual earlier EditMode/strict Masters XML complement the combined per-test status. This run precedes the Final2 QA-driver-only change below.
+
+### Live recovery and exact authoritative playback (combined evidence)
+
+Final1 live recovery reached all network-stage markers: catalog/protocol refusal, missing-room retry, full-room refusal, launch timeout, launch leave/rejoin, completed first battle (148.475s, winner 0), changed-arena Prestige rematch (191.338s, winner 0), tactical input guards, guest departure (0.279s, winner 0), reconnect, abrupt host loss, guest fresh-host recovery and no online rewards. The original orchestrator exited **1** during the separate replay assertion. Preserve `Final1Recovery/Exit.txt` and original logs. The failure was independently reproduced as default value equality on `MatchSnapshot.ExtraStates` arrays, even for empty arrays with identical state, not corrupted recording data. All retained source/copy file hashes matched.
+
+Final2 changes **only the QA driver** (`OnlineSmokeDriver.cs`) to compare recording contents structurally and verify every distinct recording ID, every frame, competitor state, collision event and measured report. It also verifies positive playback advance for short disconnect recordings and paused restart to exact initial rendered state. No production physics, authority, presentation, archive format or gameplay replay change. Build `build_62b15f86d96e`, Windows x64, 128,924,835 bytes, 33.192s, zero warnings/errors; `Builds/WindowsMultiBeyFinal2/BeybladeCombatSimulator.exe`; EXE SHA-256 `3D2B0639CCC2E3BF326257F74AFCF6832808836A9BDB66B01473FE4D4D093889`; managed SHA-256 `EB204F7D6DB9061F240F53CC7A1C5D5B3605A8EDF45D586A1763EE3E34510414`. Build report `BuildFinal2.json`. The recompile command exited 0 but could not read Editor console; actual build diagnostics reported zero warnings/errors.
+
+The Final2 actual separate playback process exited **0**, replaying the three retained authoritative recordings (507, 653 and 2 frames), including the guest-disconnect result, with exact state/content, advance, pause, restart, return and no reward checks. `Final2Replay/Status.json`, `Exit.txt`, `Player-final.txt`. The read-only `Validate-MultiBeyRecoveryEvidence.ps1` then checked both stages and returned **0** (`CombinedRecoveryValidation.txt`), including seven distinct isolated roots and three unique host recordings. This is successful combined stage evidence; it is **not** a retroactive passing exit code for the original failed orchestrator. Full-capacity matrix results are retained for unchanged production protocol and authority; Final1 directly verifies partial capacity and live recovery. Final1 graphical tests and native suite verify identical production gameplay code to Final2, not a new graphical or full native invocation on Final2.
 
 Manual steps: `Documentation/QA/MultiBeyManualChecklist.md`.
