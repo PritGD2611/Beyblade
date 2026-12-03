@@ -105,57 +105,63 @@ namespace BeybladeCombat
                     var initialExclusiveDraft = Field<DisplayConfiguration>(game, "_displayDraft");
                     Check(initialExclusiveDraft.Mode == FullScreenMode.ExclusiveFullScreen, "UI chose exclusive mode from actual enumerated options");
                     var modes = stateManager.GetResolutions(initialExclusiveDraft.MonitorId);
-                    bool supportsAlternateRate = modes.Any(m => m.RefreshRates != null && m.RefreshRates.Length > 1);
-                    bool selectedAlternateRate = false;
-                    if (supportsAlternateRate)
+                    var native = stateManager.GetNativeResolution(initialExclusiveDraft.MonitorId);
+                    foreach (var mode in modes)
+                        Debug.Log(Prefix + " EXCLUSIVE_CATALOG monitor=" + initialExclusiveDraft.MonitorId +
+                            " size=" + mode.Width + "x" + mode.Height + " rates=" +
+                            string.Join(",", (mode.RefreshRates ?? Array.Empty<RefreshRate>()).Select(r => r.numerator + "/" + r.denominator)));
+                    var nativeOption = DisplayOptions.NearestResolution(modes, native.width, native.height);
+                    var nativeNearest = DisplayOptions.NearestRefresh(nativeOption.RefreshRates, native.refreshRateRatio);
+                    Check(initialExclusiveDraft.Width == nativeOption.Width && initialExclusiveDraft.Height == nativeOption.Height &&
+                        SameStateRate(initialExclusiveDraft.RefreshNumerator, initialExclusiveDraft.RefreshDenominator,
+                            nativeNearest.numerator, nativeNearest.denominator), "initial exclusive draft selects native-nearest enumerated size and rational refresh");
+                    Check(initialExclusiveDraft.MonitorId == fullscreen.MonitorId, "native-nearest exclusive retains original monitor");
+                    CheckStateActual(fullscreen, "native-nearest exclusive draft only");
+                    CheckSaved(fullscreen, "native-nearest exclusive draft uncommitted");
+                    Debug.Log(Prefix + " EXCLUSIVE_NATIVE desktop=" + native.width + "x" + native.height + " @ " +
+                        native.refreshRateRatio.numerator + "/" + native.refreshRateRatio.denominator);
+                    // Predeclare both experiments from the same captured option, not from the
+                    // outcome of the first attempt. Prefer the nearest materially lower rate
+                    // (at least 1 Hz apart), or the nearest distinct lower rate if none qualifies.
+                    var lowerRates = nativeOption.RefreshRates.Where(r => r.denominator != 0 &&
+                        (ulong)r.numerator * nativeNearest.denominator < (ulong)nativeNearest.numerator * r.denominator)
+                        .OrderByDescending(r => r.value).ToArray();
+                    var lower = lowerRates.FirstOrDefault(r => nativeNearest.value - r.value >= 1.0);
+                    if (lower.denominator == 0) lower = lowerRates.FirstOrDefault();
+                    if (nativeOption.RefreshRates.Length == 1)
+                        Check(!HasButton("Refresh rate +") && !HasButton("Refresh rate -"),
+                            "refresh steppers disabled without alternate supported rates at native-nearest size");
+                    Debug.Log(Prefix + " EXCLUSIVE_PLAN native-nearest=" + nativeNearest.numerator + "/" + nativeNearest.denominator +
+                        " lower-enumerated=" + (lower.denominator != 0 ? lower.numerator + "/" + lower.denominator : "unavailable") +
+                        " size=" + nativeOption.Width + "x" + nativeOption.Height);
+                    yield return AttemptExclusiveState(fullscreen, initialExclusiveDraft, "native-nearest", "state-05-exclusive-confirmation");
+
+                    if (lower.denominator != 0)
                     {
-                        for (int i = 0; i < modes.Count && !HasButton("Refresh rate +"); i++)
-                            yield return Click("Resolution +");
+                        phase = "exclusive lower enumerated refresh";
+                        yield return Click("Display mode +");
+                        var lowerDraft = Field<DisplayConfiguration>(game, "_displayDraft");
+                        Check(lowerDraft.Equals(initialExclusiveDraft), "second exclusive experiment starts from same native-nearest draft");
                         Check(HasButton("Refresh rate +"), "actual supported resolution exposes alternate refresh options");
-                        var beforeRate = Field<DisplayConfiguration>(game, "_displayDraft");
-                        yield return Click("Refresh rate +");
-                        var afterRate = Field<DisplayConfiguration>(game, "_displayDraft");
-                        Check(!SameStateRate(beforeRate.RefreshNumerator, beforeRate.RefreshDenominator,
-                            afterRate.RefreshNumerator, afterRate.RefreshDenominator), "real UI selected a different rational refresh rate");
-                        Check(modes.Any(m => m.Width == afterRate.Width && m.Height == afterRate.Height && m.RefreshRates != null &&
-                            m.RefreshRates.Any(rate => SameStateRate(rate.numerator, rate.denominator,
-                                afterRate.RefreshNumerator, afterRate.RefreshDenominator))), "selected refresh is an enumerated mode");
-                        selectedAlternateRate = true;
+                        for (int i = 0; i < nativeOption.RefreshRates.Length &&
+                            !SameStateRate(lowerDraft.RefreshNumerator, lowerDraft.RefreshDenominator, lower.numerator, lower.denominator); i++)
+                        {
+                            yield return Click("Refresh rate +");
+                            lowerDraft = Field<DisplayConfiguration>(game, "_displayDraft");
+                        }
+                        Check(lowerDraft.Mode == FullScreenMode.ExclusiveFullScreen && lowerDraft.MonitorId == initialExclusiveDraft.MonitorId &&
+                            lowerDraft.Width == initialExclusiveDraft.Width && lowerDraft.Height == initialExclusiveDraft.Height &&
+                            SameStateRate(lowerDraft.RefreshNumerator, lowerDraft.RefreshDenominator, lower.numerator, lower.denominator) &&
+                            !SameStateRate(lowerDraft.RefreshNumerator, lowerDraft.RefreshDenominator,
+                                initialExclusiveDraft.RefreshNumerator, initialExclusiveDraft.RefreshDenominator),
+                            "real UI selected a distinct lower enumerated rational refresh at unchanged size and monitor");
+                        CheckStateActual(fullscreen, "lower exclusive draft only");
+                        CheckSaved(fullscreen, "lower exclusive draft uncommitted");
+                        yield return AttemptExclusiveState(fullscreen, lowerDraft, "lower-enumerated", "state-extra-selected-refresh");
                     }
                     else
                     {
-                        Check(!HasButton("Refresh rate +") && !HasButton("Refresh rate -"), "refresh steppers disabled without alternate supported rates");
-                        Debug.LogWarning(Prefix + " UNVERIFIED alternate refresh selection: no resolution with multiple enumerated rates");
-                    }
-                    var requestedExclusive = Field<DisplayConfiguration>(game, "_displayDraft");
-                    yield return Click("Apply display settings");
-                    deadline = Time.realtimeSinceStartup + 15f;
-                    while (!stateManager.AwaitingConfirmation && stateManager.IsApplying && Time.realtimeSinceStartup < deadline)
-                        yield return null;
-                    if (stateManager.AwaitingConfirmation)
-                    {
-                        yield return WaitDisplayConfirmation(FullScreenMode.ExclusiveFullScreen);
-                        var exclusive = stateManager.Chosen;
-                        CheckStateActual(exclusive, "exclusive candidate");
-                        Check(exclusive.Width == requestedExclusive.Width && exclusive.Height == requestedExclusive.Height &&
-                            SameStateRate(exclusive.RefreshNumerator, exclusive.RefreshDenominator,
-                                requestedExclusive.RefreshNumerator, requestedExclusive.RefreshDenominator), "engine applied selected exclusive size and refresh without substitution");
-                        Check(stateManager.Confirmed.Equals(fullscreen), "exclusive candidate not committed");
-                        CheckSaved(fullscreen, "exclusive pending record");
-                        yield return Capture("state-05-exclusive-confirmation");
-                        if (selectedAlternateRate) yield return Capture("state-extra-selected-refresh");
-                        yield return Click("Revert");
-                        yield return WaitDisplaySettled();
-                        CheckStateActual(fullscreen, "exclusive Revert");
-                        CheckSaved(fullscreen, "exclusive revert record");
-                    }
-                    else
-                    {
-                        Check(!stateManager.IsApplying && stateManager.Status.IndexOf("failed", StringComparison.OrdinalIgnoreCase) >= 0,
-                            "unapplied exclusive request honestly reports failure");
-                        CheckStateActual(fullscreen, "failed exclusive recovered previous mode");
-                        CheckSaved(fullscreen, "failed exclusive retained previous record");
-                        Debug.LogWarning(Prefix + " UNVERIFIED exclusive fullscreen: " + stateManager.Status);
+                        Debug.LogWarning(Prefix + " UNVERIFIED lower enumerated refresh: no distinct lower rate at native-nearest size");
                     }
                 }
                 else Debug.LogWarning(Prefix + " UNVERIFIED exclusive fullscreen: no enumerated modes");
@@ -260,6 +266,73 @@ namespace BeybladeCombat
                     stateManager.DisplayChanged -= onGeometry;
                 }
             }
+        }
+
+        IEnumerator AttemptExclusiveState(DisplayConfiguration baseline, DisplayConfiguration requested, string experiment, string capture)
+        {
+            CheckDesktopReadback(baseline, experiment + " desktop before apply");
+            Check(stateManager.GetResolutions(requested.MonitorId).Any(m => m.Width == requested.Width && m.Height == requested.Height &&
+                m.RefreshRates != null && m.RefreshRates.Any(rate => SameStateRate(rate.numerator, rate.denominator,
+                    requested.RefreshNumerator, requested.RefreshDenominator))), experiment + " selected refresh is an enumerated mode");
+            Debug.Log(Prefix + " EXCLUSIVE_ATTEMPT experiment=" + experiment + " monitor=" + requested.MonitorId +
+                " requested=" + requested.Width + "x" + requested.Height + " @ " + requested.RefreshNumerator + "/" + requested.RefreshDenominator +
+                " focus=" + Application.isFocused + " graphics=" + SystemInfo.graphicsDeviceType);
+            // A background player cannot establish an exclusive capability verdict.
+            if (!Application.isFocused)
+                Debug.LogWarning(Prefix + " EXCLUSIVE_INCONCLUSIVE experiment=" + experiment + " reason=player-not-focused-before-apply");
+            Check(Application.isFocused, experiment + " foreground focus immediately before apply (unfocused is inconclusive, not capability rejection)");
+            yield return Click("Apply display settings");
+            float deadline = Time.realtimeSinceStartup + 15f;
+            while (!stateManager.AwaitingConfirmation && stateManager.IsApplying && Time.realtimeSinceStartup < deadline)
+                yield return null;
+            if (stateManager.AwaitingConfirmation)
+            {
+                yield return WaitDisplayConfirmation(FullScreenMode.ExclusiveFullScreen);
+                var exclusive = stateManager.Chosen;
+                CheckStateActual(requested, experiment + " exclusive candidate");
+                var directRate = Screen.currentResolution.refreshRateRatio;
+                Check(SameStateRate(directRate.numerator, directRate.denominator, requested.RefreshNumerator, requested.RefreshDenominator),
+                    experiment + " direct Unity currentResolution exclusive rational refresh " + directRate.numerator + "/" + directRate.denominator);
+                Check(exclusive.Width == requested.Width && exclusive.Height == requested.Height && exclusive.MonitorId == requested.MonitorId &&
+                    SameStateRate(exclusive.RefreshNumerator, exclusive.RefreshDenominator, requested.RefreshNumerator, requested.RefreshDenominator),
+                    experiment + " engine applied selected exclusive size and refresh without substitution");
+                Check(stateManager.Confirmed.Equals(baseline), experiment + " exclusive candidate not committed");
+                CheckSaved(baseline, experiment + " exclusive pending record");
+                Debug.Log(Prefix + " EXCLUSIVE_APPLIED experiment=" + experiment + " actual=" + stateManager.Actual.Width + "x" +
+                    stateManager.Actual.Height + " @ " + stateManager.Actual.RefreshRate.numerator + "/" + stateManager.Actual.RefreshRate.denominator);
+                yield return Capture(capture);
+                yield return Click("Revert");
+                yield return WaitDisplaySettled();
+                CheckStateActual(baseline, experiment + " exclusive Revert");
+                CheckSaved(baseline, experiment + " exclusive revert record");
+                CheckDesktopReadback(baseline, experiment + " desktop after Revert");
+                Debug.Log(Prefix + " EXCLUSIVE_ROLLBACK experiment=" + experiment + " result=verified");
+            }
+            else
+            {
+                Check(!stateManager.IsApplying && stateManager.Status.IndexOf("failed", StringComparison.OrdinalIgnoreCase) >= 0,
+                    experiment + " unapplied exclusive request honestly reports failure");
+                CheckStateActual(baseline, experiment + " failed exclusive recovered previous mode");
+                CheckSaved(baseline, experiment + " failed exclusive retained previous record");
+                CheckDesktopReadback(baseline, experiment + " desktop after rejection");
+                Debug.LogWarning(Prefix + " UNVERIFIED exclusive fullscreen: experiment=" + experiment + " " + stateManager.Status);
+                Debug.Log(Prefix + " EXCLUSIVE_REJECTED experiment=" + experiment + " rollback=verified actual=" +
+                    stateManager.Actual.Mode + " " + stateManager.Actual.Width + "x" + stateManager.Actual.Height + " @ " +
+                    stateManager.Actual.RefreshRate.numerator + "/" + stateManager.Actual.RefreshRate.denominator);
+                yield return WaitDisplaySettled();
+            }
+            Check(stateManager.Confirmed.Equals(baseline) && hud.IsDisplaySettingsMenu && !Field<bool>(game, "_displayRefreshPending") &&
+                !Field<bool>(game, "_displayDraftDirty") && Field<DisplayConfiguration>(game, "_displayDraft").Equals(stateManager.Chosen),
+                experiment + " settled rollback restores baseline and consumes UI draft");
+        }
+
+        void CheckDesktopReadback(DisplayConfiguration baseline, string context)
+        {
+            var desktop = Screen.currentResolution;
+            var rate = desktop.refreshRateRatio;
+            Check(desktop.width == baseline.Width && desktop.height == baseline.Height &&
+                SameStateRate(rate.numerator, rate.denominator, baseline.RefreshNumerator, baseline.RefreshDenominator),
+                context + " direct Unity currentResolution " + desktop.width + "x" + desktop.height + " @ " + rate.numerator + "/" + rate.denominator);
         }
 
         IEnumerator WaitDisplayConfirmation(FullScreenMode mode)
