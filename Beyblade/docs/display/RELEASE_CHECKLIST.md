@@ -102,3 +102,14 @@ Current disposition (PROMPT §6):
 - [ ] Dedicated live Pause, connected roster across remaining aspects, real native high-res/DPI/monitor changes/manual hardware and other limitations; final report/prime disposition.
 
 **Release NOT ACCEPTED** until remaining gates resolved or explicitly scoped by prime. See current acceptance-report reconciliation, not earlier pending rows.
+
+### Subsequent exact C7 terminal retry and seed checkpoint
+
+- [x] `MultiBey-Candidate7-1000x600Retry` terminal exit0, 394/394 assertions, seven measured matches, original and archived strict validator PASS; seven replays/3908 frames, 30 exact 1000×600 PNGs, seven migration fixtures, 46 raw files/29,779,853 bytes SHA-verified. `a3c66fc` scoped audit commit. First device-removal failure retained separately.
+- [x] Actual accessible 8-top terminal inspection: 48 rim samples, eight distinct roots/all-slot framing, actual hidden/restored controls, authoritative finished state/reward/profile/archive preserved; independent result/inspect/restored visual review corroborates full playable rim.
+- [ ] Compact live HUD world visibility: default overlays dim lower bodies; actual 125% high-contrast telemetry hides some competitors behind opaque panels, despite readable metrics/actions and no measured text clipping. GO numeral overlap and continuous VFX/preview scope remain limitations.
+- [ ] Startup reset: first fresh seed failed at thread start with actual D3D12 0x8007000E crash under severe system resource pressure. Verified stalled C5 read-only summary process holding ~28 GiB private memory terminated alone, memory recovery recorded. Second fresh seed verified F11/Keep, later drag cursor failure, graceful exit0; use only as a seed after strict independent evidence checks, never as full native PASS. Terminal reset probe outstanding.
+- [ ] Full standalone offline Career route remains distinct from the seven-match multi-bey route, no pass inferred. Physical/native hardware gaps unchanged. NOT ACCEPTED.
+
+- [x] `StartupReset-Candidate7-Retry` actual terminal Passed/DirectSuccess, exit0: exact saved Windowed seed verified by opt-in `cc1d2e6` gate; native 1920×1080 @179999/1000 requested/applied/read back, independent Win32 geometry, reset record and cleared remembered window stable after close, production custom absent→absent. Engine-owned preferences changed, no fallback needed. Preserve prior incomplete probe and failed full seed runs.
+- [ ] `Offline-Candidate7` separate 1920×1080 full standalone Career route active on unchanged artifact; terminal outcome pending. NOT ACCEPTED.
