@@ -5,6 +5,43 @@ namespace BeybladeCombat
 {
     public enum ArenaCameraPhase { Intro, Launch, Battle, Results, Replay }
 
+    /// <summary>Presentation projection math; the actual camera viewport is never stretched.</summary>
+    public static class ArenaAspect
+    {
+        public const float Reference = 16f / 9f;
+        public static float VerticalFov(float baseline, float aspect)
+        {
+            if (float.IsNaN(aspect) || float.IsInfinity(aspect) || aspect <= 0) aspect = Reference;
+            if (float.IsNaN(baseline) || float.IsInfinity(baseline)) baseline = 43f;
+            baseline = Mathf.Clamp(baseline, 1f, 80f);
+            float tangent = Mathf.Tan(baseline * .5f * Mathf.Deg2Rad);
+            // Hor+: retain vertical framing on wider screens and horizontal framing
+            // on narrower screens. Cap both angles; the existing fit solver handles
+            // geometry that still exceeds the frustum.
+            float desired = tangent * Mathf.Max(1f, Reference / aspect);
+            float cap = Mathf.Min(Mathf.Tan(80f * .5f * Mathf.Deg2Rad),
+                Mathf.Tan(105f * .5f * Mathf.Deg2Rad) / aspect);
+            if (aspect >= Reference && tangent <= cap) return baseline;
+            return 2f * Mathf.Atan(Mathf.Min(desired, cap)) * Mathf.Rad2Deg;
+        }
+
+        /// <summary>Largest centered 16:9 viewport inside the supplied normalized rect.</summary>
+        public static Rect LockedViewport(Rect rect, float screenAspect)
+        {
+            if (screenAspect <= 0 || float.IsNaN(screenAspect) || float.IsInfinity(screenAspect) ||
+                rect.width <= 0 || rect.height <= 0) return rect;
+            float aspect = screenAspect * rect.width / rect.height;
+            if (Mathf.Abs(aspect - Reference) < .0001f) return rect;
+            if (aspect > Reference)
+            {
+                float width = rect.width * Reference / aspect;
+                return new Rect(rect.center.x - width * .5f, rect.y, width, rect.height);
+            }
+            float height = rect.height * aspect / Reference;
+            return new Rect(rect.x, rect.center.y - height * .5f, rect.width, height);
+        }
+    }
+
     // Camera poses use world units; all distances scale with the existing stadium radius.
     internal sealed class ArenaCinematics
     {
@@ -16,6 +53,7 @@ namespace BeybladeCombat
         float age, radius = 4.8f, shake, punchRemaining;
         Vector3 position, target;
         float fov;
+        float lastAspect;
         bool initialized;
         Camera punchedCamera;
         bool dynamicMode = true;
@@ -126,9 +164,9 @@ namespace BeybladeCombat
             Vector3 backward=new Vector3(0,.91f,-.415f).normalized;
             Quaternion rotation=Quaternion.LookRotation(-backward,Vector3.up);
             Vector3 right=rotation*Vector3.right,up=rotation*Vector3.up;
-            const float inspectionFov=40f;
-            float tan=Mathf.Tan(inspectionFov*.5f*Mathf.Deg2Rad);
             float aspect=Mathf.Max(.1f,camera.aspect);
+            float inspectionFov=ArenaAspect.VerticalFov(40f,aspect);
+            float tan=Mathf.Tan(inspectionFov*.5f*Mathf.Deg2Rad);
             float distance=both?Mathf.Max(3.6f,radius*.90f):2.8f;
             void Fit(Vector3 point,float usable)
             {
@@ -238,11 +276,18 @@ namespace BeybladeCombat
             }
             // Fit narrow windows without cropping the arena. Vertical framing remains unchanged.
             float aspect = Mathf.Max(.1f, camera.aspect);
-            float fit = dynamicBattle ? 1f : Mathf.Max(1f, (winnerPortrait?.90f:1.45f) / aspect);
+            float originalTangent = Mathf.Tan(desiredFov * .5f * Mathf.Deg2Rad);
+            desiredFov = ArenaAspect.VerticalFov(desiredFov, aspect);
+            float adjustedTangent = Mathf.Tan(desiredFov * .5f * Mathf.Deg2Rad);
+            float fit = dynamicBattle ? 1f : Mathf.Max(1f, (winnerPortrait?.90f:1.45f) / aspect *
+                originalTangent / adjustedTangent);
+            fit = Mathf.Max(fit, originalTangent / adjustedTangent);
+            bool aspectChanged = Mathf.Abs(lastAspect - aspect) > .0001f;
+            lastAspect = aspect;
             Vector3 desiredPosition = desiredTarget + offset * (radius * fit);
             // Replay is a function of its current sampled pose, not wall-clock
             // smoothing or prior seek direction. Pausing cannot drift the camera.
-            if (!initialized || reduced || phase==ArenaCameraPhase.Replay)
+            if (!initialized || reduced || phase==ArenaCameraPhase.Replay || aspectChanged)
             {
                 position = desiredPosition;
                 target = desiredTarget;

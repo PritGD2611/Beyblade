@@ -2,6 +2,7 @@ using System.Collections.Generic;
 using UnityEngine;
 using UnityEngine.Rendering;
 using UnityEngine.Rendering.Universal;
+using UnityEngine.UI;
 using BeybladeCombat.Vfx;
 
 namespace BeybladeCombat
@@ -41,7 +42,45 @@ namespace BeybladeCombat
         bool _reducedMotion, _highContrast, _visible, _showcase, _renderScope, _partsPreview;
         VfxQualityTier _previewTier = VfxQualityTier.High;
         bool _textureQualityDirty;
+        RawImage _boundPreview;
+        int _pixelWidth, _pixelHeight;
+        readonly Vector3[] _pixelCorners = new Vector3[4];
         public Texture Texture => _texture;
+
+        /// <summary>Bind a live preview image after its HUD layout is created. The
+        /// original texture remains owned by this studio and is resized in place.</summary>
+        public void BindPreview(RawImage image)
+        {
+            if (!image || !_texture || image.texture != _texture) return;
+            _boundPreview = image;
+            var fitter = image.GetComponent<AspectRatioFitter>();
+            if (fitter) fitter.enabled = false;
+            var rect = image.rectTransform;
+            rect.anchorMin = Vector2.zero;
+            rect.anchorMax = Vector2.one;
+            rect.offsetMin = rect.offsetMax = Vector2.zero;
+            RefreshBoundSize();
+        }
+
+        void RefreshBoundSize()
+        {
+            if (!_visible || !_boundPreview || !_boundPreview.isActiveAndEnabled ||
+                _boundPreview.texture != _texture) return;
+            var canvas = _boundPreview.canvas;
+            if (!canvas) return;
+            _boundPreview.rectTransform.GetWorldCorners(_pixelCorners);
+            Camera screenCamera = canvas.renderMode == RenderMode.ScreenSpaceOverlay ? null : canvas.worldCamera;
+            Vector2 origin = RectTransformUtility.WorldToScreenPoint(screenCamera, _pixelCorners[0]);
+            Vector2 right = RectTransformUtility.WorldToScreenPoint(screenCamera, _pixelCorners[3]);
+            Vector2 up = RectTransformUtility.WorldToScreenPoint(screenCamera, _pixelCorners[1]);
+            int width = Mathf.RoundToInt(Vector2.Distance(origin, right));
+            int height = Mathf.RoundToInt(Vector2.Distance(origin, up));
+            if (width <= 1 || height <= 1 || (width == _pixelWidth && height == _pixelHeight)) return;
+            _pixelWidth = width;
+            _pixelHeight = height;
+            ResizeTexture();
+            if (_stage) Frame();
+        }
 
         public void SetShowcase(GameObject pedestal, bool highContrast = false)
         {
@@ -165,14 +204,25 @@ namespace BeybladeCombat
             // At 4:3 use 1024x768; widen to 1280 or increase height for portrait.
             int width = Mathf.Clamp(Mathf.RoundToInt(768f * _aspect), 640, 1280);
             int height = Mathf.Clamp(Mathf.RoundToInt(width / _aspect), 320, 1024);
+            if (_pixelWidth > 0 && _pixelHeight > 0)
+            {
+                width = _pixelWidth;
+                height = _pixelHeight;
+            }
             float scale = VfxQualitySettings.Scale(.667f, .833f, 1f, 1f);
+            int cap = Mathf.Max(1, Mathf.Min(4096, SystemInfo.maxTextureSize));
+            scale = Mathf.Min(scale, cap / (float)Mathf.Max(width, height));
             width = Mathf.Max(1, Mathf.RoundToInt(width * scale));
             height = Mathf.Max(1, Mathf.RoundToInt(height * scale));
             var desc = new RenderTextureDescriptor(width, height, RenderTextureFormat.ARGB32, 24)
             { msaaSamples = VfxQualitySettings.Budget(1, 2, 4, 4), useMipMap = false, autoGenerateMips = false };
             int samples = Mathf.Max(1, SystemInfo.GetRenderTextureSupportedMSAASampleCount(desc));
             if (_texture.IsCreated() && _texture.width == width && _texture.height == height &&
-                _texture.antiAliasing == samples) return;
+                _texture.antiAliasing == samples)
+            {
+                _camera.aspect = width / (float)height;
+                return;
+            }
             _texture.Release();
             _texture.width = width; _texture.height = height;
             _texture.antiAliasing = samples;
@@ -655,6 +705,12 @@ namespace BeybladeCombat
         public void Hide()
         {
             _visible = false;
+            _boundPreview = null;
+            if (_pixelWidth > 0 || _pixelHeight > 0)
+            {
+                _pixelWidth = _pixelHeight = 0;
+                _textureQualityDirty = true;
+            }
             _studioVfx.ClearSwap();
             if (_menuPost) _menuPost.SetPresentationEnabled(false);
             if (_camera) _camera.enabled = false;
@@ -672,6 +728,8 @@ namespace BeybladeCombat
             Pose();
             if (_showcase) _studioVfx.Tick(Time.unscaledDeltaTime, false);
         }
+
+        void LateUpdate() => RefreshBoundSize();
 
         void ReleaseStage()
         {

@@ -22,6 +22,9 @@ namespace BeybladeCombat.Tests
             try
             {
                 var camera = node.GetComponent<Camera>();
+                // These assertions measure authored 16:9 punch amplitude, not
+                // the current Editor Game view's independent aspect setting.
+                camera.aspect = 16f / 9f;
                 var owner = Activator.CreateInstance(CinematicsType, true);
                 Call(owner, "Reset", 4.8f);
                 Call(owner, "SetPhase", Enum.Parse(PhaseType, "Battle"), -1);
@@ -57,6 +60,7 @@ namespace BeybladeCombat.Tests
             try
             {
                 var camera = node.GetComponent<Camera>();
+                camera.aspect = 16f / 9f;
                 var owner = Activator.CreateInstance(CinematicsType, true);
                 Call(owner, "Reset", 4.8f);
                 Call(owner, "SetPhase", Enum.Parse(PhaseType, "Battle"), -1);

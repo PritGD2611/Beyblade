@@ -28,6 +28,8 @@ namespace BeybladeCombat.Vfx
         Volume _volume;
         VolumeProfile _ownedVolume;
         RawImage _image;
+        RectTransform _viewport;
+        readonly Vector3[] _viewCorners=new Vector3[4];
         Image _flash,_accent;
         CanvasGroup _group;
         Text _headline,_subtitle;
@@ -96,7 +98,7 @@ namespace BeybladeCombat.Vfx
             _headline.text="POWER SURGE  /  "+variant.Name.ToUpperInvariant();
             _subtitle.text="COSMETIC REPLAY-STYLE VIEW  •  ANY INPUT TO SKIP";
             _accent.color=variant.Secondary;_rim.color=variant.Primary;
-            Active=true;Pose();Publish(OnSpecialStart);return true;
+            Active=true;Canvas.ForceUpdateCanvases();ResizeView();Pose();Publish(OnSpecialStart);return true;
         }
         bool EnsureStage()
         {
@@ -179,11 +181,11 @@ namespace BeybladeCombat.Vfx
             Fill("Frame",panel,Vector2.zero,Vector2.one,new Color(.03f,.06f,.1f,.98f));
             _accent=Fill("Element rail",panel,new Vector2(0,.985f),Vector2.one,Color.cyan);
             var viewport=Rect("Black studio view",panel,new Vector2(.008f,.09f),new Vector2(.992f,.90f),Vector2.zero,Vector2.zero);
+            _viewport=viewport;
             viewport.gameObject.AddComponent<RectMask2D>();
             Fill("View background",viewport,Vector2.zero,Vector2.one,Color.black);
             var imageRect=Rect("Isolated camera output",viewport,Vector2.zero,Vector2.one,Vector2.zero,Vector2.zero);
             _image=imageRect.gameObject.AddComponent<RawImage>();_image.raycastTarget=false;
-            var aspect=imageRect.gameObject.AddComponent<AspectRatioFitter>();aspect.aspectMode=AspectRatioFitter.AspectMode.FitInParent;aspect.aspectRatio=16f/9f;
             for(int i=0;i<_speedLines.Length;i++)
             {var line=Fill("Speed streak "+i,viewport,new Vector2(.5f,.5f),new Vector2(.5f,.5f),Color.clear);line.rectTransform.sizeDelta=new Vector2(145,2.5f);_speedLines[i]=line;}
             _flash=Fill("Single local flash",viewport,Vector2.zero,Vector2.one,Color.clear);
@@ -207,7 +209,26 @@ namespace BeybladeCombat.Vfx
         {
             if(!Active||float.IsNaN(dt)||float.IsInfinity(dt)||dt<0)return;
             _elapsed=Mathf.Min(_profile.Duration,_elapsed+dt);
-            if(_elapsed>=_profile.Duration){Cancel();return;}Pose();
+            if(_elapsed>=_profile.Duration){Cancel();return;}ResizeView();Pose();
+        }
+
+        // Match the actual inset instead of stretching a fixed 960x540 image.
+        // Retain its identity; URP owns the post buffers for this camera.
+        void ResizeView()
+        {
+            if(!_viewport||!_view)return;
+            _viewport.GetWorldCorners(_viewCorners);
+            int width=Mathf.RoundToInt(Vector3.Distance(_viewCorners[0],_viewCorners[3]));
+            int height=Mathf.RoundToInt(Vector3.Distance(_viewCorners[0],_viewCorners[1]));
+            if(width<=1||height<=1)return;
+            float scale=VfxQualitySettings.Scale(.667f,.833f,1f,1f);
+            int cap=Mathf.Max(1,Mathf.Min(4096,SystemInfo.maxTextureSize));
+            scale=Mathf.Min(scale,cap/(float)Mathf.Max(width,height));
+            width=Mathf.Max(1,Mathf.RoundToInt(width*scale));
+            height=Mathf.Max(1,Mathf.RoundToInt(height*scale));
+            if(_view.IsCreated()&&_view.width==width&&_view.height==height)return;
+            _view.Release();_view.width=width;_view.height=height;_view.Create();
+            _camera.aspect=width/(float)height;
         }
         static bool SkipPressed()
         {
@@ -230,8 +251,14 @@ namespace BeybladeCombat.Vfx
             float cameraRise=Mathf.SmoothStep(0,1,rise);
             float revealApproach=Mathf.SmoothStep(0,1,SpecialMoveProfile.Progress(t,_profile.RevealStart,_profile.RevealStart+.38f));
             Vector3 p=new Vector3(Mathf.Sin(t*.9f)*.18f,Mathf.Lerp(1.65f,2.4f,cameraRise)-revealApproach*.22f,Mathf.Lerp(-3.0f,-6.3f,cameraRise)+revealApproach*.75f+reveal*.15f);
-            _camera.transform.localPosition=p;_camera.transform.localRotation=Quaternion.LookRotation(new Vector3(0,Mathf.Lerp(.45f,1.75f,cameraRise)-revealApproach*.19f,0)-p);
-            _camera.fieldOfView=Mathf.Lerp(37,43,cameraRise)+revealApproach*1.5f-reveal*.5f;
+            Vector3 focus=new Vector3(0,Mathf.Lerp(.45f,1.75f,cameraRise)-revealApproach*.19f,0);
+            float baselineFov=Mathf.Lerp(37,43,cameraRise)+revealApproach*1.5f-reveal*.5f;
+            float fittedFov=ArenaAspect.VerticalFov(baselineFov,_camera.aspect);
+            // A horizontal FOV cap must not crop the authored vertical reveal.
+            float pullback=Mathf.Max(1,Mathf.Tan(baselineFov*.5f*Mathf.Deg2Rad)/Mathf.Tan(fittedFov*.5f*Mathf.Deg2Rad));
+            p=focus+(p-focus)*pullback;
+            _camera.transform.localPosition=p;_camera.transform.localRotation=Quaternion.LookRotation(focus-p);
+            _camera.fieldOfView=fittedFov;
             _key.intensity=5.5f+charge*2f;_rim.intensity=3.8f+reveal*3f;
             _volume.weight=post?(_low?.55f:Mathf.Lerp(.4f,1f,Mathf.Clamp01(t/Mathf.Max(.01f,_profile.SetupEnd)))):0;
             _group.alpha=Mathf.Min(Mathf.Clamp01(t/.12f),1-release);
@@ -244,7 +271,10 @@ namespace BeybladeCombat.Vfx
                 var line=_speedLines[i];line.enabled=i<speedBudget;if(!line.enabled)continue;
                 float a=i*2.399963f;float r=.68f+Mathf.Repeat(t*2+i*.17f,1)*.26f;
                 var rect=line.rectTransform;Vector2 direction=new Vector2(Mathf.Cos(a),Mathf.Sin(a));
-                Vector2 anchor=new Vector2(.5f+direction.x*r*.5f,.5f+direction.y*r*.5f);rect.anchorMin=rect.anchorMax=anchor;rect.anchoredPosition=Vector2.zero;
+                // A circular radial motion in UI units, even inside a very wide or tall inset.
+                Vector2 size=_viewport.rect.size;
+                float radius=Mathf.Min(size.x,size.y)*r*.5f;
+                rect.anchorMin=rect.anchorMax=new Vector2(.5f,.5f);rect.anchoredPosition=direction*radius;
                 rect.localRotation=Quaternion.Euler(0,0,a*Mathf.Rad2Deg);rect.sizeDelta=new Vector2(75+130*reveal,2.5f);
                 Color c=_variant.Secondary;c.a=reveal*(1-release)*.44f;line.color=c;
             }

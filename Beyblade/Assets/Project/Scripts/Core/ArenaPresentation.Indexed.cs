@@ -131,6 +131,7 @@ namespace BeybladeCombat
                 v.Marker.enabled=true;
             }
             RefreshIndexedIdentity();
+            UpdateAspectViewport();
             TickIndexedCamera(0);
         }
 
@@ -314,7 +315,7 @@ namespace BeybladeCombat
             _indexedCameraInitialized=false;
         }
 
-        void LateUpdateIndexed(float dt)
+        void LateUpdateIndexed(float dt,bool aspectChanged)
         {
             if(_finishVfx)_finishVfx.Tick(dt);
             if(_matchBanner)_matchBanner.Tick(dt);
@@ -331,7 +332,7 @@ namespace BeybladeCombat
                     ArenaCinematicsBurst.Apply(v.Parts,v.Bases,v.BurstAge,ReducedMotion);
                 }
             }
-            if(!_presentationPaused)TickIndexedCamera(dt);
+            if(!_presentationPaused||aspectChanged)TickIndexedCamera(_presentationPaused?0:dt);
             LayoutIndexedLabels();
         }
 
@@ -455,8 +456,9 @@ namespace BeybladeCombat
             _indexedCameraCenter=Vector3.Lerp(_indexedCameraCenter,new Vector3(center.x,0,center.y),t);
             float extentX=Mathf.Max(Mathf.Abs(min.x-_indexedCameraCenter.x),Mathf.Abs(max.x-_indexedCameraCenter.x));
             float extentZ=Mathf.Max(Mathf.Abs(min.y-_indexedCameraCenter.z),Mathf.Abs(max.y-_indexedCameraCenter.z));
-            float tan=Mathf.Tan(43f*.5f*Mathf.Deg2Rad);
             float aspect=Mathf.Max(.3f,_camera.aspect);
+            float fov=ArenaAspect.VerticalFov(43f,aspect);
+            float tan=Mathf.Tan(fov*.5f*Mathf.Deg2Rad);
             // Reserve the left/right roster columns and bottom controls; fit the live geometry conservatively.
             float fit=Mathf.Max(extentX/(tan*aspect*.57f),extentZ/(tan*.60f));
             float desired=top+Mathf.Max(radius*1.65f,fit)+.35f;
@@ -465,7 +467,7 @@ namespace BeybladeCombat
             _indexedShakeTime=Mathf.Max(0,_indexedShakeTime-dt);
             float punch=CameraShake&&!ReducedMotion?_indexedShake*_indexedShakeTime/.18f:0;
             if(_indexedShakeTime<=0)_indexedShake=0;
-            _camera.fieldOfView=43f;
+            _camera.fieldOfView=fov;
             _camera.transform.position=_indexedCameraCenter+new Vector3(Mathf.Sin(_indexedShakeTime*91f)*punch*.10f,_indexedCameraHeight,Mathf.Cos(_indexedShakeTime*81f)*punch*.10f);
             _camera.transform.rotation=Quaternion.Euler(90,0,0);
         }

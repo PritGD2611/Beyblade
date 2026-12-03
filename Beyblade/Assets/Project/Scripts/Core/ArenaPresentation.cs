@@ -78,16 +78,84 @@ namespace BeybladeCombat
         public bool ResultViewportActive { get; private set; }
         Rect _savedResultRect;
         Rect _savedTestbedRect;
+        Rect _unlockedViewport;
+        bool _lockedViewport;
+        Camera _letterboxClear;
+        float _lastViewportAspect;
         public bool TestbedViewportActive { get; private set; }
+
+        // Only the ordinary arena view is locked. Result and testbed panes
+        // deliberately use their own available area, including on wide displays.
+        void RestoreAspectViewport()
+        {
+            if (_lockedViewport && _camera)
+            {
+                _camera.rect = _unlockedViewport;
+                _camera.ResetAspect();
+            }
+            _lockedViewport = false;
+            if (_letterboxClear) _letterboxClear.enabled = false;
+        }
+
+        bool UpdateAspectViewport()
+        {
+            if (!_camera) return false;
+            var manager = DisplaySettingsManager.Instance;
+            bool managed = manager != null && !_camera.targetTexture;
+            bool requested = managed && manager.Chosen.LockAspect &&
+                !ResultViewportActive && !TestbedViewportActive;
+            if (requested)
+            {
+                if (!_lockedViewport) { _unlockedViewport = _camera.rect; _lockedViewport = true; }
+                var fitted = ArenaAspect.LockedViewport(_unlockedViewport,
+                    Mathf.Max(1, Screen.width) / (float)Mathf.Max(1, Screen.height));
+                if (_camera.rect != fitted) _camera.rect = fitted;
+                if (fitted != _unlockedViewport)
+                {
+                    if (!_letterboxClear)
+                    {
+                        var node = new GameObject("Arena aspect bars", typeof(Camera));
+                        node.transform.SetParent(transform, false);
+                        _letterboxClear = node.GetComponent<Camera>();
+                        _letterboxClear.clearFlags = CameraClearFlags.SolidColor;
+                        _letterboxClear.backgroundColor = Color.black;
+                        _letterboxClear.cullingMask = 0;
+                        _letterboxClear.allowHDR = false;
+                        _letterboxClear.allowMSAA = false;
+                    }
+                    _letterboxClear.depth = _camera.depth - 1;
+                    _letterboxClear.targetDisplay = _camera.targetDisplay;
+                    _letterboxClear.enabled = true;
+                }
+                else if (_letterboxClear) _letterboxClear.enabled = false;
+            }
+            else RestoreAspectViewport();
+            // The physical render viewport matters, not the full monitor aspect.
+            // Preserve explicitly supplied test/offscreen camera aspects.
+            if (managed)
+            {
+                Rect pixels = _camera.pixelRect;
+                if (pixels.width > 0 && pixels.height > 0)
+                {
+                    float actual = pixels.width / pixels.height;
+                    if (Mathf.Abs(_camera.aspect - actual) > .0001f) _camera.aspect = actual;
+                }
+            }
+            float aspect = _camera.aspect;
+            bool changed = Mathf.Abs(_lastViewportAspect - aspect) > .0001f;
+            _lastViewportAspect = aspect;
+            return changed;
+        }
 
         /// <summary>Isolated debug composition; the live result viewport is never reused.</summary>
         public void SetTestbedViewport(bool enabled)
         {
             if(enabled&&(!_camera||!_stage||!_stage.gameObject.activeInHierarchy||ResultViewportActive))return;
             if(TestbedViewportActive==enabled)return;
-            if(enabled){_savedTestbedRect=_camera.rect;_camera.rect=new Rect(0,0,.62f,1);}
+            if(enabled){RestoreAspectViewport();_savedTestbedRect=_camera.rect;_camera.rect=new Rect(0,0,.62f,1);}
             else if(_camera)_camera.rect=_savedTestbedRect;
             TestbedViewportActive=enabled;
+            UpdateAspectViewport();
         }
 
         /// <summary>Temporarily restrict the real arena camera to the left result pane. No simulation or input changes.</summary>
@@ -98,12 +166,14 @@ namespace BeybladeCombat
             if(ResultViewportActive==enabled)return;
             if(enabled)
             {
+                RestoreAspectViewport();
                 _savedResultRect=_camera.rect;
                 _camera.rect=new Rect(0,0,.43f,1);
             }
             else if(_camera)_camera.rect=_savedResultRect;
             ResultViewportActive=enabled;
             _cinematics.SetResultShowcase(enabled);
+            UpdateAspectViewport();
         }
 
         public void Initialize(CombatCatalog catalog)
@@ -230,6 +300,7 @@ namespace BeybladeCombat
             _surfaceVfx.SetStatic(ReducedMotion);
             _surfaceVfx.Observe(_a.position,_b.position,true,true);
             _surfaceVfx.Tick(0);
+            UpdateAspectViewport();
             _cinematics.Tick(_camera,_a.position,_b.position,_localSlot,ReducedMotion,CameraShake,0);
             UpdateTopPresentationMode();
             if(_teamMarkers)_teamMarkers.Tick(0,true);
@@ -821,8 +892,9 @@ namespace BeybladeCombat
         void LateUpdate()
         {
             if(!_stage||!_stage.gameObject.activeInHierarchy||!_a||!_b)return;
+            bool aspectChanged=UpdateAspectViewport();
             float dt=Time.unscaledDeltaTime;
-            if(IndexedPresentation){LateUpdateIndexed(dt);return;}
+            if(IndexedPresentation){LateUpdateIndexed(dt,aspectChanged);return;}
             if(_finishVfx)_finishVfx.Tick(dt);
             if(_matchBanner)_matchBanner.Tick(dt);
             if(_powerSurge)
@@ -845,7 +917,12 @@ namespace BeybladeCombat
             if(!CameraShake&&_venue&&_venue.Post)_venue.Post.ClearImpact();
             AdvanceCue(_cueA,dt);AdvanceCue(_cueB,dt);
             if(ResultInspectionActive){UpdateInspection();return;}
-            if(_presentationPaused){if(_teamMarkers)_teamMarkers.Tick(0,true);return;}
+            if(_presentationPaused)
+            {
+                if(aspectChanged&&_camera)_cinematics.Tick(_camera,_a.position,_b.position,_localSlot,ReducedMotion,CameraShake,0);
+                if(_teamMarkers)_teamMarkers.Tick(0,true);
+                return;
+            }
             if(_camera)_cinematics.Tick(_camera,_a.position,_b.position,_localSlot,ReducedMotion,CameraShake,dt);
             if(_teamMarkers)_teamMarkers.Tick(dt,StaticTopPresentation);
             if(!_hasReplayTime)
@@ -1081,6 +1158,7 @@ namespace BeybladeCombat
             if(_stage)_stage.gameObject.SetActive(visible);
             if(!visible)
             {
+                RestoreAspectViewport();
                 if(_effects)_effects.Clear();
                 _launchIgnitionPending=false;
                 ClearCues();
@@ -1089,6 +1167,6 @@ namespace BeybladeCombat
             }
         }
         void ReleaseResources(){foreach(var m in _materials) if(m) Destroy(m); _materials.Clear(); foreach(var m in _meshes) if(m) Destroy(m); _meshes.Clear();}
-        void OnDestroy(){SetTestbedViewport(false);SetResultViewport(false);if(_stage)_stage.gameObject.SetActive(false);ReleaseResources();}
+        void OnDestroy(){SetTestbedViewport(false);SetResultViewport(false);RestoreAspectViewport();if(_letterboxClear)Destroy(_letterboxClear.gameObject);if(_stage)_stage.gameObject.SetActive(false);ReleaseResources();}
     }
 }
