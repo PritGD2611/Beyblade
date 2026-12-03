@@ -2,7 +2,8 @@ param(
     [Parameter(Mandatory=$true)][string]$PlayerExe,
     [Parameter(Mandatory=$true)][string]$OutputDir,
     [ValidateSet('offline','visual','career-outcome','multi-bey')][string]$Mode = 'offline',
-    [ValidateSet('1000x600','1920x1080')][string]$Resolution = '1000x600'
+    [ValidateSet('1000x600','1920x1080')][string]$Resolution = '1000x600',
+    [switch]$Fast
 )
 $ErrorActionPreference='Stop'
 $PlayerExe=(Resolve-Path -LiteralPath $PlayerExe).Path
@@ -19,6 +20,8 @@ try {
     $width,$height=$Resolution.Split('x')
     $playerArgs=@("-$Mode-qa",'-screen-width',$width,'-screen-height',$height,'-screen-fullscreen','0','-logFile',('"'+$log+'"'))
     if($Mode -eq 'visual'){$playerArgs+='-vfxTestbed'}
+    if($Fast){if($Mode -notin @('offline','multi-bey')){throw 'Fast mode is only for offline and multi-bey.'}; $playerArgs+='-fast-offline-qa'}
+    $state['accelerated']=[bool]$Fast
     $p=Start-Process -FilePath $PlayerExe -WorkingDirectory (Split-Path $PlayerExe) -ArgumentList $playerArgs -PassThru
     $state.playerPid=$p.Id; $state.status='Running'; Write-State
     $p.WaitForExit(); $p.Refresh()
