@@ -173,7 +173,7 @@ namespace BeybladeCombat
                 "multi-bey QA cannot run alongside another QA mode");
             Check(!profile.IsReadOnly && profile.History.Length == 0 && archive.List().Length == 0, "fresh isolated state");
             Check(profile.Inventory.Length >= 7 && profile.Balance > 0, "starter inventory and balance");
-            if (!VisualRequested && !OutcomeRequested && !MultiRequested)
+            if (!VisualRequested && !OutcomeRequested)
             {
                 phase = "isolated save migration";
                 TestMigration();
@@ -582,6 +582,16 @@ namespace BeybladeCombat
         // changes, injected match state, or detached outcome substitution.
         IEnumerator MultiBeyScenario()
         {
+            var args=Environment.GetCommandLineArgs();
+            int wi=Array.FindIndex(args,a=>a.Equals("-screen-width",StringComparison.OrdinalIgnoreCase));
+            int hi=Array.FindIndex(args,a=>a.Equals("-screen-height",StringComparison.OrdinalIgnoreCase));
+            CheckQuiet(wi>=0&&wi+1<args.Length&&hi>=0&&hi+1<args.Length,"multi-bey QA requires explicit resolution");
+            int requestedWidth=int.Parse(args[wi+1]),requestedHeight=int.Parse(args[hi+1]);
+            float resolutionDeadline=Time.realtimeSinceStartup+5f;
+            while((Screen.width!=requestedWidth||Screen.height!=requestedHeight)&&Time.realtimeSinceStartup<resolutionDeadline)yield return null;
+            Check(Screen.width==requestedWidth&&Screen.height==requestedHeight,"actual multi-bey resolution "+Screen.width+"x"+Screen.height);
+            displayWidth=Screen.width;displayHeight=Screen.height;displayMode=Screen.fullScreenMode;
+            yield return ValidateNavigation();
             phase="indexed Normal setup";
             var stadium=Field<StadiumDefinition>(game,"_stadium");
             var loadout=Field<TopPart[]>(game,"_selected").Select(p=>p.Id).ToArray();
@@ -607,6 +617,7 @@ namespace BeybladeCombat
                 Check(Field<StadiumDefinition>(game,"_stadium")==stadium,"same arena");
                 int history=profile.History.Length;
                 yield return Click("Start battle");
+                if(count==8)yield return Capture("normal-8-launch");
                 yield return Launch(true);
                 var match=Field<BattleMatch>(game,"_match");
                 var arena=Field<ArenaPresentation>(game,"_arena");
@@ -619,16 +630,19 @@ namespace BeybladeCombat
                 if(!match.Finished)
                 {
                     yield return Capture("normal-"+count+"-live");
-                    yield return Click("Toggle telemetry");
+                    yield return KeyPress(Key.F3);
                     Check(Field<bool>(game,"_debug"),"live telemetry toggled");
                     yield return Capture("normal-"+count+"-telemetry");
-                    yield return Click("Toggle telemetry");
+                    yield return KeyPress(Key.F3);
+                    Check(!Field<bool>(game,"_debug"),"F3 telemetry restored");
                     yield return Click("Toggle follow camera");
                     Check(arena.FollowLocal,"follow-local enabled");
                     yield return Capture("normal-"+count+"-follow");
                     yield return Click("Toggle follow camera");
                     Check(!arena.FollowLocal,"group camera restored");
                 }
+                while(!match.Finished&&match.Simulation.Elapsed<30f)yield return null;
+                Debug.Log(Prefix+" PERF30 "+FormattableString.Invariant($"count={count} elapsed={match.Simulation.Elapsed:F3} alive={match.RemainingCount} frames={meter.Count} fps={meter.MeanFps:F2} meanMs={meter.MeanMs:F3} p95Ms={meter.Percentile(.95f):F3} width={Screen.width} height={Screen.height}"));
                 yield return AwaitResult(MatchMode.SinglePlayer,Difficulty.Normal);
                 string id=Field<string>(game,"_matchId");
                 Check(archive.TryLoad(id,out var saved)&&saved.Metadata.CompetitorCount==count&&saved.Replay.CompetitorCount==count,"indexed replay archive reload");
@@ -648,6 +662,44 @@ namespace BeybladeCombat
                 Check(Field<float>(game,"_replayTime")>0&&Field<bool>(game,"_replayPaused"),"indexed replay seeks and remains paused");
                 yield return Capture("normal-"+count+"-replay");
                 yield return Click("Return to results");
+                int balanceAfter=profile.Balance, historyAfter=profile.History.Length, ledgerAfter=profile.Transactions.Length;
+                int archivesAfter=archive.List().Length;
+                Check(HasButton("Rematch"),"Normal rematch remains available at "+count);
+                yield return Click("Next arena");
+                Check(ScreenName=="Stadium","next arena opens the venue selector");
+                var nextStadium=catalog.Stadiums.First(s=>s!=stadium);
+                yield return Click("Preview arena: "+nextStadium.DisplayName);
+                yield return Click("Confirm arena");
+                Check(ScreenName=="Intro"&&Field<StadiumDefinition>(game,"_stadium")==nextStadium&&arena.VisualCount==count,
+                    "next arena builds the selected venue at "+count);
+                Check(Field<int>(game,"_normalCompetitorCount")==count&&profile.Settings.Difficulty==Difficulty.Normal&&
+                    Field<TopPart[]>(game,"_selected").Select(p=>p.Id).SequenceEqual(loadout)&&Field<SpinDirection>(game,"_direction")==direction,
+                    "next arena retains count, difficulty and local loadout");
+                Check(profile.Balance==balanceAfter&&profile.History.Length==historyAfter&&profile.Transactions.Length==ledgerAfter&&archive.List().Length==archivesAfter,
+                    "next arena does not repeat reward or archive");
+                if(count==4)
+                {
+                    yield return Launch(true);
+                    var nextMatch=Field<BattleMatch>(game,"_match");
+                    Check(nextMatch!=match&&nextMatch.Count==count&&Field<string>(game,"_matchId")!=id,"next arena creates a fresh indexed match");
+                    CheckMatchArena(nextStadium);
+                    yield return AwaitResult(MatchMode.SinglePlayer,Difficulty.Normal);
+                    int rematchHistory=profile.History.Length,rematchLedger=profile.Transactions.Length,rematchBalance=profile.Balance;
+                    string previousId=Field<string>(game,"_matchId");
+                    yield return Click("Rematch");
+                    Check(ScreenName=="Intro"&&arena.VisualCount==count&&Field<StadiumDefinition>(game,"_stadium")==nextStadium,"rematch retains indexed roster and actual selected venue");
+                    Check(profile.History.Length==rematchHistory&&profile.Transactions.Length==rematchLedger&&profile.Balance==rematchBalance,"rematch intro never repeats result rewards");
+                    yield return Launch(true);
+                    var rematch=Field<BattleMatch>(game,"_match");
+                    Check(rematch!=nextMatch&&rematch.Count==count&&Field<string>(game,"_matchId")!=previousId,"rematch creates new match identity and roster");
+                    CheckMatchArena(nextStadium);
+                    yield return AwaitResult(MatchMode.SinglePlayer,Difficulty.Normal);
+                    Check(archive.TryLoad(Field<string>(game,"_matchId"),out var rematchReplay)&&rematchReplay.Metadata.CompetitorCount==count,"rematch independently archived");
+                    yield return Click("Next arena");
+                }
+                else
+                    yield return Click("Select another stadium");
+                yield return Click("Preview arena: "+stadium.DisplayName);
                 yield return Click("Main menu");
             }
             phase="indexed Career";
@@ -670,6 +722,34 @@ namespace BeybladeCombat
             else Check(profile.History.Length==careerHistory,"Career draw no reward history");
             yield return Capture("career-result");
             yield return ValidateAnalytics();
+            phase="indexed accessibility";
+            yield return Click("Main menu");
+            yield return Click("Settings");
+            yield return Click("Accessibility");
+            for(int i=0;i<7&&profile.Settings.HudScale<1.249f;i++)yield return Click("HUD scale +");
+            if(!profile.Settings.HighContrast)yield return Click("Toggle high contrast");
+            if(!profile.Settings.ReducedMotion)yield return Click("Toggle reduced motion");
+            Check(profile.Settings.HighContrast&&profile.Settings.ReducedMotion&&Mathf.Approximately(profile.Settings.HudScale,1.25f),"indexed accessibility settings persist");
+            yield return Capture("accessibility-125");
+            yield return Click("Main menu");
+            yield return Click("Play");
+            for(int i=0;i<7&&Field<int>(game,"_normalCompetitorCount")!=8;i++)yield return Click("Competitors: "+Field<int>(game,"_normalCompetitorCount"));
+            CheckVisibleAction("Start battle");
+            CheckVisibleAction("Select stadium");
+            yield return Capture("normal-8-accessible-setup");
+            yield return Click("Start battle");
+            yield return Launch(true);
+            var accessible=Field<BattleMatch>(game,"_match");
+            var accessibleArena=Field<ArenaPresentation>(game,"_arena");
+            Check(accessible.Count==8&&accessibleArena.ReducedMotion&&Field<bool>(hud,"highContrast")&&Mathf.Approximately(Field<float>(hud,"hudScale"),1.25f),"actual eight-top battle applies high contrast, 125% and reduced motion");
+            yield return KeyPress(Key.F3);
+            Check(Field<bool>(game,"_debug"),"F3 operates with scaled accessible roster");
+            while(!accessible.Finished&&accessible.Simulation.Elapsed<10f)yield return null;
+            Check(!accessible.Finished,"eight-top accessibility capture remains a live battle");
+            yield return Capture("normal-8-accessible-telemetry");
+            yield return KeyPress(Key.F3);
+            yield return AwaitResult(MatchMode.SinglePlayer,Difficulty.Normal);
+            yield return Capture("normal-8-accessible-result");
             var disk=new ProfileService(ProfilePath);
             Check(!disk.IsReadOnly&&disk.History.Length==profile.History.Length&&disk.Balance==profile.Balance&&disk.Experience==profile.Experience,"indexed progression reload");
             Check(disk.Transactions.Select(t=>t.Id).Distinct().Count()==disk.Transactions.Length,"unique ledger transactions");
@@ -2601,10 +2681,25 @@ namespace BeybladeCombat
         IEnumerator AwaitResult(MatchMode mode, Difficulty? difficulty = null)
         {
             float end = Time.realtimeSinceStartup + BattleDeadlineSeconds;
+            bool spectatorCaptured=false;
             while (ScreenName != "Results")
             {
                 if (Time.realtimeSinceStartup > end) throw new TimeoutException("Battle exceeded watchdog: " + mode);
                 CheckQuiet(ScreenName == "Battle", "unexpected screen during battle: " + ScreenName);
+                if(MultiRequested&&!spectatorCaptured)
+                {
+                    var live=Field<BattleMatch>(game,"_match");
+                    if(live.Count>2&&live.IsEliminated(0)&&!live.Finished&&live.RemainingCount>1)
+                    {
+                        spectatorCaptured=true;
+                        yield return null;
+                        if(ScreenName=="Battle"&&!live.Finished)
+                        {
+                            Check(hud.GetComponentsInChildren<Text>(false).Any(t=>t.text.Contains("SPECTATING")),"actual local elimination shows spectator HUD while rivals continue");
+                            yield return Capture((mode==MatchMode.Career?"career":"normal-"+live.Count)+"-spectating-"+Field<string>(game,"_matchId"));
+                        }
+                    }
+                }
                 yield return null;
             }
             var match = Field<BattleMatch>(game, "_match");

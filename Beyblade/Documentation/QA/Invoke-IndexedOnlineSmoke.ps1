@@ -2,7 +2,8 @@ param(
     [Parameter(Mandatory=$true)][string]$PlayerExe,
     [string]$OutputDir,
     [ValidateSet(2,4,8)][int[]]$Counts = @(2,4,8),
-    [switch]$IncludeDeparture
+    [switch]$IncludeDeparture,
+    [switch]$PartialOnly
 )
 $ErrorActionPreference = 'Stop'
 $PlayerExe = (Resolve-Path -LiteralPath $PlayerExe).Path
@@ -48,20 +49,30 @@ function Wait-PeerExit($entry) {
         throw "$($entry.Role) failed; exit=$($entry.Process.ExitCode); $($entry.Log)"
     }
 }
-function Invoke-Scenario([int]$Count,[bool]$Departure) {
-    $label = if ($Departure) { "$Count-departure" } else { "$Count-complete" }
+function Invoke-Scenario([int]$Count,[bool]$Departure,[int]$Capacity=$Count) {
+    $partial = $Count -lt $Capacity
+    $label = if ($partial) { "$Capacity-capacity-$Count-present" } elseif ($Departure) { "$Count-departure" } else { "$Count-complete" }
     $dir = Join-Path $OutputDir $label
     New-Item -ItemType Directory -Path $dir | Out-Null
     $room = 'BCS-N' + $Count + '-' + [Guid]::NewGuid().ToString('N').Substring(0,12)
     $cleanupGate = Join-Path $dir 'cleanup.gate'
     $departGate = Join-Path $dir 'departure.gate'
     $common = @('--bcs-smoke-count',"$Count",'--bcs-smoke-cleanup-gate',('"' + $cleanupGate + '"'))
+    if ($partial) {
+        $startGate = Join-Path $dir 'start.gate'
+        $common += @('--bcs-smoke-capacity',"$Capacity",'--bcs-smoke-start-gate',('"' + $startGate + '"'))
+    }
     $hostExtra = @()
     if ($Departure) { $hostExtra += '--bcs-smoke-expect-departure' }
     $hostPeer = Start-Peer 'host' $dir (@('--bcs-smoke-host',$room) + $common + $hostExtra)
     $share = Wait-Marker $hostPeer '(?m)^BCS_SMOKE SHARE CODE code=([a-z][a-z0-9]{0,14}@[A-Za-z0-9_-]{1,40}) room=([A-Za-z0-9_-]{1,40})\r?$' 75
     $code = $share.Groups[1].Value
     if ($share.Groups[2].Value -cne $room -or $code.Split('@')[1] -cne $room) { throw 'Wrong host share code' }
+    $empty = $Capacity - $Count
+    if ($partial) {
+        $soloEmpty = $Capacity - 1
+        $null = Wait-Marker $hostPeer "(?m)^BCS_SMOKE PARTIAL SOLO capacity=$Capacity count=1 empty=$soloEmpty\r?$" 20
+    }
     $peers = @($hostPeer)
     $departPeer = $null
     for ($n = 1; $n -lt $Count; $n++) {
@@ -73,6 +84,18 @@ function Invoke-Scenario([int]$Count,[bool]$Departure) {
         $peers += $peer
         if ($extra.Count -gt 0) { $departPeer = $peer }
     }
+    if ($partial) {
+        $readySlots = @()
+        $readyRound = -1
+        foreach ($peer in $peers) {
+            $ready = Wait-Marker $peer "(?m)^BCS_SMOKE PARTIAL ALL READY capacity=$Capacity count=$Count empty=$empty slot=(\d+) round=(\d+)\r?$" 240
+            $readySlots += [int]$ready.Groups[1].Value
+            if ($readyRound -lt 0) { $readyRound = [int]$ready.Groups[2].Value }
+            if ($readyRound -ne [int]$ready.Groups[2].Value) { throw 'Partial lobby ready round mismatch' }
+        }
+        if (@($readySlots | Sort-Object -Unique).Count -ne $Count -or $readySlots[0] -ne 0) { throw 'Partial lobby ready slots mismatch' }
+        New-Item -ItemType File -Path $startGate | Out-Null
+    }
     $slots = @()
     $round = -1
     foreach ($peer in $peers) {
@@ -82,6 +105,7 @@ function Invoke-Scenario([int]$Count,[bool]$Departure) {
         if ($peer.Role -eq 'host' -and $slot -ne 0) { throw 'Host is not slot 0' }
         if ($round -lt 0) { $round = [int]$m.Groups[2].Value }
         if ($round -ne [int]$m.Groups[2].Value) { throw 'Peer round mismatch' }
+        if ($partial -and ($round -ne $readyRound -or $slot -ne $readySlots[$slots.Count])) { throw 'Partial lobby changed roster or round at start' }
         $null = Wait-Marker $peer "(?m)^BCS_SMOKE INDEXED CONTROL count=$Count slot=$slot round=$round sequence=[1-9]\d*\r?$" 10
         $slots += $slot
         Add-Member -InputObject $peer -NotePropertyName Slot -NotePropertyValue $slot
@@ -110,6 +134,9 @@ function Invoke-Scenario([int]$Count,[bool]$Departure) {
     $null = Wait-Marker $hostPeer "(?m)^BCS_SMOKE INDEXED HOST REPLAY VERIFIED count=$Count round=$round id=[A-Za-z0-9_-]+ frames=[1-9]\d*\r?$" 25
     foreach ($peer in $survivors) {
         $null = Wait-Marker $peer "(?m)^BCS_SMOKE INDEXED REMATCH count=$Count slot=$($peer.Slot) round=$nextRound\r?$" 70
+        if ($partial) {
+            $null = Wait-Marker $peer "(?m)^BCS_SMOKE PARTIAL RESET capacity=$Capacity count=$Count empty=$empty slot=$($peer.Slot) round=$nextRound\r?$" 10
+        }
     }
     New-Item -ItemType File -Path $cleanupGate | Out-Null
     foreach ($peer in $survivors) {
@@ -124,13 +151,21 @@ function Invoke-Scenario([int]$Count,[bool]$Departure) {
         $roots += $isolation.Groups[1].Value
     }
     if (@($roots | Select-Object -Unique).Count -ne $Count) { throw 'Peers share data roots' }
-    $script:summary += [pscustomobject]@{ Scenario=$label; Capacity=$Count; Room=$code; Round=$round; Slots=$slots; Result=$baselineResult; Terminal=$baselineTerminal; Logs=$dir; Exit=0 }
+    $record = [pscustomobject]@{ Scenario=$label; Capacity=$Capacity; Room=$code; Round=$round; Slots=$slots; Result=$baselineResult; Terminal=$baselineTerminal; Logs=$dir; Exit=0 }
+    if ($partial) { Add-Member -InputObject $record -NotePropertyName CompetitorCount -NotePropertyValue $Count }
+    $script:summary += $record
     $script:summary | ConvertTo-Json -Depth 5 | Set-Content -LiteralPath (Join-Path $OutputDir 'summary.json') -Encoding UTF8
     Write-Host "BCS_SMOKE INDEXED ORCHESTRATOR PASSED scenario=$label code=$code $baselineResult"
 }
 try {
-    foreach ($count in ($Counts | Select-Object -Unique)) { Invoke-Scenario $count $false }
-    if ($IncludeDeparture) { Invoke-Scenario 4 $true }
+    if ($PartialOnly) {
+        if ($IncludeDeparture) { throw 'PartialOnly and IncludeDeparture are separate scenarios' }
+        Invoke-Scenario 2 $false 8
+    }
+    else {
+        foreach ($count in ($Counts | Select-Object -Unique)) { Invoke-Scenario $count $false }
+        if ($IncludeDeparture) { Invoke-Scenario 4 $true }
+    }
     Write-Host "BCS_SMOKE INDEXED MATRIX PASSED logs=$OutputDir"
 }
 finally {

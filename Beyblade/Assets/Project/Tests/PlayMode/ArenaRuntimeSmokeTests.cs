@@ -253,6 +253,14 @@ namespace BeybladeCombat.Tests
             yield return null;
             Assert.IsFalse(Stage.Find("Slot 7 marker").GetComponent<LineRenderer>().enabled);
             Assert.IsTrue(Stage.Find("Slot 8 marker").GetComponent<LineRenderer>().enabled);
+            Assert.IsTrue((bool)Get(arena,"FollowLocal"),"Spectator fallback must not discard the selected camera preference.");
+            for(int i=0;i<roots.Length;i++)
+            {
+                if(i==6)continue;
+                var p=camera.WorldToViewportPoint(roots[i].position);
+                Assert.That(p.x,Is.InRange(.20f,.80f),"Spectator group retains survivor "+i);
+                Assert.That(p.y,Is.InRange(.18f,.82f));
+            }
             Call(arena,"PresentMatchResult",7,EnumValue("FinishReason","SpinOut"));
             yield return null;
             Call(arena,"SetResultInspection",true,7);
@@ -263,6 +271,55 @@ namespace BeybladeCombat.Tests
             yield return null;
             Assert.AreEqual(2,Get(arena,"VisualCount"));
             Assert.That(Stage.GetComponentsInChildren<TextMesh>(true).Count(x=>x.name=="Competitor number"),Is.Zero);
+            LogAssert.NoUnexpectedReceived();
+        }
+
+        [UnityTest]
+        public IEnumerator ClusteredIndexedLabelsStaySeparatedAndUseBoundedPixelSize()
+        {
+            var parts=Parts("blade_ember","ratchet_standard","tip_ball");
+            var stadium=((Array)Get(catalog,"Stadiums")).GetValue(0);
+            var loadouts=Array.CreateInstance(parts.GetType(),8);
+            for(int i=0;i<8;i++)loadouts.SetValue(parts,i);
+            Call(arena,"SetLocalSlot",0);
+            Call(arena,"Build",stadium,loadouts);
+            Phase("Battle");
+            var states=Array.CreateInstance(GameType("TopState"),8);
+            for(int i=0;i<8;i++)
+            {
+                var p=new Vector2((i%3-1)*.075f,(i/3-1)*.075f);
+                states.SetValue(Make("TopState",("Position",p),("Rpm",7000f),
+                    ("Stability",.9f),("Grounded",true)),i);
+            }
+            Call(arena,"Render",states,new bool[8]);
+            yield return null;
+            var labels=Stage.GetComponentsInChildren<TextMesh>(false)
+                .Where(x=>x.name=="Competitor number").ToArray();
+            Assert.AreEqual(8,labels.Length);
+            Assert.That(labels.All(x=>x.text.Length==1),"Compact numeric slot identities.");
+            var visible=labels.Where(x=>x.GetComponent<MeshRenderer>().enabled).ToArray();
+            Assert.That(visible.Length,Is.InRange(3,8),"Prefer placement over omission; bounded fallback is allowed.");
+            Assert.AreEqual(visible.Length,Stage.GetComponentsInChildren<LineRenderer>(false)
+                .Count(x=>x.name=="Competitor label leader"&&x.enabled));
+            Rect ScreenBounds(MeshRenderer renderer)
+            {
+                var b=renderer.bounds;
+                var lo=new Vector2(float.PositiveInfinity,float.PositiveInfinity);
+                var hi=new Vector2(float.NegativeInfinity,float.NegativeInfinity);
+                for(int k=0;k<8;k++)
+                {
+                    var p=camera.WorldToScreenPoint(b.center+Vector3.Scale(b.extents,
+                        new Vector3((k&1)==0?-1:1,(k&2)==0?-1:1,(k&4)==0?-1:1)));
+                    lo=Vector2.Min(lo,p);hi=Vector2.Max(hi,p);
+                }
+                return Rect.MinMaxRect(lo.x,lo.y,hi.x,hi.y);
+            }
+            var rects=visible.Select(x=>ScreenBounds(x.GetComponent<MeshRenderer>())).ToArray();
+            for(int i=0;i<rects.Length;i++)
+            {
+                Assert.That(rects[i].height,Is.InRange(10f,40f),"Label height remains bounded in pixels.");
+                for(int j=0;j<i;j++)Assert.IsFalse(rects[i].Overlaps(rects[j]),"Visible number glyphs must not overlap.");
+            }
             LogAssert.NoUnexpectedReceived();
         }
 

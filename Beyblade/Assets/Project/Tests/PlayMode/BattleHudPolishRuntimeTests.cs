@@ -107,6 +107,36 @@ namespace BeybladeCombat.Tests
                 Assert.That(Label(roster.Find("Remaining competitors")),Does.Contain("7/8 REMAINING").And.Contain("SPECTATING"));
                 Assert.AreEqual("ELIMINATED",Label(local.Find("RPM")));
                 Assert.Less(local.GetComponent<CanvasGroup>().alpha,1f);
+                // High contrast retains an explicit eliminated state rather than
+                // fading text into an unreadable panel. 125% text is bounded by
+                // the same roster/card geometry.
+                Call(hud,"SetAccessibility",1.25f,true);
+                Call(hud,"ShowBattle",states,gone,names,6,1.3f,"LIVE",true);
+                Canvas.ForceUpdateCanvases();
+                Assert.AreEqual(1f,local.GetComponent<CanvasGroup>().alpha);
+                Assert.AreEqual("ELIMINATED",Label(local.Find("RPM")));
+                Assert.That(Label(roster.Find("Remaining competitors")),Does.Contain("SPECTATING"));
+                var imageType=Resolve("UnityEngine.UI.Image");
+                var panel=local.GetComponent(imageType);
+                var color=(Color)imageType.GetProperty("color").GetValue(panel);
+                Assert.AreEqual(1f,color.a);
+                Assert.Less(color.r,.03f);
+                foreach(int slot in Enumerable.Range(1,8))
+                {
+                    var card=(RectTransform)roster.Find("Competitor "+slot);
+                    foreach(string child in new[]{"Identity","RPM","Stability and stress","Telemetry"})
+                    {
+                        var rect=(RectTransform)card.Find(child);
+                        var label=rect.GetComponent(textType);
+                        Assert.Greater(rect.rect.height,0f);
+                        Assert.Greater(rect.rect.width,0f);
+                        var generator=textType.GetProperty("cachedTextGenerator").GetValue(label);
+                        Assert.Greater((int)generator.GetType().GetProperty("vertexCount").GetValue(generator),4,
+                            "High contrast 125% "+slot+"/"+child+" renders glyphs.");
+                        Assert.AreEqual(1,(int)generator.GetType().GetProperty("lineCount").GetValue(generator),
+                            "Each indexed metric remains on one line.");
+                    }
+                }
                 Call(hud,"ShowBattle",states.GetValue(0),states.GetValue(1),2f,"LIVE");
                 Assert.IsFalse(roster.gameObject.activeSelf);
                 Assert.IsTrue(root.GetComponentsInChildren<RectTransform>(false).Any(x=>x.name=="PLAYER 01"));

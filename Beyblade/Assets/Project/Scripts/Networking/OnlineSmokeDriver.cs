@@ -82,10 +82,18 @@ namespace BeybladeCombat
             else if (protocol >= 0) driver.StartCoroutine(driver.Guarded(driver.ProbeProtocol(room)));
             else if (replay >= 0) driver.StartCoroutine(driver.Guarded(driver.PlayHostArchive(room)));
             else if (third >= 0) driver.StartCoroutine(driver.Guarded(driver.ProbeFullRoom(room)));
-            else if (Argument("--bcs-smoke-count") is string countArg &&
-                int.TryParse(countArg, out int count) && OnlineMatchState.ValidCapacity(count) &&
-                (host >= 0 || join >= 0))
-                driver.StartCoroutine(driver.Guarded(driver.RunIndexed(host >= 0, room, count)));
+            else if (Args.Contains("--bcs-smoke-count") || Args.Contains("--bcs-smoke-capacity"))
+            {
+                if (!int.TryParse(Argument("--bcs-smoke-count"), out int count) ||
+                    !OnlineMatchState.ValidCapacity(count) || (host < 0 && join < 0))
+                { Fail("Invalid indexed competitor count or role"); return; }
+                int capacity = count;
+                if (Args.Contains("--bcs-smoke-capacity") &&
+                    (!int.TryParse(Argument("--bcs-smoke-capacity"), out capacity) ||
+                     !OnlineMatchState.ValidCapacity(capacity) || capacity < count))
+                { Fail("Invalid indexed room capacity"); return; }
+                driver.StartCoroutine(driver.Guarded(driver.RunIndexed(host >= 0, room, count, capacity)));
+            }
             else if (rejoin >= 0)
             {
                 if (index + 2 >= args.Length || !int.TryParse(args[index + 2], out int abandonedRound))
@@ -175,21 +183,44 @@ namespace BeybladeCombat
             return BattleTuning.LaunchRpm(spec, quality);
         }
 
-        IEnumerator RunIndexed(bool host, string code, int count)
+        static void CheckEmptyIndexedSlots(OnlineMatchState match, int count)
+        {
+            for (int i = count; i < OnlineMatchState.MaxCapacity; i++)
+                Require(!match.GetPlayer(i).IsRealPlayer && !match.GetReady(i) && !match.GetLaunched(i) &&
+                    !match.GetRematch(i) && !match.IsEliminated(i) && match.GetPlacement(i) == 0 &&
+                    match.GetKnockouts(i) == 0 && match.GetLoadoutRevision(i) == 0 &&
+                    match.GetControl(i) == Vector2.zero && match.GetControlSequence(i) == 0 &&
+                    match.GetState(i).Equals(default(TopState)), "Unoccupied indexed slot contains live state: " + i);
+        }
+
+        IEnumerator RunIndexed(bool host, string code, int count, int capacity)
         {
             yield return Click("Multiplayer");
             var session = FindAnyObjectByType<OnlineSession>();
             Require(session, "OnlineSession missing");
-            var connection = host ? session.HostAsync(code, count) : session.JoinAsync(code);
+            var connection = host ? session.HostAsync(code, capacity) : session.JoinAsync(code);
             float deadline = Time.realtimeSinceStartup + 60f;
             while (!connection.IsCompleted && Time.realtimeSinceStartup < deadline) yield return null;
             Require(connection.IsCompleted && !connection.IsFaulted && connection.Result, "Indexed connect: " + session.Status);
             Debug.Log($"BCS_SMOKE SHARE CODE code={session.ShareCode} room={session.RoomName}");
+            bool partial = count < capacity;
+            string startGate = Argument("--bcs-smoke-start-gate");
+            if (partial && host)
+            {
+                deadline = Time.realtimeSinceStartup + 15f;
+                while (!session.Match && Time.realtimeSinceStartup < deadline) yield return null;
+                var solo = session.Match;
+                Require(solo && solo.RoomCapacity == capacity && solo.CompetitorCount == 1 &&
+                    solo.PlayerCount == 1 && solo.Phase == OnlineMatchPhase.WaitingForPlayers &&
+                    !solo.CanStart && !session.StartRound(), "Partial room allowed solo start");
+                CheckEmptyIndexedSlots(solo, 1);
+                Debug.Log($"BCS_SMOKE PARTIAL SOLO capacity={capacity} count=1 empty={capacity - 1}");
+            }
             deadline = Time.realtimeSinceStartup + 180f;
             while ((!session.Match || session.Match.CompetitorCount != count) && Time.realtimeSinceStartup < deadline)
                 yield return null;
             var m = session.Match;
-            Require(m && m.RoomCapacity == count && m.PlayerCount == count && m.Phase == OnlineMatchPhase.Ready,
+            Require(m && m.RoomCapacity == capacity && m.PlayerCount == count && m.Phase == OnlineMatchPhase.Ready,
                 "Indexed roster not filled");
             int local = m.LocalSlot, round = m.Round;
             Require(local >= 0 && local < count && m.GetPlayer(local) == session.Runner.LocalPlayer,
@@ -198,6 +229,25 @@ namespace BeybladeCombat
             Require(roster.All(p => p.IsRealPlayer) && roster.Distinct().Count() == count, "Duplicate/missing roster");
             Require(!session.StartRound(), "Start allowed before every competitor ready");
             Require(session.SetReady(true), "Indexed ready rejected");
+            if (partial)
+            {
+                deadline = Time.realtimeSinceStartup + 45f;
+                while (m.Phase == OnlineMatchPhase.Ready &&
+                    !Enumerable.Range(0, count).All(m.GetReady) && Time.realtimeSinceStartup < deadline)
+                    yield return null;
+                Require(m.Phase == OnlineMatchPhase.Ready && m.Round == round &&
+                    Enumerable.Range(0, count).All(m.GetReady) && m.CanStart == host,
+                    "Partial room all-ready host-only start gate invalid");
+                if (!host) Require(!session.StartRound(), "Guest allowed to start all-ready partial room");
+                CheckEmptyIndexedSlots(m, count);
+                Debug.Log($"BCS_SMOKE PARTIAL ALL READY capacity={capacity} count={count} empty={capacity - count} slot={local} round={round}");
+                if (startGate != null)
+                {
+                    deadline = Time.realtimeSinceStartup + 30f;
+                    while (!File.Exists(startGate) && Time.realtimeSinceStartup < deadline) yield return null;
+                    Require(File.Exists(startGate), "Partial room start gate timed out");
+                }
+            }
             deadline = Time.realtimeSinceStartup + 45f;
             while (m.Phase == OnlineMatchPhase.Ready && Time.realtimeSinceStartup < deadline)
             {
@@ -222,6 +272,7 @@ namespace BeybladeCombat
                 yield return null;
             Require(m.Phase == OnlineMatchPhase.Running && m.Elapsed >= .5f && m.CompetitorCount == count,
                 "Indexed simulation did not advance");
+            if (partial) CheckEmptyIndexedSlots(m, count);
             for (int i = 0; i < count; i++)
             {
                 var s = m.GetState(i);
@@ -299,6 +350,7 @@ namespace BeybladeCombat
                     "Expected departure never replicated");
             Require(Enumerable.Range(0, count).All(i => m.GetPlacement(i) > 0 && m.GetControl(i) == Vector2.zero),
                 "Indexed placements or control cleanup invalid");
+            if (partial) CheckEmptyIndexedSlots(m, count);
             Debug.Log($"BCS_SMOKE INDEXED RESULT count={count} slot={local} round={round} winner={m.Winner} reason={m.Reason} elapsed={m.Elapsed:F3}");
             Debug.Log("BCS_SMOKE INDEXED TERMINAL " + string.Join(";", Enumerable.Range(0, count).Select(i =>
             {
@@ -339,6 +391,17 @@ namespace BeybladeCombat
                 Require(m.Round > round && m.Phase == OnlineMatchPhase.Ready && m.Elapsed == 0f &&
                     Enumerable.Range(0, m.CompetitorCount).All(i => !m.GetReady(i) && !m.GetLaunched(i) &&
                         m.GetControl(i) == Vector2.zero && !m.IsEliminated(i)), "Indexed rematch did not reset");
+                if (partial)
+                {
+                    Require(m.RoomCapacity == capacity && m.CompetitorCount == count && m.PlayerCount == count &&
+                        m.Winner == -1 && m.Reason == FinishReason.None && m.ImpactSequence == 0 &&
+                        Enumerable.Range(0, count).All(i => m.GetPlayer(i) == roster[i] &&
+                            m.GetState(i).Equals(default(TopState)) && !m.GetRematch(i) &&
+                            m.GetPlacement(i) == 0 && m.GetKnockouts(i) == 0 && m.GetControlSequence(i) == 0),
+                        "Partial room rematch left stale roster or result state");
+                    CheckEmptyIndexedSlots(m, count);
+                    Debug.Log($"BCS_SMOKE PARTIAL RESET capacity={capacity} count={count} empty={capacity - count} slot={local} round={m.Round}");
+                }
                 Debug.Log($"BCS_SMOKE INDEXED REMATCH count={count} slot={local} round={m.Round}");
             }
             yield return new WaitForSecondsRealtime(2f);
@@ -1276,6 +1339,13 @@ namespace BeybladeCombat
                 yield return ExerciseLaunchTimeout(session, adversarialGate + ".launch-reset", slot);
                 previousRound = session.Match.Round;
                 yield return ExerciseLaunchLeave(session, catalog, adversarialGate + ".launch-leave", shareCode, slot);
+                // Launch departure consumes one round for the empty waiting lobby
+                // and another for fresh admission. ExerciseLaunchLeave already
+                // verifies both transitions. The normal battle loop expects its
+                // immediately preceding round, not the abandoned launch round.
+                previousRound++;
+                Require(session.Match && session.Match.Round == previousRound + 1,
+                    "Launch leave handoff did not enter the expected fresh battle round");
             }
             for (int iteration = abandonedRound >= 0 ? 4 : 1; iteration <= (recovery ? 4 : 3); iteration++)
             {
@@ -1288,7 +1358,7 @@ namespace BeybladeCombat
                 var match = session.Match;
                 if (match == null || match.Phase != OnlineMatchPhase.Ready || match.LocalSlot != slot ||
                     match.Round <= previousRound || (previousRound >= 0 && match.Round != previousRound + 1))
-                { Fail($"Round {iteration}: ready/reset timeout or incorrect player slot"); yield break; }
+                { Fail($"Round {iteration}: ready/reset timeout or incorrect player slot; expected previous={previousRound} slot={slot}, observed round={match?.Round} phase={match?.Phase} slot={match?.LocalSlot}"); yield break; }
                 int round = match.Round;
                 // The other peer can already have requested ready in the new round.
                 // Our own ready flag and all previous-round launch/result flags must be reset.
