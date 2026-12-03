@@ -33,7 +33,7 @@ From the Unity project root in PowerShell, use a new output directory per invoca
 $player = 'Builds/WindowsMultiBeyFinal2/BeybladeCombatSimulator.exe'
 powershell -NoProfile -ExecutionPolicy Bypass -File Documentation/QA/Invoke-CareerStandalone.ps1 -PlayerExe $player -OutputDir docs/multi-bey/QA/Repeat1920 -Mode multi-bey -Resolution 1920x1080
 powershell -NoProfile -ExecutionPolicy Bypass -File Documentation/QA/Invoke-CareerStandalone.ps1 -PlayerExe $player -OutputDir docs/multi-bey/QA/Repeat1000 -Mode multi-bey -Resolution 1000x600
-powershell -NoProfile -ExecutionPolicy Bypass -File Documentation/QA/Invoke-IndexedOnlineSmoke.ps1 -PlayerExe $player -OutputDir docs/multi-bey/QA/RepeatIndexed
+powershell -NoProfile -ExecutionPolicy Bypass -File Documentation/QA/Invoke-IndexedOnlineSmoke.ps1 -PlayerExe $player -OutputDir docs/multi-bey/QA/RepeatIndexed -IncludeDeparture
 powershell -NoProfile -ExecutionPolicy Bypass -File Documentation/QA/Invoke-IndexedOnlineSmoke.ps1 -PlayerExe $player -OutputDir docs/multi-bey/QA/RepeatPartial -PartialOnly
 powershell -NoProfile -ExecutionPolicy Bypass -File Documentation/QA/Invoke-OnlineRecoverySmoke.ps1 -PlayerExe $player -OutputDir docs/multi-bey/QA/RepeatRecovery -RequirePrestige
 ```
@@ -46,7 +46,7 @@ Final1 supplied the graphical and live-network evidence; Final2 contains identic
 $player = (Resolve-Path 'Builds/WindowsMultiBeyFinal2/BeybladeCombatSimulator.exe').Path
 $out = Join-Path (Get-Location) 'docs/multi-bey/QA/RepeatRetainedPlayback'
 New-Item -ItemType Directory -Path $out -ErrorAction Stop | Out-Null
-$proc = Start-Process -FilePath $player -ArgumentList @('-batchmode','-nographics','-logFile',('"'+(Join-Path $out 'Player.log')+'"'),'--bcs-smoke-replay','08445e75ea8b45569bd55080613a690b') -PassThru -Wait
+$proc = Start-Process -FilePath $player -ArgumentList @('-batchmode','-nographics','-logFile',('"'+(Join-Path $out 'Player.log')+'"'),'--bcs-online-qa','--bcs-smoke-replay','08445e75ea8b45569bd55080613a690b') -WorkingDirectory (Split-Path $player) -PassThru -Wait
 $proc.ExitCode | Set-Content (Join-Path $out 'Exit.txt')
 if ($proc.ExitCode -ne 0) { throw "Playback failed: $($proc.ExitCode)" }
 powershell -NoProfile -ExecutionPolicy Bypass -File Documentation/QA/Validate-MultiBeyRecoveryEvidence.ps1 -EvidenceDir docs/multi-bey/QA/Final1Recovery -ReplayLog (Join-Path $out 'Player.log') -ReplayExitFile (Join-Path $out 'Exit.txt')

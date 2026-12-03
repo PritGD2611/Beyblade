@@ -12,7 +12,7 @@ Status: **Final1 native, 1080p standalone, indexed/partial online and combined r
 | [x] Career 4+ with placement rewards and preserved saves | Native and Final1 standalone passed | Actual Rookie 4/4/4 and strict Masters 6/7/8 titles, ordinary tier-five 8-slot match, real controlled KO award, migration/backup/replay/duplicate rejection. |
 | [x] Online configurable 2–8; host start, join/leave and authority | Indexed matrix, Final1 partial and combined recovery passed | Real independent 2/4/8 completion, four-slot departure, partial eight-capacity room, complete Prestige rematch and recovery; Final2 replay-only follow-up and retained-stage validation passed. Original recovery orchestrator exit 1 retained. |
 | [x] Eight-top stable frame rate before/after | Measured on test hardware | Final1 1080p isolated 2/4/8 early live samples; eight-top 611.19 FPS / 2.764 ms p95 with all eight alive, plus 30s sample. Checkpoint 1000×600 and historical two-top reference retained separately. |
-| [ ] HUD, camera and elimination feedback for N=2–8 | Pending | Live captures at 1000×600 and 1920×1080; local highlight, spectator view, all alive within frame and eliminated panels |
+| [x] HUD, camera and elimination feedback for N=2–8 | Native + both graphical resolutions | Live 2/4/8 captures, per-slot telemetry, group/follow framing, real spectator transitions and 125% high-contrast/reduced-motion captures. Native tests cover all counts, scaled roster and bounded labels. |
 | [ ] No regressions, tests pass, changelog | Pending | Full EditMode/PlayMode XML, zero new build warnings/errors, full offline and online regression, disk/replay audit, changelog |
 
 ## Historical baseline (not a candidate gate)
@@ -152,7 +152,7 @@ Independent read-only `ArchiveAudit-final.json`: PASS, seven processed IDs, nine
 
 ### Final complete native regression
 
-`Native-FinalComplete/status.json` records a single combined native run: **408/408 passed**, 326 EditMode and 82 PlayMode, zero failures, skipped or inconclusive, 176.9s runner duration. Retained PlayMode XML and the individual earlier EditMode/strict Masters XML complement the combined per-test status. This run precedes the Final2 QA-driver-only change below.
+`Native-FinalComplete/status.json` records a single combined native run: **408/408 passed**, 326 EditMode and 82 PlayMode, zero failures, skipped or inconclusive, 176.9s runner duration. Retained PlayMode XML and the individual earlier EditMode/strict Masters XML complement the combined per-test status. This run precedes the Final2 QA-driver-only change below. The final source tree was then independently rerun after that correction: `Native-Final2/status.json`, `EditMode.xml` and `PlayMode.xml` record 408/408 passed (326 EditMode, 82 PlayMode), zero failed/skipped/inconclusive, 203.42s runner duration.
 
 ### Live recovery and exact authoritative playback (combined evidence)
 
@@ -160,6 +160,18 @@ Final1 live recovery reached all network-stage markers: catalog/protocol refusal
 
 Final2 changes **only the QA driver** (`OnlineSmokeDriver.cs`) to compare recording contents structurally and verify every distinct recording ID, every frame, competitor state, collision event and measured report. It also verifies positive playback advance for short disconnect recordings and paused restart to exact initial rendered state. No production physics, authority, presentation, archive format or gameplay replay change. Build `build_62b15f86d96e`, Windows x64, 128,924,835 bytes, 33.192s, zero warnings/errors; `Builds/WindowsMultiBeyFinal2/BeybladeCombatSimulator.exe`; EXE SHA-256 `3D2B0639CCC2E3BF326257F74AFCF6832808836A9BDB66B01473FE4D4D093889`; managed SHA-256 `EB204F7D6DB9061F240F53CC7A1C5D5B3605A8EDF45D586A1763EE3E34510414`. Build report `BuildFinal2.json`. The recompile command exited 0 but could not read Editor console; actual build diagnostics reported zero warnings/errors.
 
-The Final2 actual separate playback process exited **0**, replaying the three retained authoritative recordings (507, 653 and 2 frames), including the guest-disconnect result, with exact state/content, advance, pause, restart, return and no reward checks. `Final2Replay/Status.json`, `Exit.txt`, `Player-final.txt`. The read-only `Validate-MultiBeyRecoveryEvidence.ps1` then checked both stages and returned **0** (`CombinedRecoveryValidation.txt`), including seven distinct isolated roots and three unique host recordings. This is successful combined stage evidence; it is **not** a retroactive passing exit code for the original failed orchestrator. Full-capacity matrix results are retained for unchanged production protocol and authority; Final1 directly verifies partial capacity and live recovery. Final1 graphical tests and native suite verify identical production gameplay code to Final2, not a new graphical or full native invocation on Final2.
+The Final2 actual separate playback process exited **0**, replaying the three retained authoritative recordings (507, 653 and 2 frames), including the guest-disconnect result, with exact state/content, advance, pause, restart, return and no reward checks. `Final2Replay/Status.json`, `Exit.txt`, `Player-final.txt`. The read-only `Validate-MultiBeyRecoveryEvidence.ps1` then checked both stages and returned **0** (`CombinedRecoveryValidation.txt`), including seven distinct isolated roots and three unique host recordings. This is successful combined stage evidence; it is **not** a retroactive passing exit code for the original failed orchestrator. Full-capacity matrix results are retained for unchanged production protocol and authority; Final1 directly verifies partial capacity and live recovery. Final1 graphical tests verify identical production gameplay code to Final2, not a new graphical invocation on Final2. A fresh full native invocation on the Final2 source also passed as recorded above.
+
+### Final1 compact-resolution graphical sample (1000×600)
+
+Same hardware, graphics API and quality as Final1 1080p. No competing test processes ran during the early 2/4/8 frame samples; Final2 build and replay-only test overlapped the changed-arena/rematch period, and continuous Final2 recovery plus a fresh native regression started only after the eight-top 30s sample. Full-match frame rates after those starts are not controlled comparisons.
+
+| Count | Alive at 10s | Retained frames | Mean FPS | Mean ms | p95 ms | 30s FPS / p95 ms / alive |
+|---:|---:|---:|---:|---:|---:|---|
+| 2 | 2 | 8,192 | 1007.09 | .993 | 1.809 | 820.17 / 2.220 / 2 |
+| 4 | 4 | 6,766 | 670.55 | 1.491 | 2.958 | 967.33 / 1.785 / 4 |
+| 8 | 8 | 8,192 | 871.34 | 1.148 | 1.935 | 859.64 / 2.107 / 7 |
+
+All alive at the 10-second sample. Eight-top FPS is 13.48% below the same-candidate two-top sample, with p95 6.97% higher and below the local 16.67ms target. Captures `normal-4-telemetry.png`, `normal-8-telemetry.png`, and `normal-8-spectating-*.png` were visually inspected: readable names/RPM/stability/stress, four-digit RPM, per-slot telemetry, bounded colored numbers/rings, all surviving tops framed, dimmed stopped local panel and 7/8 spectating status. These measurements establish frame timing on this hardware, not universal performance or measured GC allocation.
 
 Manual steps: `Documentation/QA/MultiBeyManualChecklist.md`.
