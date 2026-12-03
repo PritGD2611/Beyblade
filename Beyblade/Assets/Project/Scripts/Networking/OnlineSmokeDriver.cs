@@ -611,6 +611,39 @@ namespace BeybladeCombat
             Debug.Log($"BCS_SMOKE HOST REPLAY VERIFIED iteration={iteration} round={round} id={metadata.Id} frames={metadata.FrameCount}");
         }
 
+        // MatchSnapshot is a value type containing an optional array. The replay
+        // indexer deliberately clones that array, even when it is empty; default
+        // struct Equals would compare array identity rather than recorded values.
+        static bool SameRecordedFrame(MatchSnapshot a, MatchSnapshot b)
+        {
+            if (a.Time != b.Time || a.Winner != b.Winner || a.Reason != b.Reason || a.Count != b.Count)
+                return false;
+            for (int i = 0; i < a.Count; i++)
+                if (!a.GetState(i).Equals(b.GetState(i))) return false;
+            return true;
+        }
+
+        static void VerifyRecordedPlayback(MatchReplay expected, MatchReplay actual, string id)
+        {
+            Require(actual.Count == expected.Count && actual.Duration == expected.Duration &&
+                actual.CompetitorCount == expected.CompetitorCount &&
+                actual.HasVerticalState == expected.HasVerticalState &&
+                actual.HasCollisionTrack == expected.HasCollisionTrack &&
+                actual.CollisionCount == expected.CollisionCount &&
+                actual.CollisionsTruncated == expected.CollisionsTruncated,
+                "Playback recording header mismatch: " + id);
+            for (int i = 0; i < expected.Count; i++)
+                Require(SameRecordedFrame(expected[i], actual[i]),
+                    $"Playback recording frame mismatch: {id}, frame={i}");
+            for (int i = 0; i < expected.CollisionCount; i++)
+                Require(expected.GetCollision(i).Equals(actual.GetCollision(i)),
+                    $"Playback recording collision mismatch: {id}, event={i}");
+            bool expectedReport = expected.TryGetMeasuredReport(out var report);
+            bool actualReport = actual.TryGetMeasuredReport(out var playedReport);
+            Require(expectedReport == actualReport && (!expectedReport || report.Equals(playedReport)),
+                "Playback measured report mismatch: " + id);
+        }
+
         // Separate process: host has deliberately exited, so validate its exact on-disk
         // recording via a read-only source and a fresh isolated archive for playback.
         IEnumerator PlayHostArchive(string sourceRunId)
@@ -635,6 +668,7 @@ namespace BeybladeCombat
             expectedReplays = entries.Length;
             Require(archive.List().Length == expectedReplays, "Copied QA replay archive is invalid");
             yield return Click("Replays");
+            var playedIds = new HashSet<string>();
             // Play each actual entry using the displayed archive action.
             for (int index = 1; index <= expectedReplays; index++)
             {
@@ -645,31 +679,41 @@ namespace BeybladeCombat
                     .Single(t => t.StartsWith(prefix, StringComparison.Ordinal));
                 yield return Click(caption);
                 string selected = Field<string>(game, "_selectedReplayId");
+                Require(entries.Any(e => e.Id == selected) && playedIds.Add(selected),
+                    "Replay UI selected an unknown or duplicate host recording: " + selected);
                 Require(archive.TryLoad(selected, out var recording), "Selected replay cannot be reloaded");
                 yield return Click("Play saved replay");
                 Require(Field<object>(game, "_screen").ToString() == "Replay" &&
                     Field<MatchReplay>(game, "_playback") != null && Field<bool>(game, "_archivePlayback"),
                     "Actual saved-replay UI did not enter playback");
                 var playback = Field<MatchReplay>(game, "_playback");
-                var expectedFinal = recording.Replay[recording.Replay.Count - 1];
-                var actualFinal = playback[playback.Count - 1];
-                Require(playback.Count == recording.Replay.Count && actualFinal.Equals(expectedFinal),
-                    "Playback does not use the authoritative recording");
+                VerifyRecordedPlayback(recording.Replay, playback, selected);
+                Debug.Log($"BCS_SMOKE HOST REPLAY CONTENT VERIFIED id={selected} frames={playback.Count} slots={playback.CompetitorCount} collisions={playback.CollisionCount}");
+                // A legitimate disconnect may occur before a quarter second.
+                float progressTarget = Mathf.Min(.25f, playback.Duration * .5f);
+                Require(progressTarget > 0f, "Host recording has no positive playback duration");
                 float deadline = Time.realtimeSinceStartup + 5;
-                while (Field<float>(game, "_replayTime") < .25f && Time.realtimeSinceStartup < deadline)
+                while (Field<float>(game, "_replayTime") < progressTarget && Time.realtimeSinceStartup < deadline)
                     yield return null;
-                Require(Field<float>(game, "_replayTime") >= .25f, "Playback clock did not advance");
+                Require(Field<float>(game, "_replayTime") >= progressTarget, "Playback clock did not advance");
                 yield return Click("Replay pause");
                 float pausedAt = Field<float>(game, "_replayTime");
                 yield return new WaitForSecondsRealtime(.2f);
                 Require(Field<bool>(game, "_replayPaused") &&
                     Mathf.Abs(Field<float>(game, "_replayTime") - pausedAt) < .01f, "Playback pause failed");
                 yield return Click("Replay restart");
-                Require(Field<float>(game, "_replayTime") < .2f, "Playback restart failed");
+                Require(Field<float>(game, "_replayTime") == 0f && Field<bool>(game, "_replayPaused"),
+                    "Paused playback restart did not seek to the initial frame");
+                var rendered = Field<TopState[]>(game, "_replayStates");
+                var initial = playback[0];
+                Require(rendered != null && rendered.Length == initial.Count &&
+                    Enumerable.Range(0, initial.Count).All(i => rendered[i].Equals(initial.GetState(i))),
+                    "Playback restart did not render the recorded initial state");
                 yield return Click("Return to archive");
                 Require(Field<object>(game, "_screen").ToString() == "ReplayLibrary", "Replay return failed");
                 Debug.Log($"BCS_SMOKE HOST REPLAY PLAYED id={selected} frames={playback.Count}");
             }
+            Require(playedIds.Count == entries.Length, "Not every authoritative host recording was played");
             CheckNoRewards();
             Debug.Log("BCS_SMOKE PASSED replay playback");
             Application.Quit(0);
