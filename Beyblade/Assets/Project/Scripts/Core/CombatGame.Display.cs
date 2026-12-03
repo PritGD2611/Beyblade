@@ -67,7 +67,16 @@ namespace BeybladeCombat
         }
 
         void DisplayUiChanged(DisplaySnapshot _) => _displayRefreshPending = true;
-        void DisplayUiStateChanged() => _displayRefreshPending = true;
+        void DisplayUiStateChanged()
+        {
+            _displayRefreshPending = true;
+            // A manager coroutine can finish after this frame's Update. Restore
+            // the draft and action availability at the settled state boundary,
+            // rather than leaving every stepper disabled until the next frame.
+            if (_displayUiManager && !_displayUiManager.IsApplying &&
+                !_displayUiManager.AwaitingConfirmation && IsDisplayMenu)
+                RefreshDisplaySettings();
+        }
 
         void CloseDisplayUi()
         {
@@ -150,13 +159,14 @@ namespace BeybladeCombat
                 return;
             }
             if (!_displayDraftDirty) _displayDraft = _displayUiManager.Chosen;
+            bool busy = _displayUiManager.IsApplying || _displayUiManager.AwaitingConfirmation;
+            if (_displayDraftDirty && !busy) ReconcileDraftMonitor();
             var options = _displayUiManager.GetResolutions(_displayDraft.MonitorId);
             var resolution = DraftResolution(options);
             bool nativeMode = _displayDraft.Mode == FullScreenMode.FullScreenWindow;
             string native = nativeMode ? "Native — " : "";
             string size = $"{native}{_displayDraft.Width}×{_displayDraft.Height}";
             if (!nativeMode && resolution.IsNative) size += " (Native)";
-            bool busy = _displayUiManager.IsApplying || _displayUiManager.AwaitingConfirmation;
             string resolutionReason = nativeMode ? "Borderless uses the monitor's desktop resolution." :
                 busy ? "Applying display settings." : "No alternative supported resolution.";
             bool resolutionEnabled = !busy && !nativeMode && options.Count > 1;
@@ -178,8 +188,40 @@ namespace BeybladeCombat
                 "Applying display settings.", resolutionReason,
                 _displayDraft.Mode != FullScreenMode.ExclusiveFullScreen ? "Refresh selection requires Exclusive Fullscreen." :
                     "No alternative refresh rate for this resolution.",
-                "Only one monitor is available.", "Applying display settings.", "Applying display settings.", "Applying display settings."
+                busy ? "Applying display settings." : _displayUiManager.Monitors.Count == 0
+                    ? "No monitor is available." : "Only one monitor is available.",
+                "Applying display settings.", "Applying display settings.", "Applying display settings."
             }, !busy && _displayDraftDirty, !busy);
+        }
+
+        // A monitor may be unplugged while a user is editing an unapplied
+        // draft. Do not leave an impossible target selected with disabled
+        // monitor arrows; retain the remaining choices and explain the fallback.
+        void ReconcileDraftMonitor()
+        {
+            var monitors = _displayUiManager.Monitors;
+            if (monitors.Count == 0) return;
+            foreach (var monitor in monitors)
+                if (monitor.Id == _displayDraft.MonitorId) return;
+
+            var replacement = monitors[0];
+            foreach (var monitor in monitors)
+                if (monitor.Id == _displayUiManager.Actual.MonitorId) { replacement = monitor; break; }
+
+            _displayDraft.MonitorId = replacement.Id;
+            _displayDraftNotice = "The selected monitor is no longer available. Selected " + replacement.Name + ".";
+            if (_displayDraft.Mode == FullScreenMode.FullScreenWindow) SelectDraftNative();
+            else if (_displayDraft.Mode == FullScreenMode.ExclusiveFullScreen)
+            {
+                var options = _displayUiManager.GetResolutions(replacement.Id);
+                if (options.Count == 0)
+                {
+                    _displayDraft.Mode = FullScreenMode.FullScreenWindow;
+                    SelectDraftNative();
+                    _displayDraftNotice += " Exclusive modes are unavailable; selected native borderless.";
+                }
+                else SelectDraftResolution(DisplayOptions.NearestResolution(options, _displayDraft.Width, _displayDraft.Height));
+            }
         }
 
         static int StepIndex(int index, int count, int direction)

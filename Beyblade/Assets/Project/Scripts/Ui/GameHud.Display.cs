@@ -51,7 +51,9 @@ namespace BeybladeCombat
                 var value = Label(Region(row, name + " value", new Vector2(.27f, 0),
                     new Vector2(.73f, 1), new Vector2(5, 4), new Vector2(-5, -4)),
                     name, 23, Ink, TextAnchor.MiddleCenter, true);
-                FitText(value, 16, 23);
+                // Keep the value readable; allocate vertical space for wrapped
+                // status/reason text instead of squeezing a fixed-height row.
+                value.resizeTextForBestFit = false;
                 displayStepperValues.Add(value);
                 PlaceDisplayStepperButton(left, row, false);
                 PlaceDisplayStepperButton(right, row, true);
@@ -109,6 +111,7 @@ namespace BeybladeCombat
             int apply = DisplayStepperNames.Length * 2;
             buttons[apply].interactable = applyEnabled;
             buttons[apply + 1].interactable = resetEnabled;
+            LayoutDisplaySteppers();
             ConfigureDisplayStepperNavigation();
 
             // Restore the nearest enabled action when a selected stepper becomes unavailable.
@@ -119,6 +122,44 @@ namespace BeybladeCombat
                 var target = FindEnabled(Mathf.Max(0, old), buttons.Count, 1) ??
                     FindEnabled(Mathf.Max(0, old - 1), -1, -1);
                 events.SetSelectedGameObject(target ? target.gameObject : null);
+                lastSelection = null;
+            }
+        }
+
+        // Called on value changes and viewport/accessibility scale changes.
+        // Measure the actual wrapped text in the current logical geometry.
+        void LayoutDisplaySteppers()
+        {
+            if (displayStepperRows.Count == 0) return;
+            LayoutRebuilder.ForceRebuildLayoutImmediate(content);
+            bool changed = false;
+            var generator = new TextGenerator();
+            for (int i = 0; i < displayStepperRows.Count; i++)
+            {
+                var row = displayStepperRows[i];
+                var layout = row.GetComponent<LayoutElement>();
+                float height = 86f;
+                for (int column = 0; column < 3; column++)
+                {
+                    var label = column == 0 ? displayStepperValues[i] : menuCaptions[i * 2 + column - 1];
+                    float width = label.rectTransform.rect.width;
+                    if (width <= 1f) continue;
+                    var settings = label.GetGenerationSettings(new Vector2(width, 0f));
+                    settings.resizeTextForBestFit = false;
+                    settings.fontSize = label.resizeTextForBestFit ? label.resizeTextMaxSize : label.fontSize;
+                    settings.verticalOverflow = VerticalWrapMode.Overflow;
+                    float required = generator.GetPreferredHeight(label.text, settings) /
+                        Mathf.Max(.001f, settings.scaleFactor);
+                    height = Mathf.Max(height, Mathf.Ceil(required + 16f));
+                }
+                if (Mathf.Abs(layout.preferredHeight - height) < .5f) continue;
+                layout.minHeight = layout.preferredHeight = height;
+                changed = true;
+            }
+            if (changed)
+            {
+                LayoutRebuilder.ForceRebuildLayoutImmediate(content);
+                LayoutRebuilder.MarkLayoutForRebuild(content);
                 lastSelection = null;
             }
         }

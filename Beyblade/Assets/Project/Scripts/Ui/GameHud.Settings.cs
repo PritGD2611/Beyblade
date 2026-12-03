@@ -128,7 +128,10 @@ namespace BeybladeCombat
                 rect.pivot = new Vector2(0, 1);
                 rect.sizeDelta = new Vector2(cardWidth, 300f);
                 card.Columns = cardWidth >= 470f && card.Indices.Count > 1 ? 2 : 1;
-                card.RowHeight = 54f;
+                // At enlarged HUD scale a two-column caption may wrap. Reserve
+                // two full lines plus the caption's eight-unit vertical inset.
+                // Keep the existing card/column breakpoints and font sizes.
+                card.RowHeight = card.Columns == 2 && hudScale > 1.01f ? 84f : 54f;
                 foreach (int index in card.Indices)
                     if (!buttons[index].IsInteractable()) card.RowHeight = 96f;
             }

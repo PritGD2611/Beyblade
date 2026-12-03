@@ -52,6 +52,9 @@ namespace BeybladeCombat
         RectInt _latestNormalWindow;
         string _latestNormalMonitorId;
         bool _latestNormalValid;
+        bool _observedMaximized;
+        bool _nativeMaximized;
+        FullScreenMode _lastMaximizeProbeMode;
         int _lastNormalWidth, _lastNormalHeight;
         Vector2Int _lastNormalPosition;
         string _persistenceKey = DisplayPersistence.Key;
@@ -265,7 +268,10 @@ namespace BeybladeCombat
             if (!_initialized || _headless || IsApplying || AwaitingConfirmation || Application.isEditor) return;
             Observe();
             CaptureConfirmedWindow();
-            Begin(ToggleTarget(Actual.Mode == FullScreenMode.Windowed), Operation.Candidate, "Toggling display mode.");
+            bool windowed = Actual.Mode == FullScreenMode.Windowed || Actual.Mode == FullScreenMode.MaximizedWindow ||
+                (Confirmed.Mode == FullScreenMode.Windowed && IsNativeDecoratedMaximized());
+            if (windowed && _observedMaximized) AdoptLatestNormalWindow();
+            Begin(ToggleTarget(windowed), Operation.Candidate, "Toggling display mode.");
         }
 
         DisplayConfiguration ToggleTarget(bool fullscreen)
@@ -403,7 +409,8 @@ namespace BeybladeCombat
             var rate = Rate(request);
             if (rate.denominator == 0) rate = new RefreshRate { numerator = 0, denominator = 1 };
 #if UNITY_STANDALONE_WIN && !UNITY_EDITOR
-            if (request.Mode == FullScreenMode.Windowed && Actual.Mode == FullScreenMode.Windowed && !alreadyApplied)
+            if (request.Mode == FullScreenMode.Windowed &&
+                (Actual.Mode == FullScreenMode.Windowed || Actual.Mode == FullScreenMode.MaximizedWindow) && !alreadyApplied)
             {
                 var window = WindowHandle();
                 if (window != IntPtr.Zero && IsZoomed(window)) ShowWindow(window, 9); // SW_RESTORE
@@ -670,6 +677,11 @@ namespace BeybladeCombat
             }
             if ((!_observeSession && !_isolatedPersistence) || Application.isEditor || !_hasVerified) return;
 
+            // A minimized or temporarily unavailable HWND can expose transient screen
+            // dimensions even when the mode is unchanged. Do not reconcile or persist
+            // those observations. The pending confirmation deadline is handled above.
+            if (IsNativeWindowUnavailable()) return;
+
             CacheNormalWindow(polled);
 
             if (!string.IsNullOrEmpty(Confirmed.MonitorId) && !ContainsMonitor(Confirmed.MonitorId))
@@ -681,21 +693,44 @@ namespace BeybladeCombat
                 return;
             }
 
+            // Windows maximize is a window state, not a fullscreen request. Unity can
+            // report MaximizedWindow instead of Windowed when the OS maximizes the HWND.
+            // Retain the real engine snapshot while keeping the restored window as the
+            // confirmed configuration; never turn an ordinary maximize into borderless.
+            if (Confirmed.Mode == FullScreenMode.Windowed && (polled || Actual.Mode != _lastMaximizeProbeMode))
+            {
+                _lastMaximizeProbeMode = Actual.Mode;
+                _nativeMaximized = IsNativeDecoratedMaximized();
+            }
+            if (Confirmed.Mode == FullScreenMode.Windowed &&
+                (Actual.Mode == FullScreenMode.MaximizedWindow || _nativeMaximized))
+            {
+                if (!_observedMaximized)
+                {
+                    _observedMaximized = true;
+                    AdoptLatestNormalWindow();
+                    Chosen = Confirmed;
+                    UnityEngine.Debug.Log("DISPLAY native maximize observed raw=" + Describe(Actual) + NativeWindowDiagnostic());
+                    SaveConfirmed();
+                    SetStatus("Window maximized; restored window geometry retained.");
+                }
+                return;
+            }
+            if (_observedMaximized)
+            {
+                _observedMaximized = false;
+                UnityEngine.Debug.Log("DISPLAY native maximize ended raw=" + Describe(Actual) + NativeWindowDiagnostic());
+                if (Actual.Mode == FullScreenMode.Windowed)
+                    SetStatus("Window restored.");
+            }
+
             // The native Unity Alt+Enter path can change the mode without invoking our API.
             // Adopt the observed direction once; never invert the new mode a second time.
             if (Actual.Mode != Confirmed.Mode)
             {
-                if (Actual.Width <= 0 || Actual.Height <= 0) return;
-                if (Confirmed.Mode == FullScreenMode.Windowed && _latestNormalValid)
-                {
-                    _window = _latestNormalWindow;
-                    _windowMonitorId = _latestNormalMonitorId;
-                    var previous = Confirmed;
-                    previous.Width = _window.width;
-                    previous.Height = _window.height;
-                    previous.MonitorId = _windowMonitorId;
-                    Confirmed = previous;
-                }
+                if (Actual.Width <= 0 || Actual.Height <= 0 || IsNativeWindowUnavailable()) return;
+                UnityEngine.Debug.Log("DISPLAY external mode observed raw=" + Describe(Actual) + NativeWindowDiagnostic());
+                if (Confirmed.Mode == FullScreenMode.Windowed) AdoptLatestNormalWindow();
                 var external = ToggleTarget(Actual.Mode != FullScreenMode.Windowed);
                 Begin(external, Operation.Candidate, "System display mode changed.");
                 return;
@@ -750,6 +785,19 @@ namespace BeybladeCombat
             _latestNormalMonitorId = _currentMonitorId;
             _latestNormalValid = true;
             Confirmed = FromActual(Confirmed);
+            _windowSavePending = false;
+        }
+
+        void AdoptLatestNormalWindow()
+        {
+            if (Confirmed.Mode != FullScreenMode.Windowed || !_latestNormalValid) return;
+            _window = _latestNormalWindow;
+            _windowMonitorId = _latestNormalMonitorId;
+            var previous = Confirmed;
+            previous.Width = _window.width;
+            previous.Height = _window.height;
+            previous.MonitorId = _windowMonitorId;
+            Confirmed = previous;
             _windowSavePending = false;
         }
 
@@ -829,6 +877,30 @@ namespace BeybladeCombat
 #endif
         }
 
+        static bool IsNativeDecoratedMaximized()
+        {
+#if UNITY_STANDALONE_WIN && !UNITY_EDITOR
+            var handle = WindowHandle();
+            if (handle == IntPtr.Zero || !IsWindow(handle) || !IsZoomed(handle) || IsIconic(handle)) return false;
+            const int caption = 0x00C00000;
+            return (GetWindowLong(handle, -16) & caption) == caption; // GWL_STYLE / WS_CAPTION
+#else
+            return false;
+#endif
+        }
+
+        static string NativeWindowDiagnostic()
+        {
+#if UNITY_STANDALONE_WIN && !UNITY_EDITOR
+            var handle = WindowHandle();
+            if (handle == IntPtr.Zero || !IsWindow(handle)) return " hwnd=unavailable";
+            return " hwnd=" + handle.ToString("X") + " style=0x" + GetWindowLong(handle, -16).ToString("X8") +
+                " zoomed=" + IsZoomed(handle) + " iconic=" + IsIconic(handle);
+#else
+            return "";
+#endif
+        }
+
 #if UNITY_STANDALONE_WIN && !UNITY_EDITOR
         static bool Near(Vector2Int a, Vector2Int b, int tolerance) =>
             Mathf.Abs(a.x - b.x) <= tolerance && Mathf.Abs(a.y - b.y) <= tolerance;
@@ -887,6 +959,7 @@ namespace BeybladeCombat
         [DllImport("user32.dll")] static extern bool IsZoomed(IntPtr window);
         [DllImport("user32.dll")] static extern bool IsIconic(IntPtr window);
         [DllImport("user32.dll")] static extern bool IsWindow(IntPtr window);
+        [DllImport("user32.dll", EntryPoint = "GetWindowLongW")] static extern int GetWindowLong(IntPtr window, int index);
         [DllImport("user32.dll")] static extern bool ShowWindow(IntPtr window, int command);
         [DllImport("user32.dll")] static extern IntPtr MonitorFromWindow(IntPtr window, uint flags);
         [DllImport("user32.dll")] static extern IntPtr MonitorFromPoint(NativePoint point, uint flags);
@@ -898,10 +971,11 @@ namespace BeybladeCombat
             var current = Screen.mainWindowDisplayInfo;
             _layout.Clear();
             Screen.GetDisplayLayout(_layout);
-            bool changed = force || _layout.Count != _lastLayout.Count;
-            if (!changed)
+            bool layoutChanged = _layout.Count != _lastLayout.Count;
+            if (!layoutChanged)
                 for (int i = 0; i < _layout.Count; i++)
-                    if (!SameDisplay(_layout[i], _lastLayout[i])) { changed = true; break; }
+                    if (!SameDisplay(_layout[i], _lastLayout[i])) { layoutChanged = true; break; }
+            bool changed = force || layoutChanged;
             if (changed)
             {
                 _lastLayout.Clear();
@@ -923,6 +997,7 @@ namespace BeybladeCombat
                 _frameWidth = _frameHeight = 0;
             }
 
+            bool nativeChanged = false;
             foreach (var monitor in _monitors)
             {
                 // Exclusive mode may temporarily change the OS desktop mode. Retain its last
@@ -945,10 +1020,17 @@ namespace BeybladeCombat
                 {
                     _desktopModes[monitor.Id] = native;
                     changed = true;
+                    nativeChanged = true;
                 }
             }
+            bool optionsChanged = false;
             if (changed || monitorChanged || _resolutionMonitorId == null)
-                RefreshOptions(string.IsNullOrEmpty(Chosen.MonitorId) ? _currentMonitorId : Chosen.MonitorId);
+                optionsChanged = RefreshOptions(string.IsNullOrEmpty(Chosen.MonitorId) ? _currentMonitorId : Chosen.MonitorId);
+
+            // Secondary display changes may leave Actual completely unchanged. Notify the
+            // settings UI after updating the catalog, but not on an unchanged forced refresh.
+            if (layoutChanged || nativeChanged || optionsChanged || monitorChanged)
+                StateChanged?.Invoke();
         }
 
         static bool SameDisplay(DisplayInfo a, DisplayInfo b) => a.Equals(b) && a.name == b.name &&
@@ -972,11 +1054,31 @@ namespace BeybladeCombat
             DisplayOptions.EnumerateMonitorResolutions(monitor, DesktopMode(monitor),
                 monitor.Id == _currentMonitorId ? Screen.resolutions : null);
 
-        void RefreshOptions(string monitorId)
+        bool RefreshOptions(string monitorId)
         {
             int index = FindMonitor(monitorId);
-            _resolutionMonitorId = index < 0 ? null : _monitors[index].Id;
-            _resolutions = index < 0 ? Array.Empty<ResolutionOption>() : BuildOptions(_monitors[index]);
+            string nextId = index < 0 ? null : _monitors[index].Id;
+            var next = index < 0 ? Array.Empty<ResolutionOption>() : BuildOptions(_monitors[index]);
+            bool changed = nextId != _resolutionMonitorId || !SameOptions(_resolutions, next);
+            _resolutionMonitorId = nextId;
+            _resolutions = next;
+            return changed;
+        }
+
+        static bool SameOptions(ResolutionOption[] a, ResolutionOption[] b)
+        {
+            if (a.Length != b.Length) return false;
+            for (int i = 0; i < a.Length; i++)
+            {
+                var left = a[i];
+                var right = b[i];
+                if (left.Width != right.Width || left.Height != right.Height || left.IsNative != right.IsNative ||
+                    left.AspectLabel != right.AspectLabel || left.RefreshRates.Length != right.RefreshRates.Length)
+                    return false;
+                for (int j = 0; j < left.RefreshRates.Length; j++)
+                    if (!SameRate(left.RefreshRates[j], right.RefreshRates[j])) return false;
+            }
+            return true;
         }
 
         int FindMonitor(string id)

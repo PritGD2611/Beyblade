@@ -23,6 +23,7 @@ namespace BeybladeCombat
                 menuBackdrop.color = Theme(new Color32(7, 13, 23, 218));
                 SetMenuBackdropMotion(true);
                 RestoreMenuShell();
+                LayoutTestbedHeader(false);
             }
             Canvas.ForceUpdateCanvases();
             LayoutRebuilder.ForceRebuildLayoutImmediate(content);
@@ -45,10 +46,28 @@ namespace BeybladeCombat
             // the paired camera rect in screen coordinates, from one contract.
             ArenaAspect.TestbedLayout(centralSafeArea, lastWidth, lastHeight, out _, out Rect panel);
             Vector2 min = panel.min, max = panel.max;
+            bool narrow = panel.width * centralSafeArea.width / Mathf.Max(.01f, canvasScaler.scaleFactor) < 480f;
+            LayoutTestbedHeader(narrow);
             if (menuShell.anchorMin == min && menuShell.anchorMax == max) return false;
             menuShell.anchorMin = min;
             menuShell.anchorMax = max;
             return true;
+        }
+
+        void LayoutTestbedHeader(bool narrow)
+        {
+            var brand = menuShell.Find("Brand") as RectTransform;
+            var footer = menuShell.Find("Footer") as RectTransform;
+            if (brand)
+            {
+                brand.offsetMin = new Vector2(narrow ? 14f : 44f, -62f);
+                brand.offsetMax = new Vector2(narrow ? -14f : -44f, narrow ? -8f : -25f);
+            }
+            if (footer)
+            {
+                footer.offsetMin = new Vector2(narrow ? 14f : 44f, narrow ? 4f : 6f);
+                footer.offsetMax = new Vector2(narrow ? -14f : -44f, narrow ? 56f : 54f);
+            }
         }
 
         // Only the status line/body changes after a preview. Reusing the real

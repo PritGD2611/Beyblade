@@ -12,6 +12,17 @@ using System.Runtime.InteropServices;
 public static class BcsNativeQaInput {
     [DllImport("user32.dll")] public static extern bool SetForegroundWindow(IntPtr hwnd);
     [DllImport("user32.dll")] public static extern IntPtr GetForegroundWindow();
+    [DllImport("user32.dll")] public static extern uint GetWindowThreadProcessId(IntPtr hwnd,out uint pid);
+    [DllImport("kernel32.dll")] public static extern uint GetCurrentThreadId();
+    [DllImport("user32.dll",SetLastError=true)] public static extern bool AttachThreadInput(uint source,uint target,bool attach);
+    [DllImport("user32.dll")] public static extern bool BringWindowToTop(IntPtr hwnd);
+    [DllImport("user32.dll")] public static extern bool IsIconic(IntPtr hwnd);
+    [DllImport("user32.dll")] public static extern IntPtr GetThreadDesktop(uint thread);
+    [DllImport("user32.dll",SetLastError=true)] public static extern IntPtr OpenInputDesktop(uint flags,bool inherit,uint access);
+    [DllImport("user32.dll")] public static extern bool CloseDesktop(IntPtr desktop);
+    [DllImport("user32.dll",CharSet=CharSet.Unicode)] public static extern bool GetUserObjectInformation(IntPtr handle,int index,System.Text.StringBuilder buffer,int length,out int needed);
+    [StructLayout(LayoutKind.Sequential)] public struct Message { public IntPtr hwnd; public uint message; public UIntPtr wParam; public IntPtr lParam; public uint time; public int x,y; public uint lPrivate; }
+    [DllImport("user32.dll")] public static extern bool PeekMessage(out Message message,IntPtr hwnd,uint min,uint max,uint remove);
     [DllImport("user32.dll")] public static extern bool ShowWindowAsync(IntPtr hwnd,int command);
     [DllImport("user32.dll")] public static extern bool SetCursorPos(int x,int y);
     [DllImport("user32.dll")] public static extern void mouse_event(uint flags,uint dx,uint dy,uint data,UIntPtr extra);
@@ -21,6 +32,51 @@ public static class BcsNativeQaInput {
     static uint Extended(byte key) { return key >= 0x25 && key <= 0x28 ? 1u : 0u; }
     public static void KeyDown(byte key) { keybd_event(key,(byte)MapVirtualKey(key,0),Extended(key),UIntPtr.Zero); }
     public static void KeyUp(byte key) { keybd_event(key,(byte)MapVirtualKey(key,0),Extended(key)|2u,UIntPtr.Zero); }
+    public static uint Owner(IntPtr hwnd) { uint pid; GetWindowThreadProcessId(hwnd,out pid); return pid; }
+    static string DesktopName(IntPtr handle) {
+        if(handle==IntPtr.Zero) return null;
+        var buffer=new System.Text.StringBuilder(256); int needed;
+        return GetUserObjectInformation(handle,2,buffer,buffer.Capacity*2,out needed) ? buffer.ToString() : null;
+    }
+    public static string CurrentDesktop() { return DesktopName(GetThreadDesktop(GetCurrentThreadId())); }
+    public static string InputDesktop() {
+        var handle=OpenInputDesktop(0,false,1);
+        if(handle==IntPtr.Zero) return null;
+        try { return DesktopName(handle); } finally { CloseDesktop(handle); }
+    }
+    public static string ActivateOwned(IntPtr hwnd,uint pid) {
+        if(Owner(hwnd)!=pid) return "owner-mismatch";
+        if(GetForegroundWindow()==hwnd) return "already-foreground";
+        if(IsIconic(hwnd)) ShowWindowAsync(hwnd,9);
+        if(SetForegroundWindow(hwnd) && GetForegroundWindow()==hwnd) return "direct";
+        var foreground=GetForegroundWindow();
+        uint foregroundPid,targetPid;
+        uint current=GetCurrentThreadId();
+        uint foregroundThread=GetWindowThreadProcessId(foreground,out foregroundPid);
+        uint targetThread=GetWindowThreadProcessId(hwnd,out targetPid);
+        if(targetPid!=pid || targetThread==0 || foregroundThread==0) return "thread-or-owner-unavailable";
+        // Create a message queue and temporarily attach only the caller to the
+        // foreground/owned target queues. Never inject input into another window.
+        Message message; PeekMessage(out message,IntPtr.Zero,0,0,0);
+        bool attachedForeground=false,attachedTarget=false;
+        try {
+            if(current!=foregroundThread) {
+                attachedForeground=AttachThreadInput(current,foregroundThread,true);
+                if(!attachedForeground) return "foreground-attach-error-"+Marshal.GetLastWin32Error();
+            }
+            if(current!=targetThread && targetThread!=foregroundThread) {
+                attachedTarget=AttachThreadInput(current,targetThread,true);
+                if(!attachedTarget) return "target-attach-error-"+Marshal.GetLastWin32Error();
+            }
+            if(Owner(hwnd)!=pid) return "owner-changed";
+            BringWindowToTop(hwnd);
+            SetForegroundWindow(hwnd);
+            return GetForegroundWindow()==hwnd ? "attached-foreground" : "attached-activation-denied";
+        } finally {
+            if(attachedTarget) AttachThreadInput(current,targetThread,false);
+            if(attachedForeground) AttachThreadInput(current,foregroundThread,false);
+        }
+    }
 }
 '@
 }
@@ -39,6 +95,7 @@ $steps=New-Object 'System.Collections.Generic.List[object]'
 $player=$null
 $log=$null
 $candidateSeenUtc=$null
+$focusAttempts=New-Object 'System.Collections.Generic.List[object]'
 $state=[ordered]@{status='Running';qaId=$qaId;exe=$PlayerExe;exeSha256=(Get-FileHash $PlayerExe).Hash;assemblySha256=(Get-FileHash $assembly).Hash;startedUtc=[DateTime]::UtcNow.ToString('o');steps=$steps;error=$null;finishedUtc=$null}
 function Save-State { $state | ConvertTo-Json -Depth 10 | Set-Content -LiteralPath (Join-Path $OutputDir 'Status.json') -Encoding UTF8 }
 function Require([bool]$condition,[string]$message) { if(!$condition){throw $message} }
@@ -92,20 +149,34 @@ function Window {
     Require (!$player.HasExited) 'Player exited.'
     $hwnd=$player.MainWindowHandle
     Require ($hwnd -ne [IntPtr]::Zero) 'Player has no visible main window.'
+    Require ([BcsNativeQaInput]::Owner($hwnd) -eq $player.Id) 'Player window owner changed.'
     return $hwnd
 }
 function Focus {
     $hwnd=Window
-    [void][BcsNativeQaInput]::SetForegroundWindow($hwnd)
-    $deadline=[DateTime]::UtcNow.AddSeconds(3)
+    $callerDesktop=[BcsNativeQaInput]::CurrentDesktop()
+    $inputDesktop=[BcsNativeQaInput]::InputDesktop()
+    $callerSession=(Get-Process -Id $PID).SessionId
+    $foregroundBefore=[BcsNativeQaInput]::GetForegroundWindow()
+    $attempt=[ordered]@{utc=[DateTime]::UtcNow.ToString('o');playerPid=$player.Id;playerSession=$player.SessionId;callerSession=$callerSession;callerDesktop=$callerDesktop;inputDesktop=$inputDesktop;foregroundPidBefore=[BcsNativeQaInput]::Owner($foregroundBefore);method=$null;focused=$false}
+    $focusAttempts.Add($attempt)
+    $state['focusAttempts']=$focusAttempts
+    Require ($callerSession -eq $player.SessionId -and $callerDesktop -and $callerDesktop -eq $inputDesktop) 'Player and QA must share the unlocked input desktop and session.'
+    $deadline=[DateTime]::UtcNow.AddSeconds(5)
     do {
-        if([BcsNativeQaInput]::GetForegroundWindow() -eq $hwnd){return}
-        Start-Sleep -Milliseconds 100
+        $attempt.method=[BcsNativeQaInput]::ActivateOwned($hwnd,[uint32]$player.Id)
+        Start-Sleep -Milliseconds 150
+        if([BcsNativeQaInput]::GetForegroundWindow() -eq $hwnd -and [BcsNativeQaInput]::Owner($hwnd) -eq $player.Id){
+            $attempt.focused=$true
+            return
+        }
     } while([DateTime]::UtcNow -lt $deadline)
-    throw 'Cannot focus player. Run on unlocked interactive Windows desktop.'
+    $attempt['foregroundPidAfter']=[BcsNativeQaInput]::Owner([BcsNativeQaInput]::GetForegroundWindow())
+    throw "Cannot focus owned player HWND ($($attempt.method)). Run on unlocked interactive Windows desktop or manually activate the player."
 }
 function Key([byte]$key,[switch]$Alt) {
     Focus
+    Require ([BcsNativeQaInput]::GetForegroundWindow() -eq (Window)) 'Foreground lost before keyboard input.'
     if($Alt){[BcsNativeQaInput]::KeyDown(0x12); Start-Sleep -Milliseconds 80}
     try {
         [BcsNativeQaInput]::KeyDown($key)
@@ -147,7 +218,7 @@ function Start-Player([string]$stage) {
         if($player.MainWindowHandle -ne [IntPtr]::Zero){break}
         Start-Sleep -Milliseconds 100
     } while([DateTime]::UtcNow -lt $deadline)
-    Focus
+    [void](Window)
     Start-Sleep -Milliseconds 500
 }
 function Candidate([string]$name,[string]$mode,[string]$expected,[switch]$Alt) {
@@ -191,6 +262,7 @@ function Close-Player {
 }
 function Drag-Resize($snapshot) {
     Focus
+    Require ([BcsNativeQaInput]::GetForegroundWindow() -eq (Window)) 'Foreground lost before mouse input.'
     $prior=[BcsNativeQaInput]::SetThreadDpiAwarenessContext([IntPtr](-4))
     Require ($prior -ne [IntPtr]::Zero) 'Cannot establish physical DPI input coordinates.'
     $held=$false

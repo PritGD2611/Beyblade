@@ -95,7 +95,7 @@ namespace BeybladeCombat
             if(indexedCards==null||count<2)return;
             int left=(count+1)/2,right=count-left;
             float height=Mathf.Max(1,centralSafeArea.height/Mathf.Max(.01f,canvasScaler.scaleFactor));
-            float dockTop=battleActions.Count==0?24f:Mathf.Max(24f,battleActionDock.offsetMax.y);
+            float dockTop=battleActions.Count==0?LiveDockBottom:Mathf.Max(LiveDockBottom,battleActionDock.offsetMax.y);
             float available=Mathf.Max(1,height-dockTop-36f);
             float step=Mathf.Min(146f,available/Mathf.Max(left,right));
             for(int i=0;i<indexedCards.Length;i++)
@@ -213,9 +213,10 @@ namespace BeybladeCombat
             if(displayedSeconds!=seconds){displayedSeconds=seconds;SetText(elapsedText,$"{seconds/60:00}:{seconds%60:00}");}
             int lines=1;
             if(status!=null)foreach(char ch in status)if(ch=='\n')lines++;
-            if(statusLines!=lines)
+            bool wrap=status!=null&&status.Length>80;
+            if(statusLines!=lines||statusWrap!=wrap)
             {
-                statusLines=lines;UpdateBattleStatusLayout();
+                statusLines=lines;statusWrap=wrap;UpdateBattleStatusLayout();
                 battleStatus.fontSize=lines>1?20:24;battleStatus.resizeTextMaxSize=lines>1?20:24;
             }
             SetText(battleStatus,status??string.Empty);

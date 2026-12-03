@@ -71,7 +71,8 @@ namespace BeybladeCombat
                 menuCaptions[index].rectTransform.anchorMin = new Vector2(0, .43f);
                 menuCaptions[index].rectTransform.offsetMin = new Vector2(22, 0);
                 var subtitle = HomeText(rect, "Mode description", HomeModeDescriptions[i],
-                    new Vector2(.06f, .08f), new Vector2(.86f, .43f), 19, Muted, TextAnchor.UpperLeft, false);
+                    new Vector2(.06f, .08f), new Vector2(.92f, .43f), 20, Muted, TextAnchor.UpperLeft, false);
+                FitText(subtitle, 19, 20);
                 homeButtonDecorations.Add(subtitle.gameObject);
             }
 
@@ -117,8 +118,9 @@ namespace BeybladeCombat
                     new Vector2(.965f, .3f - i * .098f), 24, false);
 
             var footer = HomePanel(homeShowcase, "Home footer", new Vector2(.02f, .02f), new Vector2(.98f, .11f));
-            HomeText(footer, "Home context", currentBody ?? "", new Vector2(.014f, .04f), new Vector2(.68f, .96f),
+            var context = HomeText(footer, "Home context", currentBody ?? "", new Vector2(.014f, .04f), new Vector2(.68f, .96f),
                 22, Muted, TextAnchor.MiddleLeft, false);
+            FitText(context, 19, 22);
             HomeText(footer, "Home controls", "ARROWS / GAMEPAD   •   SELECT\nENTER / CLICK   •   ACTIVATE",
                 new Vector2(.68f, .04f), new Vector2(.986f, .96f), 20, Ink, TextAnchor.MiddleRight, true);
 
@@ -137,25 +139,63 @@ namespace BeybladeCombat
         {
             if (!homeShowcase) return;
             bool tall = centralSafeArea.width < centralSafeArea.height * 1.15f;
+            float scale = Mathf.Max(.01f, canvasScaler.scaleFactor);
+            float logicalWidth = centralSafeArea.width / scale, logicalHeight = centralSafeArea.height / scale;
+            // Large text in a short landscape window needs more room for the
+            // profile/garage copy and two-line descriptions, not smaller type.
+            bool compact = !tall && hudScale > 1.01f && logicalWidth >= 1400f && logicalHeight < 1050f;
+            bool narrow = !tall && logicalWidth < 1200f;
             var header = homeShowcase.Find("Home header") as RectTransform;
             var left = homeShowcase.Find("Mode selection") as RectTransform;
             var stage = homeShowcase.Find("Live equipment showcase") as RectTransform;
             var right = homeShowcase.Find("Profile and garage") as RectTransform;
             var footer = homeShowcase.Find("Home footer") as RectTransform;
-            SetRegionAnchors(header, new Vector2(.02f, tall ? .84f : .88f), new Vector2(.98f, .98f));
-            SetRegionAnchors(left, new Vector2(.02f, tall ? .10f : .13f), new Vector2(tall ? .49f : .265f, tall ? .51f : .86f));
-            SetRegionAnchors(stage, new Vector2(tall ? .02f : .275f, tall ? .53f : .13f), new Vector2(tall ? .98f : .715f, tall ? .82f : .86f));
-            SetRegionAnchors(right, new Vector2(tall ? .51f : .725f, tall ? .10f : .13f), new Vector2(.98f, tall ? .51f : .86f));
-            SetRegionAnchors(footer, new Vector2(.02f, .02f), new Vector2(.98f, tall ? .085f : .11f));
+            float lower = tall ? .10f : compact ? .15f : .13f;
+            float upper = tall ? .51f : compact ? .835f : .86f;
+            SetRegionAnchors(header, new Vector2(.02f, tall ? .84f : compact ? .85f : .88f), new Vector2(.98f, .98f));
+            SetRegionAnchors(left, new Vector2(.02f, lower), new Vector2(tall ? .49f : compact || narrow ? .295f : .265f, upper));
+            SetRegionAnchors(stage, new Vector2(tall ? .02f : compact || narrow ? .305f : .275f, tall ? .53f : lower), new Vector2(tall ? .98f : compact ? .645f : .715f, tall ? .82f : upper));
+            SetRegionAnchors(right, new Vector2(tall ? .51f : compact ? .655f : .725f, lower), new Vector2(.98f, upper));
+            SetRegionAnchors(footer, new Vector2(.02f, .02f), new Vector2(.98f, tall ? .085f : compact ? .135f : .11f));
             SetRegionAnchors(header.Find("Brand") as RectTransform,
-                new Vector2(.012f, tall ? .64f : .39f), new Vector2(tall ? .43f : .36f, .96f));
+                new Vector2(.012f, tall ? .64f : compact ? .34f : .39f), new Vector2(tall ? .43f : .36f, .96f));
             SetRegionAnchors(header.Find("Subtitle") as RectTransform,
-                new Vector2(tall ? .44f : .015f, tall ? .64f : .04f), new Vector2(tall ? .98f : .36f, tall ? .96f : .42f));
+                new Vector2(tall ? .44f : .015f, tall ? .64f : .04f), new Vector2(tall ? .98f : .36f, tall ? .96f : compact ? .33f : .42f));
             for (int i = 0; i < HomeHeader.Length; i++)
             {
                 var action = (RectTransform)buttons[currentActions.IndexOf(HomeHeader[i])].transform;
                 action.anchorMin = new Vector2(tall ? i * .25f : .39f + i * .15f, tall ? .04f : .13f);
                 action.anchorMax = new Vector2(tall ? (i + 1) * .25f : .39f + (i + 1) * .15f, tall ? .62f : .87f);
+            }
+            for (int i = 0; i < HomeModes.Length; i++)
+            {
+                int index = currentActions.IndexOf(HomeModes[i]);
+                var rect = (RectTransform)buttons[index].transform;
+                menuCaptions[index].rectTransform.anchorMin = new Vector2(0, compact || narrow ? .53f : .43f);
+                SetRegionAnchors(rect.Find("Mode description") as RectTransform,
+                    new Vector2(.06f, .08f), new Vector2(.92f, compact || narrow ? .53f : .43f));
+            }
+            SetRegionAnchors(right.Find("Profile heading") as RectTransform,
+                new Vector2(.045f, compact ? .90f : .89f), new Vector2(.955f, .99f));
+            SetRegionAnchors(right.Find("Actual player statistics") as RectTransform,
+                new Vector2(.035f, compact ? .735f : .73f), new Vector2(.965f, compact ? .90f : .89f));
+            SetRegionAnchors(right.Find("Garage heading") as RectTransform,
+                new Vector2(.045f, compact ? .64f : .635f), new Vector2(.955f, compact ? .735f : .73f));
+            SetRegionAnchors(right.Find("Actual garage statistics") as RectTransform,
+                new Vector2(.035f, compact ? .205f : .31f), new Vector2(.965f, .64f));
+            for (int i = 0; i < HomeGarage.Length; i++)
+            {
+                var action = (RectTransform)buttons[currentActions.IndexOf(HomeGarage[i])].transform;
+                if (compact)
+                {
+                    action.anchorMin = i == 0 ? new Vector2(.035f, .105f) : new Vector2(i == 1 ? .035f : .5f, .005f);
+                    action.anchorMax = i == 0 ? new Vector2(.965f, .205f) : new Vector2(i == 1 ? .5f : .965f, .105f);
+                }
+                else
+                {
+                    action.anchorMin = new Vector2(.035f, .207f - i * .098f);
+                    action.anchorMax = new Vector2(.965f, .3f - i * .098f);
+                }
             }
             // Retain a broad live preview and move the main action alongside it
             // in the shallower portrait stage rather than squeezing its label.

@@ -161,6 +161,19 @@ namespace BeybladeCombat
                 else Debug.LogWarning(Prefix + " UNVERIFIED exclusive fullscreen: no enumerated modes");
 
                 phase = "actual monitor selection";
+                // The manager's transition coroutine clears IsApplying and
+                // queues StateChanged before the coordinator's next Update
+                // refreshes the actual display stepper interactability. The
+                // exclusive rejection path above did not previously wait for
+                // this UI frame (the successful Revert path already does).
+                Debug.Log(Prefix + " UI_SETTLE after exclusive applying=" + stateManager.IsApplying +
+                    " refreshPending=" + Field<bool>(game, "_displayRefreshPending") +
+                    " monitorPlus=" + HasButton("Monitor +"));
+                yield return WaitDisplaySettled();
+                Check(hud.IsDisplaySettingsMenu && !Field<bool>(game, "_displayRefreshPending") &&
+                    !Field<bool>(game, "_displayDraftDirty") &&
+                    Field<DisplayConfiguration>(game, "_displayDraft").Equals(stateManager.Chosen),
+                    "display menu consumed rollback state and displays the settled draft");
                 if (stateManager.Monitors.Count > 1)
                 {
                     Check(HasButton("Monitor +"), "monitor stepper enabled on multiple connected monitors");
@@ -211,6 +224,8 @@ namespace BeybladeCombat
                 }
 
                 phase = "non-risky frame pacing and native reset";
+                // A rejected monitor move also queues a final UI refresh.
+                yield return WaitDisplaySettled();
                 yield return Click("VSync +");
                 yield return Click("FPS cap +");
                 yield return Click("Apply display settings");

@@ -56,6 +56,8 @@ namespace BeybladeCombat
         private readonly List<string> actionBuffer = new List<string>(5);
         private int displayedSeconds = -1, displayedCharge = -1, displayedAim = int.MinValue;
         private int statusLines = 1;
+        private bool statusWrap;
+        private const float LiveDockBottom = 40f;
         private int liveColumns = 1;
         private CanvasScaler canvasScaler;
         private float hudScale = 1f;
@@ -176,6 +178,7 @@ namespace BeybladeCombat
             if (preview == null) RestoreMenuShell();
             else LayoutPreview(true);
             Canvas.ForceUpdateCanvases();
+            LayoutDisplaySteppers();
             if (screen == Screen.Battle) LayoutLiveActions();
             if (homeShowcase != null) { LayoutHomeShowcase(); ConfigureHomeNavigation(); }
             if (careerDashboard != null) { LayoutCareerDashboard(); ConfigureCareerNavigation(); }
@@ -873,9 +876,11 @@ namespace BeybladeCombat
             int lines = 1;
             if (status != null)
                 foreach (char character in status) if (character == '\n') lines++;
-            if (statusLines != lines)
+            bool wrap = status != null && status.Length > 80;
+            if (statusLines != lines || statusWrap != wrap)
             {
                 statusLines = lines;
+                statusWrap = wrap;
                 UpdateBattleStatusLayout();
                 battleStatus.fontSize = lines > 1 ? 20 : 24;
                 battleStatus.resizeTextMaxSize = lines > 1 ? 20 : 24;
@@ -887,14 +892,26 @@ namespace BeybladeCombat
         {
             int rows = battleActions.Count > 0 ? (battleActions.Count + liveColumns - 1) / liveColumns : 0;
             float dockHeight = rows > 0 ? rows * 58f + 10f : 0f;
-            battleStatusBanner.offsetMin = new Vector2(0, 24f + dockHeight);
-            float statusHeight = statusLines <= 1 ? 48f : Mathf.Clamp(44f + statusLines * 32f, 140f, 204f);
-            float top = 24f + statusHeight + dockHeight;
+            battleStatusBanner.offsetMin = new Vector2(0, LiveDockBottom + dockHeight);
+            float statusHeight = statusLines <= 1 ? (statusWrap ? 112f : 58f) : Mathf.Clamp(44f + statusLines * 32f, 140f, 204f);
+            float top = LiveDockBottom + statusHeight + dockHeight;
             battleStatusBanner.offsetMax = new Vector2(0, top);
             if (tacticalPanel != null)
             {
+                bool narrow = centralSafeArea.width / Mathf.Max(.01f, canvasScaler.scaleFactor) < 1200f;
                 tacticalPanel.offsetMin = new Vector2(0, top + 8f);
-                tacticalPanel.offsetMax = new Vector2(0, top + 80f);
+                tacticalPanel.offsetMax = new Vector2(0, top + (narrow ? 176f : 120f));
+                SetRegionAnchors(tacticalDirection.rectTransform, new Vector2(0, narrow ? .75f : .5f), new Vector2(narrow ? 1f : .45f, 1));
+                SetRegionAnchors(tacticalCost.rectTransform, new Vector2(narrow ? 0f : .45f, .5f), new Vector2(1, narrow ? .75f : 1f));
+                SetRegionAnchors(tacticalControls.rectTransform, Vector2.zero, new Vector2(1, .5f));
+                tacticalDirection.rectTransform.offsetMin = new Vector2(12, 0);
+                tacticalDirection.rectTransform.offsetMax = new Vector2(-12, -4);
+                tacticalCost.rectTransform.offsetMin = new Vector2(12, 0);
+                tacticalCost.rectTransform.offsetMax = new Vector2(-12, -4);
+                tacticalControls.rectTransform.offsetMin = new Vector2(12, 4);
+                tacticalControls.rectTransform.offsetMax = new Vector2(-12, 0);
+                tacticalDirection.alignment = narrow ? TextAnchor.MiddleCenter : TextAnchor.MiddleLeft;
+                tacticalCost.alignment = narrow ? TextAnchor.MiddleCenter : TextAnchor.MiddleRight;
             }
         }
 
@@ -908,8 +925,8 @@ namespace BeybladeCombat
             float inset = count <= 2 ? .25f : .06f;
             battleActionDock.anchorMin = new Vector2(inset,0);
             battleActionDock.anchorMax = new Vector2(1f-inset,0);
-            battleActionDock.offsetMin = new Vector2(0,24);
-            battleActionDock.offsetMax = new Vector2(0, 24f + Mathf.Max(0, rows * 58f - 6f));
+            battleActionDock.offsetMin = new Vector2(0,LiveDockBottom);
+            battleActionDock.offsetMax = new Vector2(0, LiveDockBottom + Mathf.Max(0, rows * 58f - 6f));
             for (int i = 0; i < count; i++)
             {
                 int row = i / liveColumns, col = i % liveColumns;
@@ -1276,10 +1293,10 @@ namespace BeybladeCombat
                 new Vector2(44, 60), new Vector2(-44, 60));
             actionDock.gameObject.SetActive(false);
             var footer = Region(shell, "Footer", Vector2.zero, new Vector2(1, 0),
-                new Vector2(44, 12), new Vector2(-44, 48));
+                new Vector2(44, 6), new Vector2(-44, 54));
             menuFooter = Label(Region(footer, "Footer instruction", Vector2.zero, Vector2.one),
-                "PgUp / PgDn: read • Mouse / keyboard / gamepad", 19, Muted, TextAnchor.MiddleLeft);
-            FitText(menuFooter, 14, 19);
+                "PgUp / PgDn: read • Mouse / keyboard / gamepad", 21, Muted, TextAnchor.MiddleLeft);
+            FitText(menuFooter, 19, 21);
             inspectArena = CreateLiveButton(Region(shell, "Inspect arena action", new Vector2(.58f, 0), new Vector2(1, 0),
                 new Vector2(0, 8), new Vector2(-44, 54)), "Inspect arena", null, true);
             inspectArena.onClick.AddListener(() => SetArenaInspection(true));
@@ -1356,8 +1373,8 @@ namespace BeybladeCombat
             FitText(label, 18, 25);
             menuCaptions.Add(label);
             var reason = Label(Region(rect, "Availability reason", Vector2.zero, new Vector2(1, .58f),
-                new Vector2(22, 5), new Vector2(-42, -2)), "", 18, Muted, TextAnchor.UpperLeft);
-            FitText(reason, 16, 18);
+                new Vector2(22, 5), new Vector2(-42, -2)), "", 20, Muted, TextAnchor.UpperLeft);
+            FitText(reason, 19, 20);
             reason.gameObject.SetActive(false);
             menuReasons.Add(reason);
             var arrow = Region(rect, "Arrow", new Vector2(1, 0), Vector2.one,
@@ -1420,17 +1437,17 @@ namespace BeybladeCombat
             AddChrome(banner, false);
             battleStatus = Label(Region(banner, "Text", Vector2.zero, Vector2.one,
                 new Vector2(14, 5), new Vector2(-14, -5)), "", 24, Ink, TextAnchor.MiddleCenter);
-            FitText(battleStatus, 16, 24);
+            FitText(battleStatus, 20, 24);
             battleActionDock = Region(battle, "Battle action dock", new Vector2(.06f, 0), new Vector2(.94f, 0),
                 new Vector2(0, 24), new Vector2(0, 86));
             battleActionDock.gameObject.SetActive(false);
             liveHintPanel = Region(battle, "Live keyboard navigation", new Vector2(.06f, 0), new Vector2(.94f, 0),
-                new Vector2(0, 1), new Vector2(0, 23));
+                new Vector2(0, 1), new Vector2(0, LiveDockBottom - 2f));
             BattleGlass(liveHintPanel);
             liveKeyboardHint = Label(Region(liveHintPanel, "Keyboard hint", Vector2.zero, Vector2.one),
                 "Tab / Shift+Tab: choose action   •   Ctrl+Tab: activate focused action",
-                17, Ink, TextAnchor.MiddleCenter, true);
-            FitText(liveKeyboardHint, 13, 17);
+                21, Ink, TextAnchor.MiddleCenter, true);
+            FitText(liveKeyboardHint, 20, 21);
             liveHintPanel.gameObject.SetActive(false);
 
             tacticalPanel = Region(battle, "Tactical feedback", new Vector2(.08f, 0), new Vector2(.92f, 0),
@@ -1438,13 +1455,13 @@ namespace BeybladeCombat
             BattleGlass(tacticalPanel);
             tacticalDirection = Label(Region(tacticalPanel, "Steering direction", new Vector2(0, .5f), new Vector2(.45f, 1),
                 new Vector2(16, 0), new Vector2(-8, -4)), "STEERING / NEUTRAL", 22, Cyan, TextAnchor.MiddleLeft, true);
-            FitText(tacticalDirection, 16, 22);
+            FitText(tacticalDirection, 19, 22);
             tacticalCost = Label(Region(tacticalPanel, "Steering energy", new Vector2(.45f, .5f), Vector2.one,
                 new Vector2(8, 0), new Vector2(-16, -4)), "", 22, Ink, TextAnchor.MiddleRight, true);
-            FitText(tacticalCost, 16, 22);
+            FitText(tacticalCost, 19, 22);
             tacticalControls = Label(Region(tacticalPanel, "Steering controls", Vector2.zero, new Vector2(1, .5f),
                 new Vector2(16, 4), new Vector2(-16, 0)), "", 20, Muted, TextAnchor.MiddleCenter);
-            FitText(tacticalControls, 16, 20);
+            FitText(tacticalControls, 20, 20);
             tacticalPanel.gameObject.SetActive(false);
             UpdateBattleStatusLayout();
         }
@@ -1453,7 +1470,7 @@ namespace BeybladeCombat
         {
             var card = Region(parent, name, new Vector2(right ? .63f : 0, 1),
                 new Vector2(right ? 1 : .37f, 1),
-                new Vector2(right ? 0 : 16, -190), new Vector2(right ? -16 : 0, -16));
+                new Vector2(right ? 0 : 16, -226), new Vector2(right ? -16 : 0, -16));
             if(right)legacyRivalRoot=card;else legacyPlayerRoot=card;
             BattleGlass(card);
             AddChrome(card, false);
@@ -1461,21 +1478,21 @@ namespace BeybladeCombat
                 new Vector2(0, -4), Vector2.zero);
             Image(stripe, color, false);
             var identity = Region(card, "Identity", new Vector2(0, 1), Vector2.one,
-                new Vector2(14, -35), new Vector2(-14, -6));
+                new Vector2(14, -43), new Vector2(-14, -6));
             identity.anchorMax = new Vector2(.56f, 1);
             FitText(Label(identity, name, 22, color, TextAnchor.MiddleLeft, true), 14, 22);
             var rpm = Region(card, "Spin speed", new Vector2(0, 1), Vector2.one,
-                new Vector2(14, -76), new Vector2(-14, -35));
+                new Vector2(14, -84), new Vector2(-14, -43));
             var rpmText = Label(rpm, "0 RPM", 34, Ink, TextAnchor.MiddleLeft, true);
             FitText(rpmText,20,34);
 
             var cardState = Region(card, "State", new Vector2(.56f, 1), Vector2.one,
-                new Vector2(0, -35), new Vector2(-14, -6));
-            var stateText = Label(cardState, "READY", 18, Muted, TextAnchor.MiddleRight, true);
-            FitText(stateText, 14, 18);
+                new Vector2(0, -43), new Vector2(-14, -6));
+            var stateText = Label(cardState, "READY", 21, Muted, TextAnchor.MiddleRight, true);
+            FitText(stateText, 19, 21);
 
-            var stability = CreateLabeledMeter(card, "STABILITY", color, -101, false);
-            var stress = CreateLabeledMeter(card, "BURST STRESS", Orange, -136, true);
+            var stability = CreateLabeledMeter(card, "STABILITY", color, -100, false);
+            var stress = CreateLabeledMeter(card, "BURST STRESS", Orange, -151, true);
             var warning = Image(Region(card,"Low stability warning",Vector2.zero,new Vector2(1,0),
                 Vector2.zero,new Vector2(0,3)),new Color32(255,75,95,255),false);
             warning.enabled=false;
@@ -1487,17 +1504,17 @@ namespace BeybladeCombat
         private BattleHudMeter CreateLabeledMeter(RectTransform parent, string title, Color color, float top,bool stress)
         {
             var row = Region(parent, title, new Vector2(0, 1), Vector2.one,
-                new Vector2(14, top - 28), new Vector2(-14, top + 4));
+                new Vector2(14, top - 40), new Vector2(-14, top + 4));
             // Leave a full font line box above the track at both reference
             // resolutions. The previous 16.96-unit text box could truncate all glyphs.
             var label = Region(row, "Label", new Vector2(0, .30f), new Vector2(.65f,1),
                 Vector2.zero,new Vector2(-4,0));
-            var heading = Label(label, title, 18, Muted, TextAnchor.MiddleLeft, true);
-            FitText(heading,15,18);
+            var heading = Label(label, title, 21, Muted, TextAnchor.MiddleLeft, true);
+            FitText(heading,19,21);
             heading.verticalOverflow=VerticalWrapMode.Overflow;
             var value = Region(row, "Value", new Vector2(.65f, .30f), Vector2.one);
-            var text = Label(value, "0%", 18, Ink, TextAnchor.MiddleRight, true);
-            FitText(text,15,18);
+            var text = Label(value, "0%", 21, Ink, TextAnchor.MiddleRight, true);
+            FitText(text,19,21);
             text.verticalOverflow=VerticalWrapMode.Overflow;
             var bar = Region(row, "Bar", Vector2.zero, new Vector2(1, .23f));
             Image(bar,Line,false);
