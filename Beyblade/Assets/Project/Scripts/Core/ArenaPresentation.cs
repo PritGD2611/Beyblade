@@ -97,6 +97,24 @@ namespace BeybladeCombat
             if (_letterboxClear) _letterboxClear.enabled = false;
         }
 
+        void EnableViewportClear()
+        {
+            if (!_letterboxClear)
+            {
+                var node = new GameObject("Arena aspect bars", typeof(Camera));
+                node.transform.SetParent(transform, false);
+                _letterboxClear = node.GetComponent<Camera>();
+                _letterboxClear.clearFlags = CameraClearFlags.SolidColor;
+                _letterboxClear.backgroundColor = Color.black;
+                _letterboxClear.cullingMask = 0;
+                _letterboxClear.allowHDR = false;
+                _letterboxClear.allowMSAA = false;
+            }
+            _letterboxClear.depth = _camera.depth - 1;
+            _letterboxClear.targetDisplay = _camera.targetDisplay;
+            _letterboxClear.enabled = true;
+        }
+
         bool UpdateAspectViewport()
         {
             if (!_camera) return false;
@@ -110,26 +128,24 @@ namespace BeybladeCombat
                 var fitted = ArenaAspect.LockedViewport(_unlockedViewport,
                     Mathf.Max(1, Screen.width) / (float)Mathf.Max(1, Screen.height));
                 if (_camera.rect != fitted) _camera.rect = fitted;
-                if (fitted != _unlockedViewport)
-                {
-                    if (!_letterboxClear)
-                    {
-                        var node = new GameObject("Arena aspect bars", typeof(Camera));
-                        node.transform.SetParent(transform, false);
-                        _letterboxClear = node.GetComponent<Camera>();
-                        _letterboxClear.clearFlags = CameraClearFlags.SolidColor;
-                        _letterboxClear.backgroundColor = Color.black;
-                        _letterboxClear.cullingMask = 0;
-                        _letterboxClear.allowHDR = false;
-                        _letterboxClear.allowMSAA = false;
-                    }
-                    _letterboxClear.depth = _camera.depth - 1;
-                    _letterboxClear.targetDisplay = _camera.targetDisplay;
-                    _letterboxClear.enabled = true;
-                }
+                if (fitted != _unlockedViewport) EnableViewportClear();
                 else if (_letterboxClear) _letterboxClear.enabled = false;
             }
-            else RestoreAspectViewport();
+            else if (_lockedViewport || !TestbedViewportActive) RestoreAspectViewport();
+            if (TestbedViewportActive)
+            {
+                int width = Mathf.Max(1, Screen.width), height = Mathf.Max(1, Screen.height);
+                Rect anchors = DisplayOptions.SafeAreaAnchors(Screen.safeArea, width, height);
+                Rect pixels = new Rect(anchors.x * width, anchors.y * height,
+                    anchors.width * width, anchors.height * height);
+                Rect safe = DisplayOptions.CentralSafeArea(pixels, 2f);
+                ArenaAspect.TestbedLayout(safe, width, height, out Rect fitted, out _);
+                if (_camera.rect != fitted) _camera.rect = fitted;
+                // Avoid stale pixels in the newly exposed gutters or portrait
+                // lower pane, without changing the authored ordinary split.
+                if (managed && fitted != new Rect(0, 0, .62f, 1)) EnableViewportClear();
+                else if (_letterboxClear) _letterboxClear.enabled = false;
+            }
             // The physical render viewport matters, not the full monitor aspect.
             // Preserve explicitly supplied test/offscreen camera aspects.
             if (managed)
@@ -152,7 +168,7 @@ namespace BeybladeCombat
         {
             if(enabled&&(!_camera||!_stage||!_stage.gameObject.activeInHierarchy||ResultViewportActive))return;
             if(TestbedViewportActive==enabled)return;
-            if(enabled){RestoreAspectViewport();_savedTestbedRect=_camera.rect;_camera.rect=new Rect(0,0,.62f,1);}
+            if(enabled){RestoreAspectViewport();_savedTestbedRect=_camera.rect;}
             else if(_camera)_camera.rect=_savedTestbedRect;
             TestbedViewportActive=enabled;
             UpdateAspectViewport();

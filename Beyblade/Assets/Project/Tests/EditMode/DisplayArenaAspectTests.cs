@@ -60,5 +60,62 @@ namespace BeybladeCombat.Tests
             Assert.IsTrue(Mathf.Approximately(fitted.width, outer.width) ||
                 Mathf.Approximately(fitted.height, outer.height));
         }
+
+        static void Testbed(Rect safePixels, int width, int height, out Rect camera, out Rect panel)
+        {
+            object[] args = { safePixels, width, height, null, null };
+            MathType.GetMethod("TestbedLayout").Invoke(null, args);
+            camera = (Rect)args[3];
+            panel = (Rect)args[4];
+        }
+
+        [TestCase(1920, 1080)]
+        [TestCase(1000, 600)]
+        [TestCase(1280, 1024)]
+        public void TestbedPreservesOrdinarySideSplit(int width, int height)
+        {
+            Testbed(new Rect(0, 0, width, height), width, height, out Rect camera, out Rect panel);
+            Assert.AreEqual(new Rect(0, 0, .62f, 1), camera);
+            Assert.That(panel.xMin, Is.EqualTo(.625f).Within(.0001f));
+            Assert.That(panel.xMax, Is.EqualTo(.995f).Within(.0001f));
+        }
+
+        [TestCase(2560, 1080)]
+        [TestCase(3840, 1080)]
+        [TestCase(900, 1200)]
+        [TestCase(1024, 1024)]
+        public void TestbedCameraAndControlsNeverOverlapWithinCentralSafeArea(int width, int height)
+        {
+            // Use the same 2:1 central-safe cap as the runtime HUD and arena.
+            float safeWidth = Mathf.Min(width, height * 2f);
+            var safePixels = new Rect((width - safeWidth) * .5f, 0, safeWidth, height);
+            Testbed(safePixels, width, height, out Rect camera, out Rect panel);
+            var cameraPixels = new Rect(camera.x * width, camera.y * height, camera.width * width, camera.height * height);
+            var panelPixels = new Rect(safePixels.x + panel.x * safePixels.width, safePixels.y + panel.y * safePixels.height,
+                panel.width * safePixels.width, panel.height * safePixels.height);
+            Assert.IsFalse(cameraPixels.Overlaps(panelPixels), "Camera and controls must use the same physical safe area");
+            Assert.That(cameraPixels.xMin, Is.GreaterThanOrEqualTo(safePixels.xMin - .01f));
+            Assert.That(cameraPixels.xMax, Is.LessThanOrEqualTo(safePixels.xMax + .01f));
+            Assert.That(cameraPixels.yMin, Is.GreaterThanOrEqualTo(safePixels.yMin - .01f));
+            Assert.That(cameraPixels.yMax, Is.LessThanOrEqualTo(safePixels.yMax + .01f));
+            if (width < height * 1.25f)
+            {
+                Assert.That(panelPixels.width, Is.GreaterThan(width * .90f));
+                Assert.That(cameraPixels.yMin, Is.GreaterThan(panelPixels.yMax));
+            }
+            else
+                Assert.That(panelPixels.xMin, Is.GreaterThan(cameraPixels.xMax));
+        }
+
+        [Test]
+        public void TestbedHonorsOffsetSafeArea()
+        {
+            var safe = new Rect(160, 70, 1500, 900);
+            Testbed(safe, 1920, 1080, out Rect camera, out Rect panel);
+            Assert.That(camera.xMin * 1920, Is.EqualTo(safe.xMin).Within(.01f));
+            Assert.That(camera.yMin * 1080, Is.EqualTo(safe.yMin).Within(.01f));
+            Assert.That(camera.yMax * 1080, Is.EqualTo(safe.yMax).Within(.01f));
+            Assert.That(camera.xMax * 1920, Is.LessThan(safe.xMin + panel.xMin * safe.width));
+        }
     }
 }

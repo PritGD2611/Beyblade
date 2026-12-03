@@ -40,6 +40,24 @@ namespace BeybladeCombat
             float height = rect.height * aspect / Reference;
             return new Rect(rect.x, rect.center.y - height * .5f, rect.width, height);
         }
+
+        /// <summary>Shared testbed geometry: camera in normalized screen space,
+        /// controls in anchors relative to the same central safe-area rectangle.
+        /// Keep the original side split when wide enough; stack on narrow screens.</summary>
+        public static void TestbedLayout(Rect safePixels, int screenWidth, int screenHeight,
+            out Rect cameraViewport, out Rect panelAnchors)
+        {
+            screenWidth = Mathf.Max(1, screenWidth);
+            screenHeight = Mathf.Max(1, screenHeight);
+            Rect safe = DisplayOptions.SafeAreaAnchors(safePixels, screenWidth, screenHeight);
+            float safeAspect = safe.width * screenWidth / (safe.height * screenHeight);
+            bool compact = safeAspect < 1.25f;
+            Rect camera = compact ? new Rect(0, .54f, 1, .46f) : new Rect(0, 0, .62f, 1);
+            panelAnchors = compact ? Rect.MinMaxRect(.025f, .025f, .975f, .515f) :
+                Rect.MinMaxRect(.625f, .025f, .995f, .975f);
+            cameraViewport = new Rect(safe.x + camera.x * safe.width,
+                safe.y + camera.y * safe.height, camera.width * safe.width, camera.height * safe.height);
+        }
     }
 
     // Camera poses use world units; all distances scale with the existing stadium radius.

@@ -583,6 +583,7 @@ namespace BeybladeCombat
 
         private void RestoreMenuShell()
         {
+            if (_vfxTestbedLayout) { ApplyVfxTestbedPane(); return; }
             if(ApplyResultShowcaseLayout())return;
             float width = Mathf.Max(1f, menuSafe.rect.width);
             float margin = settingsShowcase != null ? .025f : shopLayoutActive ? .05f : width < 1400f ? .035f : .12f;

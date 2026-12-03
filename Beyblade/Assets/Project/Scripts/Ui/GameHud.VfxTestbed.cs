@@ -6,11 +6,8 @@ namespace BeybladeCombat
     public sealed partial class GameHud
     {
         bool _vfxTestbedLayout;
-        static readonly Vector2 VfxTestbedAnchorMin = new Vector2(.625f, .025f);
-        static readonly Vector2 VfxTestbedAnchorMax = new Vector2(.995f, .975f);
-
-        // The actual arena camera uses the left 62% of the output. Keep the
-        // ordinary masked, keyboard-navigable menu and action instances on the right.
+        // Keep the ordinary masked, keyboard-navigable action instances in the
+        // controls pane. Tall displays use a full-width pane below the arena.
         internal void SetVfxTestbedLayout(bool enabled)
         {
             _vfxTestbedLayout = enabled;
@@ -36,11 +33,22 @@ namespace BeybladeCombat
         internal void RefreshVfxTestbedLayout()
         {
             if (!_vfxTestbedLayout || !menuShell || screen != Screen.Menu) return;
-            if (menuShell.anchorMin == VfxTestbedAnchorMin && menuShell.anchorMax == VfxTestbedAnchorMax) return;
-            menuShell.anchorMin = VfxTestbedAnchorMin;
-            menuShell.anchorMax = VfxTestbedAnchorMax;
+            if (!ApplyVfxTestbedPane()) return;
             Canvas.ForceUpdateCanvases();
             LayoutRebuilder.ForceRebuildLayoutImmediate(content);
+        }
+
+        bool ApplyVfxTestbedPane()
+        {
+            if (!_vfxTestbedLayout || !menuSafe || !menuShell) return false;
+            // ArenaAspect returns the controls in safe-area-local anchors and
+            // the paired camera rect in screen coordinates, from one contract.
+            ArenaAspect.TestbedLayout(centralSafeArea, lastWidth, lastHeight, out _, out Rect panel);
+            Vector2 min = panel.min, max = panel.max;
+            if (menuShell.anchorMin == min && menuShell.anchorMax == max) return false;
+            menuShell.anchorMin = min;
+            menuShell.anchorMax = max;
+            return true;
         }
 
         // Only the status line/body changes after a preview. Reusing the real
