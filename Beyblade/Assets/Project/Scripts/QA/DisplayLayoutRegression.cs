@@ -323,6 +323,8 @@ namespace BeybladeCombat
             {
                 LayoutRecord("extra-indexed-live-125-locked", "UNVERIFIED", "editor-native-apply", "",
                     "Adaptive accessible live match audited; native aspect-lock Apply requires standalone.");
+                LayoutRecord("extra-indexed-live-125-adaptive", "UNVERIFIED", "editor-native-hotkey", "F3",
+                    "Telemetry toggled by real HUD action in virtual GameView; key delivery requires standalone.");
                 yield break;
             }
             var manager = DisplaySettingsManager.Instance;
@@ -351,7 +353,11 @@ namespace BeybladeCombat
         IEnumerator AuditAccessibleIndexedMatch(bool locked)
         {
             string label = "extra-indexed-live-125-" + (locked ? "locked" : "adaptive");
-            if (Field<bool>(game, "_debug")) yield return KeyPress(UnityEngine.InputSystem.Key.F3);
+            // The virtual Editor route is a graphical layout check, not native
+            // keyboard routing proof. In a background GameView Unity can drop
+            // queued F3 even with the virtual keyboard enabled and current.
+            // Native standalone must still deliver and release the real edge.
+            if (Field<bool>(game, "_debug")) yield return ToggleIndexedAuditTelemetry();
             Check(!Field<bool>(game, "_debug"), "supplemental live telemetry initially off");
             yield return Click("Play");
             for (int i = 0; i < 7 && Field<int>(game, "_normalCompetitorCount") != 8; i++)
@@ -381,11 +387,11 @@ namespace BeybladeCombat
             Check(banner.TryGetBattleReservedScreenBounds(out Rect expiredBounds) && expiredBounds == goBounds,
                 "GO reservation retained after cosmetic expiry");
             yield return AuditLayout(label + "-telemetry-off", "Battle", indexedLive: true);
-            yield return KeyPress(UnityEngine.InputSystem.Key.F3);
-            Check(Field<bool>(game, "_debug"), "actual F3 toggles accessible live telemetry on");
+            yield return ToggleIndexedAuditTelemetry();
+            Check(Field<bool>(game, "_debug"), "actual telemetry action toggles accessible live telemetry on");
             yield return AuditLayout(label + "-telemetry-on", "Battle", indexedLive: true);
-            yield return KeyPress(UnityEngine.InputSystem.Key.F3);
-            Check(!Field<bool>(game, "_debug"), "actual F3 toggles accessible live telemetry off");
+            yield return ToggleIndexedAuditTelemetry();
+            Check(!Field<bool>(game, "_debug"), "actual telemetry action toggles accessible live telemetry off");
             // This supplemental route observes real live frames only. Use the
             // existing exit action; never force a winner, edit state, or step
             // the simulation to fabricate a particular pose.
@@ -394,6 +400,14 @@ namespace BeybladeCombat
                 "accessible indexed live HUD reservation cleared on normal exit");
             Check(Field<Rect>(arena, "_indexedLivePlayfield") == default,
                 "accessible indexed camera reservation cleared on normal exit");
+        }
+
+        IEnumerator ToggleIndexedAuditTelemetry()
+        {
+            if (IsEditorLayoutRequested)
+                yield return Click("Toggle telemetry");
+            else
+                yield return KeyPress(UnityEngine.InputSystem.Key.F3);
         }
 
         void AuditIndexedLiveProjection(string label, bool requireGo)
