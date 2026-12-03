@@ -25,17 +25,20 @@ namespace BeybladeCombat
             arg => string.Equals(arg, "-career-outcome-qa", StringComparison.OrdinalIgnoreCase));
         static readonly bool MultiRequested = Array.Exists(Environment.GetCommandLineArgs(),
             arg => string.Equals(arg, "-multi-bey-qa", StringComparison.OrdinalIgnoreCase));
-        static readonly bool LayoutRequested = Array.Exists(Environment.GetCommandLineArgs(),
+        static readonly bool StandaloneLayoutRequested = Array.Exists(Environment.GetCommandLineArgs(),
             arg => string.Equals(arg, "-display-layout-qa", StringComparison.OrdinalIgnoreCase));
-        static readonly bool Requested = OfflineRequested || VisualRequested || OutcomeRequested || MultiRequested || LayoutRequested;
-        static readonly string RunId = Guid.NewGuid().ToString("N");
+        static readonly bool DisplayStateRequested = Array.Exists(Environment.GetCommandLineArgs(),
+            arg => string.Equals(arg, "-display-state-qa", StringComparison.OrdinalIgnoreCase));
+        static bool LayoutRequested => StandaloneLayoutRequested || IsEditorLayoutRequested;
+        static bool Requested => OfflineRequested || VisualRequested || OutcomeRequested || MultiRequested || LayoutRequested || DisplayStateRequested;
+        static string RunId = Guid.NewGuid().ToString("N");
         public static bool IsRequested => Requested;
-        static string QaFolder => LayoutRequested ? "DisplayLayoutQA" : MultiRequested ? "MultiBeyQA" : OutcomeRequested ? "CareerOutcomeQA" : VisualRequested ? "VisualQA" : "OfflineQA";
+        static string QaFolder => IsEditorLayoutRequested ? "DisplayVirtualLayoutQA" : LayoutRequested ? "DisplayLayoutQA" : DisplayStateRequested ? "DisplayStateQA" : MultiRequested ? "MultiBeyQA" : OutcomeRequested ? "CareerOutcomeQA" : VisualRequested ? "VisualQA" : "OfflineQA";
         public static string RootPath => Path.Combine(Application.persistentDataPath, QaFolder, RunId);
         public static string ProfilePath => Path.Combine(RootPath, "profile.json");
         public static string ReplayPath => Path.Combine(RootPath, "Replays");
         public static string InputPreferenceKey => "BeybladeCombat." + QaFolder + "." + RunId;
-        static string Prefix => LayoutRequested ? "DISPLAY_LAYOUT_QA" : MultiRequested ? "MULTIBEY_QA" : OutcomeRequested ? "CAREER_OUTCOME_QA" : VisualRequested ? "VISUAL_QA" : "OFFLINE_QA";
+        static string Prefix => LayoutRequested ? "DISPLAY_LAYOUT_QA" : DisplayStateRequested ? "DISPLAY_STATE_QA" : MultiRequested ? "MULTIBEY_QA" : OutcomeRequested ? "CAREER_OUTCOME_QA" : VisualRequested ? "VISUAL_QA" : "OFFLINE_QA";
         static float BattleDeadlineSeconds => BattleTuning.Current.MatchTimeoutSeconds + 120f;
         static float GlobalDeadlineSeconds => 30f * BattleDeadlineSeconds + 1200f;
         readonly List<string> screenshots = new List<string>();
@@ -74,7 +77,7 @@ namespace BeybladeCombat
 
         void Start()
         {
-            if (!Requested || Application.isEditor) { Destroy(gameObject); return; }
+            if (!Requested || (Application.isEditor && !IsEditorLayoutRequested)) { Destroy(gameObject); return; }
             deadline = Time.realtimeSinceStartup + GlobalDeadlineSeconds;
             Application.runInBackground = true;
             Application.wantsToQuit += TraceQuitRequest;
@@ -176,9 +179,12 @@ namespace BeybladeCombat
             CheckQuiet(!LayoutRequested || (!OfflineRequested && !VisualRequested && !OutcomeRequested && !MultiRequested &&
                 !Array.Exists(Environment.GetCommandLineArgs(), arg => string.Equals(arg, "--bcs-online-qa", StringComparison.OrdinalIgnoreCase))),
                 "display layout QA cannot run alongside another QA mode");
+            CheckQuiet(!DisplayStateRequested || (!OfflineRequested && !VisualRequested && !OutcomeRequested && !MultiRequested && !LayoutRequested &&
+                !Array.Exists(Environment.GetCommandLineArgs(), arg => string.Equals(arg, "--bcs-online-qa", StringComparison.OrdinalIgnoreCase))),
+                "display state QA cannot run alongside another QA mode");
             Check(!profile.IsReadOnly && profile.History.Length == 0 && archive.List().Length == 0, "fresh isolated state");
             Check(profile.Inventory.Length >= 7 && profile.Balance > 0, "starter inventory and balance");
-            if (!VisualRequested && !OutcomeRequested && !LayoutRequested)
+            if (!VisualRequested && !OutcomeRequested && !LayoutRequested && !DisplayStateRequested)
             {
                 phase = "isolated save migration";
                 TestMigration();
@@ -201,6 +207,11 @@ namespace BeybladeCombat
                 " virtualDevice=" + keyboard.deviceId + " enabled=" + keyboard.enabled);
             yield return null;
 
+            if (DisplayStateRequested)
+            {
+                yield return DisplayStateScenario();
+                yield break;
+            }
             if (LayoutRequested)
             {
                 yield return DisplayLayoutScenario();
@@ -2851,6 +2862,11 @@ namespace BeybladeCombat
         {
             if (finished) return;
             success = RecordTerminal(success, reason);
+            if (IsEditorLayoutRequested)
+            {
+                EditorLayoutSucceeded = success;
+                return;
+            }
             Application.Quit(success ? 0 : 1);
         }
 

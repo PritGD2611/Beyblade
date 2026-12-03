@@ -18,14 +18,35 @@ namespace BeybladeCombat
         Rect layoutSafe;
         const float LayoutTolerance = 2f; // physical pixels
 
+        // Set exclusively by the explicitly selected Editor layout fixture,
+        // before the game scene is loaded. Never overrides a normal launch.
+        static int editorLayoutWidth, editorLayoutHeight;
+        public static bool IsEditorLayoutRequested => Application.isEditor && editorLayoutWidth > 0 && editorLayoutHeight > 0;
+        public bool EditorLayoutFinished => finished;
+        public bool EditorLayoutSucceeded { get; private set; }
+        public static void ConfigureEditorLayout(int width, int height)
+        {
+            if (!Application.isEditor) throw new InvalidOperationException("Editor-only virtual layout QA");
+            if (width <= 0 || height <= 0) throw new ArgumentOutOfRangeException(nameof(width));
+            if (IsEditorLayoutRequested) throw new InvalidOperationException("An Editor layout cell is already configured");
+            RunId = Guid.NewGuid().ToString("N");
+            editorLayoutWidth = width;
+            editorLayoutHeight = height;
+        }
+        public static void ClearEditorLayout()
+        {
+            editorLayoutWidth = editorLayoutHeight = 0;
+        }
+
         IEnumerator DisplayLayoutScenario()
         {
             var args = Environment.GetCommandLineArgs();
             int wi = Array.FindIndex(args, a => a.Equals("-screen-width", StringComparison.OrdinalIgnoreCase));
             int hi = Array.FindIndex(args, a => a.Equals("-screen-height", StringComparison.OrdinalIgnoreCase));
-            CheckQuiet(wi >= 0 && wi + 1 < args.Length && hi >= 0 && hi + 1 < args.Length,
+            CheckQuiet(IsEditorLayoutRequested || (wi >= 0 && wi + 1 < args.Length && hi >= 0 && hi + 1 < args.Length),
                 "layout QA requires explicit -screen-width and -screen-height");
-            int requestedWidth = int.Parse(args[wi + 1]), requestedHeight = int.Parse(args[hi + 1]);
+            int requestedWidth = IsEditorLayoutRequested ? editorLayoutWidth : int.Parse(args[wi + 1]);
+            int requestedHeight = IsEditorLayoutRequested ? editorLayoutHeight : int.Parse(args[hi + 1]);
             float end = Time.realtimeSinceStartup + 5f;
             while ((Screen.width != requestedWidth || Screen.height != requestedHeight) &&
                 Time.realtimeSinceStartup < end) yield return null;
@@ -39,7 +60,8 @@ namespace BeybladeCombat
             displayHeight = Screen.height;
             displayMode = Screen.fullScreenMode;
             LayoutRecord("startup", "INFO", "display", "", "requested=" + layoutRequestedSize +
-                " actual=" + displayWidth + "x" + displayHeight + " mode=" + displayMode + " safe=" + Screen.safeArea);
+                " actual=" + displayWidth + "x" + displayHeight + " mode=" + displayMode + " safe=" + Screen.safeArea +
+                " source=" + (IsEditorLayoutRequested ? "Editor GameView (virtual, not native mode proof)" : "Windows standalone"));
             if (Screen.width != requestedWidth || Screen.height != requestedHeight)
             {
                 LayoutRecord("startup", "UNVERIFIED", "engine-size", "", "Engine did not apply requested dimensions; no substitute resolution counted.");
@@ -49,6 +71,9 @@ namespace BeybladeCombat
             yield return AuditLayout("home", "Menu");
             yield return Click("Settings");
             yield return AuditLayout("settings", "Settings");
+            yield return Click("Display settings");
+            yield return AuditLayout("display-settings", "Settings");
+            yield return Click("Back to settings");
             yield return Click("Keyboard controls");
             yield return AuditLayout("keyboard-controls", "InputSettings");
             yield return Click("Settings");
@@ -153,6 +178,9 @@ namespace BeybladeCombat
             yield return AuditLayout("accessibility-125", "Settings");
             yield return Click("Settings");
             yield return AuditLayout("settings-125", "Settings");
+            yield return Click("Display settings");
+            yield return AuditLayout("display-settings-125", "Settings");
+            yield return Click("Back to settings");
             yield return Click("Main menu");
             yield return AuditLayout("home-125", "Menu");
             yield return Click("Play");
