@@ -19,6 +19,9 @@ namespace BeybladeCombat.Vfx
         int _localSlot,_winner;
         FinishReason _reason;
         float _age,_life;
+        int _layoutWidth,_layoutHeight;
+        Rect _layoutSafe;
+        bool _layoutEdge;
         public bool Active=>_overlay&&_overlay.activeSelf;
         public string Headline=>Active?_headline.text:string.Empty;
         public string Detail=>Active?_detail.text:string.Empty;
@@ -31,8 +34,8 @@ namespace BeybladeCombat.Vfx
             _overlay=new GameObject("Match cinematic noninteractive overlay",typeof(RectTransform),typeof(Canvas),typeof(CanvasScaler),typeof(CanvasGroup));
             _overlay.layer=5;_overlay.transform.SetParent(transform,false);
             var canvas=_overlay.GetComponent<Canvas>();canvas.renderMode=RenderMode.ScreenSpaceOverlay;canvas.sortingOrder=110;
-            var scaler=_overlay.GetComponent<CanvasScaler>();scaler.uiScaleMode=CanvasScaler.ScaleMode.ScaleWithScreenSize;
-            scaler.referenceResolution=new Vector2(1920,1080);scaler.matchWidthOrHeight=.5f;
+            var scaler=_overlay.GetComponent<CanvasScaler>();scaler.uiScaleMode=CanvasScaler.ScaleMode.ConstantPixelSize;
+            scaler.scaleFactor=1;
             _group=_overlay.GetComponent<CanvasGroup>();_group.interactable=false;_group.blocksRaycasts=false;
             _panel=Region("Announcement",_overlay.transform,new Vector2(.36f,.58f),new Vector2(.64f,.66f));
             Fill("Frame",_panel,Vector2.zero,Vector2.one,new Color(.018f,.035f,.062f,.94f));
@@ -60,13 +63,49 @@ namespace BeybladeCombat.Vfx
         {
             var text=Region(name,parent,Vector2.zero,Vector2.one).gameObject.AddComponent<Text>();
             text.font=_font;text.fontStyle=style;text.fontSize=size;text.alignment=TextAnchor.MiddleCenter;
-            text.resizeTextForBestFit=true;text.resizeTextMinSize=12;text.resizeTextMaxSize=size;
+            text.resizeTextForBestFit=false;
             text.horizontalOverflow=HorizontalWrapMode.Wrap;text.verticalOverflow=VerticalWrapMode.Truncate;
             text.raycastTarget=false;text.supportRichText=false;return text;
         }
         static void Bounds(RectTransform rect,Vector2 min,Vector2 max)
         {
             rect.anchorMin=min;rect.anchorMax=max;rect.offsetMin=rect.offsetMax=Vector2.zero;
+        }
+
+        // Size the actual text rows in physical pixels. A geometric-mean
+        // canvas scale made these height-limited rows too small at 32:9 and
+        // shrank the detail below readable size at 720p/576p.
+        void RefreshLayout()
+        {
+            int width=Mathf.Max(1,Screen.width),height=Mathf.Max(1,Screen.height);
+            Rect safe=DisplayOptions.SafeAreaAnchors(Screen.safeArea,width,height);
+            bool edge=_phase==ArenaCameraPhase.Intro||_phase==ArenaCameraPhase.Results;
+            if(width==_layoutWidth&&height==_layoutHeight&&safe==_layoutSafe&&edge==_layoutEdge)return;
+            _layoutWidth=width;_layoutHeight=height;_layoutSafe=safe;_layoutEdge=edge;
+            var pixels=new Rect(safe.x*width,safe.y*height,safe.width*width,safe.height*height);
+            pixels=DisplayOptions.CentralSafeArea(pixels,2f);
+            float aspect=pixels.width/pixels.height;
+            float fraction=edge?(aspect<1.5f?.78f:.48f):(aspect<1.5f?.64f:.30f);
+            float panelWidth=pixels.width*fraction;
+            float panelHeight=edge?Mathf.Max(28,pixels.height*.048f):Mathf.Max(64,pixels.height*.09f);
+            float centerY=edge?pixels.yMax-panelHeight*.5f-Mathf.Max(2,pixels.height*.007f):
+                pixels.y+pixels.height*.625f;
+            Bounds(_panel,new Vector2((pixels.center.x-panelWidth*.5f)/width,(centerY-panelHeight*.5f)/height),
+                new Vector2((pixels.center.x+panelWidth*.5f)/width,(centerY+panelHeight*.5f)/height));
+            if(edge)
+            {
+                Bounds(_headline.rectTransform,new Vector2(.035f,.08f),new Vector2(.51f,.92f));
+                Bounds(_detail.rectTransform,new Vector2(.52f,.08f),new Vector2(.965f,.92f));
+            }
+            else
+            {
+                Bounds(_headline.rectTransform,new Vector2(.035f,.40f),new Vector2(.965f,.96f));
+                Bounds(_detail.rectTransform,new Vector2(.035f,.04f),new Vector2(.965f,.39f));
+            }
+            float headlineHeight=panelHeight*(edge?.84f:.56f);
+            float detailHeight=panelHeight*(edge?.84f:.35f);
+            _headline.fontSize=Mathf.Max(12,Mathf.FloorToInt(Mathf.Min(36*pixels.height/1080f,headlineHeight/1.45f)));
+            _detail.fontSize=Mathf.Max(12,Mathf.FloorToInt(Mathf.Min(22*pixels.height/1080f,detailHeight/1.45f)));
         }
 
         /// <summary>Announce an actual phase; callers must supply Battle only on a real launch and Results only for an authoritative finish.</summary>
@@ -85,21 +124,6 @@ namespace BeybladeCombat.Vfx
             }
             _hasPhase=true;_phase=phase;_localSlot=localSlot;_winner=winner;_reason=reason;_reduced=reduced;_age=0;
             Color tint=Neutral;
-            bool edge=phase==ArenaCameraPhase.Intro||phase==ArenaCameraPhase.Results;
-            // Existing intro/result menu shell occupies y=.06–.94. Use the
-            // narrow strip above it; live phases use the open arena band.
-            if(edge)
-            {
-                Bounds(_panel,new Vector2(.26f,.945f),new Vector2(.74f,.993f));
-                Bounds(_headline.rectTransform,new Vector2(.035f,.08f),new Vector2(.51f,.92f));
-                Bounds(_detail.rectTransform,new Vector2(.52f,.08f),new Vector2(.965f,.92f));
-            }
-            else
-            {
-                Bounds(_panel,new Vector2(.35f,.58f),new Vector2(.65f,.67f));
-                Bounds(_headline.rectTransform,new Vector2(.035f,.36f),new Vector2(.965f,.94f));
-                Bounds(_detail.rectTransform,new Vector2(.035f,.07f),new Vector2(.965f,.38f));
-            }
             switch(phase)
             {
                 case ArenaCameraPhase.Intro:
@@ -119,6 +143,7 @@ namespace BeybladeCombat.Vfx
             _right.color=phase==ArenaCameraPhase.Intro?Warm:tint;
             _group.alpha=reduced?1:.82f;
             _overlay.SetActive(true);
+            RefreshLayout();
         }
         static string ReasonLabel(FinishReason reason)
         {
@@ -135,7 +160,9 @@ namespace BeybladeCombat.Vfx
         /// <summary>Advance the cosmetic timer only; does not alter gameplay time or input.</summary>
         public void Tick(float dt)
         {
-            if(!Active||float.IsNaN(dt)||float.IsInfinity(dt)||dt<=0)return;
+            if(!Active)return;
+            RefreshLayout();
+            if(float.IsNaN(dt)||float.IsInfinity(dt)||dt<=0)return;
             _age+=dt;
             if(_age>=_life){_overlay.SetActive(false);return;}
             _group.alpha=_reduced?1:Mathf.Min(Mathf.Lerp(.82f,1,Mathf.Clamp01(_age/.10f)),Mathf.Clamp01((_life-_age)/.18f));

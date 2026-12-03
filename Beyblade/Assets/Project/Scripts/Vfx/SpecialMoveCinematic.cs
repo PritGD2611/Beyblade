@@ -29,6 +29,11 @@ namespace BeybladeCombat.Vfx
         VolumeProfile _ownedVolume;
         RawImage _image;
         RectTransform _viewport;
+        RectTransform _panel;
+        ArenaPresentation _arena;
+        int _layoutWidth,_layoutHeight;
+        Rect _layoutSafe;
+        bool _layoutTestbed;
         readonly Vector3[] _viewCorners=new Vector3[4];
         Image _flash,_accent;
         CanvasGroup _group;
@@ -96,9 +101,8 @@ namespace BeybladeCombat.Vfx
             _copies[slot].localRotation=Quaternion.identity;
             _stage.SetActive(true);_camera.enabled=true;_overlay.SetActive(true);_image.texture=_view;
             _headline.text="POWER SURGE  /  "+variant.Name.ToUpperInvariant();
-            _subtitle.text="COSMETIC REPLAY-STYLE VIEW  •  ANY INPUT TO SKIP";
             _accent.color=variant.Secondary;_rim.color=variant.Primary;
-            Active=true;Canvas.ForceUpdateCanvases();ResizeView();Pose();Publish(OnSpecialStart);return true;
+            Active=true;RefreshOverlayLayout();Canvas.ForceUpdateCanvases();ResizeView();Pose();Publish(OnSpecialStart);return true;
         }
         bool EnsureStage()
         {
@@ -166,18 +170,20 @@ namespace BeybladeCombat.Vfx
         Text Label(string name,Transform parent,Vector2 min,Vector2 max,int size,FontStyle style,TextAnchor alignment,Color color)
         {
             var r=Rect(name,parent,min,max,new Vector2(14,0),new Vector2(-14,0));var text=r.gameObject.AddComponent<Text>();text.font=_font;text.fontSize=size;
-            text.fontStyle=style;text.alignment=alignment;text.color=color;text.raycastTarget=false;text.resizeTextForBestFit=true;text.resizeTextMinSize=10;text.resizeTextMaxSize=size;return text;
+            text.fontStyle=style;text.alignment=alignment;text.color=color;text.raycastTarget=false;text.resizeTextForBestFit=false;return text;
         }
         void CreateOverlay()
         {
             _font=Resources.GetBuiltinResource<Font>("LegacyRuntime.ttf");
             _overlay=new GameObject("Power Surge noninteractive overlay",typeof(RectTransform),typeof(Canvas),typeof(CanvasScaler),typeof(CanvasGroup));
             _overlay.layer=5;_overlay.transform.SetParent(transform,false);var canvas=_overlay.GetComponent<Canvas>();canvas.renderMode=RenderMode.ScreenSpaceOverlay;canvas.sortingOrder=950;
-            var scaler=_overlay.GetComponent<CanvasScaler>();scaler.uiScaleMode=CanvasScaler.ScaleMode.ScaleWithScreenSize;scaler.referenceResolution=new Vector2(1920,1080);scaler.matchWidthOrHeight=.5f;
+            var scaler=_overlay.GetComponent<CanvasScaler>();scaler.uiScaleMode=CanvasScaler.ScaleMode.ConstantPixelSize;scaler.scaleFactor=1;
             _group=_overlay.GetComponent<CanvasGroup>();_group.interactable=false;_group.blocksRaycasts=false;
             // Reserve the expanded 125% battle HUD bands above and below the
             // inset. The cinematic remains skippable and never covers controls.
             var panel=Rect("Cinematic frame",_overlay.transform,new Vector2(.16f,.325f),new Vector2(.84f,.735f),Vector2.zero,Vector2.zero);
+            _panel=panel;
+            _arena=GetComponentInParent<ArenaPresentation>();
             Fill("Frame",panel,Vector2.zero,Vector2.one,new Color(.03f,.06f,.1f,.98f));
             _accent=Fill("Element rail",panel,new Vector2(0,.985f),Vector2.one,Color.cyan);
             var viewport=Rect("Black studio view",panel,new Vector2(.008f,.09f),new Vector2(.992f,.90f),Vector2.zero,Vector2.zero);
@@ -209,7 +215,50 @@ namespace BeybladeCombat.Vfx
         {
             if(!Active||float.IsNaN(dt)||float.IsInfinity(dt)||dt<0)return;
             _elapsed=Mathf.Min(_profile.Duration,_elapsed+dt);
-            if(_elapsed>=_profile.Duration){Cancel();return;}ResizeView();Pose();
+            if(_elapsed>=_profile.Duration){Cancel();return;}
+            if(RefreshOverlayLayout())Canvas.ForceUpdateCanvases();
+            ResizeView();Pose();
+        }
+
+        // Reserve real pixel-height title/hint rows. In the testbed stay wholly
+        // inside the arena pane, not over the independent scrollable controls.
+        // Cap the actual rendered inset so extreme wide outputs don't produce
+        // a mostly empty seven-to-one cinematic.
+        bool RefreshOverlayLayout()
+        {
+            int width=Mathf.Max(1,Screen.width),height=Mathf.Max(1,Screen.height);
+            Rect safe=DisplayOptions.SafeAreaAnchors(Screen.safeArea,width,height);
+            bool testbed=_arena&&_arena.TestbedViewportActive;
+            if(width==_layoutWidth&&height==_layoutHeight&&safe==_layoutSafe&&testbed==_layoutTestbed)return false;
+            _layoutWidth=width;_layoutHeight=height;_layoutSafe=safe;_layoutTestbed=testbed;
+            Rect pixels=DisplayOptions.CentralSafeArea(new Rect(safe.x*width,safe.y*height,safe.width*width,safe.height*height),2f);
+            Rect available=pixels;
+            if(testbed)
+            {
+                ArenaAspect.TestbedLayout(pixels,width,height,out Rect camera,out _);
+                available=new Rect(camera.x*width,camera.y*height,camera.width*width,camera.height*height);
+            }
+            float panelHeight=available.height*(testbed?.74f:.41f);
+            int titleSize=Mathf.Max(15,Mathf.RoundToInt(28*pixels.height/1080f));
+            int hintSize=Mathf.Max(12,Mathf.RoundToInt(19*pixels.height/1080f));
+            float titleHeight=Mathf.Max(25,titleSize*1.55f),hintHeight=Mathf.Max(22,hintSize*1.55f);
+            float viewHeight=Mathf.Max(1,panelHeight-titleHeight-hintHeight-4);
+            float panelWidth=Mathf.Min(available.width*(testbed?.94f:.68f),viewHeight*2.4f/.984f);
+            float centerY=available.y+available.height*(testbed?.50f:.53f);
+            _panel.anchorMin=new Vector2((available.center.x-panelWidth*.5f)/width,(centerY-panelHeight*.5f)/height);
+            _panel.anchorMax=new Vector2((available.center.x+panelWidth*.5f)/width,(centerY+panelHeight*.5f)/height);
+            _panel.offsetMin=_panel.offsetMax=Vector2.zero;
+            _headline.fontSize=titleSize;_subtitle.fontSize=hintSize;
+            // At compact width, retain readable text and shorten only the
+            // explanatory wording; never remove the skip affordance.
+            _subtitle.text=panelWidth<430?"COSMETIC • ANY INPUT TO SKIP":"COSMETIC VIEW  •  ANY INPUT TO SKIP";
+            _headline.rectTransform.anchorMin=new Vector2(.01f,1-titleHeight/panelHeight);
+            _headline.rectTransform.anchorMax=new Vector2(.99f,.995f);
+            _subtitle.rectTransform.anchorMin=new Vector2(.01f,0);
+            _subtitle.rectTransform.anchorMax=new Vector2(.99f,hintHeight/panelHeight);
+            _viewport.anchorMin=new Vector2(.008f,(hintHeight+2)/panelHeight);
+            _viewport.anchorMax=new Vector2(.992f,1-(titleHeight+2)/panelHeight);
+            return true;
         }
 
         // Match the actual inset instead of stretching a fixed 960x540 image.
@@ -275,7 +324,8 @@ namespace BeybladeCombat.Vfx
                 Vector2 size=_viewport.rect.size;
                 float radius=Mathf.Min(size.x,size.y)*r*.5f;
                 rect.anchorMin=rect.anchorMax=new Vector2(.5f,.5f);rect.anchoredPosition=direction*radius;
-                rect.localRotation=Quaternion.Euler(0,0,a*Mathf.Rad2Deg);rect.sizeDelta=new Vector2(75+130*reveal,2.5f);
+                float lineScale=Mathf.Clamp(_layoutHeight/1080f,.5f,2f);
+                rect.localRotation=Quaternion.Euler(0,0,a*Mathf.Rad2Deg);rect.sizeDelta=new Vector2(75+130*reveal,2.5f)*lineScale;
                 Color c=_variant.Secondary;c.a=reveal*(1-release)*.44f;line.color=c;
             }
         }
