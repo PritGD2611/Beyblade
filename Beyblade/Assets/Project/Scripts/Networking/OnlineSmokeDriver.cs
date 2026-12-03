@@ -92,6 +92,12 @@ namespace BeybladeCombat
                     (!int.TryParse(Argument("--bcs-smoke-capacity"), out capacity) ||
                      !OnlineMatchState.ValidCapacity(capacity) || capacity < count))
                 { Fail("Invalid indexed room capacity"); return; }
+                if (Args.Contains("--bcs-smoke-lobby-capture") &&
+                    (host < 0 || Args.Contains("-batchmode") || Args.Contains("-nographics") ||
+                     string.IsNullOrWhiteSpace(Argument("--bcs-smoke-lobby-capture")) ||
+                     !int.TryParse(Argument("-screen-width"), out int captureWidth) || captureWidth <= 0 ||
+                     !int.TryParse(Argument("-screen-height"), out int captureHeight) || captureHeight <= 0))
+                { Fail("Indexed lobby capture requires graphical host and explicit screen dimensions"); return; }
                 driver.StartCoroutine(driver.Guarded(driver.RunIndexed(host >= 0, room, count, capacity)));
             }
             else if (rejoin >= 0)
@@ -229,6 +235,7 @@ namespace BeybladeCombat
             Require(roster.All(p => p.IsRealPlayer) && roster.Distinct().Count() == count, "Duplicate/missing roster");
             Require(!session.StartRound(), "Start allowed before every competitor ready");
             Require(session.SetReady(true), "Indexed ready rejected");
+            string lobbyCapture = host ? Argument("--bcs-smoke-lobby-capture") : null;
             if (partial)
             {
                 deadline = Time.realtimeSinceStartup + 45f;
@@ -240,6 +247,8 @@ namespace BeybladeCombat
                     "Partial room all-ready host-only start gate invalid");
                 if (!host) Require(!session.StartRound(), "Guest allowed to start all-ready partial room");
                 CheckEmptyIndexedSlots(m, count);
+                if (lobbyCapture != null)
+                    yield return CaptureIndexedLobby(session, m, roster, count, capacity, round, lobbyCapture);
                 Debug.Log($"BCS_SMOKE PARTIAL ALL READY capacity={capacity} count={count} empty={capacity - count} slot={local} round={round}");
                 if (startGate != null)
                 {
@@ -252,7 +261,16 @@ namespace BeybladeCombat
             while (m.Phase == OnlineMatchPhase.Ready && Time.realtimeSinceStartup < deadline)
             {
                 Require(m.Round == round && m.CompetitorCount == count, "Roster changed before start");
-                if (host && m.CanStart) session.StartRound();
+                if (host && m.CanStart)
+                {
+                    if (!partial && lobbyCapture != null)
+                    {
+                        yield return CaptureIndexedLobby(session, m, roster, count, capacity, round, lobbyCapture);
+                        lobbyCapture = null;
+                        Require(Time.realtimeSinceStartup < deadline, "Indexed lobby capture exceeded start deadline");
+                    }
+                    session.StartRound();
+                }
                 yield return null;
             }
             Require(m.Phase == OnlineMatchPhase.Launching && m.Round == round &&
@@ -418,6 +436,84 @@ namespace BeybladeCombat
             Require(cleanup.IsCompleted && !session.IsConnected, "Indexed cleanup failed");
             Debug.Log($"BCS_SMOKE INDEXED PASSED count={count} slot={local}");
             Application.Quit(0);
+        }
+
+        IEnumerator CaptureIndexedLobby(OnlineSession session, OnlineMatchState match, PlayerRef[] roster,
+            int count, int capacity, int round, string path)
+        {
+            Require(!Application.isBatchMode && SystemInfo.graphicsDeviceType != UnityEngine.Rendering.GraphicsDeviceType.Null,
+                "Connected lobby capture requires a real graphical player");
+            int width = int.Parse(Argument("-screen-width")), height = int.Parse(Argument("-screen-height"));
+            Require(Path.IsPathRooted(path) && !File.Exists(path) && Directory.Exists(Path.GetDirectoryName(path)),
+                "Connected lobby capture requires a new absolute PNG path in an existing directory");
+            // Read the real host authority and the real visible HUD, independently
+            // constructing the expected roster lines (not calling the formatter).
+            var lines = Enumerable.Range(0, capacity).Select(i => i < count
+                ? (i + 1) + ". Player " + roster[i].PlayerId + (i == 0 ? " [HOST] [YOU]" : "") + "  •  READY"
+                : (i + 1) + ". EMPTY").ToArray();
+            bool AuthorityReady() => session.IsConnected && session.Match == match && match.IsSpawned &&
+                match.HasStateAuthority && match.LocalSlot == 0 && match.Round == round &&
+                match.Phase == OnlineMatchPhase.Ready && match.RoomCapacity == capacity &&
+                match.CompetitorCount == count && match.PlayerCount == count && match.CanStart &&
+                Enumerable.Range(0, count).All(i => match.GetPlayer(i) == roster[i] && match.GetReady(i)) &&
+                Enumerable.Range(count, capacity - count).All(i => !match.GetPlayer(i).IsRealPlayer && !match.GetReady(i));
+            var body = Field<Text>(hud, "menuBody");
+            var title = Field<Text>(hud, "menuTitle");
+            var scroll = Field<ScrollRect>(hud, "scroll");
+            string header = $"Room: {session.ShareCode} • Round {round} • {count}/{capacity} players";
+            bool VisibleRoster() => Field<object>(game, "_screen").ToString() == "Online" &&
+                body && body.isActiveAndEnabled && title && title.isActiveAndEnabled &&
+                title.text == "ONLINE  /  FUSION" && body.text.StartsWith(header + "\nReady — ", StringComparison.Ordinal) &&
+                body.text.Contains("\n" + string.Join("\n", lines) + "\n") &&
+                FindButton("Start match") && FindButton("Not ready") && FindButton("Leave room") &&
+                !hud.DisplayConfirmationVisible && Screen.width == width && Screen.height == height;
+            float deadline = Time.realtimeSinceStartup + 8f;
+            while (!VisibleRoster() && Time.realtimeSinceStartup < deadline)
+            {
+                Require(AuthorityReady(), "Authoritative roster changed while awaiting connected lobby UI");
+                yield return null;
+            }
+            Require(AuthorityReady() && VisibleRoster(), "Connected lobby UI did not reflect authoritative all-ready roster at requested dimensions");
+            CheckEmptyIndexedSlots(match, count);
+            Require(scroll && scroll.isActiveAndEnabled && scroll.viewport, "Connected lobby scroll viewport missing");
+            // Let the final lobby refresh and its automatic action-focus scroll
+            // finish before positioning the evidence capture.
+            yield return null;
+            Require(AuthorityReady() && VisibleRoster(), "Connected lobby changed while settling layout");
+            // Show the roster itself rather than the default focus-scrolled action
+            // region. This is QA-only presentation and never mutates the match.
+            scroll.StopMovement();
+            scroll.verticalNormalizedPosition = 1f;
+            Canvas.ForceUpdateCanvases();
+            yield return new WaitForEndOfFrame();
+            Require(AuthorityReady() && VisibleRoster() && Time.realtimeSinceStartup < deadline,
+                "Connected lobby changed before screenshot");
+            // The data must be visible, not merely present in a Text hidden
+            // below the scroll mask. Verify the entire roster prefix fits.
+            string rosterText = "\n" + string.Join("\n", lines);
+            int rosterEnd = body.text.IndexOf(rosterText, StringComparison.Ordinal) + rosterText.Length;
+            var bodyBounds = RectTransformUtility.CalculateRelativeRectTransformBounds(scroll.viewport, body.rectTransform);
+            var view = scroll.viewport.rect;
+            var settings = body.GetGenerationSettings(new Vector2(body.rectTransform.rect.width, 0f));
+            settings.verticalOverflow = VerticalWrapMode.Overflow;
+            float rosterHeight = new TextGenerator().GetPreferredHeight(body.text.Substring(0, rosterEnd), settings) /
+                Mathf.Max(.001f, settings.scaleFactor);
+            Require(rosterHeight > 0 && bodyBounds.max.y <= view.yMax + 2f &&
+                bodyBounds.max.y - rosterHeight >= view.yMin - 2f &&
+                bodyBounds.min.x >= view.xMin - 2f && bodyBounds.max.x <= view.xMax + 2f,
+                "Connected lobby roster is clipped at requested dimensions; no complete capture claimed");
+            var screenshot = ScreenCapture.CaptureScreenshotAsTexture();
+            try
+            {
+                Require(screenshot && screenshot.width == width && screenshot.height == height,
+                    "Connected lobby screenshot dimensions differ from requested size");
+                var png = screenshot.EncodeToPNG();
+                Require(png != null && png.Length > 0, "Connected lobby PNG encoding failed");
+                File.WriteAllBytes(path, png);
+                Require(Time.realtimeSinceStartup < deadline && AuthorityReady(), "Connected lobby capture exceeded deadline or roster changed");
+                Debug.Log($"BCS_SMOKE INDEXED LOBBY CAPTURE count={count} capacity={capacity} empty={capacity - count} round={round} width={width} height={height} path={path}");
+            }
+            finally { if (screenshot) Destroy(screenshot); }
         }
 
         Button FindButton(string caption) => hud.GetComponentsInChildren<Button>(false)

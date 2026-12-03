@@ -3,21 +3,51 @@ param(
     [string]$OutputDir,
     [ValidateSet(2,4,8)][int[]]$Counts = @(2,4,8),
     [switch]$IncludeDeparture,
-    [switch]$PartialOnly
+    [switch]$PartialOnly,
+    [switch]$CaptureLobby,
+    [int]$CaptureWidth = 0,
+    [int]$CaptureHeight = 0
 )
 $ErrorActionPreference = 'Stop'
+if ($CaptureLobby) {
+    if ($CaptureWidth -le 0 -or $CaptureHeight -le 0) { throw 'CaptureLobby requires explicit positive CaptureWidth and CaptureHeight' }
+} elseif ($CaptureWidth -ne 0 -or $CaptureHeight -ne 0) { throw 'Capture dimensions require CaptureLobby' }
 $PlayerExe = (Resolve-Path -LiteralPath $PlayerExe).Path
+if ($CaptureLobby) {
+    $playerName = [IO.Path]::GetFileNameWithoutExtension($PlayerExe)
+    if (Get-Process -Name $playerName -ErrorAction SilentlyContinue) {
+        throw 'Close existing player processes before graphical lobby capture.'
+    }
+    $assembly = Join-Path (Split-Path $PlayerExe) ($playerName + '_Data\Managed\Assembly-CSharp.dll')
+    $assembly = (Resolve-Path -LiteralPath $assembly).Path
+    $identity = [ordered]@{
+        PlayerExe=$PlayerExe; ExeSha256=(Get-FileHash -LiteralPath $PlayerExe -Algorithm SHA256).Hash
+        Assembly=$assembly; AssemblySha256=(Get-FileHash -LiteralPath $assembly -Algorithm SHA256).Hash
+        CaptureWidth=$CaptureWidth; CaptureHeight=$CaptureHeight; CapturedUtc=[DateTime]::UtcNow.ToString('o')
+    }
+}
 if (!$OutputDir) { $OutputDir = Join-Path $PSScriptRoot ("../../Temp/QAOnline/Indexed-" + [Guid]::NewGuid().ToString('N')) }
 if (Test-Path -LiteralPath $OutputDir) { throw "Use a new output directory: $OutputDir" }
 New-Item -ItemType Directory -Path $OutputDir | Out-Null
 $OutputDir = (Resolve-Path -LiteralPath $OutputDir).Path
+if ($CaptureLobby) {
+    $identity | ConvertTo-Json -Depth 3 | Set-Content -LiteralPath (Join-Path $OutputDir 'build-identity.json') -Encoding UTF8
+}
 $children = @()
 $summary = @()
 function Start-Peer([string]$Role,[string]$Dir,[string[]]$Extra) {
     $log = Join-Path $Dir "$Role.log"
     if (Test-Path -LiteralPath $log) { throw "Log already exists: $log" }
-    $argv = @('-batchmode','-nographics','-logFile',('"' + $log + '"'),'--bcs-online-qa') + $Extra
-    $proc = Start-Process -FilePath $PlayerExe -ArgumentList $argv -WorkingDirectory (Split-Path $PlayerExe) -WindowStyle Hidden -PassThru
+    $argv = @('-logFile',('"' + $log + '"'),'--bcs-online-qa') + $Extra
+    if ($CaptureLobby -and $Role -eq 'host') {
+        $capturePath = Join-Path $Dir 'connected-lobby.png'
+        $argv = @('-screen-fullscreen','0','-screen-width',"$CaptureWidth",'-screen-height',"$CaptureHeight",
+            '--bcs-smoke-lobby-capture',('"' + $capturePath + '"')) + $argv
+        $proc = Start-Process -FilePath $PlayerExe -ArgumentList $argv -WorkingDirectory (Split-Path $PlayerExe) -PassThru
+    } else {
+        $argv = @('-batchmode','-nographics') + $argv
+        $proc = Start-Process -FilePath $PlayerExe -ArgumentList $argv -WorkingDirectory (Split-Path $PlayerExe) -WindowStyle Hidden -PassThru
+    }
     $entry = [pscustomobject]@{ Role=$Role; Process=$proc; Log=$log }
     $script:children += $entry
     Write-Host "Started $Role PID=$($proc.Id) log=$log"
@@ -49,7 +79,34 @@ function Wait-PeerExit($entry) {
         throw "$($entry.Role) failed; exit=$($entry.Process.ExitCode); $($entry.Log)"
     }
 }
+function Confirm-LobbyCapture($hostPeer,[string]$Dir,[int]$Count,[int]$Capacity) {
+    $path = Join-Path $Dir 'connected-lobby.png'
+    $empty = $Capacity - $Count
+    $pattern = "(?m)^BCS_SMOKE INDEXED LOBBY CAPTURE count=$Count capacity=$Capacity empty=$empty round=(\d+) width=$CaptureWidth height=$CaptureHeight path=" +
+        [regex]::Escape($path) + '\r?$'
+    $capture = Wait-Marker $hostPeer $pattern 220
+    if (!(Test-Path -LiteralPath $path -PathType Leaf)) { throw "Connected lobby PNG missing: $path" }
+    # Decode the file, rather than trusting the engine's width/height marker.
+    Add-Type -AssemblyName System.Drawing
+    $png = [System.Drawing.Image]::FromFile($path)
+    try {
+        if ($png.RawFormat.Guid -ne [System.Drawing.Imaging.ImageFormat]::Png.Guid -or
+            $png.Width -ne $CaptureWidth -or $png.Height -ne $CaptureHeight) {
+            throw "Connected lobby image dimensions/format mismatch: $path"
+        }
+    } finally { $png.Dispose() }
+    return [pscustomobject]@{
+        Path=$path; Width=$CaptureWidth; Height=$CaptureHeight; Count=$Count; Capacity=$Capacity;
+        Round=[int]$capture.Groups[1].Value; Sha256=(Get-FileHash -LiteralPath $path -Algorithm SHA256).Hash
+    }
+}
 function Invoke-Scenario([int]$Count,[bool]$Departure,[int]$Capacity=$Count) {
+    if ($CaptureLobby) {
+        if ((Get-FileHash -LiteralPath $PlayerExe -Algorithm SHA256).Hash -cne $identity.ExeSha256 -or
+            (Get-FileHash -LiteralPath $assembly -Algorithm SHA256).Hash -cne $identity.AssemblySha256) {
+            throw 'Graphical capture binary identity changed since preflight.'
+        }
+    }
     $partial = $Count -lt $Capacity
     $label = if ($partial) { "$Capacity-capacity-$Count-present" } elseif ($Departure) { "$Count-departure" } else { "$Count-complete" }
     $dir = Join-Path $OutputDir $label
@@ -74,6 +131,7 @@ function Invoke-Scenario([int]$Count,[bool]$Departure,[int]$Capacity=$Count) {
         $null = Wait-Marker $hostPeer "(?m)^BCS_SMOKE PARTIAL SOLO capacity=$Capacity count=1 empty=$soloEmpty\r?$" 20
     }
     $peers = @($hostPeer)
+    $lobbyCaptureEvidence = $null
     $departPeer = $null
     for ($n = 1; $n -lt $Count; $n++) {
         $extra = @()
@@ -94,8 +152,13 @@ function Invoke-Scenario([int]$Count,[bool]$Departure,[int]$Capacity=$Count) {
             if ($readyRound -ne [int]$ready.Groups[2].Value) { throw 'Partial lobby ready round mismatch' }
         }
         if (@($readySlots | Sort-Object -Unique).Count -ne $Count -or $readySlots[0] -ne 0) { throw 'Partial lobby ready slots mismatch' }
+        if ($CaptureLobby) {
+            $lobbyCaptureEvidence = Confirm-LobbyCapture $hostPeer $dir $Count $Capacity
+            if ($lobbyCaptureEvidence.Round -ne $readyRound) { throw 'Partial lobby capture round mismatch' }
+        }
         New-Item -ItemType File -Path $startGate | Out-Null
     }
+    elseif ($CaptureLobby) { $lobbyCaptureEvidence = Confirm-LobbyCapture $hostPeer $dir $Count $Capacity }
     $slots = @()
     $round = -1
     foreach ($peer in $peers) {
@@ -113,6 +176,7 @@ function Invoke-Scenario([int]$Count,[bool]$Departure,[int]$Capacity=$Count) {
     if (@($slots | Sort-Object -Unique).Count -ne $Count -or ($slots | Measure-Object -Minimum).Minimum -ne 0 -or ($slots | Measure-Object -Maximum).Maximum -ne ($Count-1)) {
         throw 'Roster slots not dense and unique'
     }
+    if ($CaptureLobby -and $lobbyCaptureEvidence.Round -ne $round) { throw 'Connected lobby capture does not match authoritative battle round' }
     if ($Departure) {
         New-Item -ItemType File -Path $departGate | Out-Null
         $null = Wait-Marker $departPeer "(?m)^BCS_SMOKE INDEXED DEPARTED count=$Count slot=$($departPeer.Slot) round=$round\r?$" 45
@@ -151,7 +215,14 @@ function Invoke-Scenario([int]$Count,[bool]$Departure,[int]$Capacity=$Count) {
         $roots += $isolation.Groups[1].Value
     }
     if (@($roots | Select-Object -Unique).Count -ne $Count) { throw 'Peers share data roots' }
+    if ($CaptureLobby) {
+        if ((Get-FileHash -LiteralPath $PlayerExe -Algorithm SHA256).Hash -cne $identity.ExeSha256 -or
+            (Get-FileHash -LiteralPath $assembly -Algorithm SHA256).Hash -cne $identity.AssemblySha256) {
+            throw 'Graphical capture binary identity changed during scenario.'
+        }
+    }
     $record = [pscustomobject]@{ Scenario=$label; Capacity=$Capacity; Room=$code; Round=$round; Slots=$slots; Result=$baselineResult; Terminal=$baselineTerminal; Logs=$dir; Exit=0 }
+    if ($CaptureLobby) { Add-Member -InputObject $record -NotePropertyName LobbyCapture -NotePropertyValue $lobbyCaptureEvidence }
     if ($partial) { Add-Member -InputObject $record -NotePropertyName CompetitorCount -NotePropertyValue $Count }
     $script:summary += $record
     $script:summary | ConvertTo-Json -Depth 5 | Set-Content -LiteralPath (Join-Path $OutputDir 'summary.json') -Encoding UTF8
