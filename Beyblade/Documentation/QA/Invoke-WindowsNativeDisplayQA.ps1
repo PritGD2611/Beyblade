@@ -14,6 +14,7 @@ public static class BcsNativeQaInput {
     [DllImport("user32.dll")] public static extern IntPtr GetForegroundWindow();
     [DllImport("user32.dll")] public static extern uint GetWindowThreadProcessId(IntPtr hwnd,out uint pid);
     [DllImport("kernel32.dll")] public static extern uint GetCurrentThreadId();
+    [DllImport("kernel32.dll",SetLastError=true)] static extern uint WaitForSingleObject(IntPtr handle,uint milliseconds);
     [DllImport("user32.dll",SetLastError=true)] public static extern bool AttachThreadInput(uint source,uint target,bool attach);
     [DllImport("user32.dll")] public static extern bool BringWindowToTop(IntPtr hwnd);
     [StructLayout(LayoutKind.Sequential)] public struct Message { public IntPtr hwnd; public uint message; public UIntPtr wParam; public IntPtr lParam; public uint time; public int x,y; public uint lPrivate; }
@@ -33,6 +34,99 @@ public static class BcsNativeQaInput {
     public static void KeyDown(byte key) { keybd_event(key,(byte)MapVirtualKey(key,0),Extended(key),UIntPtr.Zero); }
     public static void KeyUp(byte key) { keybd_event(key,(byte)MapVirtualKey(key,0),Extended(key)|2u,UIntPtr.Zero); }
     public static uint Owner(IntPtr hwnd) { uint pid; GetWindowThreadProcessId(hwnd,out pid); return pid; }
+    public static bool Alive(IntPtr handle) {
+        uint result=WaitForSingleObject(handle,0);
+        if(result==258) return true; // WAIT_TIMEOUT: process not signalled.
+        if(result==0) return false;
+        throw new InvalidOperationException("Process handle wait failed: "+result+" / "+Marshal.GetLastWin32Error());
+    }
+    public sealed class LogResult {
+        public string Kind, Text, Stage;
+        public int LineNumber, Count;
+    }
+    public static string WriteStatus(string path,string json,int timeoutMs) {
+        string failure=null;
+        var cancel=new System.Threading.CancellationTokenSource();
+        var worker=new System.Threading.Thread(delegate() {
+            string temporary=path+"."+Guid.NewGuid().ToString("N")+".tmp";
+            try {
+                System.IO.File.WriteAllText(temporary,json,System.Text.Encoding.UTF8);
+                if(cancel.IsCancellationRequested) return;
+                if(System.IO.File.Exists(path)) System.IO.File.Replace(temporary,path,null);
+                else System.IO.File.Move(temporary,path);
+            } catch(Exception ex) {failure=ex.GetType().Name+": "+ex.Message;}
+        });
+        worker.IsBackground=true;worker.Start();
+        if(worker.Join(timeoutMs)){cancel.Dispose();return failure;}
+        cancel.Cancel();return "Status file write timed out";
+    }
+    public static LogResult ReadLog(string path,string trace,IntPtr process,int from,string pattern,int timeoutMs) {
+        var clock=System.Diagnostics.Stopwatch.StartNew();
+        var result=new LogResult();
+        string stage="worker start";
+        var cancel=new System.Threading.CancellationTokenSource();
+        var worker=new System.Threading.Thread(delegate() {
+            Action<string> note=delegate(string value) {
+                System.Threading.Volatile.Write(ref stage,value);
+                // The trace itself is on the bounded worker, never on the waiting thread.
+                System.IO.File.AppendAllText(trace,DateTime.UtcNow.ToString("o")+" "+value+Environment.NewLine);
+            };
+            try {
+                note("wait enter offset="+from+" pattern="+(pattern??"<count>")+" deadlineMs="+timeoutMs);
+                var exception=new System.Text.RegularExpressions.Regex(@"^\s*(?:Unhandled Exception:\s*)?(?:[\w.]+\.)?\w*Exception\s*:",System.Text.RegularExpressions.RegexOptions.IgnoreCase,TimeSpan.FromMilliseconds(250));
+                var marker=String.IsNullOrEmpty(pattern)?null:new System.Text.RegularExpressions.Regex(pattern,System.Text.RegularExpressions.RegexOptions.IgnoreCase,TimeSpan.FromMilliseconds(250));
+                while(!cancel.IsCancellationRequested && clock.ElapsedMilliseconds<timeoutMs) {
+                    note("read enter "+System.IO.Path.GetFileName(path));
+                    var lines=new System.Collections.Generic.List<string>();
+                    try {
+                        using(var file=new System.IO.FileStream(path,System.IO.FileMode.Open,System.IO.FileAccess.Read,System.IO.FileShare.ReadWrite|System.IO.FileShare.Delete))
+                        using(var reader=new System.IO.StreamReader(file)) {
+                            if(file.Length>16*1024*1024) throw new System.IO.IOException("QA log exceeds 16 MiB snapshot limit");
+                            string line;
+                            while((line=reader.ReadLine())!=null) {
+                                if(cancel.IsCancellationRequested || clock.ElapsedMilliseconds>=timeoutMs) return;
+                                lines.Add(line);
+                            }
+                        }
+                    } catch(System.IO.FileNotFoundException) {} catch(System.IO.DirectoryNotFoundException) {}
+                    note("read exit lines="+lines.Count);
+                    result.Count=lines.Count;
+                    if(marker!=null) {
+                        note("exception scan enter offset="+from);
+                        for(int i=from;i<lines.Count;i++) if(exception.IsMatch(lines[i])) {
+                            result.Kind="exception";result.Text=lines[i].Trim();result.LineNumber=i+1;
+                            note("exception scan match line="+(i+1));return;
+                        }
+                        note("exception scan exit");
+                    }
+                    note("liveness enter");
+                    bool alive=Alive(process);
+                    note("liveness exit alive="+alive);
+                    if(!alive){result.Kind="exited";return;}
+                    if(marker==null){result.Kind="count";return;}
+                    note("marker scan enter");
+                    for(int i=from;i<lines.Count;i++) if(marker.IsMatch(lines[i])) {
+                        result.Kind="matched";result.Text=lines[i];result.LineNumber=i+1;
+                        note("marker scan match line="+(i+1));return;
+                    }
+                    note("marker scan exit no match");
+                    System.Threading.Thread.Sleep((int)Math.Min(100,Math.Max(0,timeoutMs-clock.ElapsedMilliseconds)));
+                }
+                result.Kind="timeout";
+            } catch(Exception ex) {result.Kind="error";result.Text=ex.GetType().Name+": "+ex.Message;}
+            finally {result.Stage=System.Threading.Volatile.Read(ref stage);}
+        });
+        worker.IsBackground=true;
+        worker.Start();
+        // A stalled filesystem, regex, trace or native call cannot extend this wait.
+        if(worker.Join(Math.Max(0,timeoutMs-(int)clock.ElapsedMilliseconds))) {
+            cancel.Dispose();
+            if(result.Kind==null) result.Kind="timeout";
+            return result;
+        }
+        cancel.Cancel();
+        return new LogResult {Kind="timeout",Stage=System.Threading.Volatile.Read(ref stage)};
+    }
     static string DesktopName(IntPtr handle) {
         if(handle==IntPtr.Zero) return null;
         var buffer=new System.Text.StringBuilder(256); int needed;
@@ -112,13 +206,19 @@ $OutputDir=(Resolve-Path -LiteralPath $OutputDir).Path
 $qaId=[Guid]::NewGuid().ToString('N')
 $steps=New-Object 'System.Collections.Generic.List[object]'
 $player=$null
+$playerHandle=[IntPtr]::Zero
+$ownedHwnd=[IntPtr]::Zero
 $log=$null
 $candidateSeenUtc=$null
 $focusAttempts=New-Object 'System.Collections.Generic.List[object]'
 $inputReady=$false
 $lastInputLogOffset=0
 $state=[ordered]@{status='Running';qaId=$qaId;exe=$PlayerExe;exeSha256=(Get-FileHash $PlayerExe).Hash;assemblySha256=(Get-FileHash $assembly).Hash;startedUtc=[DateTime]::UtcNow.ToString('o');steps=$steps;error=$null;finishedUtc=$null}
-function Save-State { $state | ConvertTo-Json -Depth 10 | Set-Content -LiteralPath (Join-Path $OutputDir 'Status.json') -Encoding UTF8 }
+function Save-State {
+    $json=ConvertTo-Json -InputObject $state -Depth 10
+    $failure=[BcsNativeQaInput]::WriteStatus((Join-Path $OutputDir 'Status.json'),$json,3000)
+    if($failure){throw "Cannot persist QA status: $failure"}
+}
 function Phase([string]$name) { $state['phase']=$name; $state['phaseStartedUtc']=[DateTime]::UtcNow.ToString('o'); Save-State }
 function Require([bool]$condition,[string]$message) { if(!$condition){throw $message} }
 function Step([string]$name) { $steps.Add([ordered]@{name=$name;utc=[DateTime]::UtcNow.ToString('o');passed=$true}); Save-State; Write-Host "PASS $name" }
@@ -135,42 +235,28 @@ function PreferenceFingerprint([string]$recordKey='display.v2.confirmed') {
     } finally {$key.Dispose()}
 }
 function ProductionFingerprint { PreferenceFingerprint 'display.v2.confirmed' }
-function Mark { if(Test-Path -LiteralPath $log){return @(Get-Content -LiteralPath $log).Count}; return 0 }
-function Find-EngineException([string[]]$lines,[int]$from) {
-    # Match Unity/Mono exception headers, not warnings, filenames, or stack frames.
-    for($i=$from;$i -lt $lines.Count;$i++){
-        if($lines[$i] -match '^\s*(?:Unhandled Exception:\s*)?(?:[\w.]+\.)?\w*Exception\s*:'){
-            return [ordered]@{lineNumber=($i+1);message=$lines[$i].Trim()}
-        }
-    }
-    return $null
+function Mark {
+    Phase 'Log: bounded line offset'
+    $result=[BcsNativeQaInput]::ReadLog($log,(Join-Path $OutputDir 'LogWaitTrace.log'),$playerHandle,0,$null,3000)
+    Require ($result.Kind -eq 'count') "Cannot snapshot log offset ($($result.Kind), $($result.Stage)): $($result.Text)"
+    return $result.Count
 }
 function Wait-Log([int]$from,[string]$pattern,[int]$seconds=12) {
     Phase ('WaitLog: '+$pattern)
-    $deadline=[DateTime]::UtcNow.AddSeconds($seconds)
-    do {
-        $player.Refresh()
-        if(Test-Path -LiteralPath $log){
-            $lines=@(Get-Content -LiteralPath $log -ErrorAction Stop)
-            # Read exceptions before checking success or process exit, so the actual
-            # failure wins over an older marker or a generic timeout/exit error.
-            $failure=Find-EngineException $lines $from
-            if($null -ne $failure){
-                $state['engineException']=[ordered]@{log=$log;lineNumber=$failure.lineNumber;message=$failure.message;awaitedMarker=$pattern}
-                throw "Engine exception in $([IO.Path]::GetFileName($log)) line $($failure.lineNumber): $($failure.message)"
-            }
-            if($player.HasExited){throw "Player exited ($($player.ExitCode)) before log marker: $pattern"}
-            for($i=$from;$i -lt $lines.Count;$i++){if($lines[$i] -match $pattern){return $lines[$i]}}
-        }
-        if($player.HasExited){throw "Player exited ($($player.ExitCode)) before log marker: $pattern"}
-        Start-Sleep -Milliseconds 100
-    } while([DateTime]::UtcNow -lt $deadline)
-    throw "Timed out waiting for new engine log marker: $pattern"
+    $result=[BcsNativeQaInput]::ReadLog($log,(Join-Path $OutputDir 'LogWaitTrace.log'),$playerHandle,$from,$pattern,($seconds*1000))
+    $state['lastLogWait']=[ordered]@{log=$log;pattern=$pattern;from=$from;kind=$result.Kind;stage=$result.Stage;lineNumber=$result.LineNumber;message=$result.Text;utc=[DateTime]::UtcNow.ToString('o')}
+    Save-State
+    if($result.Kind -eq 'exception'){
+        $state['engineException']=[ordered]@{log=$log;lineNumber=$result.LineNumber;message=$result.Text;awaitedMarker=$pattern}
+        throw "Engine exception in $([IO.Path]::GetFileName($log)) line $($result.LineNumber): $($result.Text)"
+    }
+    if($result.Kind -eq 'exited'){throw "Player exited before log marker: $pattern"}
+    if($result.Kind -eq 'matched'){return $result.Text}
+    throw "Log wait $($result.Kind) ($($result.Stage)): $pattern $($result.Text)"
 }
 function Window {
-    $player.Refresh()
-    Require (!$player.HasExited) 'Player exited.'
-    $hwnd=$player.MainWindowHandle
+    Require ([BcsNativeQaInput]::Alive($playerHandle)) 'Player exited.'
+    $hwnd=$ownedHwnd
     Require ($hwnd -ne [IntPtr]::Zero) 'Player has no visible main window.'
     Require ([BcsNativeQaInput]::Owner($hwnd) -eq $player.Id) 'Player window owner changed.'
     return $hwnd
@@ -268,17 +354,23 @@ function Start-Player([string]$stage) {
     $script:log=Join-Path $OutputDir ($stage+'.log')
     $argv=@('-display-native-qa','-display-native-qa-id',$qaId,'-logFile',('"'+$script:log+'"'))
     $script:player=Start-Process -FilePath $PlayerExe -WorkingDirectory (Split-Path $PlayerExe) -ArgumentList $argv -PassThru
+    $script:playerHandle=$player.Handle
+    $script:ownedHwnd=[IntPtr]::Zero
     [void](Wait-Log 0 ('^DISPLAY native QA persistence key=display\.v2\.qa\.'+[regex]::Escape($qaId)+'$') 30)
     $startup=Wait-Log 0 '^DISPLAY Display settings verified\.' 30
     Require ($startup -notmatch 'Preferences could not be saved') 'Startup verification reported a preference save failure.'
     Require ((PreferenceFingerprint ('display.v2.qa.'+$qaId)) -ne 'absent') 'Isolated QA preference record was not persisted.'
+    Phase 'Launch: acquire initial owned HWND'
     $deadline=[DateTime]::UtcNow.AddSeconds(15)
     do {
         $player.Refresh()
-        if($player.MainWindowHandle -ne [IntPtr]::Zero){break}
+        $script:ownedHwnd=$player.MainWindowHandle
+        if($ownedHwnd -ne [IntPtr]::Zero){break}
         Start-Sleep -Milliseconds 100
     } while([DateTime]::UtcNow -lt $deadline)
     [void](Window)
+    $state['ownedHwnd']=('0x{0:X}' -f $ownedHwnd.ToInt64())
+    Save-State
     Start-Sleep -Milliseconds 500
 }
 function Candidate([string]$name,[string]$mode,[string]$expected,[switch]$Alt) {
@@ -435,14 +527,14 @@ try {
 } catch {
     $state.status='Failed'
     $state.error=$_.ToString()
-    Save-State
+    try {Save-State} catch {Write-Warning $_.ToString()}
     throw
 } finally {
     # Close only the process started by this script, never unrelated applications.
     if($player){
         $cleanup=[ordered]@{pid=$player.Id;closeRequested=$false;exited=$false;exitCode=$null;error=$null}
         $state['cleanup']=$cleanup
-        Save-State
+        try {Save-State} catch {Write-Warning $_.ToString()}
         try {
             $player.Refresh()
             if(!$player.HasExited){
@@ -456,5 +548,5 @@ try {
         if($cleanup.error){Write-Warning $cleanup.error}
     }
     $state.finishedUtc=[DateTime]::UtcNow.ToString('o')
-    Save-State
+    try {Save-State} catch {if($state.status -eq 'Failed'){Write-Warning $_.ToString()}else{throw}}
 }
