@@ -1,0 +1,15 @@
+﻿{
+    "Scenario":  "8-capacity-2-present",
+    "Capacity":  8,
+    "Room":  "asia@BCS-N2-911761376a5d",
+    "Round":  2,
+    "Slots":  [
+                  0,
+                  1
+              ],
+    "Result":  "winner=1 reason=SpinOut elapsed=141.525",
+    "Terminal":  "0:2:0:SpinOut:0.00:0.03533:0.00827:0.00000:0.00000:0.0000:0.0000:False:False;1:1:0:None:198.90:-0.03782:-0.00301:-0.00288:0.02180:0.6602:0.0000:False:False",
+    "Logs":  "D:\\Unity\\Beyblade\\Beyblade\\docs\\display\\reports\\Indexed-Partial-Candidate6\\8-capacity-2-present",
+    "Exit":  0,
+    "CompetitorCount":  2
+}
