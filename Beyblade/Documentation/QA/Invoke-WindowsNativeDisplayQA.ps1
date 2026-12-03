@@ -12,6 +12,7 @@ using System.Runtime.InteropServices;
 public static class BcsNativeQaInput {
     [DllImport("user32.dll")] public static extern bool SetForegroundWindow(IntPtr hwnd);
     [DllImport("user32.dll")] public static extern IntPtr GetForegroundWindow();
+    [DllImport("user32.dll")] public static extern short GetAsyncKeyState(int key);
     [DllImport("user32.dll")] public static extern uint GetWindowThreadProcessId(IntPtr hwnd,out uint pid);
     [DllImport("kernel32.dll")] public static extern uint GetCurrentThreadId();
     [DllImport("user32.dll",SetLastError=true)] public static extern bool AttachThreadInput(uint source,uint target,bool attach);
@@ -96,6 +97,8 @@ $player=$null
 $log=$null
 $candidateSeenUtc=$null
 $focusAttempts=New-Object 'System.Collections.Generic.List[object]'
+$inputReady=$false
+$lastInputLogOffset=0
 $state=[ordered]@{status='Running';qaId=$qaId;exe=$PlayerExe;exeSha256=(Get-FileHash $PlayerExe).Hash;assemblySha256=(Get-FileHash $assembly).Hash;startedUtc=[DateTime]::UtcNow.ToString('o');steps=$steps;error=$null;finishedUtc=$null}
 function Save-State { $state | ConvertTo-Json -Depth 10 | Set-Content -LiteralPath (Join-Path $OutputDir 'Status.json') -Encoding UTF8 }
 function Require([bool]$condition,[string]$message) { if(!$condition){throw $message} }
@@ -174,9 +177,40 @@ function Focus {
     $attempt['foregroundPidAfter']=[BcsNativeQaInput]::Owner([BcsNativeQaInput]::GetForegroundWindow())
     throw "Cannot focus owned player HWND ($($attempt.method)). Run on unlocked interactive Windows desktop or manually activate the player."
 }
-function Key([byte]$key,[switch]$Alt) {
+function Wait-NeutralInput {
+    # Observe only; never release a key held by the operator or inject into another app.
+    $deadline=[DateTime]::UtcNow.AddSeconds(5)
+    $quietSince=$null
+    do {
+        Require ([BcsNativeQaInput]::GetForegroundWindow() -eq (Window)) 'Foreground lost while waiting for neutral input.'
+        $held=@(1..254 | Where-Object {([BcsNativeQaInput]::GetAsyncKeyState($_) -band 0x8000) -ne 0})
+        if($held.Count -eq 0){
+            if($null -eq $quietSince){$quietSince=[DateTime]::UtcNow}
+            if(([DateTime]::UtcNow-$quietSince).TotalMilliseconds -ge 300){return}
+        }else{$quietSince=$null}
+        Start-Sleep -Milliseconds 50
+    }while([DateTime]::UtcNow -lt $deadline)
+    throw 'Keyboard/mouse did not become neutral on the owned foreground window.'
+}
+function Wait-NativeInputReady {
     Focus
+    # The marker must be from this process and isolated GUID, not an earlier launch.
+    # Accept a marker already emitted in this fresh log if the game was already focused.
+    $pattern='^DISPLAY_NATIVE_QA READY id='+[regex]::Escape($qaId)+' '
+    $marker=Wait-Log 0 $pattern 30
+    Require ($marker -match '\bfocused=True\b' -and $marker -match '\bscreen=Menu\b' -and $marker -match '\benabled=True\b' -and $marker -match '\bidle=True\b') "Game readiness marker was not ready: $marker"
+    Require ([BcsNativeQaInput]::GetForegroundWindow() -eq (Window)) 'Foreground lost after game input readiness marker.'
+    Wait-NeutralInput
+    $state['inputReadiness']=[ordered]@{log=$log;marker=$marker;observedUtc=[DateTime]::UtcNow.ToString('o');neutral=$true;playerPid=$player.Id}
+    $script:inputReady=$true
+    Save-State
+}
+function Key([byte]$key,[switch]$Alt) {
+    Require $inputReady 'Native keyboard input attempted before game readiness was verified.'
+    Focus
+    Wait-NeutralInput
     Require ([BcsNativeQaInput]::GetForegroundWindow() -eq (Window)) 'Foreground lost before keyboard input.'
+    $script:lastInputLogOffset=Mark
     if($Alt){[BcsNativeQaInput]::KeyDown(0x12); Start-Sleep -Milliseconds 80}
     try {
         [BcsNativeQaInput]::KeyDown($key)
@@ -205,6 +239,7 @@ function Verify-Engine($from,[string]$mode,$snapshot) {
     [void](Wait-Log $from $pattern)
 }
 function Start-Player([string]$stage) {
+    $script:inputReady=$false
     $script:log=Join-Path $OutputDir ($stage+'.log')
     $argv=@('-display-native-qa','-display-native-qa-id',$qaId,'-logFile',('"'+$script:log+'"'))
     $script:player=Start-Process -FilePath $PlayerExe -WorkingDirectory (Split-Path $PlayerExe) -ArgumentList $argv -PassThru
@@ -222,8 +257,16 @@ function Start-Player([string]$stage) {
     Start-Sleep -Milliseconds 500
 }
 function Candidate([string]$name,[string]$mode,[string]$expected,[switch]$Alt) {
-    $before=Mark
-    if($Alt){Key 0x0D -Alt}else{Key 0x7A}
+    if($Alt){Key 0x0D -Alt; $before=$lastInputLogOffset}else{
+        Key 0x7A
+        $before=$lastInputLogOffset
+        # Require the real handler edge, once, from this launch and GUID. No retry.
+        $edge=Wait-Log $before ('^DISPLAY_NATIVE_QA F11_EDGE id='+[regex]::Escape($qaId)+' ') 8
+        Require ($edge -match '\baccepted=True\b' -and $edge -match '\bfocused=True\b' -and $edge -match '\bcurrent=True\b' -and $edge -match '\benabled=True\b') "F11 edge rejected or not received on the focused current keyboard: $edge"
+        if(!$state.Contains('f11Edges')){$state['f11Edges']=New-Object 'System.Collections.Generic.List[object]'}
+        $state.f11Edges.Add([ordered]@{name=$name;log=$log;marker=$edge;utc=[DateTime]::UtcNow.ToString('o')})
+        Save-State
+    }
     [void](Wait-Log $before '^DISPLAY Keep these settings\? Reverting in 15 s\.' 8)
     $script:candidateSeenUtc=[DateTime]::UtcNow
     Start-Sleep -Milliseconds 250
@@ -294,6 +337,7 @@ try {
     $fresh=Observe '01-fresh-borderless' Borderless
     Verify-Engine 0 FullScreenWindow $fresh
     Step 'Fresh isolated native borderless startup'
+    Wait-NativeInputReady
     $windowed=Candidate '02-f11-windowed-candidate' Windowed Windowed
     Keep
     $windowed=Observe '03-kept-windowed' Windowed

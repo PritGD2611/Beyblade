@@ -156,7 +156,11 @@ namespace BeybladeCombat
             SetRegionAnchors(left, new Vector2(.02f, lower), new Vector2(tall ? .49f : compact || narrow ? .295f : .265f, upper));
             SetRegionAnchors(stage, new Vector2(tall ? .02f : compact || narrow ? .305f : .275f, tall ? .53f : lower), new Vector2(tall ? .98f : compact ? .645f : .715f, tall ? .82f : upper));
             SetRegionAnchors(right, new Vector2(tall ? .51f : compact ? .655f : .725f, lower), new Vector2(.98f, upper));
-            SetRegionAnchors(footer, new Vector2(.02f, .02f), new Vector2(.98f, tall ? .085f : compact ? .135f : .11f));
+            // At 125% the two-line context needs a slightly taller footer on
+            // the shortest landscape canvas. Use the existing lower margin
+            // rather than taking space from the already-fit dashboard panels.
+            SetRegionAnchors(footer, new Vector2(.02f, compact ? .005f : .02f),
+                new Vector2(.98f, tall ? .085f : compact ? .14f : .11f));
             SetRegionAnchors(header.Find("Brand") as RectTransform,
                 new Vector2(.012f, tall ? .64f : compact ? .34f : .39f), new Vector2(tall ? .43f : .36f, .96f));
             SetRegionAnchors(header.Find("Subtitle") as RectTransform,

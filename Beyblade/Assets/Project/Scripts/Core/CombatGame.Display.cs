@@ -25,6 +25,10 @@ namespace BeybladeCombat
         bool _displayDraftDirty, _displayRefreshPending;
         string _displayDraftNotice;
         int _displayConfirmationSeconds = -1;
+#if UNITY_STANDALONE_WIN && !UNITY_EDITOR
+        bool _nativeDisplayQaChecked, _nativeDisplayQaReady;
+        string _nativeDisplayQaId;
+#endif
 
         static string ModeLabel(FullScreenMode mode) => mode switch
         {
@@ -379,6 +383,48 @@ namespace BeybladeCombat
             return true;
         }
 
+#if UNITY_STANDALONE_WIN && !UNITY_EDITOR
+        // Observe the actual coordinator input path in the external Win32 QA
+        // player only. Never queue input or alter normal focus/toggle behavior.
+        void ObserveNativeDisplayQaInput(Keyboard keyboard, DisplaySettingsManager manager, bool modal)
+        {
+            if (!_nativeDisplayQaChecked)
+            {
+                _nativeDisplayQaChecked = true;
+                if (!OfflineRegression.IsRequested && !OnlineSmokeDriver.IsRequested)
+                {
+                    var arguments = Environment.GetCommandLineArgs();
+                    int flag = Array.FindIndex(arguments, a => a.Equals("-display-native-qa", StringComparison.OrdinalIgnoreCase));
+                    int id = Array.FindIndex(arguments, a => a.Equals("-display-native-qa-id", StringComparison.OrdinalIgnoreCase));
+                    if (flag >= 0 && id >= 0 && id + 1 < arguments.Length &&
+                        Guid.TryParseExact(arguments[id + 1], "N", out var guid))
+                        _nativeDisplayQaId = guid.ToString("N");
+                }
+            }
+            if (_nativeDisplayQaId == null || keyboard == null) return;
+
+            bool current = keyboard == Keyboard.current && keyboard.added && keyboard.enabled;
+            bool idle = !manager.IsApplying && !modal && !_hud.DisplayConfirmationVisible;
+            if (!_nativeDisplayQaReady && Application.isFocused && _screen == ScreenMode.Menu &&
+                current && idle && !keyboard.f11Key.isPressed)
+            {
+                _nativeDisplayQaReady = true;
+                Debug.Log("DISPLAY_NATIVE_QA READY id=" + _nativeDisplayQaId + " frame=" + Time.frameCount +
+                    " focused=" + Application.isFocused + " screen=" + _screen + " keyboard=" + keyboard.deviceId +
+                    " layout=" + keyboard.layout + " enabled=" + keyboard.enabled + " idle=" + idle);
+            }
+            if (keyboard.f11Key.wasPressedThisFrame)
+            {
+                bool accepted = !modal && !manager.IsApplying &&
+                    !(AltEnterHeld(keyboard) && keyboard.enterKey.wasPressedThisFrame);
+                Debug.Log("DISPLAY_NATIVE_QA F11_EDGE id=" + _nativeDisplayQaId + " frame=" + Time.frameCount +
+                    " focused=" + Application.isFocused + " screen=" + _screen + " keyboard=" + keyboard.deviceId +
+                    " current=" + current + " enabled=" + keyboard.enabled + " held=" + keyboard.f11Key.isPressed +
+                    " applying=" + manager.IsApplying + " modal=" + modal + " accepted=" + accepted);
+            }
+        }
+#endif
+
         // The engine owns native Alt+Enter when Allow Fullscreen Switch is enabled.
         // Calling ToggleFullscreen for the same chord would race the engine.
         bool UpdateDisplayUi(Keyboard keyboard)
@@ -407,6 +453,9 @@ namespace BeybladeCombat
                 _displayRefreshPending = false;
                 RefreshDisplaySettings();
             }
+#if UNITY_STANDALONE_WIN && !UNITY_EDITOR
+            ObserveNativeDisplayQaInput(keyboard, manager, modal);
+#endif
             if (keyboard == null) return false;
             if (modal && keyboard.escapeKey.wasPressedThisFrame) { manager.Revert(); return true; }
             if (AltEnterHeld(keyboard) && keyboard.enterKey.wasPressedThisFrame) return true;
