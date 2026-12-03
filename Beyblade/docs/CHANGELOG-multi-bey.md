@@ -17,6 +17,8 @@
 
 - Complete 408-case native regression, actual 1080p standalone and partial-room verification; correct replay QA structural comparison after live recovery, and validate retained network stages plus separate successful Final2 playback without relabeling the failed orchestrator.
 
+- Final acceptance: final-source native 408/408, 362/362 actual standalone at each of 1000×600 and 1920×1080, independently audited profiles/replays, and fresh Final2 continuous Photon recovery exit 0. Preserve all previous candidate evidence.
+
 ## Tuning reference
 
 All values below are the serialized `Assets/Project/Resources/BattleTuning.asset` defaults; use its inspector ranges in `BattleTuning.cs`. Changing gameplay tuning requires protocol-5 fingerprint agreement, native balance tests and fresh online verification.

@@ -1,0 +1,40 @@
+Mono path[0] = 'D:/Unity/Beyblade/Beyblade/Builds/WindowsMultiBeyFinal2/BeybladeCombatSimulator_Data/Managed'
+Mono config path = 'D:/Unity/Beyblade/Beyblade/Builds/WindowsMultiBeyFinal2/MonoBleedingEdge/etc'
+Input System module state changed to: Initialized.
+[Physics::Module] Initialized fallback backend.
+[Physics::Module] Id: 0xdecafbad
+Initialize engine version: 6000.3.8f1 (1c7db571dde0)
+[Subsystems] Discovering subsystems at path D:/Unity/Beyblade/Beyblade/Builds/WindowsMultiBeyFinal2/BeybladeCombatSimulator_Data/UnitySubsystems
+Forcing GfxDevice: Null
+GfxDevice: creating device client; kGfxThreadingModeNonThreaded
+NullGfxDevice:
+    Version:  NULL 1.0 [1.0]
+    Renderer: Null Device
+    Vendor:   Unity Technologies
+Begin MonoManager ReloadAssembly
+- Loaded All Assemblies, in  0.185 seconds
+- Finished resetting the current domain, in  0.003 seconds
+[Physics::Module] Selected backend.
+[Physics::Module] Name: PhysX
+[Physics::Module] Id: 0xf2b8ea05
+[Physics::Module] SDK Version: 4.1.2
+[Physics::Module] Integration Version: 1.0.0
+[Physics::Module] Threading Mode: Multi-Threaded
+Microsoft Media Foundation video decoding to texture disabled: graphics device is Null, only Direct3D 11 and Direct3D 12 (only on desktop) are supported for hardware-accelerated video decoding.
+UnloadTime: 1.038100 ms
+BCS_SMOKE ISOLATED root=C:/Users/Prit/AppData/LocalLow/DefaultCompany/Beyblade\OnlineQA\0456b8ecc57d4c96ad8ec48663e3555e
+BCS_SMOKE FINGERPRINT ALTERED original=d3e627f18d20ea0160f549b89a202e2354f1019bcb5ff9f5fae9d094217ce6cf probe=bf4fec5450f5405fcdc1077217afe848551fbc6dc41785abd7ab02917ae9fb4a
+BCS_SMOKE PROBE SHARE CODE code=asia@BCS-effb673c56d8
+<color=#144078>[Fusion]</color> [Client] [StartGame] SDK: 2.1.4, CloudConnectionLostMode=MoveSessionToNewRoom, [StartGameArgs: GameMode=Client, SessionName=BCS-effb673c56d8, IsVisible=False, IsOpen=True, Address=, CustomPublicAddress=, SessionProperties=, CustomSTUNServer=, AuthValues=, CustomPhotonAppSettings=AppId Fusion: 94dcc712***, NameServer: True, Region: asia, AppVersion: , Server: , Port: 0, Proxy: , AuthMode: AuthOnceWss, Protocol: Udp, Enable Protocol Fallback: True, Lobby Statistics: False, Network Logging: Error, Client Logging: Error, Encryption Mode: PayloadEncryption, Empty Room TTL: 0, SessionNameGenerator=, ObjectProvider=Beyblade Online Runner (Fusion.NetworkObjectProviderDefault), SceneManager=Beyblade Online Runner (Fusion.NetworkSceneManagerDefault), PlayerCount=, Scene=, DisableNATPunchthrough=False, DisableRelayFallback=False, DisableServerOffCloudShutdown=False, CustomCallbackInterfaces=, ConnectionToken=Length: 32, CustomLobbyName=, EnableClientSessionCreation=False, HostMigrationToken=, StartGameCancellationToken=System.Threading.CancellationToken, UseCachedRegions=, MatchmakingMode=]
+<color=#144078>[Fusion]</color> [Client] [Session] Joined Session=BCS-effb673c56d8 at 2026-12-03T05:21:52.6576585Z: Region=asia, Actor=2, PlayerCount=2, Protocol=Udp, CloudDisconnectTimeout=5000ms
+<color=#144078>[Fusion]</color> NetworkRunner started with no scene in StartGameArgs.Scene. No network scene will be loaded and no scene NetworkObjects will be spawned.
+<color=#144078>[Fusion]</color> [StartGameException: ShutdownReason: ConnectionRefused, Message: Connection Refused]
+<color=#144078>[Fusion]</color> [Client] [StartGame] StartGame Failed: [StartGameResult: Ok:False, ShutdownReason: ConnectionRefused, ErrorMessage=Connection Refused, StackTrace=  at Fusion.NetworkRunner.StartGameModeCloud (Fusion.StartGameArgs args) [0x00911] in <24c122b7699c4bd5813127e9ca9f1d0b>:0 ]
+<color=#144078>[Fusion]</color> [Client] [Shutdown] Runner shut down at 2026-12-03T05:21:53.1410662Z: OnShutdown ShutdownReason=Ok, CloudGivenUp=False, [DisconnectInfo: Player=[Player:Invalid(-10)], ShutdownReason=Ok, NetDisconnectReason=null, Token=null, PluginDisconnectReason=null, CloudDisconnectCause=null, Message=null]
+BCS_SMOKE INCOMPATIBLE REJECTED status=Room connection refused: incompatible catalog or protocol, or host rejected admission. Use the same game build.
+BCS_SMOKE NO LOCAL REWARDS
+[Physics::Module] Cleanup current backend.
+[Physics::Module] Id: 0xf2b8ea05
+Input System module state changed to: ShutdownInProgress.
+Input System polling thread exited.
+Input System module state changed to: Shutdown.

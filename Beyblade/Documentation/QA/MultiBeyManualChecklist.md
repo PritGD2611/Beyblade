@@ -52,4 +52,4 @@ if ($proc.ExitCode -ne 0) { throw "Playback failed: $($proc.ExitCode)" }
 powershell -NoProfile -ExecutionPolicy Bypass -File Documentation/QA/Validate-MultiBeyRecoveryEvidence.ps1 -EvidenceDir docs/multi-bey/QA/Final1Recovery -ReplayLog (Join-Path $out 'Player.log') -ReplayExitFile (Join-Path $out 'Exit.txt')
 ```
 
-This read-only evidence validator does not relabel the original failed orchestrator; a fresh full recovery invocation on Final2 can be performed using the preceding command if a single continuous passing orchestrator execution is required. Manual checks above remain a checklist for a human session, not claims of completed human playtesting.
+This read-only evidence validator does not relabel the original failed orchestrator; a fresh full recovery invocation on Final2 also passed (see `Final2Recovery`); use the preceding command to reproduce it in a new directory. Manual checks above remain a checklist for a human session, not claims of completed human playtesting.

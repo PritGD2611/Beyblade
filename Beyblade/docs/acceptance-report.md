@@ -1,6 +1,6 @@
 # Multi-Bey acceptance report
 
-Status: **Final1 native, 1080p standalone, indexed/partial online and combined recovery evidence verified; final 1000×600 follow-up running**. Baseline commit `27766a8` (WindowsVfxPhase8). A test written or a feature implemented does not mark a criterion passed. Evidence below is tied to the named candidate; subsequent changes need a new build and affected regression gates.
+Status: **PASS — all ten PROMPT.md acceptance criteria verified within the stated automated and measured scope; Final2 is the final Windows candidate**. Baseline commit `27766a8` (WindowsVfxPhase8). A test written or a feature implemented does not mark a criterion passed. Evidence below is tied to the named candidate; subsequent changes need a new build and affected regression gates.
 
 | PROMPT.md criterion | Status | Required evidence |
 |---|---|---|
@@ -10,10 +10,10 @@ Status: **Final1 native, 1080p standalone, indexed/partial online and combined r
 | [x] Defense/Stamina/Balance roles | Native passed | Type-specific launch and endurance fixtures, defense absorption/reflection and matched contact tests passed |
 | [x] Normal 2–8, default 4 | Native and Final1 standalone passed | 21 actual original/rematch/changed-arena matches across 2–8; Final1 1080p actual 2/4/8 and changed arena/rematch completed. |
 | [x] Career 4+ with placement rewards and preserved saves | Native and Final1 standalone passed | Actual Rookie 4/4/4 and strict Masters 6/7/8 titles, ordinary tier-five 8-slot match, real controlled KO award, migration/backup/replay/duplicate rejection. |
-| [x] Online configurable 2–8; host start, join/leave and authority | Indexed matrix, Final1 partial and combined recovery passed | Real independent 2/4/8 completion, four-slot departure, partial eight-capacity room, complete Prestige rematch and recovery; Final2 replay-only follow-up and retained-stage validation passed. Original recovery orchestrator exit 1 retained. |
+| [x] Online configurable 2–8; host start, join/leave and authority | Indexed matrix, Final1 partial and Final2 continuous recovery passed | Real independent 2/4/8 completion, four-slot departure, partial eight-capacity room, complete Prestige rematch, recovery and all three replays. Fresh Final2 orchestrator exit 0; prior failed runs retained. |
 | [x] Eight-top stable frame rate before/after | Measured on test hardware | Final1 1080p isolated 2/4/8 early live samples; eight-top 611.19 FPS / 2.764 ms p95 with all eight alive, plus 30s sample. Checkpoint 1000×600 and historical two-top reference retained separately. |
 | [x] HUD, camera and elimination feedback for N=2–8 | Native + both graphical resolutions | Live 2/4/8 captures, per-slot telemetry, group/follow framing, real spectator transitions and 125% high-contrast/reduced-motion captures. Native tests cover all counts, scaled roster and bounded labels. |
-| [ ] No regressions, tests pass, changelog | Pending | Full EditMode/PlayMode XML, zero new build warnings/errors, full offline and online regression, disk/replay audit, changelog |
+| [x] No regressions, tests pass, changelog | Passed | Final2 408/408 native, zero build warnings/errors, both Final1 graphical runs 362/362 and disk audits, independent 2/4/8 plus partial online, fresh Final2 continuous recovery exit 0; tuning changelog and manual checklist complete. |
 
 ## Historical baseline (not a candidate gate)
 
@@ -88,9 +88,9 @@ Independent `ArchiveAudit-final.json` PASS: four processed match IDs, six ledger
 
 `IndexedOnline/summary.json` and 18 per-role logs: distinct independent process roots, actual launch/control, matching rounded terminal snapshot signatures across survivors, host-only archive, no local rewards, rematch reset and clean exits. The departure slot is credited a Disconnect elimination; three survivors complete. Full-capacity rooms were tested; partial capacity and completed second rematch were not established by this matrix. Protocol 5, catalog fingerprint `d3e627f18d20ea0160f549b89a202e2354f1019bcb5ff9f5fae9d094217ce6cf`.
 
-### Recovery checkpoint failure and correction (not yet rerun)
+### Historical recovery checkpoint failure and correction
 
-`RecoveryCandidate/Exit.txt` is 1. Real incompatible-catalog, protocol-4 admission, missing room retry, full-room refusal, launch timeout and launch departure/rejoin markers passed. Both peers reached correct fresh Ready round 5 after round 3 departure and round 4 waiting. The old QA loop retained round 3 and incorrectly expected round 4, failing before the next match. Raw logs preserved; normalized evidence committed `ae53356`. The driver now checks the independently observed intermediate waiting revision before demanding the exact fresh Ready revision. No production authority rules relaxed. A live rerun remains required.
+`RecoveryCandidate/Exit.txt` is 1. Real incompatible-catalog, protocol-4 admission, missing room retry, full-room refusal, launch timeout and launch departure/rejoin markers passed. Both peers reached correct fresh Ready round 5 after round 3 departure and round 4 waiting. The old QA loop retained round 3 and incorrectly expected round 4, failing before the next match. Raw logs preserved; normalized evidence committed `ae53356`. The driver now checks the independently observed intermediate waiting revision before demanding the exact fresh Ready revision. No production authority rules relaxed. Subsequent live reruns and their outcomes are recorded below.
 
 ### Final candidate follow-up scope
 
@@ -147,7 +147,7 @@ The 30s values use the last 8,192 retained frames rather than an unbounded whole
 | Career ordinary | 4 | 212.06 | 1 | 9.891 |
 | Normal accessibility | 8 | 140.14 | 1 | 19.334 |
 
-Independent read-only `ArchiveAudit-final.json`: PASS, seven processed IDs, nine transactions, balance 1,001 SUPI, 395 XP, seven checked replays and 3,887 frames, valid primary and backup plus v1/v2/v3/future migration fixtures. The auditor validates checksum, ledger consistency, ownership, reward uniqueness, replay terminal state and indexed placements, not whether the player won. Current 1000×600 Final1 run remains separate from the earlier passing checkpoint at that resolution.
+Independent read-only `ArchiveAudit-final.json`: PASS, seven processed IDs, nine transactions, balance 1,001 SUPI, 395 XP, seven checked replays and 3,887 frames, valid primary and backup plus v1/v2/v3/future migration fixtures. The auditor validates checksum, ledger consistency, ownership, reward uniqueness, replay terminal state and indexed placements, not whether the player won. The fresh 1000×600 Final1 run is documented below, separately from the earlier checkpoint.
 
 
 ### Final complete native regression
@@ -173,5 +173,37 @@ Same hardware, graphics API and quality as Final1 1080p. No competing test proce
 | 8 | 8 | 8,192 | 871.34 | 1.148 | 1.935 | 859.64 / 2.107 / 7 |
 
 All alive at the 10-second sample. Eight-top FPS is 13.48% below the same-candidate two-top sample, with p95 6.97% higher and below the local 16.67ms target. Captures `normal-4-telemetry.png`, `normal-8-telemetry.png`, and `normal-8-spectating-*.png` were visually inspected: readable names/RPM/stability/stress, four-digit RPM, per-slot telemetry, bounded colored numbers/rings, all surviving tops framed, dimmed stopped local panel and 7/8 spectating status. These measurements establish frame timing on this hardware, not universal performance or measured GC allocation.
+
+### Final1 standalone 1000×600 terminal gate
+
+`Final1Standalone1000/Status.json`: Passed, exit 0, `MULTIBEY_QA SUCCESS assertions=362 phase=indexed accessibility All assertions passed`. Seven actual completed SpinOut matches: two/ four/ eight-player Normal originals, changed arena, rematch, ordinary four-player Career and accessible eight-player battle. Actual launch/input, camera, spectator, F3, results, replay, reward and migration checks passed; 28 screenshots retained and selected telemetry/spectator/125%-high-contrast images inspected. No claim of local graphical tournament victory (strict Rookie/Masters victories are actual native simulation/service tests).
+
+| Match | Competitors | Simulation seconds | Winner slot | Mean substep µs |
+|---|---:|---:|---:|---:|
+| Normal original | 2 | 139.13 | 1 | 7.428 |
+| Normal original | 4 | 153.98 | 1 | 12.251 |
+| Normal changed arena | 4 | 174.57 | 1 | 11.129 |
+| Normal rematch | 4 | 172.73 | 1 | 11.278 |
+| Normal original | 8 | 144.93 | 1 | 18.466 |
+| Career ordinary | 4 | 215.00 | 1 | 10.002 |
+| Normal accessibility | 8 | 132.92 | 1 | 20.809 |
+
+Independent `ArchiveAudit-final.json` PASS: primary revision 14, 1,023 SUPI, 410 XP, nine transactions, seven unique processed IDs, seven valid replay archives/3,870 frames, valid prior backup revision 13, legacy migration fixtures. No duplicate awards. Raw Player.log preserved; Player-final.txt line endings normalized for Git evidence.
+
+### Final2 fresh continuous live recovery gate
+
+`Final2Recovery/Identity.json` identifies the exact Final2 executable and managed assembly; fresh room `asia@BCS-effb673c56d8`, Prestige required. `Exit.txt` = 0 and `Orchestrator.txt` contains `BCS_SMOKE ORCHESTRATOR PASSED`. Six distinct independent process roots. Actual incompatible catalog and protocol-4 refusal, third peer refusal, missing-room retry, natural launch timeout, leave/rejoin round 5, identical peer results, expanded equal-access selections, changed stadium/rematch, malformed/stale/tactical-control guards, running guest disconnect, reconnect round 8, abrupt host loss and fresh-room recovery all passed. Marker-gated forced host exit -1 is intentional abandonment coverage, not an unplanned crash. Other roles exited cleanly. No surviving QA player processes after completion.
+
+| Host recording | Actual duration | Winner | Frames |
+|---|---:|---:|---:|
+| `3ee46bb997e54aaf90ec3097dd16947f` | 148.475s | 0 (SpinOut) | 507 |
+| `ea550dd87ace4237b57ca2195f580d4e` | 191.346s | 0 (SpinOut) | 653 |
+| `f6d1ee2d29e44c759ad40b7ee1a1bb80` | 0.279s | 0 (Disconnect) | 2 |
+
+Both completed battle results matched exactly between host and guest. Separate actual playback process within this same orchestrator structurally verified every recording, played all three and passed advance/pause/restart/return. Independent `DiskAudit.json` PASS verifies six unique roots, no offline reward/ownership changes, no unauthorized guest archives, all three authoritative host envelopes and byte-identical playback copies. Earlier original nonzero recovery attempts and combined-stage validation remain separate historical evidence; the final continuous run now independently closes that gate.
+
+## Final disposition and limits
+
+All ten PROMPT.md acceptance rows are checked against actual evidence above. Final2 is the newest built player; its production code is identical to Final1, with QA-driver-only replay assertion corrections. The latest full native run was executed on Final2 source; both graphical resolutions were executed on Final1, the fresh continuous recovery and replay-only checks on Final2, and the full 2/4/8 + departure matrix on the checkpoint with unchanged production authority/physics. The actual partial eight-capacity room used Final1. No claim that these distinct runs were one single invocation. Prior builds and original failed logs retained. No new paid dependencies; online uses the existing Fusion service and protocol-5 authoritative model. Subjective knockback feel/audio listening, physical independent machines under network impairment, and broader hardware benchmarking remain human/manual checks. Camera and hit-stop are presentation-only; displayed hold duration is frame-quantized and bounded labels may be omitted in dense clusters; legacy ring/spark color selection retains its original two-slot mapping while dedicated indexed impact and roster identity are correct. The measured FPS is specific to the test laptop and does not guarantee another device's performance. No unrecorded manual checks are marked complete.
 
 Manual steps: `Documentation/QA/MultiBeyManualChecklist.md`.
