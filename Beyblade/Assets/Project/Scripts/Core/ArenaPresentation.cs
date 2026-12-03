@@ -141,9 +141,10 @@ namespace BeybladeCombat
                 Rect safe = DisplayOptions.CentralSafeArea(pixels, 2f);
                 ArenaAspect.TestbedLayout(safe, width, height, out Rect fitted, out _);
                 if (_camera.rect != fitted) _camera.rect = fitted;
-                // Avoid stale pixels in the newly exposed gutters or portrait
-                // lower pane, without changing the authored ordinary split.
-                if (managed && fitted != new Rect(0, 0, .62f, 1)) EnableViewportClear();
+                // Every split leaves part of the backbuffer outside the arena
+                // camera's clear. The translucent controls also need a fresh
+                // background on ordinary .62 layouts, not only in the gutters.
+                if (managed) EnableViewportClear();
                 else if (_letterboxClear) _letterboxClear.enabled = false;
             }
             // The physical render viewport matters, not the full monitor aspect.

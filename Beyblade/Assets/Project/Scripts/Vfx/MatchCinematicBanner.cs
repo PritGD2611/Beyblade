@@ -21,7 +21,7 @@ namespace BeybladeCombat.Vfx
         float _age,_life;
         int _layoutWidth,_layoutHeight;
         Rect _layoutSafe;
-        bool _layoutEdge;
+        bool _layoutEdge,_layoutBattle;
         public bool Active=>_overlay&&_overlay.activeSelf;
         public string Headline=>Active?_headline.text:string.Empty;
         public string Detail=>Active?_detail.text:string.Empty;
@@ -80,8 +80,9 @@ namespace BeybladeCombat.Vfx
             int width=Mathf.Max(1,Screen.width),height=Mathf.Max(1,Screen.height);
             Rect safe=DisplayOptions.SafeAreaAnchors(Screen.safeArea,width,height);
             bool edge=_phase==ArenaCameraPhase.Intro||_phase==ArenaCameraPhase.Results;
-            if(width==_layoutWidth&&height==_layoutHeight&&safe==_layoutSafe&&edge==_layoutEdge)return;
-            _layoutWidth=width;_layoutHeight=height;_layoutSafe=safe;_layoutEdge=edge;
+            bool battle=_phase==ArenaCameraPhase.Battle;
+            if(width==_layoutWidth&&height==_layoutHeight&&safe==_layoutSafe&&edge==_layoutEdge&&battle==_layoutBattle)return;
+            _layoutWidth=width;_layoutHeight=height;_layoutSafe=safe;_layoutEdge=edge;_layoutBattle=battle;
             var pixels=new Rect(safe.x*width,safe.y*height,safe.width*width,safe.height*height);
             pixels=DisplayOptions.CentralSafeArea(pixels,2f);
             float aspect=pixels.width/pixels.height;
@@ -90,9 +91,25 @@ namespace BeybladeCombat.Vfx
             float panelHeight=edge?Mathf.Max(28,pixels.height*.048f):Mathf.Max(64,pixels.height*.09f);
             float centerY=edge?pixels.yMax-panelHeight*.5f-Mathf.Max(2,pixels.height*.007f):
                 pixels.y+pixels.height*.625f;
+            if(battle)
+            {
+                // Between the duel/roster side cards and below both the clock
+                // and indexed remaining strip. Reserve for 125% HUD scale,
+                // using the same scale cap as GameHud; no playfield-wide banner.
+                float baseline=Mathf.Max(.75f,Mathf.Sqrt(pixels.width/1920f*(pixels.height/1080f)));
+                float scale=Mathf.Min(baseline*1.25f,Mathf.Min(pixels.width/1000f,pixels.height/720f));
+                panelWidth=pixels.width*.24f;
+                panelHeight=Mathf.Max(30,44*scale);
+                centerY=pixels.yMax-132*scale-panelHeight*.5f;
+            }
             Bounds(_panel,new Vector2((pixels.center.x-panelWidth*.5f)/width,(centerY-panelHeight*.5f)/height),
                 new Vector2((pixels.center.x+panelWidth*.5f)/width,(centerY+panelHeight*.5f)/height));
-            if(edge)
+            if(battle)
+            {
+                Bounds(_headline.rectTransform,new Vector2(.035f,.08f),new Vector2(.31f,.92f));
+                Bounds(_detail.rectTransform,new Vector2(.33f,.08f),new Vector2(.965f,.92f));
+            }
+            else if(edge)
             {
                 Bounds(_headline.rectTransform,new Vector2(.035f,.08f),new Vector2(.51f,.92f));
                 Bounds(_detail.rectTransform,new Vector2(.52f,.08f),new Vector2(.965f,.92f));
@@ -102,8 +119,8 @@ namespace BeybladeCombat.Vfx
                 Bounds(_headline.rectTransform,new Vector2(.035f,.40f),new Vector2(.965f,.96f));
                 Bounds(_detail.rectTransform,new Vector2(.035f,.04f),new Vector2(.965f,.39f));
             }
-            float headlineHeight=panelHeight*(edge?.84f:.56f);
-            float detailHeight=panelHeight*(edge?.84f:.35f);
+            float headlineHeight=panelHeight*(edge||battle?.84f:.56f);
+            float detailHeight=panelHeight*(edge||battle?.84f:.35f);
             _headline.fontSize=Mathf.Max(12,Mathf.FloorToInt(Mathf.Min(36*pixels.height/1080f,headlineHeight/1.45f)));
             _detail.fontSize=Mathf.Max(12,Mathf.FloorToInt(Mathf.Min(22*pixels.height/1080f,detailHeight/1.45f)));
         }

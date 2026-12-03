@@ -119,6 +119,100 @@ namespace BeybladeCombat.Tests
         }
 
         [UnityTest]
+        public IEnumerator BattleAnnouncementUsesCompactHudGapAndRetainsDetail()
+        {
+            Phase("Launch");
+            var launchMin=Panel.anchorMin;
+            Phase("Battle");
+            Assert.That(Headline,Is.EqualTo("GO!"));
+            Assert.That(Detail,Is.EqualTo("MATCH LIVE"));
+            Assert.That(Panel.anchorMin,Is.Not.EqualTo(launchMin),"Direct launch-to-battle transition must relayout");
+            int width=Mathf.Max(1,Screen.width),height=Mathf.Max(1,Screen.height);
+            var display=Resolve("BeybladeCombat.DisplayOptions");
+            Rect safe=(Rect)display.GetMethod("SafeAreaAnchors").Invoke(null,new object[]{Screen.safeArea,width,height});
+            Rect pixels=(Rect)display.GetMethod("CentralSafeArea").Invoke(null,
+                new object[]{new Rect(safe.x*width,safe.y*height,safe.width*width,safe.height*height),2f});
+            var min=Vector2.Scale(Panel.anchorMin,new Vector2(width,height));
+            var max=Vector2.Scale(Panel.anchorMax,new Vector2(width,height));
+            float scale=Mathf.Min(Mathf.Max(.75f,Mathf.Sqrt(pixels.width/1920f*pixels.height/1080f))*1.25f,
+                Mathf.Min(pixels.width/1000f,pixels.height/720f));
+            Assert.That(min.x,Is.EqualTo(pixels.x+pixels.width*.38f).Within(.02f));
+            Assert.That(max.x,Is.EqualTo(pixels.x+pixels.width*.62f).Within(.02f));
+            Assert.That(max.y,Is.EqualTo(pixels.yMax-132*scale).Within(.02f));
+            Assert.That(max.y-min.y,Is.EqualTo(Mathf.Max(30,44*scale)).Within(.02f));
+            Assert.That(max.y,Is.LessThan(pixels.yMax-124*scale),"Stay below the indexed remaining strip");
+            Assert.That(min.y,Is.GreaterThan(pixels.y+pixels.height*.70f),"Keep the central playfield clear");
+            var headline=Panel.Find("Announcement headline") as RectTransform;
+            var detail=Panel.Find("Announcement detail") as RectTransform;
+            Assert.That(headline.anchorMax.x,Is.LessThan(detail.anchorMin.x),"Single row, separate readable labels");
+            var textType=Resolve("UnityEngine.UI.Text");
+            foreach(var label in new[]{headline,detail})
+                Assert.That((int)textType.GetProperty("fontSize").GetValue(label.GetComponent(textType)),Is.GreaterThanOrEqualTo(12));
+            Call("Tick",.60f);Phase("Battle");Call("Tick",.30f);
+            Assert.That(Active,Is.False,"Relayout and repeated phase do not extend GO");
+            yield return null;LogAssert.NoUnexpectedReceived();
+        }
+
+        [UnityTest]
+        public IEnumerator ManagedTestbedClearsWholeOutputAndRestoresCameraOnExit()
+        {
+            var root=new GameObject("Testbed clear policy");
+            var managerType=Resolve("BeybladeCombat.DisplaySettingsManager");
+            var instance=managerType.GetProperty("Instance");
+            var previous=instance.GetValue(null);
+            var setter=instance.GetSetMethod(true);
+            var manager=root.AddComponent(managerType);
+            // Only provide the manager identity: do not initialize it or
+            // modify any real display setting, preference, or native window.
+            ((Behaviour)manager).enabled=false;
+            var arena=root.AddComponent(Resolve("BeybladeCombat.ArenaPresentation"));
+            var arenaType=arena.GetType();
+            var flags=BindingFlags.Instance|BindingFlags.NonPublic;
+            var stage=new GameObject("Isolated testbed stage").transform;
+            stage.SetParent(root.transform,false);
+            var cameraNode=new GameObject("Isolated arena camera",typeof(Camera));
+            cameraNode.transform.SetParent(root.transform,false);
+            var camera=cameraNode.GetComponent<Camera>();
+            camera.enabled=false;camera.depth=3;camera.rect=new Rect(0,0,1,1);
+            arenaType.GetField("_stage",flags).SetValue(arena,stage);
+            arenaType.GetField("_camera",flags).SetValue(arena,camera);
+            var set=arenaType.GetMethod("SetTestbedViewport");
+            var update=arenaType.GetMethod("UpdateAspectViewport",flags);
+            var clearField=arenaType.GetField("_letterboxClear",flags);
+            var original=camera.rect;
+            try
+            {
+                setter.Invoke(null,new object[]{manager});
+                set.Invoke(arena,new object[]{true});
+                Assert.That((bool)arenaType.GetProperty("TestbedViewportActive").GetValue(arena),Is.True);
+                Assert.That(camera.rect,Is.Not.EqualTo(original),"Real testbed uses a partial viewport");
+                var clear=(Camera)clearField.GetValue(arena);
+                Assert.That(clear,Is.Not.Null,"Every managed split, including ordinary .62, needs a clear");
+                Assert.That(clear.enabled,Is.True);
+                Assert.That(clear.rect,Is.EqualTo(new Rect(0,0,1,1)));
+                Assert.That(clear.cullingMask,Is.Zero);
+                Assert.That(clear.clearFlags,Is.EqualTo(CameraClearFlags.SolidColor));
+                Assert.That(clear.backgroundColor,Is.EqualTo(Color.black));
+                Assert.That(clear.depth,Is.LessThan(camera.depth));
+                Assert.That(clear.targetDisplay,Is.EqualTo(camera.targetDisplay));
+                Assert.That(clear.targetTexture,Is.Null);
+                update.Invoke(arena,null);
+                Assert.That(clearField.GetValue(arena),Is.SameAs(clear),"Refresh reuses the existing clear camera");
+                Assert.That(clear.enabled,Is.True);
+                set.Invoke(arena,new object[]{false});
+                Assert.That(camera.rect,Is.EqualTo(original));
+                Assert.That(clear.enabled,Is.False,"No background camera leak after testbed exit");
+            }
+            finally
+            {
+                set.Invoke(arena,new object[]{false});
+                setter.Invoke(null,new[]{previous});
+                Object.Destroy(root);
+            }
+            yield return null;LogAssert.NoUnexpectedReceived();
+        }
+
+        [UnityTest]
         public IEnumerator NoninteractiveOverlay_ReusesGraphics_AndReducedMotionIsStatic()
         {
             var canvas=_root.GetComponentInChildren<Canvas>(true);
