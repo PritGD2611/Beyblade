@@ -1,0 +1,370 @@
+using System;
+using System.Collections;
+using System.Collections.Generic;
+using System.IO;
+using System.Linq;
+using UnityEngine;
+using UnityEngine.EventSystems;
+using UnityEngine.UI;
+
+namespace BeybladeCombat
+{
+    public sealed partial class OfflineRegression
+    {
+        // Opt-in layout audit. All screens use the real coordinator and isolated
+        // profile, replay archive, and input device from OfflineRegression.
+        int layoutIssues, layoutScreens;
+        string layoutReport, layoutCaptureFolder;
+        Rect layoutSafe;
+        const float LayoutTolerance = 2f; // physical pixels
+
+        IEnumerator DisplayLayoutScenario()
+        {
+            var args = Environment.GetCommandLineArgs();
+            int wi = Array.FindIndex(args, a => a.Equals("-screen-width", StringComparison.OrdinalIgnoreCase));
+            int hi = Array.FindIndex(args, a => a.Equals("-screen-height", StringComparison.OrdinalIgnoreCase));
+            CheckQuiet(wi >= 0 && wi + 1 < args.Length && hi >= 0 && hi + 1 < args.Length,
+                "layout QA requires explicit -screen-width and -screen-height");
+            int requestedWidth = int.Parse(args[wi + 1]), requestedHeight = int.Parse(args[hi + 1]);
+            float end = Time.realtimeSinceStartup + 5f;
+            while ((Screen.width != requestedWidth || Screen.height != requestedHeight) &&
+                Time.realtimeSinceStartup < end) yield return null;
+            Directory.CreateDirectory(RootPath);
+            layoutReport = Path.Combine(RootPath, "layout.tsv");
+            layoutCaptureFolder = Path.Combine(RootPath, "screenshots", Screen.width + "x" + Screen.height);
+            Directory.CreateDirectory(layoutCaptureFolder);
+            File.WriteAllText(layoutReport, "requested\tactual\tscreen\tseverity\tcheck\telement\tdetail\n");
+            layoutRequestedSize = requestedWidth + "x" + requestedHeight;
+            displayWidth = Screen.width;
+            displayHeight = Screen.height;
+            displayMode = Screen.fullScreenMode;
+            LayoutRecord("startup", "INFO", "display", "", "requested=" + layoutRequestedSize +
+                " actual=" + displayWidth + "x" + displayHeight + " mode=" + displayMode + " safe=" + Screen.safeArea);
+            if (Screen.width != requestedWidth || Screen.height != requestedHeight)
+            {
+                LayoutRecord("startup", "UNVERIFIED", "engine-size", "", "Engine did not apply requested dimensions; no substitute resolution counted.");
+                throw new InvalidOperationException("Requested layout dimensions were not applied");
+            }
+
+            yield return AuditLayout("home", "Menu");
+            yield return Click("Settings");
+            yield return AuditLayout("settings", "Settings");
+            yield return Click("Keyboard controls");
+            yield return AuditLayout("keyboard-controls", "InputSettings");
+            yield return Click("Settings");
+            yield return Click("VFX quality");
+            yield return AuditLayout("vfx-settings", "Settings");
+            yield return Click("Settings");
+            yield return Click("Accessibility");
+            yield return AuditLayout("accessibility", "Settings");
+            yield return Click("Main menu");
+            yield return Click("Shop");
+            yield return AuditLayout("shop", "Shop");
+            yield return Click("Main menu");
+            yield return Click("Inventory");
+            yield return AuditLayout("inventory", "Inventory");
+            yield return Click("Main menu");
+            yield return Click("Career");
+            yield return AuditLayout("career", "Career");
+            yield return Click("Tournaments");
+            yield return AuditLayout("tournaments", "Career");
+            yield return Click("Main menu");
+            yield return Click("Statistics");
+            yield return AuditLayout("statistics", "Statistics");
+            yield return Click("Main menu");
+            yield return Click("Simulation lab");
+            yield return AuditLayout("lab-setup", "LabSetup");
+            yield return Click("Main menu");
+            yield return Click("Multiplayer");
+            for (int i = 0; i < 7 && Field<int>(game, "_onlineCapacity") != 8; i++)
+                yield return Click("Room capacity: " + Field<int>(game, "_onlineCapacity"));
+            Check(Field<int>(game, "_onlineCapacity") == 8, "eight-slot room capacity selected through real lobby UI");
+            yield return AuditLayout("online-capacity-8", "Online");
+            LayoutRecord("online-capacity-8", "UNVERIFIED", "connected-roster", "",
+                "Disconnected lobby only; actual connected roster requires independent Photon clients.");
+            yield return Click("Main menu");
+
+            foreach (int count in new[] { 2, 4, 8 })
+            {
+                yield return Click("Play");
+                for (int i = 0; i < 3 && profile.Settings.Difficulty != Difficulty.Normal; i++)
+                    yield return Click("Change difficulty");
+                for (int i = 0; i < 7 && Field<int>(game, "_normalCompetitorCount") != count; i++)
+                    yield return Click("Competitors: " + Field<int>(game, "_normalCompetitorCount"));
+                Check(Field<int>(game, "_normalCompetitorCount") == count, "real setup count " + count);
+                yield return AuditLayout("setup-" + count, "Configuration");
+                yield return Click("Select stadium");
+                if (count == 2) yield return AuditLayout("stadium", "Stadium");
+                yield return Click("Confirm arena");
+                if (count == 2) yield return AuditLayout("intro", "Intro");
+                yield return Click("Prepare launch");
+                if (count == 2) yield return AuditLayout("launch", "Launch");
+                // Use the same actual on-screen launch action and real match,
+                // without requiring a narrow frame-dependent charge band.
+                end = Time.realtimeSinceStartup + 8f;
+                while ((Field<float>(game, "_charge") < .65f || Field<float>(game, "_charge") > .92f) &&
+                    Time.realtimeSinceStartup < end) yield return null;
+                CheckQuiet(Field<float>(game, "_charge") >= .65f && Field<float>(game, "_charge") <= .92f,
+                    "layout launch charge reached a playable band");
+                yield return Click("LAUNCH");
+                Check(ScreenName == "Battle", "actual live battle entered");
+                var match = Field<BattleMatch>(game, "_match");
+                Check(match != null && match.Count == count, "actual battle roster " + count);
+                yield return AuditLayout("battle-" + count, "Battle");
+                yield return Click("Toggle telemetry");
+                yield return AuditLayout("telemetry-" + count, "Battle");
+                yield return Click("Toggle telemetry");
+
+                // Layout QA accelerates only elapsed simulation between live and
+                // result captures using the same authoritative match step API.
+                // Real-time gameplay/performance remains the existing regression's job.
+                var timing = Field<SimulationDebugView>(game, "_simulationDebug");
+                end = Time.realtimeSinceStartup + 90f;
+                while (!match.Finished)
+                {
+                    CheckQuiet(Time.realtimeSinceStartup < end, "layout match simulation deadline");
+                    for (int step = 0; step < 120 && !match.Finished; step++)
+                        timing.MeasureStep(match, 1f / 120f);
+                    yield return null;
+                }
+                yield return AwaitResult(MatchMode.SinglePlayer, Difficulty.Normal);
+                yield return AuditLayout("result-" + count, "Results");
+                yield return Click("Match analytics");
+                yield return AuditLayout("analytics-" + count, "Results");
+                yield return Click("Results overview");
+                yield return Click("Replay");
+                yield return Click("Replay pause");
+                yield return AuditLayout("replay-paused-" + count, "Replay");
+                yield return Click("Return to results");
+                yield return Click("Main menu");
+            }
+            yield return Click("Replays");
+            yield return AuditLayout("replay-library", "ReplayLibrary");
+            yield return Click(FindAction("Saved replay: "));
+            yield return AuditLayout("saved-replay-details", "ReplayLibrary");
+            yield return Click("Main menu");
+
+            // The largest supported accessibility setting is audited on key
+            // dense pages separately, without touching the normal profile.
+            yield return SetQaHudScale(1.25f);
+            yield return Click("Settings");
+            yield return Click("Accessibility");
+            if (!profile.Settings.HighContrast) yield return Click("Toggle high contrast");
+            yield return AuditLayout("accessibility-125", "Settings");
+            yield return Click("Settings");
+            yield return AuditLayout("settings-125", "Settings");
+            yield return Click("Main menu");
+            yield return AuditLayout("home-125", "Menu");
+            yield return Click("Play");
+            yield return AuditLayout("setup-125", "Configuration");
+            yield return Click("Main menu");
+            LayoutRecord("pause", "UNVERIFIED", "screen-absent", "", "No independent live Pause screen in coordinator; replay pause captured instead.");
+            Debug.Log(Prefix + " LAYOUT_COMPLETE screens=" + layoutScreens + " issues=" + layoutIssues + " report=" + layoutReport);
+            Check(layoutIssues == 0, "layout matrix cell has zero findings (see layout.tsv)");
+        }
+
+        string layoutRequestedSize;
+        static string LayoutClean(string value) => (value ?? "").Replace("\t", " ").Replace("\r", " ").Replace("\n", " ");
+        void LayoutRecord(string screen, string severity, string check, string element, string detail)
+        {
+            if (severity == "FAIL") layoutIssues++;
+            File.AppendAllText(layoutReport, string.Join("\t", new[] { layoutRequestedSize,
+                Screen.width + "x" + Screen.height, screen, severity, check, element, detail }.Select(LayoutClean)) + "\n");
+            if (severity != "PASS")
+                Debug.Log(Prefix + " LAYOUT " + severity + " " + screen + " " + check + " " + LayoutClean(element) + " " + LayoutClean(detail));
+        }
+
+        static string LayoutPath(Transform transform)
+        {
+            var names = new List<string>();
+            for (var node = transform; node; node = node.parent)
+                names.Add(node.name + "[" + node.GetSiblingIndex() + "]");
+            names.Reverse();
+            return string.Join("/", names);
+        }
+
+        static Rect LayoutBounds(RectTransform rect)
+        {
+            var corners = new Vector3[4];
+            rect.GetWorldCorners(corners);
+            var canvas = rect.GetComponentInParent<Canvas>();
+            Camera camera = canvas && canvas.renderMode != RenderMode.ScreenSpaceOverlay ? canvas.worldCamera : null;
+            var min = new Vector2(float.PositiveInfinity, float.PositiveInfinity);
+            var max = new Vector2(float.NegativeInfinity, float.NegativeInfinity);
+            foreach (var corner in corners)
+            {
+                var point = RectTransformUtility.WorldToScreenPoint(camera, corner);
+                min = Vector2.Min(min, point); max = Vector2.Max(max, point);
+            }
+            return Rect.MinMaxRect(min.x, min.y, max.x, max.y);
+        }
+
+        static bool LayoutContains(Rect outer, Rect inner) =>
+            inner.width > 0 && inner.height > 0 &&
+            inner.xMin >= outer.xMin - LayoutTolerance && inner.yMin >= outer.yMin - LayoutTolerance &&
+            inner.xMax <= outer.xMax + LayoutTolerance && inner.yMax <= outer.yMax + LayoutTolerance;
+
+        static Rect LayoutIntersect(Rect a, Rect b) => Rect.MinMaxRect(Mathf.Max(a.xMin, b.xMin),
+            Mathf.Max(a.yMin, b.yMin), Mathf.Min(a.xMax, b.xMax), Mathf.Min(a.yMax, b.yMax));
+
+        Rect LayoutClip(Transform transform)
+        {
+            Rect area = layoutSafe;
+            for (var node = transform.parent; node; node = node.parent)
+            {
+                var mask = node.GetComponent<RectMask2D>();
+                var stencil = node.GetComponent<Mask>();
+                if ((mask && mask.isActiveAndEnabled) || (stencil && stencil.isActiveAndEnabled))
+                    area = LayoutIntersect(area, LayoutBounds((RectTransform)node));
+            }
+            return area;
+        }
+
+        static bool LayoutPositiveOverlap(Rect a, Rect b)
+        {
+            var hit = LayoutIntersect(a, b);
+            return hit.width > LayoutTolerance && hit.height > LayoutTolerance;
+        }
+
+        static ScrollRect[] LayoutScrolls(Transform transform) =>
+            transform.GetComponentsInParent<ScrollRect>(false)
+                .Where(s => s.isActiveAndEnabled && s.content && transform.IsChildOf(s.content)).ToArray();
+
+        static void LayoutReveal(RectTransform rect, ScrollRect[] scrolls)
+        {
+            // Move each owning scroll just enough to center the target. Nested
+            // scrolls are handled from the nearest content to the outermost.
+            foreach (var scroll in scrolls)
+            {
+                var viewport = scroll.viewport ? scroll.viewport : (RectTransform)scroll.transform;
+                var view = LayoutBounds(viewport);
+                var content = LayoutBounds(scroll.content);
+                var target = LayoutBounds(rect);
+                scroll.StopMovement();
+                if (scroll.vertical && content.height > view.height + LayoutTolerance)
+                    scroll.verticalNormalizedPosition = Mathf.Clamp01(scroll.verticalNormalizedPosition +
+                        (target.center.y - view.center.y) / (content.height - view.height));
+                if (scroll.horizontal && content.width > view.width + LayoutTolerance)
+                    scroll.horizontalNormalizedPosition = Mathf.Clamp01(scroll.horizontalNormalizedPosition +
+                        (target.center.x - view.center.x) / (content.width - view.width));
+                Canvas.ForceUpdateCanvases();
+            }
+        }
+
+        bool LayoutRaycast(Selectable control, Rect bounds)
+        {
+            var events = EventSystem.current;
+            if (!events) return false;
+            var pointer = new PointerEventData(events) { position = bounds.center };
+            var hits = new List<RaycastResult>();
+            events.RaycastAll(pointer, hits);
+            return hits.Count > 0 && hits[0].gameObject.transform.IsChildOf(control.transform);
+        }
+
+        IEnumerator AuditLayout(string label, string expectedScreen)
+        {
+            phase = "layout " + label;
+            yield return null;
+            Canvas.ForceUpdateCanvases();
+            Check(ScreenName == expectedScreen, label + " actual coordinator screen " + ScreenName);
+            Check(Screen.width == displayWidth && Screen.height == displayHeight, "actual dimensions retained at " + label);
+            layoutSafe = Screen.safeArea;
+            int before = layoutIssues;
+            var controls = hud.GetComponentsInChildren<Selectable>(false)
+                .Where(s => s.isActiveAndEnabled && !(s is Scrollbar)).ToArray();
+            var texts = hud.GetComponentsInChildren<Text>(false)
+                .Where(t => t.isActiveAndEnabled && !string.IsNullOrWhiteSpace(t.text) && t.color.a > .01f).ToArray();
+            var scrolls = hud.GetComponentsInChildren<ScrollRect>(false).Where(s => s.isActiveAndEnabled).ToArray();
+            var saved = scrolls.Select(s => s.normalizedPosition).ToArray();
+            Check(controls.Length > 0, label + " contains active controls");
+
+            // Capture the original screen before moving any scroll.
+            yield return new WaitForEndOfFrame();
+            var shot = ScreenCapture.CaptureScreenshotAsTexture();
+            try
+            {
+                Check(shot && shot.width == displayWidth && shot.height == displayHeight, label + " actual screenshot size");
+                File.WriteAllBytes(Path.Combine(layoutCaptureFolder, label + ".png"), shot.EncodeToPNG());
+            }
+            finally { if (shot) Destroy(shot); }
+            foreach (var control in controls)
+            {
+                var rect = (RectTransform)control.transform;
+                var path = LayoutPath(rect);
+                var owners = LayoutScrolls(rect);
+                var original = LayoutBounds(rect);
+                LayoutReveal(rect, owners);
+                var bounds = LayoutBounds(rect);
+                var clip = LayoutClip(rect);
+                if (!LayoutContains(clip, bounds))
+                    LayoutRecord(label, "FAIL", "control-clipped", path, "original=" + original + " revealed=" + bounds + " allowed=" + clip);
+                else if (control.IsInteractable() && !LayoutRaycast(control, bounds))
+                    LayoutRecord(label, "FAIL", "control-unreachable", path, "No topmost raycast hit at " + bounds.center);
+                else
+                    LayoutRecord(label, "PASS", "control-reachable", path, owners.Length == 0 ? "fixed" : "scrollable");
+            }
+
+            // Restore scroll state for sibling geometry, then compare sibling
+            // controls and content panels. Background/decorative overlays and
+            // parent-child pairs are deliberately excluded.
+            for (int i = 0; i < scrolls.Length; i++)
+                if (scrolls[i]) { scrolls[i].StopMovement(); scrolls[i].normalizedPosition = saved[i]; }
+            Canvas.ForceUpdateCanvases();
+            var rects = controls.Select(s => (RectTransform)s.transform).Concat(
+                hud.GetComponentsInChildren<RectTransform>(false).Where(r =>
+                    (r.name.IndexOf("card", StringComparison.OrdinalIgnoreCase) >= 0 ||
+                     r.name.IndexOf("panel", StringComparison.OrdinalIgnoreCase) >= 0) &&
+                    r.GetComponent<Graphic>() && r.GetComponentsInChildren<Text>(false).Length > 0))
+                .Distinct().ToArray();
+            for (int i = 0; i < rects.Length; i++)
+                for (int j = i + 1; j < rects.Length; j++)
+                {
+                    if (rects[i].parent != rects[j].parent) continue;
+                    var a = LayoutBounds(rects[i]); var b = LayoutBounds(rects[j]);
+                    if (LayoutPositiveOverlap(a, b))
+                        LayoutRecord(label, "FAIL", "sibling-overlap", LayoutPath(rects[i]), LayoutPath(rects[j]) + " " + a + " intersects " + b);
+                }
+
+            foreach (var text in texts)
+            {
+                var rect = text.rectTransform;
+                var size = rect.rect.size;
+                var bounds = LayoutBounds(rect);
+                if (size.x <= 0 || size.y <= 0)
+                {
+                    LayoutRecord(label, "FAIL", "text-zero-size", LayoutPath(rect), text.text);
+                    continue;
+                }
+                var settings = text.GetGenerationSettings(size);
+                if (text.resizeTextForBestFit)
+                {
+                    int actual = text.cachedTextGenerator.fontSizeUsedForBestFit;
+                    settings.fontSize = actual > 0 ? actual : text.resizeTextMinSize;
+                    settings.resizeTextForBestFit = false;
+                }
+                var generator = new TextGenerator();
+                float scale = Mathf.Max(.001f, settings.scaleFactor);
+                float height = generator.GetPreferredHeight(text.text, settings) / scale;
+                float width = generator.GetPreferredWidth(text.text, settings) / scale;
+                float physicalFont = settings.fontSize * bounds.height / size.y;
+                if (height > size.y * 1.05f + 2f ||
+                    (text.horizontalOverflow == HorizontalWrapMode.Overflow && width > size.x * 1.05f + 2f))
+                    LayoutRecord(label, "FAIL", "text-overflow", LayoutPath(rect), "local=" + size + " preferred=" + width + "x" + height + " text=" + text.text);
+                if (physicalFont < 10f)
+                    LayoutRecord(label, "FAIL", "text-small", LayoutPath(rect), "rendered font approximately " + physicalFont.ToString("F1") + "px (minimum 10px) " + text.text);
+            }
+            foreach (var scroll in scrolls)
+            {
+                if (!scroll.content) continue;
+                var view = LayoutBounds(scroll.viewport ? scroll.viewport : (RectTransform)scroll.transform);
+                var content = LayoutBounds(scroll.content);
+                if (scroll.vertical && content.height > view.height + LayoutTolerance &&
+                    (!scroll.verticalScrollbar || !scroll.verticalScrollbar.gameObject.activeInHierarchy))
+                    LayoutRecord(label, "FAIL", "scrollbar-missing", LayoutPath(scroll.transform), "content=" + content.height + " viewport=" + view.height);
+            }
+            layoutScreens++;
+            LayoutRecord(label, "INFO", "screen-complete", "", "controls=" + controls.Length + " texts=" + texts.Length +
+                " issues=" + (layoutIssues - before) + " safe=" + layoutSafe);
+        }
+    }
+}

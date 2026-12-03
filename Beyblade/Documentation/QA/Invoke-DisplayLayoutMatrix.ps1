@@ -1,0 +1,94 @@
+[CmdletBinding()]
+param(
+    [Parameter(Mandatory=$true)][string]$Player,
+    [Parameter(Mandatory=$true)][string]$OutputRoot,
+    [ValidateSet('Baseline','Final')][string]$Stage = 'Baseline',
+    [string[]]$Sizes = @('1280x720','1366x768','1280x1024','1440x1080','1600x900','1680x1050',
+        '1920x1080','1920x1200','2560x1080','2560x1440','3440x1440','3840x2160','1024x768',
+        '800x600','900x1200','3840x1080','1024x576'),
+    [ValidateRange(30,1800)][int]$TimeoutSeconds = 300
+)
+$ErrorActionPreference = 'Stop'
+$playerPath = (Resolve-Path -LiteralPath $Player).Path
+$out = [IO.Path]::GetFullPath($OutputRoot)
+if (Test-Path -LiteralPath $out) { throw "OutputRoot must be new to preserve previous evidence: $out" }
+if (($Sizes | Select-Object -Unique).Count -ne $Sizes.Count) { throw 'Duplicate matrix sizes' }
+foreach ($size in $Sizes) { if ($size -notmatch '^[1-9]\d*x[1-9]\d*$') { throw "Invalid matrix size $size" } }
+New-Item -ItemType Directory -Path $out | Out-Null
+$results = @()
+$identity = [ordered]@{ Stage=$Stage; Player=$playerPath; Sha256=(Get-FileHash -LiteralPath $playerPath -Algorithm SHA256).Hash;
+    StartedUtc=[DateTime]::UtcNow.ToString('o'); RequestedSizes=$Sizes }
+$identity | ConvertTo-Json -Depth 4 | Set-Content -LiteralPath (Join-Path $out 'identity.json') -Encoding UTF8
+
+foreach ($size in $Sizes) {
+    $parts = $size.Split('x')
+    $cell = Join-Path $out $size
+    New-Item -ItemType Directory -Path $cell | Out-Null
+    $log = Join-Path $cell 'player.log'
+    $arguments = @('-display-layout-qa','-screen-fullscreen','0','-screen-width',$parts[0],
+        '-screen-height',$parts[1],'-logFile',('"' + $log + '"'))
+    Write-Host "DISPLAY MATRIX $Stage $size"
+    $proc = Start-Process -FilePath $playerPath -ArgumentList $arguments -WorkingDirectory (Split-Path -Parent $playerPath) -PassThru
+    $timedOut = -not $proc.WaitForExit($TimeoutSeconds * 1000)
+    if ($timedOut) {
+        if (-not $proc.HasExited) { $proc.Kill(); $proc.WaitForExit() }
+    }
+    $proc.Refresh()
+    $exit = $proc.ExitCode
+    $proc.Dispose()
+    $lines = if (Test-Path -LiteralPath $log) { @(Get-Content -LiteralPath $log) } else { @() }
+    $begin = @($lines | Where-Object { $_ -match 'DISPLAY_LAYOUT_QA BEGIN root=' })
+    $complete = @($lines | Where-Object { $_ -match 'DISPLAY_LAYOUT_QA LAYOUT_COMPLETE screens=(\d+) issues=(\d+)' })
+    $terminal = @($lines | Where-Object { $_ -match 'DISPLAY_LAYOUT_QA (SUCCESS|FAILURE) assertions=' })
+    $screenCount = 0
+    $issueCount = $null
+    $source = $null
+    $actual = $null
+    $captures = 0
+    $unverified = 0
+    $rows = @()
+    if ($begin.Count -eq 1 -and $begin[0] -match 'DISPLAY_LAYOUT_QA BEGIN root=(.+)$') {
+        $source = $Matches[1].Trim()
+        $report = Join-Path $source 'layout.tsv'
+        if (Test-Path -LiteralPath $report) {
+            Copy-Item -LiteralPath $report -Destination (Join-Path $cell 'layout.tsv')
+            $rows = @(Import-Csv -LiteralPath $report -Delimiter "`t")
+            $actual = @($rows | Select-Object -ExpandProperty actual -Unique) -join ','
+            $unverified = @($rows | Where-Object severity -eq 'UNVERIFIED').Count
+            $imagePath = Join-Path $source ('screenshots\' + $size)
+            if (Test-Path -LiteralPath $imagePath) {
+                $images = @(Get-ChildItem -LiteralPath $imagePath -File -Filter '*.png')
+                if ($images.Count -gt 0) {
+                    $dest = Join-Path $out ('screenshots\' + $size)
+                    New-Item -ItemType Directory -Path $dest -Force | Out-Null
+                    foreach ($image in $images) { Copy-Item -LiteralPath $image.FullName -Destination $dest }
+                    $captures = $images.Count
+                }
+            }
+        }
+    }
+    if ($complete.Count -eq 1 -and $complete[0] -match 'screens=(\d+) issues=(\d+)') {
+        $screenCount = [int]$Matches[1]; $issueCount = [int]$Matches[2]
+    }
+    $rowScreenCount = @($rows | Where-Object check -eq 'screen-complete').Count
+    $rowIssueCount = @($rows | Where-Object severity -eq 'FAIL').Count
+    $status = if ($timedOut) { 'TIMEOUT' }
+        elseif ($actual -and $actual -ne $size) { 'ENGINE_SIZE_UNVERIFIED' }
+        elseif ($complete.Count -ne 1 -or $terminal.Count -ne 1 -or $actual -ne $size -or
+            $screenCount -le 0 -or $screenCount -ne $rowScreenCount -or $screenCount -ne $captures -or
+            $issueCount -ne $rowIssueCount) { 'INCOMPLETE' }
+        elseif ($issueCount -eq 0 -and $exit -eq 0 -and $terminal[0] -match 'SUCCESS') { 'PASS' }
+        elseif ($issueCount -gt 0 -and $exit -eq 1 -and $terminal[0] -match 'FAILURE') { 'LAYOUT_FINDINGS' }
+        else { 'INCONSISTENT' }
+    $result = [pscustomobject][ordered]@{ Requested=$size; Actual=$actual; Status=$status; Exit=$exit;
+        Screens=$screenCount; Captures=$captures; Findings=$issueCount; Unverified=$unverified; Source=$source }
+    $results += $result
+    $result | ConvertTo-Json -Depth 3 | Set-Content -LiteralPath (Join-Path $cell 'result.json') -Encoding UTF8
+    $results | Export-Csv -LiteralPath (Join-Path $out 'matrix.csv') -NoTypeInformation -Encoding UTF8
+    $result | Format-Table -AutoSize
+}
+$results | Format-Table Requested,Actual,Status,Exit,Screens,Captures,Findings,Unverified -AutoSize
+# Baseline findings are expected; incomplete or mismatched cells are never accepted.
+$acceptable = if ($Stage -eq 'Baseline') { @('PASS','LAYOUT_FINDINGS') } else { @('PASS') }
+if (@($results | Where-Object { $_.Status -notin $acceptable }).Count -gt 0) { exit 1 }
+exit 0

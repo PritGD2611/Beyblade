@@ -25,15 +25,17 @@ namespace BeybladeCombat
             arg => string.Equals(arg, "-career-outcome-qa", StringComparison.OrdinalIgnoreCase));
         static readonly bool MultiRequested = Array.Exists(Environment.GetCommandLineArgs(),
             arg => string.Equals(arg, "-multi-bey-qa", StringComparison.OrdinalIgnoreCase));
-        static readonly bool Requested = OfflineRequested || VisualRequested || OutcomeRequested || MultiRequested;
+        static readonly bool LayoutRequested = Array.Exists(Environment.GetCommandLineArgs(),
+            arg => string.Equals(arg, "-display-layout-qa", StringComparison.OrdinalIgnoreCase));
+        static readonly bool Requested = OfflineRequested || VisualRequested || OutcomeRequested || MultiRequested || LayoutRequested;
         static readonly string RunId = Guid.NewGuid().ToString("N");
         public static bool IsRequested => Requested;
-        static string QaFolder => MultiRequested ? "MultiBeyQA" : OutcomeRequested ? "CareerOutcomeQA" : VisualRequested ? "VisualQA" : "OfflineQA";
+        static string QaFolder => LayoutRequested ? "DisplayLayoutQA" : MultiRequested ? "MultiBeyQA" : OutcomeRequested ? "CareerOutcomeQA" : VisualRequested ? "VisualQA" : "OfflineQA";
         public static string RootPath => Path.Combine(Application.persistentDataPath, QaFolder, RunId);
         public static string ProfilePath => Path.Combine(RootPath, "profile.json");
         public static string ReplayPath => Path.Combine(RootPath, "Replays");
         public static string InputPreferenceKey => "BeybladeCombat." + QaFolder + "." + RunId;
-        static string Prefix => MultiRequested ? "MULTIBEY_QA" : OutcomeRequested ? "CAREER_OUTCOME_QA" : VisualRequested ? "VISUAL_QA" : "OFFLINE_QA";
+        static string Prefix => LayoutRequested ? "DISPLAY_LAYOUT_QA" : MultiRequested ? "MULTIBEY_QA" : OutcomeRequested ? "CAREER_OUTCOME_QA" : VisualRequested ? "VISUAL_QA" : "OFFLINE_QA";
         static float BattleDeadlineSeconds => BattleTuning.Current.MatchTimeoutSeconds + 120f;
         static float GlobalDeadlineSeconds => 30f * BattleDeadlineSeconds + 1200f;
         readonly List<string> screenshots = new List<string>();
@@ -171,9 +173,12 @@ namespace BeybladeCombat
             CheckQuiet(!MultiRequested || (!OfflineRequested && !VisualRequested && !OutcomeRequested &&
                 !Array.Exists(Environment.GetCommandLineArgs(), arg => string.Equals(arg, "--bcs-online-qa", StringComparison.OrdinalIgnoreCase))),
                 "multi-bey QA cannot run alongside another QA mode");
+            CheckQuiet(!LayoutRequested || (!OfflineRequested && !VisualRequested && !OutcomeRequested && !MultiRequested &&
+                !Array.Exists(Environment.GetCommandLineArgs(), arg => string.Equals(arg, "--bcs-online-qa", StringComparison.OrdinalIgnoreCase))),
+                "display layout QA cannot run alongside another QA mode");
             Check(!profile.IsReadOnly && profile.History.Length == 0 && archive.List().Length == 0, "fresh isolated state");
             Check(profile.Inventory.Length >= 7 && profile.Balance > 0, "starter inventory and balance");
-            if (!VisualRequested && !OutcomeRequested)
+            if (!VisualRequested && !OutcomeRequested && !LayoutRequested)
             {
                 phase = "isolated save migration";
                 TestMigration();
@@ -196,6 +201,11 @@ namespace BeybladeCombat
                 " virtualDevice=" + keyboard.deviceId + " enabled=" + keyboard.enabled);
             yield return null;
 
+            if (LayoutRequested)
+            {
+                yield return DisplayLayoutScenario();
+                yield break;
+            }
             if (MultiRequested)
             {
                 yield return MultiBeyScenario();
@@ -2600,7 +2610,7 @@ namespace BeybladeCombat
         {
             if (ScreenName != "Launch") yield return Click("Prepare launch");
             Check(ScreenName == "Launch", "launch screen entered");
-            if (!VisualRequested && !OutcomeRequested && !MultiRequested && screenshots.Count == 0) yield return Capture("01-launch");
+            if (!VisualRequested && !OutcomeRequested && !MultiRequested && !LayoutRequested && screenshots.Count == 0) yield return Capture("01-launch");
             if (upright)
             {
                 yield return HoldUntil(new[] { input.GetKey(CombatAction.TiltDown) },
@@ -2632,7 +2642,7 @@ namespace BeybladeCombat
                 Check(actual.Quality >= .23f && actual.Quality <= .27f &&
                     Mathf.Abs(actual.Angle - 8f) < .01f && Mathf.Abs(actual.Aim) < .01f,
                     "intentional objective miss uses real low-quality timing and neutral pose");
-            if (!VisualRequested && !OutcomeRequested && !MultiRequested && screenshots.Count == 1 && ScreenName == "Battle") yield return Capture("02-battle");
+            if (!VisualRequested && !OutcomeRequested && !MultiRequested && !LayoutRequested && screenshots.Count == 1 && ScreenName == "Battle") yield return Capture("02-battle");
         }
 
         IEnumerator ValidateTacticalInput()
