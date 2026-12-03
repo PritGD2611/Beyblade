@@ -147,6 +147,13 @@ namespace BeybladeCombat
             return default;
         }
 
+        static string RefreshRateDisabledReason(FullScreenMode mode, bool busy, int refreshCount)
+        {
+            if (mode != FullScreenMode.ExclusiveFullScreen) return "Refresh selection requires Exclusive Fullscreen.";
+            if (busy) return "Applying display settings.";
+            return refreshCount > 1 ? null : "No alternative refresh rate for this resolution.";
+        }
+
         void RefreshDisplaySettings()
         {
             if (!_displayUiManager || !_hud) return;
@@ -174,8 +181,8 @@ namespace BeybladeCombat
             string resolutionReason = nativeMode ? "Borderless uses the monitor's desktop resolution." :
                 busy ? "Applying display settings." : "No alternative supported resolution.";
             bool resolutionEnabled = !busy && !nativeMode && options.Count > 1;
-            bool refreshEnabled = !busy && _displayDraft.Mode == FullScreenMode.ExclusiveFullScreen &&
-                resolution.RefreshRates != null && resolution.RefreshRates.Length > 1;
+            string refreshReason = RefreshRateDisabledReason(_displayDraft.Mode, busy, resolution.RefreshRates?.Length ?? 0);
+            bool refreshEnabled = refreshReason == null;
             _hud.UpdateDisplaySteppers(DisplayDetailText(), new[]
             {
                 ModeLabel(_displayDraft.Mode), size + " • " + DisplayOptions.ClassifyAspect(_displayDraft.Width, _displayDraft.Height),
@@ -190,8 +197,7 @@ namespace BeybladeCombat
             }, new[]
             {
                 "Applying display settings.", resolutionReason,
-                _displayDraft.Mode != FullScreenMode.ExclusiveFullScreen ? "Refresh selection requires Exclusive Fullscreen." :
-                    "No alternative refresh rate for this resolution.",
+                refreshReason,
                 busy ? "Applying display settings." : _displayUiManager.Monitors.Count == 0
                     ? "No monitor is available." : "Only one monitor is available.",
                 "Applying display settings.", "Applying display settings.", "Applying display settings."

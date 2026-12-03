@@ -61,6 +61,53 @@ namespace BeybladeCombat.Tests
         }
 
         [UnityTest]
+        public IEnumerator RefreshRateStepperReportsBusyRatherThanMissingAlternatives()
+        {
+            var game = Resolve("BeybladeCombat.CombatGame");
+            var actions = (string[])game.GetField("DisplayMenuActions", BindingFlags.Static | BindingFlags.NonPublic).GetValue(null);
+            var reason = game.GetMethod("RefreshRateDisabledReason", BindingFlags.Static | BindingFlags.NonPublic);
+            Assert.That(reason, Is.Not.Null);
+            root = new GameObject("Refresh rate reason test HUD");
+            try
+            {
+                hud = root.AddComponent(Resolve("BeybladeCombat.GameHud"));
+                buttonType = Resolve("UnityEngine.UI.Button");
+                textType = Resolve("UnityEngine.UI.Text");
+                Call("Initialize", (Action<string>)(_ => { }));
+                Call("Show", "Display settings", "Display readback", actions);
+                Call("ShowDisplaySteppers");
+                void CheckRow(FullScreenMode mode, bool busy, int count, string expected)
+                {
+                    // Exercise the production availability/reason policy, then
+                    // its real HUD presentation without changing native modes.
+                    string actual = (string)reason.Invoke(null, new object[] { mode, busy, count });
+                    Assert.That(actual, Is.EqualTo(expected));
+                    string value = mode == FullScreenMode.ExclusiveFullScreen ? "180 Hz" : "Desktop controlled";
+                    Call("UpdateDisplaySteppers", "Display readback",
+                        new[] { mode.ToString(), "1920×1080", value, "Monitor", "Off", "Unlimited", "Adaptive (Hor+)" },
+                        new[] { !busy, !busy, actual == null, !busy, !busy, !busy, !busy },
+                        new[] { "", "", actual, "", "", "", "" }, !busy, !busy);
+                    Assert.That(Enabled("Refresh rate -"), Is.EqualTo(expected == null));
+                    Assert.That(Enabled("Refresh rate +"), Is.EqualTo(expected == null));
+                    var label = root.GetComponentsInChildren(textType, false)
+                        .Single(t => t.gameObject.name == "Refresh rate value");
+                    Assert.That((string)Read(label, "text"),
+                        Is.EqualTo("Refresh rate\n" + value + (expected == null ? "" : "\n" + expected)));
+                }
+                CheckRow(FullScreenMode.ExclusiveFullScreen, false, 2, null);
+                CheckRow(FullScreenMode.ExclusiveFullScreen, true, 2, "Applying display settings.");
+                CheckRow(FullScreenMode.ExclusiveFullScreen, false, 2, null);
+                CheckRow(FullScreenMode.ExclusiveFullScreen, false, 1, "No alternative refresh rate for this resolution.");
+                CheckRow(FullScreenMode.FullScreenWindow, false, 2, "Refresh selection requires Exclusive Fullscreen.");
+            }
+            finally
+            {
+                if (root) { root.SetActive(false); Object.Destroy(root); }
+            }
+            yield return null;
+        }
+
+        [UnityTest]
         public IEnumerator GamepadMovesSkipsDisabledRowsScrollsAndSubmitsRealDisplayButtons()
         {
             dispatched.Clear();
