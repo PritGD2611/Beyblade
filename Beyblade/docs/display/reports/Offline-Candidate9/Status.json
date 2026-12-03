@@ -1,0 +1,16 @@
+{
+    "status":  "FailedOrIncomplete",
+    "startedUtc":  "2026-12-03T15:36:56.0485397Z",
+    "wrapperPid":  32092,
+    "playerPid":  23276,
+    "executable":  "D:\\Unity\\Beyblade\\Beyblade\\Builds\\WindowsDisplayPhase8-Candidate9\\BeybladeCombatSimulator.exe",
+    "exeSha256":  "3D2B0639CCC2E3BF326257F74AFCF6832808836A9BDB66B01473FE4D4D093889",
+    "assemblySha256":  "AD65AD6A06724AA8AC4E375798665631E7130C6504D6EC54D98BC07858A66B31",
+    "mode":  "offline",
+    "resolution":  "1920x1080",
+    "exitCode":  0,
+    "terminalMarker":  "OFFLINE_QA FAILURE assertions=1174 phase=career championship rookie_cup attempt 1 Player quit before the regression driver completed",
+    "root":  "C:/Users/Prit/AppData/LocalLow/DefaultCompany/Beyblade\\OfflineQA\\b00e45cd70f844c98be974841de5d731",
+    "error":  null,
+    "finishedUtc":  "2026-12-03T15:55:49.0862187Z"
+}
