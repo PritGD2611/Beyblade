@@ -25,8 +25,6 @@ namespace BeybladeCombat
             arg => string.Equals(arg, "-career-outcome-qa", StringComparison.OrdinalIgnoreCase));
         static readonly bool MultiRequested = Array.Exists(Environment.GetCommandLineArgs(),
             arg => string.Equals(arg, "-multi-bey-qa", StringComparison.OrdinalIgnoreCase));
-        static readonly bool FastRequested = Array.Exists(Environment.GetCommandLineArgs(),
-            arg => string.Equals(arg, "-fast-offline-qa", StringComparison.OrdinalIgnoreCase));
         static readonly bool StandaloneLayoutRequested = Array.Exists(Environment.GetCommandLineArgs(),
             arg => string.Equals(arg, "-display-layout-qa", StringComparison.OrdinalIgnoreCase));
         static readonly bool DisplayStateRequested = Array.Exists(Environment.GetCommandLineArgs(),
@@ -85,8 +83,6 @@ namespace BeybladeCombat
             Application.wantsToQuit += TraceQuitRequest;
             subscribedQuit = true;
             Debug.Log(Prefix + " BEGIN root=" + RootPath);
-            if (FastRequested && (OfflineRequested || MultiRequested))
-                Debug.Log(Prefix + " ACCELERATED neutral match wait; fixed 240 Hz steps; frame timings not real-time gameplay benchmarks");
             StartCoroutine(RunGuarded());
         }
 
@@ -2756,9 +2752,6 @@ namespace BeybladeCombat
         {
             float end = Time.realtimeSinceStartup + BattleDeadlineSeconds;
             bool spectatorCaptured=false;
-            bool fast = FastRequested && (OfflineRequested || MultiRequested);
-            var fastMatch = fast ? Field<BattleMatch>(game,"_match") : null;
-            var fastTiming = fast ? Field<SimulationDebugView>(game,"_simulationDebug") : null;
             while (ScreenName != "Results")
             {
                 if (Time.realtimeSinceStartup > end) throw new TimeoutException("Battle exceeded watchdog: " + mode);
@@ -2775,19 +2768,6 @@ namespace BeybladeCombat
                             Check(hud.GetComponentsInChildren<Text>(false).Any(t=>t.text.Contains("SPECTATING")),"actual local elimination shows spectator HUD while rivals continue");
                             yield return Capture((mode==MatchMode.Career?"career":"normal-"+live.Count)+"-spectating-"+Field<string>(game,"_matchId"));
                         }
-                    }
-                }
-                // Only accelerate neutral waiting, after the real launch and live input/capture checks.
-                // The normal coordinator still renders and completes the real match and persistence.
-                if (fast && fastMatch != null && !fastMatch.Finished &&
-                    ReferenceEquals(fastMatch,Field<BattleMatch>(game,"_match")) &&
-                    fastMatch.Simulation.ControlA == Vector2.zero)
-                {
-                    for (int step=0;step<240&&!fastMatch.Finished;step++)
-                    {
-                        fastTiming.MeasureStep(fastMatch,1f/240f);
-                        // Give the spectator HUD its normal frame before advancing further.
-                        if (MultiRequested&&!spectatorCaptured&&fastMatch.Count>2&&fastMatch.IsEliminated(0)) break;
                     }
                 }
                 yield return null;
