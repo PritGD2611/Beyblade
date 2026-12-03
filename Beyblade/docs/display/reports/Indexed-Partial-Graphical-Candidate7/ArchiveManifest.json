@@ -1,0 +1,48 @@
+﻿{
+    "Scope":  "Original isolated role files only; absent roots not synthesized",
+    "Run":  "Indexed-Partial-Graphical-Candidate7",
+    "OrchestratorExit":  0,
+    "Roles":  [
+                  {
+                      "Scenario":  "8-capacity-2-present",
+                      "Role":  "guest-1",
+                      "RootId":  "fb5b54095b6b443b8aea789a75402068",
+                      "SourceRoot":  "C:\\Users\\Prit\\AppData\\LocalLow\\DefaultCompany\\Beyblade\\OnlineQA\\fb5b54095b6b443b8aea789a75402068",
+                      "RootExists":  false,
+                      "ProfileExists":  false,
+                      "BackupExists":  false,
+                      "NoLocalRewardsMarker":  true,
+                      "FileCount":  0,
+                      "Files":  [
+
+                                ]
+                  },
+                  {
+                      "Scenario":  "8-capacity-2-present",
+                      "Role":  "host",
+                      "RootId":  "cf13024b930e48d387c7169ddfa7a039",
+                      "SourceRoot":  "C:\\Users\\Prit\\AppData\\LocalLow\\DefaultCompany\\Beyblade\\OnlineQA\\cf13024b930e48d387c7169ddfa7a039",
+                      "RootExists":  true,
+                      "ProfileExists":  false,
+                      "BackupExists":  false,
+                      "NoLocalRewardsMarker":  true,
+                      "FileCount":  1,
+                      "Files":  [
+                                    {
+                                        "SourceRelativePath":  "Replays\\replay-3bca675c9c3f4478b6d4f60de49629f3.json",
+                                        "ArchiveRelativePath":  "IsolatedData\\8-capacity-2-present\\host\\cf13024b930e48d387c7169ddfa7a039\\Replays\\replay-3bca675c9c3f4478b6d4f60de49629f3.json",
+                                        "Bytes":  786504,
+                                        "SourceSHA256":  "33AA0B909112B2A62073AD7E437D317414508C62E50B1B834686CC594B614F4C",
+                                        "CopySHA256":  "33AA0B909112B2A62073AD7E437D317414508C62E50B1B834686CC594B614F4C"
+                                    }
+                                ]
+                  }
+              ],
+    "RoleCount":  2,
+    "AbsentRootCount":  1,
+    "ProfileCount":  0,
+    "BackupCount":  0,
+    "FileCount":  1,
+    "TotalBytes":  786504,
+    "SourceToCopyHashesIdentical":  true
+}

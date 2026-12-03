@@ -1,0 +1,59 @@
+﻿{
+    "schema":  1,
+    "playerPid":  26988,
+    "exitCode":  -2147483645,
+    "playerLogSha256":  "9DB1B035A7FB68AEABBCA6506F3EFFD9850CB0C54ED4FD0D1E15172BB79AB616",
+    "applicationEvents":  [
+                              {
+                                  "id":  1001,
+                                  "provider":  "Windows Error Reporting",
+                                  "recordId":  365615,
+                                  "timeUtc":  "2026-12-03T12:40:48.7331257Z",
+                                  "message":  "Fault bucket 2121610470685579430, type 4\r\nEvent Name: APPCRASH\r\nResponse: Not available\r\nCab Id: 0\r\n\r\nProblem signature:\r\nP1: BeybladeCombatSimulator.exe\r\nP2: 6000.3.8.32181\r\nP3: 6982ec13\r\nP4: UnityPlayer.dll\r\nP5: 6000.3.8.32181\r\nP6: 6982efae\r\nP7: 80000003\r\nP8: 00000000012f6f04\r\nP9: \r\nP10: \r\n\r\nAttached files:\r\n\\\\?\\C:\\ProgramData\\Microsoft\\Windows\\WER\\Temp\\WER.3b0a0f49-bf2c-41ca-ba42-8ababc3e38ee.tmp.WERInternalMetadata.xml\r\n\r\nThese files may be available here:\r\n\\\\?\\C:\\ProgramData\\Microsoft\\Windows\\WER\\ReportArchive\\AppCrash_BeybladeCombatSi_bccd86a1836a7c4560c6dbc84781c1089cab5c3_7fa3ce9f_6e43792a-b3ca-441a-b9be-8efe5c9d3661\r\n\r\nAnalysis symbol: \r\nRechecking for solution: 0\r\nReport Id: f44c64cd-aeca-413b-afbc-4acffdd4be0a\r\nReport Status: 268435456\r\nHashed bucket: fab574096f8fc81ded71797b78f698a6\r\nCab Guid: 0"
+                              },
+                              {
+                                  "id":  1001,
+                                  "provider":  "Windows Error Reporting",
+                                  "recordId":  365569,
+                                  "timeUtc":  "2026-12-03T12:40:33.9530160Z",
+                                  "message":  "Fault bucket , type 0\r\nEvent Name: APPCRASH\r\nResponse: Not available\r\nCab Id: 0\r\n\r\nProblem signature:\r\nP1: BeybladeCombatSimulator.exe\r\nP2: 6000.3.8.32181\r\nP3: 6982ec13\r\nP4: UnityPlayer.dll\r\nP5: 6000.3.8.32181\r\nP6: 6982efae\r\nP7: 80000003\r\nP8: 00000000012f6f04\r\nP9: \r\nP10: \r\n\r\nAttached files:\r\n\r\nThese files may be available here:\r\n\\\\?\\C:\\ProgramData\\Microsoft\\Windows\\WER\\ReportQueue\\AppCrash_BeybladeCombatSi_bccd86a1836a7c4560c6dbc84781c1089cab5c3_7fa3ce9f_6e43792a-b3ca-441a-b9be-8efe5c9d3661\r\n\r\nAnalysis symbol: \r\nRechecking for solution: 0\r\nReport Id: f44c64cd-aeca-413b-afbc-4acffdd4be0a\r\nReport Status: 4\r\nHashed bucket: \r\nCab Guid: 0"
+                              },
+                              {
+                                  "id":  1000,
+                                  "provider":  "Application Error",
+                                  "recordId":  365568,
+                                  "timeUtc":  "2026-12-03T12:40:26.1346438Z",
+                                  "message":  "Faulting application name: BeybladeCombatSimulator.exe, version: 6000.3.8.32181, time stamp: 0x6982ec13\r\nFaulting module name: UnityPlayer.dll, version: 6000.3.8.32181, time stamp: 0x6982efae\r\nException code: 0x80000003\r\nFault offset: 0x00000000012f6f04\r\nFaulting process id: 0x696C\r\nFaulting application start time: 0x1DD83229CB9E683\r\nFaulting application path: D:\\Unity\\Beyblade\\Beyblade\\Builds\\WindowsDisplayCandidate7\\BeybladeCombatSimulator.exe\r\nFaulting module path: D:\\Unity\\Beyblade\\Beyblade\\Builds\\WindowsDisplayCandidate7\\UnityPlayer.dll\r\nReport Id: f44c64cd-aeca-413b-afbc-4acffdd4be0a\r\nFaulting package full name: \r\nFaulting package-relative application ID: "
+                              }
+                          ],
+    "systemGpuEvents":  [
+
+                        ],
+    "logFaultMarkers":  [
+                            {
+                                "line":  263,
+                                "text":  "d3d12: swapchain present failed (887a0005)."
+                            },
+                            {
+                                "line":  264,
+                                "text":  "d3d12: Device failed error (887a0005)."
+                            },
+                            {
+                                "line":  265,
+                                "text":  "d3d12: Device removed reason (887a0005)."
+                            },
+                            {
+                                "line":  266,
+                                "text":  "d3d12: GfxDevice was not out of Local memory"
+                            },
+                            {
+                                "line":  272,
+                                "text":  "d3d12: GfxDevice was not out of Non-Local memory"
+                            },
+                            {
+                                "line":  278,
+                                "text":  "Unrecoverable D3D12 device error! Run with -force-d3d12-debug and see logs for more info."
+                            }
+                        ],
+    "scope":  "Read-only local Windows event query for the actual player time interval. No GPU event is not proof of absence of a driver fault."
+}

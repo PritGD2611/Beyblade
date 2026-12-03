@@ -1,0 +1,290 @@
+﻿{
+    "Scope":  "Original isolated role files only; absent roots not synthesized",
+    "Run":  "Indexed-Graphical-Candidate7",
+    "OrchestratorExit":  0,
+    "Roles":  [
+                  {
+                      "Scenario":  "2-complete",
+                      "Role":  "guest-1",
+                      "RootId":  "f839762c13494295934bf65463e02d47",
+                      "SourceRoot":  "C:\\Users\\Prit\\AppData\\LocalLow\\DefaultCompany\\Beyblade\\OnlineQA\\f839762c13494295934bf65463e02d47",
+                      "RootExists":  false,
+                      "ProfileExists":  false,
+                      "BackupExists":  false,
+                      "NoLocalRewardsMarker":  true,
+                      "FileCount":  0,
+                      "Files":  [
+
+                                ]
+                  },
+                  {
+                      "Scenario":  "2-complete",
+                      "Role":  "host",
+                      "RootId":  "30865b4867c745faa90dd4a5044bdcf5",
+                      "SourceRoot":  "C:\\Users\\Prit\\AppData\\LocalLow\\DefaultCompany\\Beyblade\\OnlineQA\\30865b4867c745faa90dd4a5044bdcf5",
+                      "RootExists":  true,
+                      "ProfileExists":  false,
+                      "BackupExists":  false,
+                      "NoLocalRewardsMarker":  true,
+                      "FileCount":  1,
+                      "Files":  [
+                                    {
+                                        "SourceRelativePath":  "Replays\\replay-db2e3dea7a5547b2b6d697bba544f0aa.json",
+                                        "ArchiveRelativePath":  "IsolatedData\\2-complete\\host\\30865b4867c745faa90dd4a5044bdcf5\\Replays\\replay-db2e3dea7a5547b2b6d697bba544f0aa.json",
+                                        "Bytes":  787562,
+                                        "SourceSHA256":  "F318D160FAE66402FB91E99319E544D2CE9CB2F698950AF3D8A0A112E307D511",
+                                        "CopySHA256":  "F318D160FAE66402FB91E99319E544D2CE9CB2F698950AF3D8A0A112E307D511"
+                                    }
+                                ]
+                  },
+                  {
+                      "Scenario":  "4-complete",
+                      "Role":  "guest-1",
+                      "RootId":  "0275a0eec8784cc6bcb1c71671e758b8",
+                      "SourceRoot":  "C:\\Users\\Prit\\AppData\\LocalLow\\DefaultCompany\\Beyblade\\OnlineQA\\0275a0eec8784cc6bcb1c71671e758b8",
+                      "RootExists":  false,
+                      "ProfileExists":  false,
+                      "BackupExists":  false,
+                      "NoLocalRewardsMarker":  true,
+                      "FileCount":  0,
+                      "Files":  [
+
+                                ]
+                  },
+                  {
+                      "Scenario":  "4-complete",
+                      "Role":  "guest-2",
+                      "RootId":  "85cd4d1efc6842a88a59172d608941df",
+                      "SourceRoot":  "C:\\Users\\Prit\\AppData\\LocalLow\\DefaultCompany\\Beyblade\\OnlineQA\\85cd4d1efc6842a88a59172d608941df",
+                      "RootExists":  false,
+                      "ProfileExists":  false,
+                      "BackupExists":  false,
+                      "NoLocalRewardsMarker":  true,
+                      "FileCount":  0,
+                      "Files":  [
+
+                                ]
+                  },
+                  {
+                      "Scenario":  "4-complete",
+                      "Role":  "guest-3",
+                      "RootId":  "fb62ef86f970487794abd6bccf1690d0",
+                      "SourceRoot":  "C:\\Users\\Prit\\AppData\\LocalLow\\DefaultCompany\\Beyblade\\OnlineQA\\fb62ef86f970487794abd6bccf1690d0",
+                      "RootExists":  false,
+                      "ProfileExists":  false,
+                      "BackupExists":  false,
+                      "NoLocalRewardsMarker":  true,
+                      "FileCount":  0,
+                      "Files":  [
+
+                                ]
+                  },
+                  {
+                      "Scenario":  "4-complete",
+                      "Role":  "host",
+                      "RootId":  "349a5585ad054a1b89d8854743d6f274",
+                      "SourceRoot":  "C:\\Users\\Prit\\AppData\\LocalLow\\DefaultCompany\\Beyblade\\OnlineQA\\349a5585ad054a1b89d8854743d6f274",
+                      "RootExists":  true,
+                      "ProfileExists":  false,
+                      "BackupExists":  false,
+                      "NoLocalRewardsMarker":  true,
+                      "FileCount":  1,
+                      "Files":  [
+                                    {
+                                        "SourceRelativePath":  "Replays\\replay-fd7d473093b144a0b8009a9859393b0c.json",
+                                        "ArchiveRelativePath":  "IsolatedData\\4-complete\\host\\349a5585ad054a1b89d8854743d6f274\\Replays\\replay-fd7d473093b144a0b8009a9859393b0c.json",
+                                        "Bytes":  1505724,
+                                        "SourceSHA256":  "C74FB3A15FF67B3B373DD6C0A85DBB42CCC2FA677E90B51896AFC954D354275A",
+                                        "CopySHA256":  "C74FB3A15FF67B3B373DD6C0A85DBB42CCC2FA677E90B51896AFC954D354275A"
+                                    }
+                                ]
+                  },
+                  {
+                      "Scenario":  "8-complete",
+                      "Role":  "guest-1",
+                      "RootId":  "4625556eb5e94cbe8a4d188616e5723a",
+                      "SourceRoot":  "C:\\Users\\Prit\\AppData\\LocalLow\\DefaultCompany\\Beyblade\\OnlineQA\\4625556eb5e94cbe8a4d188616e5723a",
+                      "RootExists":  false,
+                      "ProfileExists":  false,
+                      "BackupExists":  false,
+                      "NoLocalRewardsMarker":  true,
+                      "FileCount":  0,
+                      "Files":  [
+
+                                ]
+                  },
+                  {
+                      "Scenario":  "8-complete",
+                      "Role":  "guest-2",
+                      "RootId":  "5c110bc3440b4d42a0fb2fe1ec0335dc",
+                      "SourceRoot":  "C:\\Users\\Prit\\AppData\\LocalLow\\DefaultCompany\\Beyblade\\OnlineQA\\5c110bc3440b4d42a0fb2fe1ec0335dc",
+                      "RootExists":  false,
+                      "ProfileExists":  false,
+                      "BackupExists":  false,
+                      "NoLocalRewardsMarker":  true,
+                      "FileCount":  0,
+                      "Files":  [
+
+                                ]
+                  },
+                  {
+                      "Scenario":  "8-complete",
+                      "Role":  "guest-3",
+                      "RootId":  "09269843bc954be19e1afe2c79d7b296",
+                      "SourceRoot":  "C:\\Users\\Prit\\AppData\\LocalLow\\DefaultCompany\\Beyblade\\OnlineQA\\09269843bc954be19e1afe2c79d7b296",
+                      "RootExists":  false,
+                      "ProfileExists":  false,
+                      "BackupExists":  false,
+                      "NoLocalRewardsMarker":  true,
+                      "FileCount":  0,
+                      "Files":  [
+
+                                ]
+                  },
+                  {
+                      "Scenario":  "8-complete",
+                      "Role":  "guest-4",
+                      "RootId":  "d07ceff36ff04928899e0304995eebba",
+                      "SourceRoot":  "C:\\Users\\Prit\\AppData\\LocalLow\\DefaultCompany\\Beyblade\\OnlineQA\\d07ceff36ff04928899e0304995eebba",
+                      "RootExists":  false,
+                      "ProfileExists":  false,
+                      "BackupExists":  false,
+                      "NoLocalRewardsMarker":  true,
+                      "FileCount":  0,
+                      "Files":  [
+
+                                ]
+                  },
+                  {
+                      "Scenario":  "8-complete",
+                      "Role":  "guest-5",
+                      "RootId":  "75716a2f52274807b17ec90a6559c2a6",
+                      "SourceRoot":  "C:\\Users\\Prit\\AppData\\LocalLow\\DefaultCompany\\Beyblade\\OnlineQA\\75716a2f52274807b17ec90a6559c2a6",
+                      "RootExists":  false,
+                      "ProfileExists":  false,
+                      "BackupExists":  false,
+                      "NoLocalRewardsMarker":  true,
+                      "FileCount":  0,
+                      "Files":  [
+
+                                ]
+                  },
+                  {
+                      "Scenario":  "8-complete",
+                      "Role":  "guest-6",
+                      "RootId":  "7f5621613ba8462bba85cf703f4a88c8",
+                      "SourceRoot":  "C:\\Users\\Prit\\AppData\\LocalLow\\DefaultCompany\\Beyblade\\OnlineQA\\7f5621613ba8462bba85cf703f4a88c8",
+                      "RootExists":  false,
+                      "ProfileExists":  false,
+                      "BackupExists":  false,
+                      "NoLocalRewardsMarker":  true,
+                      "FileCount":  0,
+                      "Files":  [
+
+                                ]
+                  },
+                  {
+                      "Scenario":  "8-complete",
+                      "Role":  "guest-7",
+                      "RootId":  "b4b087db2dfe449fb1c870b3f2df62da",
+                      "SourceRoot":  "C:\\Users\\Prit\\AppData\\LocalLow\\DefaultCompany\\Beyblade\\OnlineQA\\b4b087db2dfe449fb1c870b3f2df62da",
+                      "RootExists":  false,
+                      "ProfileExists":  false,
+                      "BackupExists":  false,
+                      "NoLocalRewardsMarker":  true,
+                      "FileCount":  0,
+                      "Files":  [
+
+                                ]
+                  },
+                  {
+                      "Scenario":  "8-complete",
+                      "Role":  "host",
+                      "RootId":  "b9b4a5bb85ce4faaa4d0e9c0db86c3ef",
+                      "SourceRoot":  "C:\\Users\\Prit\\AppData\\LocalLow\\DefaultCompany\\Beyblade\\OnlineQA\\b9b4a5bb85ce4faaa4d0e9c0db86c3ef",
+                      "RootExists":  true,
+                      "ProfileExists":  false,
+                      "BackupExists":  false,
+                      "NoLocalRewardsMarker":  true,
+                      "FileCount":  1,
+                      "Files":  [
+                                    {
+                                        "SourceRelativePath":  "Replays\\replay-caf4ba3eecc04b0cb53b62c0107d1577.json",
+                                        "ArchiveRelativePath":  "IsolatedData\\8-complete\\host\\b9b4a5bb85ce4faaa4d0e9c0db86c3ef\\Replays\\replay-caf4ba3eecc04b0cb53b62c0107d1577.json",
+                                        "Bytes":  2466101,
+                                        "SourceSHA256":  "2F22BAADCB2AD30A46DA119505B9B06EC7C5B8B8F2B62F2EDABCDCB9B37167B9",
+                                        "CopySHA256":  "2F22BAADCB2AD30A46DA119505B9B06EC7C5B8B8F2B62F2EDABCDCB9B37167B9"
+                                    }
+                                ]
+                  },
+                  {
+                      "Scenario":  "4-departure",
+                      "Role":  "guest-1",
+                      "RootId":  "52a281e67cb5493e9a89cf4a1d14cafb",
+                      "SourceRoot":  "C:\\Users\\Prit\\AppData\\LocalLow\\DefaultCompany\\Beyblade\\OnlineQA\\52a281e67cb5493e9a89cf4a1d14cafb",
+                      "RootExists":  false,
+                      "ProfileExists":  false,
+                      "BackupExists":  false,
+                      "NoLocalRewardsMarker":  true,
+                      "FileCount":  0,
+                      "Files":  [
+
+                                ]
+                  },
+                  {
+                      "Scenario":  "4-departure",
+                      "Role":  "guest-2",
+                      "RootId":  "e118b2327f3940c2adc80ad15cfa8b97",
+                      "SourceRoot":  "C:\\Users\\Prit\\AppData\\LocalLow\\DefaultCompany\\Beyblade\\OnlineQA\\e118b2327f3940c2adc80ad15cfa8b97",
+                      "RootExists":  false,
+                      "ProfileExists":  false,
+                      "BackupExists":  false,
+                      "NoLocalRewardsMarker":  true,
+                      "FileCount":  0,
+                      "Files":  [
+
+                                ]
+                  },
+                  {
+                      "Scenario":  "4-departure",
+                      "Role":  "guest-3",
+                      "RootId":  "10bb368eaefc4b74acc618379b5c6b92",
+                      "SourceRoot":  "C:\\Users\\Prit\\AppData\\LocalLow\\DefaultCompany\\Beyblade\\OnlineQA\\10bb368eaefc4b74acc618379b5c6b92",
+                      "RootExists":  false,
+                      "ProfileExists":  false,
+                      "BackupExists":  false,
+                      "NoLocalRewardsMarker":  true,
+                      "FileCount":  0,
+                      "Files":  [
+
+                                ]
+                  },
+                  {
+                      "Scenario":  "4-departure",
+                      "Role":  "host",
+                      "RootId":  "fdddc6e2fc724de78912e437c4fe5a88",
+                      "SourceRoot":  "C:\\Users\\Prit\\AppData\\LocalLow\\DefaultCompany\\Beyblade\\OnlineQA\\fdddc6e2fc724de78912e437c4fe5a88",
+                      "RootExists":  true,
+                      "ProfileExists":  false,
+                      "BackupExists":  false,
+                      "NoLocalRewardsMarker":  true,
+                      "FileCount":  1,
+                      "Files":  [
+                                    {
+                                        "SourceRelativePath":  "Replays\\replay-4395176edf2a40988ccffc4cc27602a8.json",
+                                        "ArchiveRelativePath":  "IsolatedData\\4-departure\\host\\fdddc6e2fc724de78912e437c4fe5a88\\Replays\\replay-4395176edf2a40988ccffc4cc27602a8.json",
+                                        "Bytes":  1507366,
+                                        "SourceSHA256":  "359255358D0AA57627547258A0BBD572525C827DD77D9B1D357C91725AB55503",
+                                        "CopySHA256":  "359255358D0AA57627547258A0BBD572525C827DD77D9B1D357C91725AB55503"
+                                    }
+                                ]
+                  }
+              ],
+    "RoleCount":  18,
+    "AbsentRootCount":  14,
+    "ProfileCount":  0,
+    "BackupCount":  0,
+    "FileCount":  4,
+    "TotalBytes":  6266753,
+    "SourceToCopyHashesIdentical":  true
+}
