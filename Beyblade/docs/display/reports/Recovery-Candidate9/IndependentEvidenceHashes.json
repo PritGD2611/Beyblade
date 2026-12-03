@@ -1,0 +1,72 @@
+﻿[
+    {
+        "path":  "ArchiveManifest.json",
+        "bytes":  7990,
+        "sha256":  "7FFA18DB5EDF4B876855D3D28DDE4D27E22C105D33B40CFCF32EEA60635427E2"
+    },
+    {
+        "path":  "build-identity.json",
+        "bytes":  1127,
+        "sha256":  "875C792A7B74552BF90C18C70DCC784AC8909D7421C56C9148A62F5428A79FFA"
+    },
+    {
+        "path":  "guest.log",
+        "bytes":  20211,
+        "sha256":  "4C4E59DF196B87ED981DF0F01D655A6C1F17209C7074DA1B3D9C0B7E462C77F6"
+    },
+    {
+        "path":  "host-abandonment-confirmed",
+        "bytes":  0,
+        "sha256":  "E3B0C44298FC1C149AFBF4C8996FB92427AE41E4649B934CA495991B7852B855"
+    },
+    {
+        "path":  "host.log",
+        "bytes":  10424,
+        "sha256":  "5D975BDEE052800D6A509B06B803441593E3FD7B23A4732FDFA6DE00AC0B3217"
+    },
+    {
+        "path":  "incompatible.log",
+        "bytes":  4413,
+        "sha256":  "F6DA72E7EF502A31A070716A3C49FF89EBBFD8210FDF7ACF471849E0D71CEB17"
+    },
+    {
+        "path":  "protocol.log",
+        "bytes":  4317,
+        "sha256":  "EBC1CE194E7E7669BBE0951F3AC925AF2CB21C4B84E46CD0D7C75DDF7BE91C15"
+    },
+    {
+        "path":  "replay.log",
+        "bytes":  3030,
+        "sha256":  "B48A60D9FB66E80D5D96200BED0B736D6C3168EAD0620B461478B1346BD3C902"
+    },
+    {
+        "path":  "third-peer-confirmed",
+        "bytes":  0,
+        "sha256":  "E3B0C44298FC1C149AFBF4C8996FB92427AE41E4649B934CA495991B7852B855"
+    },
+    {
+        "path":  "third-peer-confirmed.launch-leave.armed",
+        "bytes":  0,
+        "sha256":  "E3B0C44298FC1C149AFBF4C8996FB92427AE41E4649B934CA495991B7852B855"
+    },
+    {
+        "path":  "third-peer-confirmed.launch-leave.join",
+        "bytes":  0,
+        "sha256":  "E3B0C44298FC1C149AFBF4C8996FB92427AE41E4649B934CA495991B7852B855"
+    },
+    {
+        "path":  "third-peer-confirmed.launch-leave.ready",
+        "bytes":  0,
+        "sha256":  "E3B0C44298FC1C149AFBF4C8996FB92427AE41E4649B934CA495991B7852B855"
+    },
+    {
+        "path":  "third-peer-confirmed.launch-reset",
+        "bytes":  0,
+        "sha256":  "E3B0C44298FC1C149AFBF4C8996FB92427AE41E4649B934CA495991B7852B855"
+    },
+    {
+        "path":  "third.log",
+        "bytes":  4111,
+        "sha256":  "9D46DCABB824055C6FBA156DDA02CE84E46FFEA354A4C4D68DB8504B7BC72C4A"
+    }
+]

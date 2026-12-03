@@ -1,0 +1,91 @@
+﻿{
+    "Status":  "PASS",
+    "Scope":  "Independent terminal recovery log and three authoritative archive/copy checks; headless only",
+    "Run":  "Recovery-Candidate9",
+    "SourceCommit":  "bccf717d8ae02ac82bf26c311375cc6ee208a2f9",
+    "BuildGuid":  "ac748ad25b0443e59b82b1d11e103aaa",
+    "ExeSHA256":  "3D2B0639CCC2E3BF326257F74AFCF6832808836A9BDB66B01473FE4D4D093889",
+    "AssemblySHA256":  "AD65AD6A06724AA8AC4E375798665631E7130C6504D6EC54D98BC07858A66B31",
+    "OrchestratorExit":  0,
+    "OrchestratorPassedReportedByPrime":  true,
+    "OrchestratorStdoutRetained":  false,
+    "Room":  "asia@BCS-5473da7865ea",
+    "Protocol":  5,
+    "DistinctRoleRoots":  6,
+    "NoLocalRewardsMarkers":  22,
+    "NoPersistedProfilesOrBackups":  true,
+    "RoleReplayCounts":  {
+                             "host":  3,
+                             "third":  0,
+                             "replay":  3,
+                             "guest":  0,
+                             "incompatible":  0,
+                             "protocol":  0
+                         },
+    "Stages":  [
+                   "Catalog/protocol refusal, missing room retry",
+                   "Third peer refused, pair intact",
+                   "Launch timeout/reset/negative/UI ready",
+                   "Voluntary launch departure/reset/rejoin",
+                   "Peer outcomes/Prestige equal access",
+                   "Tactical control rejection/throttling/expiry/stale reset",
+                   "Round7 disconnect and round8 rejoin",
+                   "Ordered host abrupt exit and guest recovery",
+                   "All three actual host recordings played via isolated copy"
+               ],
+    "HostDeparture":  "Ordered round8 running, HOST ABRUPT EXIT and final no-rewards verified; guest host-loss recovery and terminal pass. Numeric host exit and termination mode not independently observed.",
+    "Recordings":  [
+                       {
+                           "Id":  "856e19393fbd4f81b067b2fa4f3e6dae",
+                           "Frames":  507,
+                           "Collisions":  138,
+                           "Winner":  0,
+                           "Reason":  1,
+                           "Duration":  148.47500610351563,
+                           "RpmA":  1033.35546875,
+                           "RpmB":  0.0,
+                           "SourceCopySHA256":  "47EB0D5A2CAC3E119777410A7B9EE844B8CDDA90E042698C9190CBB61CD0B375",
+                           "EnvelopeSHA256":  "D9B242320C879F014BAF0F1749BDDB2609A6BD8C3670179D9D0546385934B99C",
+                           "PlaybackContentAndPlayedVerified":  true,
+                           "PeerResultMatched":  true
+                       },
+                       {
+                           "Id":  "2c9a6e2370c549e689e3600fe3659ad9",
+                           "Frames":  654,
+                           "Collisions":  17,
+                           "Winner":  0,
+                           "Reason":  1,
+                           "Duration":  191.40000915527345,
+                           "RpmA":  616.33984375,
+                           "RpmB":  0.0,
+                           "SourceCopySHA256":  "42A64B421042EA1077DA479C57692BCF70706B966BB9BE6311134528600DA950",
+                           "EnvelopeSHA256":  "FF12B963CCC53CB0D1306A7BA802EBC1E7626DB10D44652AE2D088CF73EE2620",
+                           "PlaybackContentAndPlayedVerified":  true,
+                           "PeerResultMatched":  true
+                       },
+                       {
+                           "Id":  "7f756f8a064549c99bc5fed7b8468971",
+                           "Frames":  3,
+                           "Collisions":  0,
+                           "Winner":  0,
+                           "Reason":  6,
+                           "Duration":  0.34166669845581057,
+                           "RpmA":  7483.76171875,
+                           "RpmB":  0.0,
+                           "SourceCopySHA256":  "FEA7CC35E609F5E3AC0F82BE44D170950DF07B6289DA54795AE8C4F7833A5000",
+                           "EnvelopeSHA256":  "19E8E906F8E19998423278DF5B4126239B4BD1EB01BEFA674EACF4258F2D6AA1",
+                           "PlaybackContentAndPlayedVerified":  true,
+                           "PeerResultMatched":  false
+                       }
+                   ],
+    "TotalFrames":  1164,
+    "TotalCollisions":  155,
+    "ArchiveManifest":  "ArchiveManifest.json",
+    "ArchivedFiles":  6,
+    "ArchivedBytes":  3708294,
+    "BoundedRawHashEntries":  14,
+    "Limitations":  [
+                        "No graphical or offline acceptance",
+                        "Session 52084 owner restricted, overall exit0 and ORCHESTRATOR PASSED reported by prime"
+                    ]
+}

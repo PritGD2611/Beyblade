@@ -170,3 +170,21 @@ This section supersedes preceding C8 pending snapshots. Checked boxes are scoped
 - [ ] Full same-artifact C9 offline Career terminal route + strict archive validation and remaining affected multi-bey/online/graphical/recovery/replay evidence. Native high-res clamps, other manual/hardware and connected multi-aspect/absent Pause/continuous presentation limits remain explicit. Prime final disposition pending.
 
 **Release NOT ACCEPTED.** Evidence covers completed exact sizes and named native transactions only; no unfinished or unverified result inferred.
+
+### C9 connected graphical and recovery checkpoint
+
+- [x] C9 full `Indexed-Graphical-Candidate9` terminal exit0 (four 2/4/8/departure scenarios); separate partial `Indexed-Partial-Graphical-Candidate9` terminal exit0 (eight capacity, two actual competitors, six empty). Worker10 independent audit binds exact C9 binary identity, actual 19 matching terminal peer observations plus one intentional departure across 20 distinct isolated role IDs. Five authoritative host replays/2,240 frames (484+434+354+484+484), no local rewards in all roles; five existing host roots archived, absent guest roots not synthesized. Each directory's ArchiveManifest/IndependentAudit/IndependentEvidenceHashes retained.
+- [x] Five exact decoded/hash-matching 1920x1080 graphical lobby stills: 2/4/8 READY, four READY pre-departure, and two READY/six EMPTY. Separate from matrix/virtual counts; no post-departure still or other connected aspect coverage implied.
+- [ ] Eight-capacity connected action scroll reachability: Main menu below fold in both eight-capacity stills; scrollbar and four visible actions documented, no independent proof of reaching the fifth action from a still. Keep hardware/manual, native clamp, connected aspect and continuous presentation limitations explicit.
+- [ ] `Recovery-Candidate9` still running: observed host/guest RUNNING round5 iteration1, no terminal orchestrator/replay success inferred; require actual terminal logs, authoritative replay/peer/no-reward/isolated-root validation and archive audit. Full offline Career/multi-bey and prime sign-off remain open.
+
+**Release NOT ACCEPTED.** Graphical terminal scenarios pass within scope; recovery and full offline acceptance remain distinct gates.
+
+### C9 terminal recovery (supersedes running checkpoint)
+
+- [x] `Recovery-Candidate9` actual orchestrator session52084 terminal exit0 confirmed by prime; guest recovery and separate replay playback PASS verified in logs. Catalog/protocol and third-peer refusal, launch timeout/reset and voluntary leave/rejoin, actual matching host/guest rounds5/6 outcomes, round7 abandonment/fresh round8 rejoin, intentional abrupt host departure and guest host-loss recovery/new room. Do not equate intentional host termination with graceful process exit.
+- [x] Three authoritative host recordings (507+654+3 =1,164 frames) match separate playback content/played IDs and counts. Worker10 manifest records six unique isolated roles, 22 no-local-reward markers, no persisted profiles/backups; host/playback archives contain three byte-identical recordings each; four absent roots not synthesized. All six archived files/3,708,294 bytes rechecked against manifest lengths/hashes. ArchiveManifest SHA-256 `7FFA18DB5EDF4B876855D3D28DDE4D27E22C105D33B40CFCF32EEA60635427E2`; IndependentEvidenceHashes retained. Exact C9 identity, not transfer of C7 recovery result.
+- [x] Worker10 `Recovery-Candidate9/Audit.json` terminal PASS, SHA-256 `C902133C9DF50E2BCAB063697E0037FB505E31CB9EF7EDABE6BB8FFDB0FA56CC`: headless-only, all three envelope checksums and playback content verified, 155 collisions, two completed peer-matched outcomes plus abandoned third recording. Overall exit0/PASS prime-confirmed; worker lacks retained orchestrator stdout and independent numeric host exit/termination-mode evidence.
+- [ ] Full `Offline-Candidate9` Running at exact requested 1920x1080 with matching C9 binary hashes; terminal exit/marker pending. Multi-bey still pending. Require exact artifact-bound validators and final prime disposition; no unfinished result inferred.
+
+**Release NOT ACCEPTED.** Terminal continuous online recovery/replay verified; full offline and multi-bey remain distinct acceptance gates, and native clamps and other scope limitations are not waived.
