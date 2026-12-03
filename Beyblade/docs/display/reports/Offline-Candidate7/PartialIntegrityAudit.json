@@ -1,0 +1,91 @@
+﻿{
+    "Status":  "PASS",
+    "Scope":  "Envelope, ledger, ownership, grant uniqueness, history, replay terminal/state and migration integrity only",
+    "Roots":  [
+                  {
+                      "Root":  "D:\\Unity\\Beyblade\\Beyblade\\docs\\display\\reports\\Offline-Candidate7\\IsolatedData",
+                      "Primary":  {
+                                      "Name":  "profile.json",
+                                      "SHA256":  "8FAED52A84929E04D1F717035C5C6BBC2401DAF18AEADB5156A8CDB0E599D88E",
+                                      "Revision":  3,
+                                      "Balance":  500,
+                                      "Experience":  0,
+                                      "Transactions":  1,
+                                      "Processed":  0,
+                                      "Titles":  0,
+                                      "Achievements":  0,
+                                      "Owned":  7
+                                  },
+                      "Backup":  {
+                                     "Name":  "profile.json.bak",
+                                     "SHA256":  "8CA79E2D97E8BC3350837CAEE008BDC4EDE528E83BAD7E9FD2B8EA7E0DF1D0A0",
+                                     "Revision":  2,
+                                     "Balance":  500,
+                                     "Experience":  0,
+                                     "Transactions":  1,
+                                     "Processed":  0,
+                                     "Titles":  0,
+                                     "Achievements":  0,
+                                     "Owned":  7
+                                 },
+                      "ReplayCount":  1,
+                      "ReplayFrames":  464,
+                      "Replays":  [
+                                      {
+                                          "Name":  "replay-79c3763ffbc04ea898b661066f87bd9f.json",
+                                          "Competitors":  2,
+                                          "Winner":  1,
+                                          "Duration":  135.8125,
+                                          "Placements":  [
+                                                             2,
+                                                             1
+                                                         ],
+                                          "Knockouts":  [
+                                                            0,
+                                                            0
+                                                        ],
+                                          "Frames":  464,
+                                          "Collisions":  89,
+                                          "SHA256":  "89FB42D7F188859566687BC3E7AECB360580F5367BD4C7677D06220EEE033A78"
+                                      }
+                                  ],
+                      "MigrationFixtures":  [
+                                                {
+                                                    "Name":  "future.json",
+                                                    "Version":  99,
+                                                    "SHA256":  "342837B28AE3741708E395E5BF1E84ABC4A3175A8426E2DB4B6BC4A6464F58A3"
+                                                },
+                                                {
+                                                    "Name":  "v1.json",
+                                                    "Version":  3,
+                                                    "SHA256":  "58CCDB38C38B1EBCB56B67C3268097162960589491D287F6FA2994A5004CB335"
+                                                },
+                                                {
+                                                    "Name":  "v1.json.bak",
+                                                    "Version":  1,
+                                                    "SHA256":  "EFAD3425725C3CDB68792B0A24EBC3302D36DF0A0370354303ACC28888FEDAC4"
+                                                },
+                                                {
+                                                    "Name":  "v2.json",
+                                                    "Version":  3,
+                                                    "SHA256":  "57766BE33096057605AA170012ED72C8ED70D860564931F26800E1959BBE034A"
+                                                },
+                                                {
+                                                    "Name":  "v2.json.bak",
+                                                    "Version":  2,
+                                                    "SHA256":  "940986F3A25CDA81BF3244C2C6FA4409067F4E793B2786E7BCB41D5D12B28C3F"
+                                                },
+                                                {
+                                                    "Name":  "v3.json",
+                                                    "Version":  3,
+                                                    "SHA256":  "57766BE33096057605AA170012ED72C8ED70D860564931F26800E1959BBE034A"
+                                                },
+                                                {
+                                                    "Name":  "v3.json.bak",
+                                                    "Version":  3,
+                                                    "SHA256":  "D84D94FAD507BFCC95AB8EE1D6C5E043B62620C5206FE4435AF27E279B99DF7F"
+                                                }
+                                            ]
+                  }
+              ]
+}
