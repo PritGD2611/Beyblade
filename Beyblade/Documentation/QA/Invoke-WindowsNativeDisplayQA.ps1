@@ -235,6 +235,27 @@ function PreferenceFingerprint([string]$recordKey='display.v2.confirmed') {
     } finally {$key.Dispose()}
 }
 function ProductionFingerprint { PreferenceFingerprint 'display.v2.confirmed' }
+function Observe-EnginePreferences([string]$stage) {
+    # Unity owns these separate Screenmanager values. Observe, never restore or
+    # claim they are covered by our application's isolated display record.
+    $key=[Microsoft.Win32.Registry]::CurrentUser.OpenSubKey('Software\DefaultCompany\Beyblade')
+    $values=@()
+    if($key){
+        try {
+            $values=@($key.GetValueNames() | Where-Object {$_ -match '^Screenmanager(?:\s|$)'} | Sort-Object | ForEach-Object {
+                [ordered]@{name=$_;kind=[string]$key.GetValueKind($_);value=$key.GetValue($_)}
+            })
+        } finally {$key.Dispose()}
+    }
+    $serialized=ConvertTo-Json -InputObject $values -Depth 8 -Compress
+    $sha=[Security.Cryptography.SHA256]::Create()
+    try {$fingerprint=[Convert]::ToBase64String($sha.ComputeHash([Text.Encoding]::UTF8.GetBytes($serialized)))} finally {$sha.Dispose()}
+    if(!$state.Contains('engineDisplayPreferences')){$state['engineDisplayPreferences']=New-Object 'System.Collections.Generic.List[object]'}
+    $changed=$state.engineDisplayPreferences.Count -gt 0 -and $fingerprint -ne $state.engineDisplayPreferences[0].fingerprint
+    $state.engineDisplayPreferences.Add([ordered]@{stage=$stage;utc=[DateTime]::UtcNow.ToString('o');fingerprint=$fingerprint;changedFromBaseline=$changed;values=$values})
+    $state['engineDisplayPreferencesChanged']=($state.engineDisplayPreferencesChanged -eq $true -or $changed)
+    Save-State
+}
 function Mark {
     Phase 'Log: bounded line offset'
     $result=[BcsNativeQaInput]::ReadLog($log,(Join-Path $OutputDir 'LogWaitTrace.log'),$playerHandle,0,$null,3000)
@@ -456,7 +477,9 @@ $state['isolatedFingerprintBefore']=PreferenceFingerprint ('display.v2.qa.'+$qaI
 Require ($state.isolatedFingerprintBefore -eq 'absent') 'Fresh QA key already exists.'
 Save-State
 try {
+    Observe-EnginePreferences 'BeforeFresh'
     Start-Player 'Fresh'
+    Observe-EnginePreferences 'FreshStartup'
     Require ((ProductionFingerprint) -eq $productionBefore) 'Production display record changed at QA startup.'
     $fresh=Observe '01-fresh-borderless' Borderless
     Verify-Engine 0 FullScreenWindow $fresh
@@ -509,15 +532,18 @@ try {
     Same-Client $resized $afterFocus 'Minimize/focus restoration'
     Step 'Minimize loses focus; restore regains focus and geometry'
     Close-Player
+    Observe-EnginePreferences 'AfterFreshClose'
     $state['isolatedFingerprintAfterFirstRun']=PreferenceFingerprint ('display.v2.qa.'+$qaId)
     Require ($state.isolatedFingerprintAfterFirstRun -ne 'absent') 'First run did not persist the isolated QA record.'
     Require ((ProductionFingerprint) -eq $productionBefore) 'Production display record changed during first QA process.'
     Start-Player 'Restart'
+    Observe-EnginePreferences 'RestartStartup'
     $restart=Observe '15-restart-windowed' Windowed
     Verify-Engine 0 Windowed $restart
     Same-Client $resized $restart 'Restart persistence'
     Step 'Graceful restart restores kept window geometry'
     Close-Player
+    Observe-EnginePreferences 'AfterRestartClose'
     $state['isolatedFingerprintAfterRestart']=PreferenceFingerprint ('display.v2.qa.'+$qaId)
     $state['productionFingerprintAfter']=ProductionFingerprint
     Require ((ProductionFingerprint) -eq $productionBefore) 'Production display record changed during QA.'
@@ -546,6 +572,9 @@ try {
         } catch { $cleanup.error=$_.ToString() }
         $state['cleanup']=$cleanup
         if($cleanup.error){Write-Warning $cleanup.error}
+    }
+    if($state.status -eq 'Failed'){
+        try {Observe-EnginePreferences 'AfterFailureCleanup'} catch {Write-Warning ('Engine preference observation failed: '+$_.ToString())}
     }
     $state.finishedUtc=[DateTime]::UtcNow.ToString('o')
     try {Save-State} catch {if($state.status -eq 'Failed'){Write-Warning $_.ToString()}else{throw}}

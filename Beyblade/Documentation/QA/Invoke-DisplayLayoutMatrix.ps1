@@ -10,6 +10,9 @@ param(
 )
 $ErrorActionPreference = 'Stop'
 $playerPath = (Resolve-Path -LiteralPath $Player).Path
+$assemblyPath = Join-Path (Split-Path -Parent $playerPath) (([IO.Path]::GetFileNameWithoutExtension($playerPath)) + '_Data/Managed/Assembly-CSharp.dll')
+if (!(Test-Path -LiteralPath $assemblyPath -PathType Leaf)) { throw "Managed game assembly missing: $assemblyPath" }
+if (Get-Process -Name ([IO.Path]::GetFileNameWithoutExtension($playerPath)) -ErrorAction SilentlyContinue) { throw 'Another player is active; refusing competing matrix QA.' }
 $out = [IO.Path]::GetFullPath($OutputRoot)
 if (Test-Path -LiteralPath $out) { throw "OutputRoot must be new to preserve previous evidence: $out" }
 if (($Sizes | Select-Object -Unique).Count -ne $Sizes.Count) { throw 'Duplicate matrix sizes' }
@@ -25,6 +28,7 @@ $comparableScreens = @('home','settings','keyboard-controls','vfx-settings','acc
 $supplementalScreens = @('display-settings','display-settings-125','extra-vfx-testbed','extra-surge-astral-wings',
     'extra-surge-fire-phoenix','extra-surge-storm-dragon','extra-locked-battle','extra-locked-replay')
 $identity = [ordered]@{ Stage=$Stage; Player=$playerPath; Sha256=(Get-FileHash -LiteralPath $playerPath -Algorithm SHA256).Hash;
+    AssemblySha256=(Get-FileHash -LiteralPath $assemblyPath -Algorithm SHA256).Hash;
     StartedUtc=[DateTime]::UtcNow.ToString('o'); RequestedSizes=$Sizes }
 $identity | ConvertTo-Json -Depth 4 | Set-Content -LiteralPath (Join-Path $out 'identity.json') -Encoding UTF8
 
