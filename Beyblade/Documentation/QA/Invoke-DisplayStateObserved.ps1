@@ -24,7 +24,7 @@ $log=Join-Path $OutputDir 'player.log'
 $trace=Join-Path $OutputDir 'LogWaitTrace.log'
 $id=[Guid]::NewGuid().ToString('N')
 $observations=New-Object 'System.Collections.Generic.List[object]'
-$state=[ordered]@{status='Running';qaId=$id;exe=$PlayerExe;exeSha256=(Get-FileHash -LiteralPath $PlayerExe).Hash;assembly=$assembly;assemblySha256=(Get-FileHash -LiteralPath $assembly).Hash;startedUtc=[DateTime]::UtcNow.ToString('o');observations=$observations;exitCode=$null;error=$null}
+$state=[ordered]@{status='Running';qaId=$id;exe=$PlayerExe;exeSha256=(Get-FileHash -LiteralPath $PlayerExe).Hash;assembly=$assembly;assemblySha256=(Get-FileHash -LiteralPath $assembly).Hash;startedUtc=[DateTime]::UtcNow.ToString('o');observeExclusive=$true;observations=$observations;exitCode=$null;error=$null}
 $p=$null
 $handle=[IntPtr]::Zero
 function Save-State {
@@ -96,7 +96,7 @@ try {
     Phase 'launch'
     # Recheck immediately before launch; this runner never closes another process.
     Require (!(Get-Process -Name $name -ErrorAction SilentlyContinue)) 'Competing player detected.'
-    $argv=@('-display-state-qa','-display-native-qa','-display-native-qa-id',$id,'-screen-width','1280','-screen-height','720','-screen-fullscreen','0','-logFile',('"'+$log+'"'))
+    $argv=@('-display-state-qa','-display-observe-exclusive','-display-native-qa','-display-native-qa-id',$id,'-screen-width','1280','-screen-height','720','-screen-fullscreen','0','-logFile',('"'+$log+'"'))
     $p=Start-Process -FilePath $PlayerExe -WorkingDirectory (Split-Path $PlayerExe) -ArgumentList $argv -PassThru
     $handle=$p.Handle
     $state['pid']=$p.Id
@@ -148,7 +148,10 @@ try {
         $rejected=[regex]::Matches($content,"(?m)^DISPLAY_STATE_QA EXCLUSIVE_REJECTED experiment=$e rollback=verified actual=[^\r\n]+$")
         Require ($attempt.Count -eq 1 -and ($applied.Count+$rejected.Count) -eq 1) "Missing/duplicate actual focused exclusive outcome: $experiment"
         if($applied.Count){
+            $begin=[regex]::Matches($content,"(?m)^DISPLAY_STATE_QA EXCLUSIVE_OBSERVE_BEGIN experiment=$e seconds=2 remaining=[^\r\n]+$")
+            $end=[regex]::Matches($content,"(?m)^DISPLAY_STATE_QA EXCLUSIVE_OBSERVE_END experiment=$e elapsed=[^\r\n]+$")
             Require ($content -match "(?m)^DISPLAY_STATE_QA EXCLUSIVE_ROLLBACK experiment=$e result=verified$") "Missing applied rollback: $experiment"
+            Require ($begin.Count -eq 1 -and $end.Count -eq 1 -and $applied[0].Index -lt $begin[0].Index -and $begin[0].Index -lt $end[0].Index) "Missing/invalid exclusive observation hold: $experiment"
             if(!@($observations | Where-Object experiment -eq $experiment).Count){$observations.Add([ordered]@{experiment=$experiment;marker=$applied[0].Value;status='Unverified';reason='Applied interval ended before external observation.'})}
             $outcomes+=[ordered]@{experiment=$experiment;result='AppliedAndReverted';marker=$applied[0].Value}
         }else{$outcomes+=[ordered]@{experiment=$experiment;result='RejectedAndRecovered';marker=$rejected[0].Value}}
@@ -171,6 +174,9 @@ finally {
         } catch {$state['cleanupError']=$_.ToString()}
     }
     if(!$state.Contains('preferencesAfter')){try{$state['preferencesAfter']=Read-Preferences}catch{$state['preferenceReadError']=$_.ToString()}}
+    if($state.status -eq 'Failed' -and $state.Contains('preferencesBefore') -and $state.Contains('preferencesAfter')){
+        $state['productionCustomUnchangedAfterFailureCleanup']=((ConvertTo-Json -InputObject $state.preferencesBefore.custom -Depth 8 -Compress) -ceq (ConvertTo-Json -InputObject $state.preferencesAfter.custom -Depth 8 -Compress))
+    }
     $state.finishedUtc=[DateTime]::UtcNow.ToString('o')
     Save-State
 }

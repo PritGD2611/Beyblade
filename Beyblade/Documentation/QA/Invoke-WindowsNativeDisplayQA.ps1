@@ -26,6 +26,19 @@ public static class BcsNativeQaInput {
     [DllImport("user32.dll",CharSet=CharSet.Unicode)] public static extern bool GetUserObjectInformation(IntPtr handle,int index,System.Text.StringBuilder buffer,int length,out int needed);
     [DllImport("user32.dll")] public static extern bool ShowWindowAsync(IntPtr hwnd,int command);
     [DllImport("user32.dll")] public static extern bool SetCursorPos(int x,int y);
+    [StructLayout(LayoutKind.Sequential)] public struct Point { public int X,Y; }
+    [DllImport("user32.dll")] public static extern IntPtr WindowFromPoint(Point point);
+    [DllImport("user32.dll")] public static extern bool GetCursorPos(out Point point);
+    [DllImport("user32.dll",SetLastError=true)] static extern IntPtr SendMessageTimeout(IntPtr hwnd,uint msg,UIntPtr wp,IntPtr lp,uint flags,uint timeout,out UIntPtr result);
+    public static int CornerHit(IntPtr hwnd,int x,int y) {
+        if(x<short.MinValue || x>short.MaxValue || y<short.MinValue || y>short.MaxValue) return -100;
+        var point=new Point {X=x,Y=y};
+        if(WindowFromPoint(point)!=hwnd) return -101;
+        uint packed=(uint)(ushort)x|((uint)(ushort)y<<16);
+        UIntPtr result;
+        if(SendMessageTimeout(hwnd,0x84,UIntPtr.Zero,new IntPtr(unchecked((int)packed)),3,200,out result)==IntPtr.Zero) return -102;
+        return unchecked((int)result.ToUInt64());
+    }
     [DllImport("user32.dll")] public static extern void mouse_event(uint flags,uint dx,uint dy,uint data,UIntPtr extra);
     [DllImport("user32.dll")] public static extern void keybd_event(byte key,byte scan,uint flags,UIntPtr extra);
     [DllImport("user32.dll")] public static extern uint MapVirtualKey(uint code,uint mapType);
@@ -46,19 +59,41 @@ public static class BcsNativeQaInput {
     }
     public static string WriteStatus(string path,string json,int timeoutMs) {
         string failure=null;
+        string temporary=path+"."+Guid.NewGuid().ToString("N")+".tmp";
+        string progress="writing temporary status";
+        var clock=System.Diagnostics.Stopwatch.StartNew();
         var cancel=new System.Threading.CancellationTokenSource();
         var worker=new System.Threading.Thread(delegate() {
-            string temporary=path+"."+Guid.NewGuid().ToString("N")+".tmp";
             try {
                 System.IO.File.WriteAllText(temporary,json,System.Text.Encoding.UTF8);
-                if(cancel.IsCancellationRequested) return;
-                if(System.IO.File.Exists(path)) System.IO.File.Replace(temporary,path,null);
-                else System.IO.File.Move(temporary,path);
-            } catch(Exception ex) {failure=ex.GetType().Name+": "+ex.Message;}
+                int attempts=0;
+                while(!cancel.IsCancellationRequested && clock.ElapsedMilliseconds<timeoutMs) {
+                    attempts++;
+                    System.Threading.Volatile.Write(ref progress,"atomic replacement attempt="+attempts);
+                    try {
+                        if(System.IO.File.Exists(path)) System.IO.File.Replace(temporary,path,null);
+                        else System.IO.File.Move(temporary,path);
+                        failure=null;
+                        return;
+                    } catch(System.IO.IOException ex) {
+                        int code=ex.HResult&0xffff;
+                        failure=ex.GetType().Name+": "+ex.Message+" (Win32="+code+", attempt="+attempts+", temp="+temporary+")";
+                        System.Threading.Volatile.Write(ref progress,failure);
+                        // Sharing/lock violations and ERROR_UNABLE_TO_REMOVE_REPLACED
+                        // can occur while another reader has Status.json open.
+                        // Never delete either file or fall back to non-atomic writes.
+                        if(code!=32 && code!=33 && code!=1175) return;
+                        System.IO.File.AppendAllText(path+".retry.log",DateTime.UtcNow.ToString("o")+" "+failure+Environment.NewLine);
+                        if(!System.IO.File.Exists(temporary)) return;
+                        System.Threading.Thread.Sleep((int)Math.Min(50,Math.Max(0,timeoutMs-clock.ElapsedMilliseconds)));
+                    }
+                }
+                if(failure==null) failure="Status replacement deadline expired; temp="+temporary;
+            } catch(Exception ex) {failure=ex.GetType().Name+": "+ex.Message+"; temp="+temporary;}
         });
         worker.IsBackground=true;worker.Start();
-        if(worker.Join(timeoutMs)){cancel.Dispose();return failure;}
-        cancel.Cancel();return "Status file write timed out";
+        if(worker.Join(Math.Max(0,timeoutMs-(int)clock.ElapsedMilliseconds))){cancel.Dispose();return failure;}
+        cancel.Cancel();return "Status file write timed out; "+System.Threading.Volatile.Read(ref progress)+"; temp="+temporary;
     }
     public static LogResult ReadLog(string path,string trace,IntPtr process,int from,string pattern,int timeoutMs) {
         var clock=System.Diagnostics.Stopwatch.StartNew();
@@ -450,24 +485,45 @@ function Drag-Resize($snapshot) {
     $prior=[BcsNativeQaInput]::SetThreadDpiAwarenessContext([IntPtr](-4))
     Require ($prior -ne [IntPtr]::Zero) 'Cannot establish physical DPI input coordinates.'
     $held=$false
+    $dragTrace=New-Object 'System.Collections.Generic.List[object]'
+    $state['dragTrace']=$dragTrace
     try {
-        $x=[int]$snapshot.window.right-4; $y=[int]$snapshot.window.bottom-4
         # Drag inward by 96 pixels; requires sufficient original client size.
         Require ($snapshot.client.width -gt 1120 -and $snapshot.client.height -gt 672) 'Window too small for fixed inward resize fixture.'
         $hwnd=Window
         Require ([BcsNativeQaInput]::GetForegroundWindow() -eq $hwnd) 'Foreground lost immediately before resize cursor movement.'
+        # The outer rect includes invisible DWM resize borders. Verify the actual
+        # pointer target and nonclient bottom-right hit before any mouse input.
+        $x=0;$y=0;$found=$false
+        foreach($inset in @(4,6,2,8)){
+            $cx=[int]$snapshot.window.right-$inset;$cy=[int]$snapshot.window.bottom-$inset
+            Require ([BcsNativeQaInput]::GetForegroundWindow() -eq $hwnd -and [BcsNativeQaInput]::Owner($hwnd) -eq $player.Id) 'Foreground or owner lost during corner hit-test.'
+            $hit=[BcsNativeQaInput]::CornerHit($hwnd,$cx,$cy)
+            $dragTrace.Add([ordered]@{stage='corner-probe';utc=[DateTime]::UtcNow.ToString('o');x=$cx;y=$cy;hit=$hit})
+            if($hit -eq 17){$x=$cx;$y=$cy;$found=$true;break}
+        }
+        Save-State
+        Require $found 'No owned bottom-right resize hit (HTBOTTOMRIGHT); no mouse button pressed.'
         Require ([BcsNativeQaInput]::SetCursorPos($x,$y)) 'Cannot position resize cursor.'
+        $point=New-Object BcsNativeQaInput+Point
+        Require ([BcsNativeQaInput]::GetCursorPos([ref]$point) -and $point.X -eq $x -and $point.Y -eq $y) 'Resize cursor did not reach verified point.'
+        Require ([BcsNativeQaInput]::CornerHit($hwnd,$x,$y) -eq 17) 'Owned resize corner changed before mouse down.'
         Require ([BcsNativeQaInput]::GetForegroundWindow() -eq $hwnd -and [BcsNativeQaInput]::Owner($hwnd) -eq $player.Id) 'Foreground or owner lost before mouse down.'
         [BcsNativeQaInput]::mouse_event(2,0,0,0,[UIntPtr]::Zero); $held=$true
         Start-Sleep -Milliseconds 200
         for($i=1;$i -le 6;$i++){
-            Require ([BcsNativeQaInput]::GetForegroundWindow() -eq $hwnd -and [BcsNativeQaInput]::Owner($hwnd) -eq $player.Id) 'Foreground or owner lost during drag.'
+            $fg=[BcsNativeQaInput]::GetForegroundWindow();$owner=[BcsNativeQaInput]::Owner($hwnd)
+            $point=New-Object BcsNativeQaInput+Point
+            $cursorKnown=[BcsNativeQaInput]::GetCursorPos([ref]$point)
+            $dragTrace.Add([ordered]@{stage='before-move';utc=[DateTime]::UtcNow.ToString('o');index=$i;foreground=('0x{0:X}' -f $fg.ToInt64());foregroundPid=[BcsNativeQaInput]::Owner($fg);expectedHwnd=('0x{0:X}' -f $hwnd.ToInt64());expectedPid=$player.Id;owner=$owner;cursorKnown=$cursorKnown;x=$point.X;y=$point.Y})
+            Require ($fg -eq $hwnd -and $owner -eq $player.Id) 'Foreground or owner lost during drag.'
             Require ([BcsNativeQaInput]::SetCursorPos(($x-16*$i),($y-16*$i))) 'Resize cursor movement failed.'
             Start-Sleep -Milliseconds 80
         }
     } finally {
         if($held){[BcsNativeQaInput]::mouse_event(4,0,0,0,[UIntPtr]::Zero)}
         [void][BcsNativeQaInput]::SetThreadDpiAwarenessContext($prior)
+        Save-State
     }
     Start-Sleep -Milliseconds 1600
 }
@@ -574,6 +630,11 @@ try {
         if($cleanup.error){Write-Warning $cleanup.error}
     }
     if($state.status -eq 'Failed'){
+        try {
+            $state['productionFingerprintAfterFailureCleanup']=ProductionFingerprint
+            $state['isolatedFingerprintAfterFailureCleanup']=PreferenceFingerprint ('display.v2.qa.'+$qaId)
+            $state['productionFingerprintUnchangedAfterFailureCleanup']=($state.productionFingerprintAfterFailureCleanup -eq $productionBefore)
+        } catch {$state['failureCleanupFingerprintError']=$_.ToString();Write-Warning ('Failure cleanup fingerprint read failed: '+$_.ToString())}
         try {Observe-EnginePreferences 'AfterFailureCleanup'} catch {Write-Warning ('Engine preference observation failed: '+$_.ToString())}
     }
     $state.finishedUtc=[DateTime]::UtcNow.ToString('o')
