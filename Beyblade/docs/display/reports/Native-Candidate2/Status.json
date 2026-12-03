@@ -1,0 +1,22 @@
+﻿{
+    "status":  "Failed",
+    "qaId":  "0434d5032ab3434cb1b1bd554432207b",
+    "exe":  "D:\\Unity\\Beyblade\\Beyblade\\Builds\\WindowsDisplayCandidate2\\BeybladeCombatSimulator.exe",
+    "exeSha256":  "3D2B0639CCC2E3BF326257F74AFCF6832808836A9BDB66B01473FE4D4D093889",
+    "assemblySha256":  "4B2946022A841043E19E059FC310FB48B2B36D0D81B30B3218657A6C71E0797F",
+    "startedUtc":  "2026-12-03T09:48:55.2923079Z",
+    "steps":  [
+
+              ],
+    "error":  "Cannot focus player. Run on unlocked interactive Windows desktop.",
+    "finishedUtc":  "2026-12-03T09:49:11.7739883Z",
+    "productionFingerprintBefore":  "absent",
+    "isolatedFingerprintBefore":  "absent",
+    "cleanup":  {
+                    "pid":  47804,
+                    "closeRequested":  true,
+                    "exited":  true,
+                    "exitCode":  0,
+                    "error":  null
+                }
+}

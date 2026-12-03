@@ -1,0 +1,82 @@
+﻿{
+    "status":  "Failed",
+    "qaId":  "f99671281c154d6bb2335bf684125c1b",
+    "exe":  "D:\\Unity\\Beyblade\\Beyblade\\Builds\\WindowsDisplayCandidate2\\BeybladeCombatSimulator.exe",
+    "exeSha256":  "3D2B0639CCC2E3BF326257F74AFCF6832808836A9BDB66B01473FE4D4D093889",
+    "assemblySha256":  "4B2946022A841043E19E059FC310FB48B2B36D0D81B30B3218657A6C71E0797F",
+    "startedUtc":  "2026-12-03T09:54:39.4551936Z",
+    "steps":  [
+                  {
+                      "name":  "Fresh isolated native borderless startup",
+                      "utc":  "2026-12-03T09:54:46.2297882Z",
+                      "passed":  true
+                  },
+                  {
+                      "name":  "F11 enters windowed and Keep commits",
+                      "utc":  "2026-12-03T09:54:47.9913577Z",
+                      "passed":  true
+                  },
+                  {
+                      "name":  "Native mouse drag changes client geometry",
+                      "utc":  "2026-12-03T09:54:50.6573534Z",
+                      "passed":  true
+                  }
+              ],
+    "error":  "Native observation assertions failed: Expected caption, resizable frame and maximize box.; Expected client within monitor work area.; Expected IsZoomed true.",
+    "finishedUtc":  "2026-12-03T09:54:52.9719696Z",
+    "productionFingerprintBefore":  "absent",
+    "isolatedFingerprintBefore":  "absent",
+    "focusAttempts":  [
+                          {
+                              "utc":  "2026-12-03T09:54:46.2841962Z",
+                              "playerPid":  23408,
+                              "playerSession":  6,
+                              "callerSession":  6,
+                              "callerDesktop":  "Default",
+                              "inputDesktop":  "Default",
+                              "foregroundPidBefore":  39192,
+                              "method":  "attached-foreground",
+                              "focused":  true
+                          },
+                          {
+                              "utc":  "2026-12-03T09:54:47.0914458Z",
+                              "playerPid":  23408,
+                              "playerSession":  6,
+                              "callerSession":  6,
+                              "callerDesktop":  "Default",
+                              "inputDesktop":  "Default",
+                              "foregroundPidBefore":  23408,
+                              "method":  "already-foreground",
+                              "focused":  true
+                          },
+                          {
+                              "utc":  "2026-12-03T09:54:47.5267784Z",
+                              "playerPid":  23408,
+                              "playerSession":  6,
+                              "callerSession":  6,
+                              "callerDesktop":  "Default",
+                              "inputDesktop":  "Default",
+                              "foregroundPidBefore":  23408,
+                              "method":  "already-foreground",
+                              "focused":  true
+                          },
+                          {
+                              "utc":  "2026-12-03T09:54:48.0137067Z",
+                              "playerPid":  23408,
+                              "playerSession":  6,
+                              "callerSession":  6,
+                              "callerDesktop":  "Default",
+                              "inputDesktop":  "Default",
+                              "foregroundPidBefore":  23408,
+                              "method":  "already-foreground",
+                              "focused":  true
+                          }
+                      ],
+    "cleanup":  {
+                    "pid":  23408,
+                    "closeRequested":  true,
+                    "exited":  true,
+                    "exitCode":  0,
+                    "error":  null
+                }
+}
