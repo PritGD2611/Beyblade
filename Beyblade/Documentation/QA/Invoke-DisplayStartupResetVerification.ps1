@@ -2,7 +2,8 @@
 param(
     [Parameter(Mandatory=$true)][string]$PriorNativeStatus,
     [Parameter(Mandatory=$true)][string]$BuildIdentity,
-    [Parameter(Mandatory=$true)][string]$OutputDir
+    [Parameter(Mandatory=$true)][string]$OutputDir,
+    [switch]$VerifiedWindowedSeedOnly
 )
 $ErrorActionPreference='Stop'
 
@@ -132,6 +133,72 @@ function Verify-ResetRecord($snapshot) {
     return $r
 }
 
+# This exception to the full-run gate is deliberately limited to a completed
+# real windowed Keep followed by the precise pre-mouse-down cursor failure.
+function Get-SeedFingerprint($prior,[bool]$seedOnly) {
+    Require ($prior.finishedUtc -and $prior.qaId -cmatch '^[a-f0-9]{32}$') 'Invalid terminal seed identity.'
+    if(!$seedOnly){
+        Require ($prior.status -ceq 'Passed' -and $prior.isolatedFingerprintAfterRestart -and
+            $prior.isolatedFingerprintAfterRestart -ne 'absent' -and
+            $prior.isolatedFingerprintAfterFirstRun -ceq $prior.isolatedFingerprintAfterRestart) 'Prior native evidence does not prove a persisted isolated restart.'
+        return $prior.isolatedFingerprintAfterRestart
+    }
+    Require ($prior.status -ceq 'Failed' -and $prior.phase -ceq 'Resize: drag owned window' -and
+        $prior.error -ceq 'Resize cursor did not reach verified point.' -and !$prior.engineException) 'Seed-only route requires the exact cursor-positioning failure.'
+    Require (@($prior.steps).Count -eq 2 -and $prior.steps[0].passed -eq $true -and $prior.steps[1].passed -eq $true -and
+        $prior.steps[0].name -ceq 'Fresh isolated native borderless startup' -and
+        $prior.steps[1].name -ceq 'F11 enters windowed and Keep commits') 'Seed-only route requires exactly the two verified seed steps.'
+    Require ($prior.cleanup.closeRequested -eq $true -and $prior.cleanup.exited -eq $true -and
+        $null -ne $prior.cleanup.exitCode -and $prior.cleanup.exitCode -eq 0 -and !$prior.cleanup.error -and
+        $prior.cleanup.pid -gt 0 -and $prior.cleanup.pid -eq $prior.inputReadiness.playerPid -and
+        $prior.inputReadiness.foregroundVerified -eq $true) 'Seed-only route requires graceful owned-player cleanup.'
+    Require ($prior.productionFingerprintUnchangedAfterFailureCleanup -eq $true -and $prior.productionFingerprintBefore -and
+        $prior.productionFingerprintBefore -ceq $prior.productionFingerprintAfterFailureCleanup -and
+        $prior.isolatedFingerprintBefore -ceq 'absent' -and $prior.isolatedFingerprintAfterFailureCleanup -cmatch '^[A-Za-z0-9+/]{43}=$') 'Seed-only preference isolation not established.'
+    Require (@($prior.dragTrace).Count -eq 1 -and $prior.dragTrace[0].stage -ceq 'corner-probe' -and
+        $prior.dragTrace[0].hit -eq 17) 'Seed-only route requires cursor failure before mouse-down.'
+    return $prior.isolatedFingerprintAfterFailureCleanup
+}
+function Verify-WindowedSeedEvidence($prior,$native,$kept,$record,[string[]]$lines) {
+    Require ($native.pid -eq $prior.cleanup.pid -and $kept.pid -eq $prior.cleanup.pid -and
+        $native.hwnd -ceq $prior.ownedHwnd -and $kept.hwnd -ceq $prior.ownedHwnd -and
+        $kept.visible -and $kept.caption -and $kept.resizable -and $kept.maximizeBox -and
+        !$kept.maximized -and !$kept.minimized -and $kept.clientWithinWorkArea -and !$kept.clientCoversMonitor -and
+        @($kept.errors).Count -eq 0 -and @($native.errors).Count -eq 0) 'Seed-only independent HWND/geometry evidence failed.'
+    foreach($p in 'left','top','right','bottom','width','height'){
+        Require ($native.window.$p -eq $native.monitor.$p -and $native.client.$p -eq $native.monitor.$p -and
+            $kept.monitor.$p -eq $native.monitor.$p) "Seed monitor geometry mismatch: $p."
+    }
+    foreach($rect in @($kept.window,$kept.client,$kept.monitor,$kept.workArea)){
+        Require ($rect.width -gt 0 -and $rect.height -gt 0 -and $rect.right-$rect.left -eq $rect.width -and
+            $rect.bottom-$rect.top -eq $rect.height) 'Invalid seed rectangle.'
+    }
+    Require ($kept.window.left -ge $kept.workArea.left -and $kept.window.top -ge $kept.workArea.top -and
+        $kept.window.right -le $kept.workArea.right -and $kept.window.bottom -le $kept.workArea.bottom -and
+        $kept.client.left -ge $kept.window.left -and $kept.client.top -ge $kept.window.top -and
+        $kept.client.right -le $kept.window.right -and $kept.client.bottom -le $kept.window.bottom) 'Seed window/client containment failed.'
+    Require ($record.fpsCap -eq -1 -and $record.vSync -eq $false -and $record.lockAspect -eq $false -and
+        $record.renderScale -eq 1) 'Seed timing or default options differ.'
+    $rate=$record.refreshNumerator.ToString()+'/'+$record.refreshDenominator.ToString()+' monitor='+$record.monitorId
+    $borderless='FullScreenWindow '+$native.client.width+'x'+$native.client.height+' @ '+$rate
+    $windowed='Windowed '+$kept.client.width+'x'+$kept.client.height+' @ '+$rate
+    Require (@($prior.f11Edges).Count -eq 1 -and $prior.f11Edges[0].name -ceq '02-f11-windowed-candidate' -and
+        $prior.f11Edges[0].marker -cmatch ('^DISPLAY_NATIVE_QA F11_EDGE id='+[regex]::Escape($prior.qaId)+' .*focused=True .*current=True enabled=True held=True applying=False modal=False accepted=True$')) 'Actual accepted F11 edge missing.'
+    $expected=@(('DISPLAY native QA persistence key=display.v2.qa.'+$prior.qaId),'DISPLAY Applying saved display settings.',
+        ('DISPLAY request '+$borderless),('DISPLAY verified '+$borderless),'DISPLAY Display settings verified.',
+        $prior.inputReadiness.marker,$prior.f11Edges[0].marker,'DISPLAY Toggling display mode.',('DISPLAY request '+$windowed),
+        ('DISPLAY verified '+$windowed),'DISPLAY Keep these settings? Reverting in 15 s.','DISPLAY Display settings kept.')
+    $actual=@($lines|Where-Object {$_ -cmatch '^DISPLAY (native QA persistence key=|Applying saved display settings|request |verified |Display settings verified|Toggling display mode|Keep these settings|Display settings kept)|^DISPLAY_NATIVE_QA (READY|F11_EDGE)'})
+    Require ($actual.Count -eq $expected.Count) 'Missing or additional seed transaction markers.'
+    for($i=0;$i -lt $expected.Count;$i++){Require ($actual[$i] -ceq $expected[$i]) "Seed transaction mismatch at $i."}
+    Require ($prior.inputReadiness.marker -cmatch ('^DISPLAY_NATIVE_QA READY id='+[regex]::Escape($prior.qaId)+' .*focused=True .*enabled=True idle=True$') -and
+        $prior.lastLogWait.kind -ceq 'matched' -and $prior.lastLogWait.message -ceq 'DISPLAY Display settings kept.' -and
+        !($lines -match '^(DISPLAY (request failed|Display request failed|preference save failed|Launch display preserved)|Crash!!!|Unrecoverable D3D12 device error|[A-Za-z0-9_.]+Exception:)') -and
+        !($lines -match 'Preferences could not be saved') -and
+        @($lines|Where-Object {$_ -ceq '[Physics::Module] Cleanup current backend.'}).Count -eq 1 -and
+        @($lines|Where-Object {$_ -ceq 'Input System module state changed to: Shutdown.'}).Count -eq 1) 'Seed log does not prove a clean committed windowed seed.'
+}
+
 # Resolve and protect historical input evidence before creating the new output.
 $PriorNativeStatus=(Resolve-Path -LiteralPath $PriorNativeStatus).Path
 $BuildIdentity=(Resolve-Path -LiteralPath $BuildIdentity).Path
@@ -150,9 +217,9 @@ Save-State
 try {
     $prior=Get-Content -LiteralPath $PriorNativeStatus -Raw|ConvertFrom-Json
     $build=Get-Content -LiteralPath $BuildIdentity -Raw|ConvertFrom-Json
-    Require ($prior.status -ceq 'Passed' -and $prior.finishedUtc -and $prior.qaId -cmatch '^[a-f0-9]{32}$' -and
-        $prior.isolatedFingerprintAfterRestart -and $prior.isolatedFingerprintAfterRestart -ne 'absent' -and
-        $prior.isolatedFingerprintAfterFirstRun -ceq $prior.isolatedFingerprintAfterRestart) 'Prior native evidence does not prove a persisted isolated restart.'
+    $seedFingerprint=Get-SeedFingerprint $prior ([bool]$VerifiedWindowedSeedOnly)
+    $state.seedScope=if($VerifiedWindowedSeedOnly){'verified seed only; full native sequence failed'}else{'verified full native restart'}
+    $state.seedSourceStatus=$prior.status
     $qaId=$prior.qaId; $state.qaId=$qaId
     $exe=(Resolve-Path -LiteralPath $build.exe).Path
     $assembly=(Resolve-Path -LiteralPath $build.assembly).Path
@@ -161,19 +228,21 @@ try {
     Require ($assembly -ieq (Join-Path (Split-Path $exe -Parent) (([IO.Path]::GetFileNameWithoutExtension($exe))+'_Data\Managed\Assembly-CSharp.dll'))) 'Assembly is not from the selected executable.'
     $state.exe=$exe; $state.exeSha256=$build.exeSha256; $state.assemblySha256=$build.assemblySha256
     $freshPath=Join-Path $priorDir '01-fresh-borderless.json'
-    $restartPath=Join-Path $priorDir '15-restart-windowed.json'
+    $restartPath=Join-Path $priorDir $(if($VerifiedWindowedSeedOnly){'03-kept-windowed.json'}else{'15-restart-windowed.json'})
     $native=Get-Content -LiteralPath $freshPath -Raw|ConvertFrom-Json
     $restart=Get-Content -LiteralPath $restartPath -Raw|ConvertFrom-Json
     Require ($native.expected -eq 'Borderless' -and $native.assertionsPassed -and $native.primaryMonitor -and $native.clientCoversMonitor -and
         $restart.expected -eq 'Windowed' -and $restart.assertionsPassed -and $restart.primaryMonitor) 'Historical native geometry evidence is not suitable.'
-    $state.historicalEvidence=@(foreach($p in @($PriorNativeStatus,$BuildIdentity,$freshPath,$restartPath,(Join-Path $priorDir 'Fresh.log'),(Join-Path $priorDir 'Restart.log'))){
+    $evidencePaths=@($PriorNativeStatus,$BuildIdentity,$freshPath,$restartPath,(Join-Path $priorDir 'Fresh.log'))
+    if(!$VerifiedWindowedSeedOnly){$evidencePaths+=Join-Path $priorDir 'Restart.log'}
+    $state.historicalEvidence=@(foreach($p in $evidencePaths){
         [ordered]@{path=$p;sha256=(Get-FileHash -LiteralPath $p).Hash}
     })
     $root=Join-Path $env:USERPROFILE ('AppData\LocalLow\DefaultCompany\Beyblade\DisplayNativeQA\'+$qaId)
     $state.isolatedRoot=$root
     Require (!(Test-Path -LiteralPath $root)) 'Historical isolated profile/replay root exists; refusing to consume it.'
     $before=Save-Preferences 'Before'
-    Require ($before.isolatedFingerprint -ceq $prior.isolatedFingerprintAfterRestart) 'Live isolated fingerprint differs from recorded restart.'
+    Require ($before.isolatedFingerprint -ceq $seedFingerprint) 'Live isolated fingerprint differs from recorded seed.'
     $priorRecord=Read-IsolatedRecord $before
     Require ($priorRecord.version -eq 2 -and $priorRecord.mode -eq 3 -and $priorRecord.width -eq $restart.client.width -and
         $priorRecord.height -eq $restart.client.height -and $priorRecord.windowWidth -eq $restart.client.width -and
@@ -185,6 +254,12 @@ try {
     $expectedDescription='FullScreenWindow '+$native.client.width+'x'+$native.client.height+' @ '+$priorRecord.refreshNumerator+'/'+$priorRecord.refreshDenominator+' monitor='+$priorRecord.monitorId
     $freshLines=Get-Content -LiteralPath (Join-Path $priorDir 'Fresh.log')
     Require ($freshLines -ccontains ('DISPLAY verified '+$expectedDescription)) 'Native reset target does not match historical engine evidence.'
+    if($VerifiedWindowedSeedOnly){
+        Require ($before.productionFingerprint -ceq $prior.productionFingerprintBefore) 'Production preference differs from seed baseline.'
+        Verify-WindowedSeedEvidence $prior $native $restart $priorRecord $freshLines
+        $state.seedOnlyVerified=$true
+        $state.seedOriginalFailure=$prior.error
+    }
     $state.expectedDescription=$expectedDescription
     Require (@(Get-Process -Name ([IO.Path]::GetFileNameWithoutExtension($exe)) -ErrorAction SilentlyContinue).Count -eq 0) 'Another player is active; do not run startup reset concurrently.'
     Phase 'Launch isolated startup reset'
