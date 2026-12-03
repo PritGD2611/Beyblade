@@ -1,0 +1,134 @@
+Mono path[0] = 'D:/Unity/Beyblade/Beyblade/Builds/WindowsMultiBeyFinal1/BeybladeCombatSimulator_Data/Managed'
+Mono config path = 'D:/Unity/Beyblade/Beyblade/Builds/WindowsMultiBeyFinal1/MonoBleedingEdge/etc'
+Input System module state changed to: Initialized.
+[Physics::Module] Initialized fallback backend.
+[Physics::Module] Id: 0xdecafbad
+Initialize engine version: 6000.3.8f1 (1c7db571dde0)
+[Subsystems] Discovering subsystems at path D:/Unity/Beyblade/Beyblade/Builds/WindowsMultiBeyFinal1/BeybladeCombatSimulator_Data/UnitySubsystems
+Forcing GfxDevice: Null
+GfxDevice: creating device client; kGfxThreadingModeNonThreaded
+NullGfxDevice:
+    Version:  NULL 1.0 [1.0]
+    Renderer: Null Device
+    Vendor:   Unity Technologies
+Begin MonoManager ReloadAssembly
+- Loaded All Assemblies, in  0.200 seconds
+- Finished resetting the current domain, in  0.003 seconds
+[Physics::Module] Selected backend.
+[Physics::Module] Name: PhysX
+[Physics::Module] Id: 0xf2b8ea05
+[Physics::Module] SDK Version: 4.1.2
+[Physics::Module] Integration Version: 1.0.0
+[Physics::Module] Threading Mode: Multi-Threaded
+Microsoft Media Foundation video decoding to texture disabled: graphics device is Null, only Direct3D 11 and Direct3D 12 (only on desktop) are supported for hardware-accelerated video decoding.
+UnloadTime: 1.374300 ms
+BCS_SMOKE ISOLATED root=C:/Users/Prit/AppData/LocalLow/DefaultCompany/Beyblade\OnlineQA\08445e75ea8b45569bd55080613a690b
+BCS_SMOKE UI CLICK Multiplayer
+BCS_SMOKE UI CLICK Edit room code
+BCS_SMOKE UI ROOM ENTERED BCS-c122bb4c2473
+BCS_SMOKE UI CLICK Room capacity: 4
+BCS_SMOKE UI CLICK Room capacity: 5
+BCS_SMOKE UI CLICK Room capacity: 6
+BCS_SMOKE UI CLICK Room capacity: 7
+BCS_SMOKE UI CLICK Room capacity: 8
+<color=#144078>[Fusion]</color> [Host] [StartGame] SDK: 2.1.4, CloudConnectionLostMode=MoveSessionToNewRoom, [StartGameArgs: GameMode=Host, SessionName=BCS-c122bb4c2473, IsVisible=False, IsOpen=True, Address=, CustomPublicAddress=, SessionProperties=bcs_protocol=[SessionProperty: 5, Type=System.Int32], bcs_catalog=[SessionProperty: d3e627f18d20ea0160f549b89a202e2354f1019bcb5ff9f5fae9d094217ce6cf, Type=System.String], , CustomSTUNServer=, AuthValues=, CustomPhotonAppSettings=, SessionNameGenerator=, ObjectProvider=Beyblade Online Runner (Fusion.NetworkObjectProviderDefault), SceneManager=Beyblade Online Runner (Fusion.NetworkSceneManagerDefault), PlayerCount=2, Scene=, DisableNATPunchthrough=False, DisableRelayFallback=False, DisableServerOffCloudShutdown=False, CustomCallbackInterfaces=, ConnectionToken=Length: 32, CustomLobbyName=, EnableClientSessionCreation=False, HostMigrationToken=, StartGameCancellationToken=System.Threading.CancellationToken, UseCachedRegions=, MatchmakingMode=]
+BCS_SMOKE UI CLICK Host room
+<color=#144078>[Fusion]</color> [Host] [Session] Joined Session=BCS-c122bb4c2473 at 2026-12-03T05:01:44.5670293Z: Region=asia, Actor=1, PlayerCount=1, Protocol=Udp, CloudDisconnectTimeout=5000ms
+<color=#144078>[Fusion]</color> NetworkRunner started with no scene in StartGameArgs.Scene. No network scene will be loaded and no scene NetworkObjects will be spawned.
+<color=#144078>[Fusion]</color> adding player [Player:1]
+BCS_SMOKE CONNECTED host
+BCS_SMOKE SHARE CODE code=asia@BCS-c122bb4c2473 room=BCS-c122bb4c2473
+<color=#144078>[Fusion]</color> RegisterUniqueIdPlayerMapping actorid:2 id:14557296424971548733, player:[Player:2]
+Online compatibility: refused missing or mismatched catalog/protocol connection token.
+<color=#144078>[Fusion]</color> RegisterUniqueIdPlayerMapping actorid:3 id:5435425560081425797, player:[Player:3]
+Online compatibility: refused missing or mismatched catalog/protocol connection token.
+<color=#144078>[Fusion]</color> RegisterUniqueIdPlayerMapping actorid:4 id:10629885999936413104, player:[Player:4]
+<color=#144078>[Fusion]</color> adding player [Player:4]
+<color=#144078>[Fusion]</color> [Host] [Connect] Player [Player:4] connected: Direct, Port=50943
+BCS_SMOKE THIRD PEER GATE READY slot=0 round=2
+BCS_SMOKE THIRD PEER PAIR INTACT slot=0 round=2
+BCS_SMOKE NO LOCAL REWARDS
+BCS_SMOKE UI CLICK Ready
+BCS_SMOKE UI CLICK LAUNCH
+BCS_SMOKE LAUNCH TIMEOUT ARMED slot=0 round=2 remaining=29.094 launchedA=1 launchedB=0
+BCS_SMOKE NO LOCAL REWARDS
+BCS_SMOKE LAUNCH TIMEOUT RESET slot=0 round=3 previous=2 waited=29.954
+BCS_SMOKE LAUNCH TIMEOUT NEGATIVES slot=0 round=3 previous=2
+BCS_SMOKE LAUNCH TIMEOUT UI READY slot=0 round=3
+BCS_SMOKE UI CLICK Online spin direction
+BCS_SMOKE NO LOCAL REWARDS
+BCS_SMOKE UI CLICK Ready
+BCS_SMOKE UI CLICK LAUNCH
+BCS_SMOKE LAUNCH LEAVE ARMED slot=0 round=3 remaining=29.094 launchedA=1 launchedB=0
+<color=#144078>[Fusion]</color> [Host] [Disconnect] Player [Player:4] disconnected at 2026-12-03T05:03:21.3582587Z: Direct, Port=50943, IdleTime=0.005s, Rtt=25ms, ReceiveWindow=AllPlayerConnections, BytesIn2s=6959 (2.4s), BytesIn10s=29231 (10.4s), LongestReceiveGap2s=36ms, LongestReceiveGap10s=36ms, [DisconnectInfo: Player=[Player:4], ShutdownReason=Ok, NetDisconnectReason=ByRemote, Token=null, PluginDisconnectReason=null, CloudDisconnectCause=null, Message=null] | Cloud=Joined, LastReceive=15ms, Rtt=87ms, LongestDispatchGap=245ms, LongestSendGap=252ms, ReceiveWindow=CloudConnection, BytesIn2s=256 (2.3s), BytesIn10s=1152 (10.3s), LongestReceiveGap2s=308ms, LongestReceiveGap10s=448ms
+BCS_SMOKE NO LOCAL REWARDS
+BCS_SMOKE LAUNCH LEAVE HOST RESET slot=0 round=3 code=asia@BCS-c122bb4c2473
+<color=#144078>[Fusion]</color> RegisterUniqueIdPlayerMapping actorid:5 id:17391963896334477249, player:[Player:5]
+<color=#144078>[Fusion]</color> adding player [Player:5]
+<color=#144078>[Fusion]</color> [Host] [Connect] Player [Player:5] connected: Direct, Port=63279
+BCS_SMOKE NO LOCAL REWARDS
+BCS_SMOKE LAUNCH LEAVE REJOIN READY slot=0 round=5 previous=3
+BCS_SMOKE LAUNCH LEAVE UI READY slot=0 round=5
+BCS_SMOKE CONTROL RESET slot=0 iteration=1 round=5
+BCS_SMOKE SELECTIONS iteration=1 round=5 a=blade_ember/ratchet_standard/tip_ball/Right b=blade_ember/ratchet_standard/tip_ball/Right stadium=standard
+BCS_SMOKE READY REQUEST slot=0 round=5 iteration=1
+BCS_SMOKE SELECTIONS LOCKED iteration=1 round=5
+BCS_SMOKE RUNNING iteration=1 round=5
+BCS_SMOKE RESULT winner=0 reason=SpinOut elapsed=148.475 rpmA=1033.36 rpmB=0.00 iteration=1 round=5
+BCS_SMOKE HOST REPLAY VERIFIED iteration=1 round=5 id=5a10cb37206b4efab5d8d0ce76faf694 frames=507
+BCS_SMOKE NO LOCAL REWARDS
+BCS_SMOKE REMATCH REQUEST iteration=1 round=5 slot=0
+BCS_SMOKE CONTROL RESET slot=0 iteration=2 round=6
+BCS_SMOKE REMATCH READY iteration=2 round=6
+BCS_SMOKE UI CLICK Online next blade
+BCS_SMOKE UI CLICK Online next blade
+BCS_SMOKE UI CLICK Online next blade
+BCS_SMOKE UI CLICK Online next blade
+BCS_SMOKE UI CLICK Online next blade
+BCS_SMOKE UI CLICK Online next blade
+BCS_SMOKE UI CLICK Online next blade
+BCS_SMOKE UI CLICK Online next ratchet
+BCS_SMOKE UI CLICK Online next tip
+BCS_SMOKE UI CLICK Online next arena
+BCS_SMOKE UI CLICK Online next arena
+BCS_SMOKE UI CUSTOMIZED slot=0 round=6
+BCS_SMOKE SELECTIONS iteration=2 round=6 a=blade_solaris/ratchet_anchor/tip_needle/Right b=blade_frostbite/ratchet_feather/tip_ball/Left stadium=bank
+BCS_SMOKE EXPANDED EQUAL ACCESS slot=0 round=6 blade=blade_solaris
+BCS_SMOKE UI CLICK Ready
+BCS_SMOKE READY REQUEST slot=0 round=6 iteration=2
+BCS_SMOKE SELECTIONS LOCKED iteration=2 round=6
+BCS_SMOKE KEYBOARD LAUNCH VERIFIED slot=0 round=6 key=J charge=0.770007 quality=0.962508 rpm=7462.508 aim=2.753 tilt=9.001 direction=Right
+BCS_SMOKE UI LAUNCH slot=0 round=6
+BCS_SMOKE RUNNING iteration=2 round=6
+BCS_SMOKE CONTROL APPLIED slot=0 iteration=2 round=6 seq=2 energy=0.000122
+BCS_SMOKE CONTROL SENDER BOUNDED slot=0 round=6 accepted=0
+BCS_SMOKE RESULT winner=0 reason=SpinOut elapsed=191.338 rpmA=622.90 rpmB=0.00 iteration=2 round=6
+BCS_SMOKE HOST REPLAY VERIFIED iteration=2 round=6 id=6a5f4689a9b04de6af09e6482dec2823 frames=653
+BCS_SMOKE NO LOCAL REWARDS
+BCS_SMOKE UI CLICK Request rematch
+BCS_SMOKE REMATCH REQUEST iteration=2 round=6 slot=0
+BCS_SMOKE CONTROL RESET slot=0 iteration=3 round=7
+BCS_SMOKE REMATCH READY iteration=3 round=7
+BCS_SMOKE SELECTIONS iteration=3 round=7 a=blade_ember/ratchet_standard/tip_ball/Right b=blade_ember/ratchet_standard/tip_ball/Right stadium=standard
+BCS_SMOKE READY REQUEST slot=0 round=7 iteration=3
+BCS_SMOKE SELECTIONS LOCKED iteration=3 round=7
+BCS_SMOKE RUNNING iteration=3 round=7
+BCS_SMOKE CONTROL APPLIED slot=0 iteration=3 round=7 seq=2 energy=0.000929
+<color=#144078>[Fusion]</color> [Host] [Disconnect] Player [Player:5] disconnected at 2026-12-03T05:09:27.0116627Z: Direct, Port=63279, IdleTime=0.000s, Rtt=8ms, ReceiveWindow=AllPlayerConnections, BytesIn2s=8025 (2.1s), BytesIn10s=32617 (10.1s), LongestReceiveGap2s=32ms, LongestReceiveGap10s=32ms, [DisconnectInfo: Player=[Player:5], ShutdownReason=Ok, NetDisconnectReason=ByRemote, Token=null, PluginDisconnectReason=null, CloudDisconnectCause=null, Message=null] | Cloud=Joined, LastReceive=185ms, Rtt=89ms, LongestDispatchGap=245ms, LongestSendGap=252ms, ReceiveWindow=CloudConnection, BytesIn2s=320 (2.9s), BytesIn10s=1248 (10.9s), LongestReceiveGap2s=312ms, LongestReceiveGap10s=349ms
+BCS_SMOKE CONTROL ABANDONED CLEARED round=7
+BCS_SMOKE HOST REPLAY VERIFIED iteration=3 round=7 id=7986bdc3be7e471fa81548ab013a0887 frames=2
+BCS_SMOKE NO LOCAL REWARDS
+BCS_SMOKE DISCONNECTED iteration=3 round=7 elapsed=0.279 winner=0 reason=Disconnect
+<color=#144078>[Fusion]</color> RegisterUniqueIdPlayerMapping actorid:6 id:13458598560272748530, player:[Player:6]
+<color=#144078>[Fusion]</color> adding player [Player:6]
+<color=#144078>[Fusion]</color> [Host] [Connect] Player [Player:6] connected: Direct, Port=61234
+BCS_SMOKE CONTROL RESET slot=0 iteration=4 round=8
+BCS_SMOKE REJOIN READY slot=0 round=8 previous=7
+BCS_SMOKE SELECTIONS iteration=4 round=8 a=blade_ember/ratchet_standard/tip_ball/Right b=blade_ember/ratchet_standard/tip_ball/Right stadium=standard
+BCS_SMOKE READY REQUEST slot=0 round=8 iteration=4
+BCS_SMOKE SELECTIONS LOCKED iteration=4 round=8
+BCS_SMOKE RUNNING iteration=4 round=8
+BCS_SMOKE CONTROL APPLIED slot=0 iteration=4 round=8 seq=7 energy=0.016372
+BCS_SMOKE REJOIN RUNNING slot=0 round=8 elapsed=0.654
+BCS_SMOKE HOST ABRUPT EXIT round=8
+BCS_SMOKE NO LOCAL REWARDS

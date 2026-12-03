@@ -1,6 +1,6 @@
 # Multi-Bey acceptance report
 
-Status: **checkpoint candidate verified for native, focused offline, and indexed online matrix; final regression pending**. Baseline commit `27766a8` (WindowsVfxPhase8). A test written or a feature implemented does not mark a criterion passed. Evidence below is tied to the named candidate; subsequent changes need a new build and affected regression gates.
+Status: **Final1 native, 1080p standalone, partial-capacity and indexed matrix verified; final recovery and 1000×600 follow-up pending**. Baseline commit `27766a8` (WindowsVfxPhase8). A test written or a feature implemented does not mark a criterion passed. Evidence below is tied to the named candidate; subsequent changes need a new build and affected regression gates.
 
 | PROMPT.md criterion | Status | Required evidence |
 |---|---|---|
@@ -11,7 +11,7 @@ Status: **checkpoint candidate verified for native, focused offline, and indexed
 | [x] Normal 2–8, default 4 | Native and checkpoint standalone passed | 21 actual original/rematch/changed-arena matches across 2–8; checkpoint 2/4/8 standalone completed. Final1 graphical follow-up remains separate. |
 | [x] Career 4+ with placement rewards and preserved saves | Native and checkpoint standalone passed | Actual Rookie 4/4/4 and strict Masters 6/7/8 titles, ordinary tier-five 8-slot match, real controlled KO award, migration/backup/replay/duplicate rejection. |
 | [ ] Online configurable 2–8; host start, join/leave and authority | Pending | Actual independent 2/4/8 clients, partial lobby start, mid-round departure, match completion and per-client replicated states; if unavailable retain explicit manual gap |
-| [ ] Eight-top stable frame rate before/after | Pending | Same candidate/hardware/quality/resolution 2/4/8 samples, mean FPS, p95 frame time, substep time and allocation evidence if available |
+| [x] Eight-top stable frame rate before/after | Measured on test hardware | Final1 1080p isolated 2/4/8 early live samples; eight-top 611.19 FPS / 2.764 ms p95 with all eight alive, plus 30s sample. Checkpoint 1000×600 and historical two-top reference retained separately. |
 | [ ] HUD, camera and elimination feedback for N=2–8 | Pending | Live captures at 1000×600 and 1920×1080; local highlight, spectator view, all alive within frame and eliminated panels |
 | [ ] No regressions, tests pass, changelog | Pending | Full EditMode/PlayMode XML, zero new build warnings/errors, full offline and online regression, disk/replay audit, changelog |
 
@@ -116,5 +116,37 @@ After the 407-case full suite, the additional EditMode test `MastersChampionship
 | Final | 8 | Slot 0 / 1st | Venom / Feather / Needle, Left, q=1, tilt=8, aim=-15 | 5/6 |
 
 The first predeclared strategy in each round won; no forced result or modified physics was used. Real Champion status, exact ordered 6/7/8 history and one cup transaction survived reload. Historical neutral-strategy failures remain preserved. Venom is the owned cosmetic-stat equivalent of Zephyr, not a privileged physics upgrade. This is production-simulation/service integration evidence, not graphical tournament navigation. 407/407 combined plus 1/1 additional native case = 408 distinct passing tests across the two invocations.
+
+### Final1 partial-capacity online gate
+
+`Final1Partial/summary.json` and host/guest logs: exit 0, capacity eight, two real independent players, protocol 5, unchanged catalog fingerprint. Solo host had seven empty slots and could not start; both peers subsequently observed two ready players and six empty slots, then performed actual launch/control. Both terminal signatures agreed: winner slot 1, SpinOut, 141.513 simulation seconds, host replay 484 frames. Both peers observed rematch round 3 retaining capacity eight / count two / six empty slots and cleanly exited. The earlier full-capacity and mid-match departure matrix remains valid for unchanged production authority/physics; this follow-up verifies the new partial-room and presentation integration on Final1. The full recovery/rejoin gate is separate.
+
+### Final1 graphical performance measurements
+
+Actual 1920×1080 standalone, same initial arena/loadout/Normal difficulty, Windows 11, Intel i7-14650HX, RTX 5060 Laptop GPU, Direct3D 12, PC quality, no vsync/frame cap. All early 10s samples were collected before starting other test jobs during that match; the Masters test and partial-room run occurred during the intervening four-top changed-arena/rematch battles and finished before the eight-top early samples. The recovery suite started only after the eight-top 30s marker. Full-match measurements during concurrency must not be treated as controlled comparisons.
+
+| Count | Alive at 10s | Retained frames | Mean FPS | Mean ms | p95 ms | 30s FPS / p95 ms / alive |
+|---:|---:|---:|---:|---:|---:|---|
+| 2 | 2 | 6,269 | 626.89 | 1.595 | 2.755 | 677.55 / 2.514 / 2 |
+| 4 | 4 | 7,093 | 709.28 | 1.410 | 2.389 | 693.17 / 2.434 / 4 |
+| 8 | 8 | 6,112 | 611.19 | 1.636 | 2.764 | 575.60 / 2.972 / 7 |
+
+The 30s values use the last 8,192 retained frames rather than an unbounded whole-run average. Relative to the same-candidate two-top 10s sample, eight-top mean FPS is 2.50% lower and p95 is 0.33% higher; this is well below the local 16.67 ms p95 target. Historical Phase 8 comparisons are contextual, not identical scenarios. No claim of measured GC allocations from this frame meter. Inspected real `normal-4-telemetry.png`, `normal-4-spectating-*.png` and `normal-8-telemetry.png`: readable roster, all live tops visible, dimmed eliminated local roster and spectator banner, separated number labels with bounded omission under dense overlap. Full standalone terminal status and additional 1000×600 Final1 captures are distinct remaining gates.
+
+### Final1 standalone 1920×1080 terminal gate
+
+`Final1Standalone1920/Status.json`: Passed, exit 0, `MULTIBEY_QA SUCCESS assertions=362 phase=indexed accessibility All assertions passed`. Seven actual SpinOut results, including changed-arena and rematch completions, ordinary Career and the 125% high-contrast/reduced-motion eight-slot battle. Native tournament victory results are documented separately; the graphical matches were actual losses. `Player-final.txt` records actual launch RPM, input edges, placements/analytics, replay seeks, F3, spectator transitions, resolution, migration fixtures and preserved normal keyboard/display/quality. Screenshots were inspected for the four/eight-top telemetry, spectator, eight-top result and 125% accessibility views.
+
+| Actual match | Count | Simulation seconds | Winner slot | Mean substep µs |
+|---|---:|---:|---:|---:|
+| Normal original | 2 | 139.27 | 1 | 6.920 |
+| Normal original | 4 | 156.92 | 1 | 10.081 |
+| Normal changed arena | 4 | 170.78 | 1 | 11.351 |
+| Normal rematch | 4 | 182.68 | 1 | 10.671 |
+| Normal original | 8 | 136.16 | 1 | 19.087 |
+| Career ordinary | 4 | 212.06 | 1 | 9.891 |
+| Normal accessibility | 8 | 140.14 | 1 | 19.334 |
+
+Independent read-only `ArchiveAudit-final.json`: PASS, seven processed IDs, nine transactions, balance 1,001 SUPI, 395 XP, seven checked replays and 3,887 frames, valid primary and backup plus v1/v2/v3/future migration fixtures. The auditor validates checksum, ledger consistency, ownership, reward uniqueness, replay terminal state and indexed placements, not whether the player won. Current 1000×600 Final1 run remains separate from the earlier passing checkpoint at that resolution.
 
 Manual steps: `Documentation/QA/MultiBeyManualChecklist.md`.

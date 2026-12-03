@@ -1,0 +1,36 @@
+Mono path[0] = 'D:/Unity/Beyblade/Beyblade/Builds/WindowsMultiBeyFinal1/BeybladeCombatSimulator_Data/Managed'
+Mono config path = 'D:/Unity/Beyblade/Beyblade/Builds/WindowsMultiBeyFinal1/MonoBleedingEdge/etc'
+Input System module state changed to: Initialized.
+[Physics::Module] Initialized fallback backend.
+[Physics::Module] Id: 0xdecafbad
+Initialize engine version: 6000.3.8f1 (1c7db571dde0)
+[Subsystems] Discovering subsystems at path D:/Unity/Beyblade/Beyblade/Builds/WindowsMultiBeyFinal1/BeybladeCombatSimulator_Data/UnitySubsystems
+Forcing GfxDevice: Null
+GfxDevice: creating device client; kGfxThreadingModeNonThreaded
+NullGfxDevice:
+    Version:  NULL 1.0 [1.0]
+    Renderer: Null Device
+    Vendor:   Unity Technologies
+Begin MonoManager ReloadAssembly
+- Loaded All Assemblies, in  0.113 seconds
+- Finished resetting the current domain, in  0.002 seconds
+[Physics::Module] Selected backend.
+[Physics::Module] Name: PhysX
+[Physics::Module] Id: 0xf2b8ea05
+[Physics::Module] SDK Version: 4.1.2
+[Physics::Module] Integration Version: 1.0.0
+[Physics::Module] Threading Mode: Multi-Threaded
+Microsoft Media Foundation video decoding to texture disabled: graphics device is Null, only Direct3D 11 and Direct3D 12 (only on desktop) are supported for hardware-accelerated video decoding.
+UnloadTime: 0.798500 ms
+BCS_SMOKE ISOLATED root=C:/Users/Prit/AppData/LocalLow/DefaultCompany/Beyblade\OnlineQA\c3c33fe9e05c45dd900dd3c6e650dc75
+BCS_SMOKE UI CLICK Replays
+BCS_SMOKE UI CLICK Saved replay: 1. Online • Victory • 0.3s
+BCS_SMOKE UI CLICK Play saved replay
+BCS_SMOKE FAILED System.InvalidOperationException: Playback does not use the authoritative recording
+  at BeybladeCombat.OnlineSmokeDriver+<PlayHostArchive>d__46.MoveNext () [0x0061d] in <e142a46f9b6d4173861e1e735ede51f0>:0 
+  at BeybladeCombat.OnlineSmokeDriver+<Guarded>d__31.MoveNext () [0x00065] in <e142a46f9b6d4173861e1e735ede51f0>:0 
+[Physics::Module] Cleanup current backend.
+[Physics::Module] Id: 0xf2b8ea05
+Input System module state changed to: ShutdownInProgress.
+Input System polling thread exited.
+Input System module state changed to: Shutdown.

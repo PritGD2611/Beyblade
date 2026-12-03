@@ -1,0 +1,521 @@
+Mono path[0] = 'D:/Unity/Beyblade/Beyblade/Builds/WindowsMultiBeyFinal1/BeybladeCombatSimulator_Data/Managed'
+Mono config path = 'D:/Unity/Beyblade/Beyblade/Builds/WindowsMultiBeyFinal1/MonoBleedingEdge/etc'
+Input System module state changed to: Initialized.
+[Physics::Module] Initialized fallback backend.
+[Physics::Module] Id: 0xdecafbad
+Initialize engine version: 6000.3.8f1 (1c7db571dde0)
+[Subsystems] Discovering subsystems at path D:/Unity/Beyblade/Beyblade/Builds/WindowsMultiBeyFinal1/BeybladeCombatSimulator_Data/UnitySubsystems
+[D3D12 Device Filter] Vendor Name: NVIDIA
+[D3D12 Device Filter] Device Name: NVIDIA GeForce RTX 5060 Laptop GPU
+[D3D12 Device Filter] Driver Version: 32.0.16.1692
+[D3D12 Device Filter] Feature Level: 12.2
+[D3D12 Device Filter] Graphics Memory: 7899 MB
+[D3D12 Device Filter] Processor Count: 24
+[D3D12 Device Filter] Device Type: Discrete
+GfxDevice: creating device client; kGfxThreadingModeSplitJobs
+d3d12: failed to query info queue interface (0x80004002).
+Direct3D:
+    Version:         Direct3D 12 [level 12.2]
+    Renderer:        NVIDIA GeForce RTX 5060 Laptop GPU (ID=0x2d59)
+    Vendor:          NVIDIA
+    VRAM:            7899 MB
+    App VRAM Budget: 7131 MB
+    Driver:          32.0.16.1692
+Begin MonoManager ReloadAssembly
+- Loaded All Assemblies, in 14.829 seconds
+- Finished resetting the current domain, in  0.004 seconds
+[Physics::Module] Selected backend.
+[Physics::Module] Name: PhysX
+[Physics::Module] Id: 0xf2b8ea05
+[Physics::Module] SDK Version: 4.1.2
+[Physics::Module] Integration Version: 1.0.0
+[Physics::Module] Threading Mode: Multi-Threaded
+<RI> Initializing input.
+Using Windows.Gaming.Input
+UnloadTime: 2.400200 ms
+MULTIBEY_QA FOCUS focused=True frame=0 phase=startup
+MULTIBEY_QA BEGIN root=C:/Users/Prit/AppData/LocalLow/DefaultCompany/Beyblade\MultiBeyQA\d59662a26c59475997b156e9191496a2
+MULTIBEY_QA PASS isolated profile path
+MULTIBEY_QA PASS isolated replay path
+MULTIBEY_QA PASS isolated input preference key
+MULTIBEY_QA HARDWARE screen=1920x1080 displayMode=Windowed desktop=1920x1200 refreshHz=165.00 quality=PC targetFps=-1 vsync=0 cpu=Intel(R) Core(TM) i7-14650HX logicalCores=24 ramMB=15986 gpu=NVIDIA GeForce RTX 5060 Laptop GPU vramMB=7899 graphicsApi=Direct3D12 os=Windows 11  (10.0.26200) unity=6000.3.8f1
+MULTIBEY_QA PASS fresh isolated state
+MULTIBEY_QA PASS starter inventory and balance
+MULTIBEY_QA PASS v1 legacy profile loads with original progression
+MULTIBEY_QA PASS v1 ledger reconciles
+MULTIBEY_QA PASS v1 accessibility defaults preserve prior settings
+MULTIBEY_QA PASS v1 equipment migrated
+MULTIBEY_QA PASS v1 migrated save committed
+MULTIBEY_QA PASS v1 current schema round trip
+MULTIBEY_QA PASS v1 duplicate legacy match remains rejected
+MULTIBEY_QA PASS v2 legacy profile loads with original progression
+MULTIBEY_QA PASS v2 ledger reconciles
+MULTIBEY_QA PASS v2 accessibility defaults preserve prior settings
+MULTIBEY_QA PASS v2 equipment migrated
+MULTIBEY_QA PASS v2 migrated save committed
+MULTIBEY_QA PASS v2 current schema round trip
+MULTIBEY_QA PASS v2 duplicate legacy match remains rejected
+MULTIBEY_QA PASS v3 legacy profile loads with original progression
+MULTIBEY_QA PASS v3 ledger reconciles
+MULTIBEY_QA PASS v3 accessibility defaults preserve prior settings
+MULTIBEY_QA PASS v3 equipment migrated
+MULTIBEY_QA PASS v3 migrated save committed
+MULTIBEY_QA PASS v3 current schema round trip
+MULTIBEY_QA PASS v3 duplicate legacy match remains rejected
+MULTIBEY_QA PASS unsupported future schema preserved read-only
+MULTIBEY_QA INPUT isolated device=1 layout=Keyboard
+MULTIBEY_QA INPUT isolated device=2 layout=Mouse
+MULTIBEY_QA PASS external input devices isolated for unattended QA
+MULTIBEY_QA PASS QA keyboard layout supports background delivery
+MULTIBEY_QA INPUT configuration focus=True updateMode=ProcessEventsInDynamicUpdate backgroundBehavior=ResetAndDisableNonBackgroundDevices virtualDevice=8 enabled=True
+MULTIBEY_QA PASS actual multi-bey resolution 1920x1080
+MULTIBEY_QA PASS menu EventSystem active
+MULTIBEY_QA PASS real HUD raycast hits visible Play button
+MULTIBEY_QA PASS pointer down routed to actual Play button
+MULTIBEY_QA PASS pointer click navigated to single-player configuration
+MULTIBEY_QA PASS fresh profile has a single owned ratchet
+MULTIBEY_QA PASS unavailable action visibly disabled: Next ratchet
+MULTIBEY_QA PASS disabled action explains why: Next ratchet
+MULTIBEY_QA PASS visible unscrolled action raycast: Start battle
+MULTIBEY_QA PASS visible unscrolled action raycast: Select stadium
+MULTIBEY_QA PASS pointer down routed to Select stadium
+MULTIBEY_QA PASS visible stadium selector opens arena setup
+MULTIBEY_QA PASS visible unscrolled action raycast: Confirm arena
+MULTIBEY_QA PASS pointer down routed to Confirm arena
+MULTIBEY_QA PASS visible arena confirmation opens opponent introduction
+MULTIBEY_QA PASS visible unscrolled action raycast: Prepare launch
+MULTIBEY_QA PASS UI action available: Main menu
+MULTIBEY_QA PASS menu keyboard starts on Play
+MULTIBEY_QA INPUT key=DownArrow edgeFrame=12 before=frame=11 focus=True virtualEnabled=True current=8 expected=8 held=False screen=Menu replayPaused=False inputSuppressed=False selected=Play//› down=frame=13 focus=True virtualEnabled=True current=8 expected=8 held=True screen=Menu replayPaused=False inputSuppressed=False selected=Practice//›/Refine your launch after=frame=16 focus=True virtualEnabled=True current=8 expected=8 held=False screen=Menu replayPaused=False inputSuppressed=False selected=Practice//›/Refine your launch
+MULTIBEY_QA PASS Down arrow moves focus to Practice
+MULTIBEY_QA INPUT key=Enter edgeFrame=17 before=frame=16 focus=True virtualEnabled=True current=8 expected=8 held=False screen=Menu replayPaused=False inputSuppressed=False selected=Practice//›/Refine your launch down=frame=18 focus=True virtualEnabled=True current=8 expected=8 held=True screen=Configuration replayPaused=False inputSuppressed=False selected=Start battle//› after=frame=21 focus=True virtualEnabled=True current=8 expected=8 held=False screen=Configuration replayPaused=False inputSuppressed=False selected=Start battle//›
+MULTIBEY_QA PASS Enter submits focused Practice button
+MULTIBEY_QA PASS UI action available: Main menu
+MULTIBEY_QA PASS UI action available: Play
+MULTIBEY_QA PASS Normal defaults to four
+MULTIBEY_QA PASS selector exposes 4
+MULTIBEY_QA PASS UI action available: Competitors: 4
+MULTIBEY_QA PASS selector exposes 5
+MULTIBEY_QA PASS UI action available: Competitors: 5
+MULTIBEY_QA PASS selector exposes 6
+MULTIBEY_QA PASS UI action available: Competitors: 6
+MULTIBEY_QA PASS selector exposes 7
+MULTIBEY_QA PASS UI action available: Competitors: 7
+MULTIBEY_QA PASS selector exposes 8
+MULTIBEY_QA PASS UI action available: Competitors: 8
+MULTIBEY_QA PASS selector exposes 2
+MULTIBEY_QA PASS UI action available: Competitors: 2
+MULTIBEY_QA PASS selector exposes 3
+MULTIBEY_QA PASS UI action available: Competitors: 3
+MULTIBEY_QA PASS UI action available: Main menu
+MULTIBEY_QA PASS UI action available: Play
+MULTIBEY_QA PASS UI action available: Competitors: 4
+MULTIBEY_QA PASS UI action available: Competitors: 5
+MULTIBEY_QA PASS UI action available: Competitors: 6
+MULTIBEY_QA PASS UI action available: Competitors: 7
+MULTIBEY_QA PASS UI action available: Competitors: 8
+MULTIBEY_QA PASS fixed Normal count/difficulty
+MULTIBEY_QA PASS same local loadout and direction
+MULTIBEY_QA PASS same arena
+MULTIBEY_QA PASS UI action available: Start battle
+MULTIBEY_QA PASS launch screen entered
+MULTIBEY_QA PASS launch timing gauge advanced
+MULTIBEY_QA INPUT key=Space edgeFrame=614 before=frame=613 focus=True virtualEnabled=True current=8 expected=8 held=False screen=Launch replayPaused=False inputSuppressed=False selected=<none> down=frame=615 focus=True virtualEnabled=True current=8 expected=8 held=True screen=Battle replayPaused=False inputSuppressed=False selected=<none> after=frame=618 focus=True virtualEnabled=True current=8 expected=8 held=False screen=Battle replayPaused=False inputSuppressed=False selected=<none>
+MULTIBEY_QA PASS keyboard launch started simulation
+MULTIBEY_QA LAUNCH displayedCharge=0.79151 displayedTilt=8.000 displayedAim=0.000 actualQuality=0.98938 actualRpm=7489.38 actualTilt=8.000 actualAim=0.000
+MULTIBEY_QA PASS keyboard commits the displayed launch charge and pose
+MULTIBEY_QA PASS championship launch uses real high-quality timing and planned tilt
+MULTIBEY_QA PASS actual indexed physics and assembled visuals 2
+MULTIBEY_QA PASS launch RPM in configured band slot 0
+MULTIBEY_QA PASS launch RPM in configured band slot 1
+MULTIBEY_QA PASS measured early live frames
+MULTIBEY_QA PERF count=2 elapsed=10.000 alive=2 frames=6269 fps=626.89 meanMs=1.595 p95Ms=2.755 width=1920 height=1080
+MULTIBEY_QA SCREENSHOT requested C:/Users/Prit/AppData/LocalLow/DefaultCompany/Beyblade\MultiBeyQA\d59662a26c59475997b156e9191496a2\Screenshots\normal-2-live.png
+MULTIBEY_QA INPUT key=F3 edgeFrame=6885 before=frame=6884 focus=True virtualEnabled=True current=8 expected=8 held=False screen=Battle replayPaused=False inputSuppressed=False selected=<none> down=frame=6886 focus=True virtualEnabled=True current=8 expected=8 held=True screen=Battle replayPaused=False inputSuppressed=False selected=<none> after=frame=6889 focus=True virtualEnabled=True current=8 expected=8 held=False screen=Battle replayPaused=False inputSuppressed=False selected=<none>
+MULTIBEY_QA PASS live telemetry toggled
+MULTIBEY_QA SCREENSHOT requested C:/Users/Prit/AppData/LocalLow/DefaultCompany/Beyblade\MultiBeyQA\d59662a26c59475997b156e9191496a2\Screenshots\normal-2-telemetry.png
+MULTIBEY_QA INPUT key=F3 edgeFrame=6891 before=frame=6890 focus=True virtualEnabled=True current=8 expected=8 held=False screen=Battle replayPaused=False inputSuppressed=False selected=<none> down=frame=6892 focus=True virtualEnabled=True current=8 expected=8 held=True screen=Battle replayPaused=False inputSuppressed=False selected=<none> after=frame=6895 focus=True virtualEnabled=True current=8 expected=8 held=False screen=Battle replayPaused=False inputSuppressed=False selected=<none>
+MULTIBEY_QA PASS F3 telemetry restored
+MULTIBEY_QA PASS UI action available: Toggle follow camera
+QA HUD action=Toggle follow camera screen=Battle frame=6895 focus=True keyboard=8
+MULTIBEY_QA PASS follow-local enabled
+MULTIBEY_QA SCREENSHOT requested C:/Users/Prit/AppData/LocalLow/DefaultCompany/Beyblade\MultiBeyQA\d59662a26c59475997b156e9191496a2\Screenshots\normal-2-follow.png
+MULTIBEY_QA PASS UI action available: Toggle follow camera
+QA HUD action=Toggle follow camera screen=Battle frame=6898 focus=True keyboard=8
+MULTIBEY_QA PASS group camera restored
+MULTIBEY_QA PERF30 count=2 elapsed=30.000 alive=2 frames=8192 fps=677.55 meanMs=1.476 p95Ms=2.514 width=1920 height=1080
+MULTIBEY_QA PASS SinglePlayer simulation completed
+MULTIBEY_QA PASS SinglePlayer frame samples available
+MULTIBEY_QA PASS SinglePlayer measured simulation timing available
+MULTIBEY_QA MATCH mode=SinglePlayer difficulty=Normal winner=1 reason=SpinOut simulationSeconds=139.27 frames=8192 meanFps=685.82 meanFrameMs=1.458 p95FrameMs=2.452 substeps=33424 meanSubstepUs=6.920 peakCallMs=8.565 competitors=2
+MULTIBEY_QA PASS indexed replay archive reload
+MULTIBEY_QA PASS indexed measured replay report roundtrip
+MULTIBEY_QA PASS measured Normal placement and KO persisted
+MULTIBEY_QA SCREENSHOT requested C:/Users/Prit/AppData/LocalLow/DefaultCompany/Beyblade\MultiBeyQA\d59662a26c59475997b156e9191496a2\Screenshots\normal-2-result.png
+MULTIBEY_QA PASS UI action available: Match analytics
+MULTIBEY_QA PASS analytics screen entered
+MULTIBEY_QA PASS analytics displays recorded terminal explanation
+MULTIBEY_QA PASS analytics values match recorded simulation, collisions and frame metrics
+MULTIBEY_QA PASS expanded analytics displays energy, control, contact and landing metrics
+MULTIBEY_QA PASS UI action available: Results overview
+MULTIBEY_QA PASS analytics returned to results overview
+MULTIBEY_QA PASS results overview reports final RPM from replay
+MULTIBEY_QA PASS UI action available: Replay
+MULTIBEY_QA PASS replay shows all indexed visuals
+MULTIBEY_QA PASS UI action available: Replay pause
+MULTIBEY_QA PASS UI action available: Replay next 5s
+MULTIBEY_QA PASS indexed replay seeks and remains paused
+MULTIBEY_QA SCREENSHOT requested C:/Users/Prit/AppData/LocalLow/DefaultCompany/Beyblade\MultiBeyQA\d59662a26c59475997b156e9191496a2\Screenshots\normal-2-replay.png
+MULTIBEY_QA PASS UI action available: Return to results
+MULTIBEY_QA PASS Normal rematch remains available at 2
+MULTIBEY_QA PASS UI action available: Next arena
+MULTIBEY_QA PASS next arena opens the venue selector
+MULTIBEY_QA PASS UI action available: Preview arena: Rift
+MULTIBEY_QA PASS UI action available: Confirm arena
+MULTIBEY_QA PASS next arena builds the selected venue at 2
+MULTIBEY_QA PASS next arena retains count, difficulty and local loadout
+MULTIBEY_QA PASS next arena does not repeat reward or archive
+MULTIBEY_QA PASS UI action available: Select another stadium
+MULTIBEY_QA PASS UI action available: Preview arena: Circuit
+MULTIBEY_QA PASS UI action available: Main menu
+MULTIBEY_QA PASS UI action available: Play
+MULTIBEY_QA PASS UI action available: Competitors: 2
+MULTIBEY_QA PASS UI action available: Competitors: 3
+MULTIBEY_QA PASS fixed Normal count/difficulty
+MULTIBEY_QA PASS same local loadout and direction
+MULTIBEY_QA PASS same arena
+MULTIBEY_QA PASS UI action available: Start battle
+MULTIBEY_QA PASS launch screen entered
+MULTIBEY_QA PASS launch timing gauge advanced
+MULTIBEY_QA INPUT key=Space edgeFrame=94490 before=frame=94489 focus=True virtualEnabled=True current=8 expected=8 held=False screen=Launch replayPaused=True inputSuppressed=False selected=<none> down=frame=94491 focus=True virtualEnabled=True current=8 expected=8 held=True screen=Battle replayPaused=True inputSuppressed=False selected=<none> after=frame=94494 focus=True virtualEnabled=True current=8 expected=8 held=False screen=Battle replayPaused=True inputSuppressed=False selected=<none>
+MULTIBEY_QA PASS keyboard launch started simulation
+MULTIBEY_QA LAUNCH displayedCharge=0.79049 displayedTilt=8.000 displayedAim=0.000 actualQuality=0.98812 actualRpm=7488.12 actualTilt=8.000 actualAim=0.000
+MULTIBEY_QA PASS keyboard commits the displayed launch charge and pose
+MULTIBEY_QA PASS championship launch uses real high-quality timing and planned tilt
+MULTIBEY_QA PASS actual indexed physics and assembled visuals 4
+MULTIBEY_QA PASS launch RPM in configured band slot 0
+MULTIBEY_QA PASS launch RPM in configured band slot 1
+MULTIBEY_QA PASS launch RPM in configured band slot 2
+MULTIBEY_QA PASS launch RPM in configured band slot 3
+MULTIBEY_QA PASS measured early live frames
+MULTIBEY_QA PERF count=4 elapsed=10.000 alive=4 frames=7093 fps=709.28 meanMs=1.410 p95Ms=2.389 width=1920 height=1080
+MULTIBEY_QA SCREENSHOT requested C:/Users/Prit/AppData/LocalLow/DefaultCompany/Beyblade\MultiBeyQA\d59662a26c59475997b156e9191496a2\Screenshots\normal-4-live.png
+MULTIBEY_QA INPUT key=F3 edgeFrame=101585 before=frame=101584 focus=True virtualEnabled=True current=8 expected=8 held=False screen=Battle replayPaused=True inputSuppressed=False selected=<none> down=frame=101586 focus=True virtualEnabled=True current=8 expected=8 held=True screen=Battle replayPaused=True inputSuppressed=False selected=<none> after=frame=101589 focus=True virtualEnabled=True current=8 expected=8 held=False screen=Battle replayPaused=True inputSuppressed=False selected=<none>
+MULTIBEY_QA PASS live telemetry toggled
+MULTIBEY_QA SCREENSHOT requested C:/Users/Prit/AppData/LocalLow/DefaultCompany/Beyblade\MultiBeyQA\d59662a26c59475997b156e9191496a2\Screenshots\normal-4-telemetry.png
+MULTIBEY_QA INPUT key=F3 edgeFrame=101591 before=frame=101590 focus=True virtualEnabled=True current=8 expected=8 held=False screen=Battle replayPaused=True inputSuppressed=False selected=<none> down=frame=101592 focus=True virtualEnabled=True current=8 expected=8 held=True screen=Battle replayPaused=True inputSuppressed=False selected=<none> after=frame=101595 focus=True virtualEnabled=True current=8 expected=8 held=False screen=Battle replayPaused=True inputSuppressed=False selected=<none>
+MULTIBEY_QA PASS F3 telemetry restored
+MULTIBEY_QA PASS UI action available: Toggle follow camera
+QA HUD action=Toggle follow camera screen=Battle frame=101595 focus=True keyboard=8
+MULTIBEY_QA PASS follow-local enabled
+MULTIBEY_QA SCREENSHOT requested C:/Users/Prit/AppData/LocalLow/DefaultCompany/Beyblade\MultiBeyQA\d59662a26c59475997b156e9191496a2\Screenshots\normal-4-follow.png
+MULTIBEY_QA PASS UI action available: Toggle follow camera
+QA HUD action=Toggle follow camera screen=Battle frame=101598 focus=True keyboard=8
+MULTIBEY_QA PASS group camera restored
+MULTIBEY_QA PERF30 count=4 elapsed=30.000 alive=4 frames=8192 fps=693.17 meanMs=1.443 p95Ms=2.434 width=1920 height=1080
+MULTIBEY_QA PASS actual local elimination shows spectator HUD while rivals continue
+MULTIBEY_QA SCREENSHOT requested C:/Users/Prit/AppData/LocalLow/DefaultCompany/Beyblade\MultiBeyQA\d59662a26c59475997b156e9191496a2\Screenshots\normal-4-spectating-b3cf771644a842c690881ecfd71f2505.png
+MULTIBEY_QA PASS SinglePlayer simulation completed
+MULTIBEY_QA PASS SinglePlayer frame samples available
+MULTIBEY_QA PASS SinglePlayer measured simulation timing available
+MULTIBEY_QA MATCH mode=SinglePlayer difficulty=Normal winner=1 reason=SpinOut simulationSeconds=156.92 frames=8192 meanFps=708.36 meanFrameMs=1.412 p95FrameMs=2.395 substeps=37660 meanSubstepUs=10.081 peakCallMs=0.662 competitors=4
+MULTIBEY_QA PASS indexed replay archive reload
+MULTIBEY_QA PASS indexed measured replay report roundtrip
+MULTIBEY_QA PASS measured Normal placement and KO persisted
+MULTIBEY_QA SCREENSHOT requested C:/Users/Prit/AppData/LocalLow/DefaultCompany/Beyblade\MultiBeyQA\d59662a26c59475997b156e9191496a2\Screenshots\normal-4-result.png
+MULTIBEY_QA PASS UI action available: Match analytics
+MULTIBEY_QA PASS analytics screen entered
+MULTIBEY_QA PASS analytics displays recorded terminal explanation
+MULTIBEY_QA PASS indexed analytics values match authoritative competitor 0
+MULTIBEY_QA PASS indexed analytics values match authoritative competitor 1
+MULTIBEY_QA PASS indexed analytics values match authoritative competitor 2
+MULTIBEY_QA PASS indexed analytics values match authoritative competitor 3
+MULTIBEY_QA PASS indexed frame metrics shown
+MULTIBEY_QA PASS UI action available: Results overview
+MULTIBEY_QA PASS indexed analytics returns to overview
+MULTIBEY_QA PASS UI action available: Replay
+MULTIBEY_QA PASS replay shows all indexed visuals
+MULTIBEY_QA PASS UI action available: Replay pause
+MULTIBEY_QA PASS UI action available: Replay next 5s
+MULTIBEY_QA PASS indexed replay seeks and remains paused
+MULTIBEY_QA SCREENSHOT requested C:/Users/Prit/AppData/LocalLow/DefaultCompany/Beyblade\MultiBeyQA\d59662a26c59475997b156e9191496a2\Screenshots\normal-4-replay.png
+MULTIBEY_QA PASS UI action available: Return to results
+MULTIBEY_QA PASS Normal rematch remains available at 4
+MULTIBEY_QA PASS UI action available: Next arena
+MULTIBEY_QA PASS next arena opens the venue selector
+MULTIBEY_QA PASS UI action available: Preview arena: Rift
+MULTIBEY_QA PASS UI action available: Confirm arena
+MULTIBEY_QA PASS next arena builds the selected venue at 4
+MULTIBEY_QA PASS next arena retains count, difficulty and local loadout
+MULTIBEY_QA PASS next arena does not repeat reward or archive
+MULTIBEY_QA PASS UI action available: Prepare launch
+MULTIBEY_QA PASS launch screen entered
+MULTIBEY_QA PASS launch timing gauge advanced
+MULTIBEY_QA INPUT key=Space edgeFrame=200548 before=frame=200547 focus=True virtualEnabled=True current=8 expected=8 held=False screen=Launch replayPaused=True inputSuppressed=False selected=<none> down=frame=200549 focus=True virtualEnabled=True current=8 expected=8 held=True screen=Battle replayPaused=True inputSuppressed=False selected=<none> after=frame=200552 focus=True virtualEnabled=True current=8 expected=8 held=False screen=Battle replayPaused=True inputSuppressed=False selected=<none>
+MULTIBEY_QA PASS keyboard launch started simulation
+MULTIBEY_QA LAUNCH displayedCharge=0.79086 displayedTilt=8.000 displayedAim=0.000 actualQuality=0.98857 actualRpm=7488.57 actualTilt=8.000 actualAim=0.000
+MULTIBEY_QA PASS keyboard commits the displayed launch charge and pose
+MULTIBEY_QA PASS championship launch uses real high-quality timing and planned tilt
+MULTIBEY_QA PASS next arena creates a fresh indexed match
+MULTIBEY_QA PASS selected stadium reaches both actual physics and presentation
+MULTIBEY_QA FOCUS focused=False frame=214162 phase=indexed Normal 4
+MULTIBEY_QA FOCUS focused=True frame=231867 phase=indexed Normal 4
+MULTIBEY_QA FOCUS focused=False frame=233770 phase=indexed Normal 4
+MULTIBEY_QA FOCUS focused=True frame=234910 phase=indexed Normal 4
+MULTIBEY_QA PASS actual local elimination shows spectator HUD while rivals continue
+MULTIBEY_QA SCREENSHOT requested C:/Users/Prit/AppData/LocalLow/DefaultCompany/Beyblade\MultiBeyQA\d59662a26c59475997b156e9191496a2\Screenshots\normal-4-spectating-ba835126794c4fb18d06215185ccba5d.png
+MULTIBEY_QA PASS SinglePlayer simulation completed
+MULTIBEY_QA PASS SinglePlayer frame samples available
+MULTIBEY_QA PASS SinglePlayer measured simulation timing available
+MULTIBEY_QA MATCH mode=SinglePlayer difficulty=Normal winner=1 reason=SpinOut simulationSeconds=170.78 frames=8192 meanFps=576.57 meanFrameMs=1.734 p95FrameMs=3.102 substeps=40986 meanSubstepUs=11.351 peakCallMs=0.250 competitors=4
+MULTIBEY_QA PASS UI action available: Rematch
+MULTIBEY_QA PASS rematch retains indexed roster and actual selected venue
+MULTIBEY_QA PASS rematch intro never repeats result rewards
+MULTIBEY_QA PASS UI action available: Prepare launch
+MULTIBEY_QA PASS launch screen entered
+MULTIBEY_QA PASS launch timing gauge advanced
+MULTIBEY_QA INPUT key=Space edgeFrame=298164 before=frame=298163 focus=True virtualEnabled=True current=8 expected=8 held=False screen=Launch replayPaused=True inputSuppressed=False selected=<none> down=frame=298165 focus=True virtualEnabled=True current=8 expected=8 held=True screen=Battle replayPaused=True inputSuppressed=False selected=<none> after=frame=298168 focus=True virtualEnabled=True current=8 expected=8 held=False screen=Battle replayPaused=True inputSuppressed=False selected=<none>
+MULTIBEY_QA PASS keyboard launch started simulation
+MULTIBEY_QA LAUNCH displayedCharge=0.79069 displayedTilt=8.000 displayedAim=0.000 actualQuality=0.98836 actualRpm=7488.36 actualTilt=8.000 actualAim=0.000
+MULTIBEY_QA PASS keyboard commits the displayed launch charge and pose
+MULTIBEY_QA PASS championship launch uses real high-quality timing and planned tilt
+MULTIBEY_QA PASS rematch creates new match identity and roster
+MULTIBEY_QA PASS selected stadium reaches both actual physics and presentation
+MULTIBEY_QA FOCUS focused=False frame=342122 phase=indexed Normal 4
+MULTIBEY_QA FOCUS focused=True frame=346390 phase=indexed Normal 4
+MULTIBEY_QA PASS actual local elimination shows spectator HUD while rivals continue
+MULTIBEY_QA SCREENSHOT requested C:/Users/Prit/AppData/LocalLow/DefaultCompany/Beyblade\MultiBeyQA\d59662a26c59475997b156e9191496a2\Screenshots\normal-4-spectating-cd3de07cd08c4126bc5ede920d026eec.png
+MULTIBEY_QA PASS SinglePlayer simulation completed
+MULTIBEY_QA PASS SinglePlayer frame samples available
+MULTIBEY_QA PASS SinglePlayer measured simulation timing available
+MULTIBEY_QA MATCH mode=SinglePlayer difficulty=Normal winner=1 reason=SpinOut simulationSeconds=182.68 frames=8192 meanFps=601.77 meanFrameMs=1.662 p95FrameMs=2.955 substeps=43844 meanSubstepUs=10.671 peakCallMs=0.340 competitors=4
+MULTIBEY_QA PASS rematch independently archived
+MULTIBEY_QA PASS UI action available: Next arena
+MULTIBEY_QA PASS UI action available: Preview arena: Circuit
+MULTIBEY_QA PASS UI action available: Main menu
+MULTIBEY_QA PASS UI action available: Play
+MULTIBEY_QA PASS UI action available: Competitors: 4
+MULTIBEY_QA PASS UI action available: Competitors: 5
+MULTIBEY_QA PASS UI action available: Competitors: 6
+MULTIBEY_QA PASS UI action available: Competitors: 7
+MULTIBEY_QA PASS fixed Normal count/difficulty
+MULTIBEY_QA PASS same local loadout and direction
+MULTIBEY_QA PASS same arena
+MULTIBEY_QA PASS UI action available: Start battle
+MULTIBEY_QA SCREENSHOT requested C:/Users/Prit/AppData/LocalLow/DefaultCompany/Beyblade\MultiBeyQA\d59662a26c59475997b156e9191496a2\Screenshots\normal-8-launch.png
+MULTIBEY_QA PASS launch screen entered
+MULTIBEY_QA PASS launch timing gauge advanced
+MULTIBEY_QA INPUT key=Space edgeFrame=407810 before=frame=407809 focus=True virtualEnabled=True current=8 expected=8 held=False screen=Launch replayPaused=True inputSuppressed=False selected=<none> down=frame=407811 focus=True virtualEnabled=True current=8 expected=8 held=True screen=Battle replayPaused=True inputSuppressed=False selected=<none> after=frame=407814 focus=True virtualEnabled=True current=8 expected=8 held=False screen=Battle replayPaused=True inputSuppressed=False selected=<none>
+MULTIBEY_QA PASS keyboard launch started simulation
+MULTIBEY_QA LAUNCH displayedCharge=0.79089 displayedTilt=8.000 displayedAim=0.000 actualQuality=0.98861 actualRpm=7488.61 actualTilt=8.000 actualAim=0.000
+MULTIBEY_QA PASS keyboard commits the displayed launch charge and pose
+MULTIBEY_QA PASS championship launch uses real high-quality timing and planned tilt
+MULTIBEY_QA PASS actual indexed physics and assembled visuals 8
+MULTIBEY_QA PASS launch RPM in configured band slot 0
+MULTIBEY_QA PASS launch RPM in configured band slot 1
+MULTIBEY_QA PASS launch RPM in configured band slot 2
+MULTIBEY_QA PASS launch RPM in configured band slot 3
+MULTIBEY_QA PASS launch RPM in configured band slot 4
+MULTIBEY_QA PASS launch RPM in configured band slot 5
+MULTIBEY_QA PASS launch RPM in configured band slot 6
+MULTIBEY_QA PASS launch RPM in configured band slot 7
+MULTIBEY_QA PASS measured early live frames
+MULTIBEY_QA PERF count=8 elapsed=10.000 alive=8 frames=6112 fps=611.19 meanMs=1.636 p95Ms=2.764 width=1920 height=1080
+MULTIBEY_QA SCREENSHOT requested C:/Users/Prit/AppData/LocalLow/DefaultCompany/Beyblade\MultiBeyQA\d59662a26c59475997b156e9191496a2\Screenshots\normal-8-live.png
+MULTIBEY_QA INPUT key=F3 edgeFrame=413924 before=frame=413923 focus=True virtualEnabled=True current=8 expected=8 held=False screen=Battle replayPaused=True inputSuppressed=False selected=<none> down=frame=413925 focus=True virtualEnabled=True current=8 expected=8 held=True screen=Battle replayPaused=True inputSuppressed=False selected=<none> after=frame=413928 focus=True virtualEnabled=True current=8 expected=8 held=False screen=Battle replayPaused=True inputSuppressed=False selected=<none>
+MULTIBEY_QA PASS live telemetry toggled
+MULTIBEY_QA SCREENSHOT requested C:/Users/Prit/AppData/LocalLow/DefaultCompany/Beyblade\MultiBeyQA\d59662a26c59475997b156e9191496a2\Screenshots\normal-8-telemetry.png
+MULTIBEY_QA INPUT key=F3 edgeFrame=413930 before=frame=413929 focus=True virtualEnabled=True current=8 expected=8 held=False screen=Battle replayPaused=True inputSuppressed=False selected=<none> down=frame=413931 focus=True virtualEnabled=True current=8 expected=8 held=True screen=Battle replayPaused=True inputSuppressed=False selected=<none> after=frame=413934 focus=True virtualEnabled=True current=8 expected=8 held=False screen=Battle replayPaused=True inputSuppressed=False selected=<none>
+MULTIBEY_QA PASS F3 telemetry restored
+MULTIBEY_QA PASS UI action available: Toggle follow camera
+QA HUD action=Toggle follow camera screen=Battle frame=413934 focus=True keyboard=8
+MULTIBEY_QA PASS follow-local enabled
+MULTIBEY_QA SCREENSHOT requested C:/Users/Prit/AppData/LocalLow/DefaultCompany/Beyblade\MultiBeyQA\d59662a26c59475997b156e9191496a2\Screenshots\normal-8-follow.png
+MULTIBEY_QA PASS UI action available: Toggle follow camera
+QA HUD action=Toggle follow camera screen=Battle frame=413937 focus=True keyboard=8
+MULTIBEY_QA PASS group camera restored
+MULTIBEY_QA PERF30 count=8 elapsed=30.000 alive=7 frames=8192 fps=575.60 meanMs=1.737 p95Ms=2.972 width=1920 height=1080
+MULTIBEY_QA PASS actual local elimination shows spectator HUD while rivals continue
+MULTIBEY_QA SCREENSHOT requested C:/Users/Prit/AppData/LocalLow/DefaultCompany/Beyblade\MultiBeyQA\d59662a26c59475997b156e9191496a2\Screenshots\normal-8-spectating-05e6a83596a0418ab18d2f7d84452927.png
+MULTIBEY_QA PASS SinglePlayer simulation completed
+MULTIBEY_QA PASS SinglePlayer frame samples available
+MULTIBEY_QA PASS SinglePlayer measured simulation timing available
+MULTIBEY_QA MATCH mode=SinglePlayer difficulty=Normal winner=1 reason=SpinOut simulationSeconds=136.16 frames=8192 meanFps=515.57 meanFrameMs=1.940 p95FrameMs=3.226 substeps=32678 meanSubstepUs=19.087 peakCallMs=0.412 competitors=8
+MULTIBEY_QA PASS indexed replay archive reload
+MULTIBEY_QA PASS indexed measured replay report roundtrip
+MULTIBEY_QA PASS measured Normal placement and KO persisted
+MULTIBEY_QA SCREENSHOT requested C:/Users/Prit/AppData/LocalLow/DefaultCompany/Beyblade\MultiBeyQA\d59662a26c59475997b156e9191496a2\Screenshots\normal-8-result.png
+MULTIBEY_QA PASS UI action available: Match analytics
+MULTIBEY_QA PASS analytics screen entered
+MULTIBEY_QA PASS analytics displays recorded terminal explanation
+MULTIBEY_QA PASS indexed analytics values match authoritative competitor 0
+MULTIBEY_QA PASS indexed analytics values match authoritative competitor 1
+MULTIBEY_QA PASS indexed analytics values match authoritative competitor 2
+MULTIBEY_QA PASS indexed analytics values match authoritative competitor 3
+MULTIBEY_QA PASS indexed analytics values match authoritative competitor 4
+MULTIBEY_QA PASS indexed analytics values match authoritative competitor 5
+MULTIBEY_QA PASS indexed analytics values match authoritative competitor 6
+MULTIBEY_QA PASS indexed analytics values match authoritative competitor 7
+MULTIBEY_QA PASS indexed frame metrics shown
+MULTIBEY_QA PASS UI action available: Results overview
+MULTIBEY_QA PASS indexed analytics returns to overview
+MULTIBEY_QA PASS UI action available: Replay
+MULTIBEY_QA PASS replay shows all indexed visuals
+MULTIBEY_QA PASS UI action available: Replay pause
+MULTIBEY_QA PASS UI action available: Replay next 5s
+MULTIBEY_QA PASS indexed replay seeks and remains paused
+MULTIBEY_QA SCREENSHOT requested C:/Users/Prit/AppData/LocalLow/DefaultCompany/Beyblade\MultiBeyQA\d59662a26c59475997b156e9191496a2\Screenshots\normal-8-replay.png
+MULTIBEY_QA PASS UI action available: Return to results
+MULTIBEY_QA PASS Normal rematch remains available at 8
+MULTIBEY_QA PASS UI action available: Next arena
+MULTIBEY_QA PASS next arena opens the venue selector
+MULTIBEY_QA PASS UI action available: Preview arena: Rift
+MULTIBEY_QA PASS UI action available: Confirm arena
+MULTIBEY_QA PASS next arena builds the selected venue at 8
+MULTIBEY_QA PASS next arena retains count, difficulty and local loadout
+MULTIBEY_QA PASS next arena does not repeat reward or archive
+MULTIBEY_QA PASS UI action available: Select another stadium
+MULTIBEY_QA PASS UI action available: Preview arena: Circuit
+MULTIBEY_QA PASS UI action available: Main menu
+MULTIBEY_QA PASS UI action available: Career
+MULTIBEY_QA PASS UI action available: Start career match
+MULTIBEY_QA PASS UI action available: Start battle
+MULTIBEY_QA PASS launch screen entered
+MULTIBEY_QA PASS launch timing gauge advanced
+MULTIBEY_QA INPUT key=Space edgeFrame=483046 before=frame=483045 focus=True virtualEnabled=True current=8 expected=8 held=False screen=Launch replayPaused=True inputSuppressed=False selected=<none> down=frame=483047 focus=True virtualEnabled=True current=8 expected=8 held=True screen=Battle replayPaused=True inputSuppressed=False selected=<none> after=frame=483050 focus=True virtualEnabled=True current=8 expected=8 held=False screen=Battle replayPaused=True inputSuppressed=False selected=<none>
+MULTIBEY_QA PASS keyboard launch started simulation
+MULTIBEY_QA LAUNCH displayedCharge=0.79048 displayedTilt=8.000 displayedAim=0.000 actualQuality=0.98810 actualRpm=7488.10 actualTilt=8.000 actualAim=0.000
+MULTIBEY_QA PASS keyboard commits the displayed launch charge and pose
+MULTIBEY_QA PASS championship launch uses real high-quality timing and planned tilt
+MULTIBEY_QA PASS actual Career roster at least four
+MULTIBEY_QA SCREENSHOT requested C:/Users/Prit/AppData/LocalLow/DefaultCompany/Beyblade\MultiBeyQA\d59662a26c59475997b156e9191496a2\Screenshots\career-live.png
+MULTIBEY_QA FOCUS focused=False frame=495975 phase=indexed Career
+MULTIBEY_QA FOCUS focused=True frame=498776 phase=indexed Career
+MULTIBEY_QA PASS actual local elimination shows spectator HUD while rivals continue
+MULTIBEY_QA SCREENSHOT requested C:/Users/Prit/AppData/LocalLow/DefaultCompany/Beyblade\MultiBeyQA\d59662a26c59475997b156e9191496a2\Screenshots\career-spectating-6834eecfefa2449ca0b8591a2eef2fcd.png
+MULTIBEY_QA FOCUS focused=False frame=573817 phase=indexed Career
+MULTIBEY_QA FOCUS focused=True frame=578490 phase=indexed Career
+MULTIBEY_QA FOCUS focused=False frame=585085 phase=indexed Career
+MULTIBEY_QA PASS Career simulation completed
+MULTIBEY_QA PASS Career frame samples available
+MULTIBEY_QA PASS Career measured simulation timing available
+MULTIBEY_QA MATCH mode=Career difficulty=Normal winner=1 reason=SpinOut simulationSeconds=212.06 frames=8192 meanFps=521.87 meanFrameMs=1.916 p95FrameMs=3.573 substeps=50895 meanSubstepUs=9.891 peakCallMs=0.308 competitors=4
+MULTIBEY_QA PASS Career indexed archive reload
+MULTIBEY_QA PASS Career measured placement reward committed
+MULTIBEY_QA SCREENSHOT requested C:/Users/Prit/AppData/LocalLow/DefaultCompany/Beyblade\MultiBeyQA\d59662a26c59475997b156e9191496a2\Screenshots\career-result.png
+MULTIBEY_QA PASS UI action available: Match analytics
+MULTIBEY_QA PASS analytics screen entered
+MULTIBEY_QA PASS analytics displays recorded terminal explanation
+MULTIBEY_QA PASS indexed analytics values match authoritative competitor 0
+MULTIBEY_QA PASS indexed analytics values match authoritative competitor 1
+MULTIBEY_QA PASS indexed analytics values match authoritative competitor 2
+MULTIBEY_QA PASS indexed analytics values match authoritative competitor 3
+MULTIBEY_QA PASS indexed frame metrics shown
+MULTIBEY_QA PASS UI action available: Results overview
+MULTIBEY_QA PASS indexed analytics returns to overview
+MULTIBEY_QA PASS UI action available: Main menu
+MULTIBEY_QA PASS UI action available: Settings
+MULTIBEY_QA PASS UI action available: Accessibility
+MULTIBEY_QA PASS UI action available: HUD scale +
+MULTIBEY_QA PASS UI action available: HUD scale +
+MULTIBEY_QA PASS UI action available: HUD scale +
+MULTIBEY_QA PASS UI action available: HUD scale +
+MULTIBEY_QA PASS UI action available: HUD scale +
+MULTIBEY_QA PASS UI action available: Toggle high contrast
+MULTIBEY_QA PASS UI action available: Toggle reduced motion
+MULTIBEY_QA PASS indexed accessibility settings persist
+MULTIBEY_QA SCREENSHOT requested C:/Users/Prit/AppData/LocalLow/DefaultCompany/Beyblade\MultiBeyQA\d59662a26c59475997b156e9191496a2\Screenshots\accessibility-125.png
+MULTIBEY_QA PASS UI action available: Main menu
+MULTIBEY_QA PASS UI action available: Play
+MULTIBEY_QA PASS visible unscrolled action raycast: Start battle
+MULTIBEY_QA PASS visible unscrolled action raycast: Select stadium
+MULTIBEY_QA SCREENSHOT requested C:/Users/Prit/AppData/LocalLow/DefaultCompany/Beyblade\MultiBeyQA\d59662a26c59475997b156e9191496a2\Screenshots\normal-8-accessible-setup.png
+MULTIBEY_QA PASS UI action available: Start battle
+MULTIBEY_QA PASS launch screen entered
+MULTIBEY_QA PASS launch timing gauge advanced
+MULTIBEY_QA INPUT key=Space edgeFrame=596933 before=frame=596932 focus=False virtualEnabled=True current=8 expected=8 held=False screen=Launch replayPaused=True inputSuppressed=False selected=<none> down=frame=596934 focus=False virtualEnabled=True current=8 expected=8 held=True screen=Battle replayPaused=True inputSuppressed=False selected=<none> after=frame=596937 focus=False virtualEnabled=True current=8 expected=8 held=False screen=Battle replayPaused=True inputSuppressed=False selected=<none>
+MULTIBEY_QA PASS keyboard launch started simulation
+MULTIBEY_QA LAUNCH displayedCharge=0.79170 displayedTilt=8.000 displayedAim=0.000 actualQuality=0.98963 actualRpm=7489.63 actualTilt=8.000 actualAim=0.000
+MULTIBEY_QA PASS keyboard commits the displayed launch charge and pose
+MULTIBEY_QA PASS championship launch uses real high-quality timing and planned tilt
+MULTIBEY_QA PASS actual eight-top battle applies high contrast, 125% and reduced motion
+MULTIBEY_QA INPUT key=F3 edgeFrame=596938 before=frame=596937 focus=False virtualEnabled=True current=8 expected=8 held=False screen=Battle replayPaused=True inputSuppressed=False selected=<none> down=frame=596939 focus=False virtualEnabled=True current=8 expected=8 held=True screen=Battle replayPaused=True inputSuppressed=False selected=<none> after=frame=596942 focus=False virtualEnabled=True current=8 expected=8 held=False screen=Battle replayPaused=True inputSuppressed=False selected=<none>
+MULTIBEY_QA PASS F3 operates with scaled accessible roster
+MULTIBEY_QA PASS eight-top accessibility capture remains a live battle
+MULTIBEY_QA SCREENSHOT requested C:/Users/Prit/AppData/LocalLow/DefaultCompany/Beyblade\MultiBeyQA\d59662a26c59475997b156e9191496a2\Screenshots\normal-8-accessible-telemetry.png
+MULTIBEY_QA INPUT key=F3 edgeFrame=602503 before=frame=602502 focus=False virtualEnabled=True current=8 expected=8 held=False screen=Battle replayPaused=True inputSuppressed=False selected=<none> down=frame=602504 focus=False virtualEnabled=True current=8 expected=8 held=True screen=Battle replayPaused=True inputSuppressed=False selected=<none> after=frame=602507 focus=False virtualEnabled=True current=8 expected=8 held=False screen=Battle replayPaused=True inputSuppressed=False selected=<none>
+MULTIBEY_QA PASS actual local elimination shows spectator HUD while rivals continue
+MULTIBEY_QA SCREENSHOT requested C:/Users/Prit/AppData/LocalLow/DefaultCompany/Beyblade\MultiBeyQA\d59662a26c59475997b156e9191496a2\Screenshots\normal-8-spectating-201c7ee6136040d490aa2a0cd9636700.png
+MULTIBEY_QA FOCUS focused=True frame=625768 phase=indexed accessibility
+MULTIBEY_QA FOCUS focused=False frame=632013 phase=indexed accessibility
+MULTIBEY_QA PASS SinglePlayer simulation completed
+MULTIBEY_QA PASS SinglePlayer frame samples available
+MULTIBEY_QA PASS SinglePlayer measured simulation timing available
+MULTIBEY_QA MATCH mode=SinglePlayer difficulty=Normal winner=1 reason=SpinOut simulationSeconds=140.14 frames=8192 meanFps=644.29 meanFrameMs=1.552 p95FrameMs=2.559 substeps=33633 meanSubstepUs=19.334 peakCallMs=0.286 competitors=8
+MULTIBEY_QA SCREENSHOT requested C:/Users/Prit/AppData/LocalLow/DefaultCompany/Beyblade\MultiBeyQA\d59662a26c59475997b156e9191496a2\Screenshots\normal-8-accessible-result.png
+MULTIBEY_QA PASS indexed progression reload
+MULTIBEY_QA PASS unique ledger transactions
+MULTIBEY_QA PASS screenshot written: C:/Users/Prit/AppData/LocalLow/DefaultCompany/Beyblade\MultiBeyQA\d59662a26c59475997b156e9191496a2\Screenshots\normal-2-live.png
+MULTIBEY_QA SCREENSHOT bytes=1761771 path=C:/Users/Prit/AppData/LocalLow/DefaultCompany/Beyblade\MultiBeyQA\d59662a26c59475997b156e9191496a2\Screenshots\normal-2-live.png
+MULTIBEY_QA PASS screenshot written: C:/Users/Prit/AppData/LocalLow/DefaultCompany/Beyblade\MultiBeyQA\d59662a26c59475997b156e9191496a2\Screenshots\normal-2-telemetry.png
+MULTIBEY_QA SCREENSHOT bytes=1741996 path=C:/Users/Prit/AppData/LocalLow/DefaultCompany/Beyblade\MultiBeyQA\d59662a26c59475997b156e9191496a2\Screenshots\normal-2-telemetry.png
+MULTIBEY_QA PASS screenshot written: C:/Users/Prit/AppData/LocalLow/DefaultCompany/Beyblade\MultiBeyQA\d59662a26c59475997b156e9191496a2\Screenshots\normal-2-follow.png
+MULTIBEY_QA SCREENSHOT bytes=1784192 path=C:/Users/Prit/AppData/LocalLow/DefaultCompany/Beyblade\MultiBeyQA\d59662a26c59475997b156e9191496a2\Screenshots\normal-2-follow.png
+MULTIBEY_QA PASS screenshot written: C:/Users/Prit/AppData/LocalLow/DefaultCompany/Beyblade\MultiBeyQA\d59662a26c59475997b156e9191496a2\Screenshots\normal-2-result.png
+MULTIBEY_QA SCREENSHOT bytes=919502 path=C:/Users/Prit/AppData/LocalLow/DefaultCompany/Beyblade\MultiBeyQA\d59662a26c59475997b156e9191496a2\Screenshots\normal-2-result.png
+MULTIBEY_QA PASS screenshot written: C:/Users/Prit/AppData/LocalLow/DefaultCompany/Beyblade\MultiBeyQA\d59662a26c59475997b156e9191496a2\Screenshots\normal-2-replay.png
+MULTIBEY_QA SCREENSHOT bytes=1666217 path=C:/Users/Prit/AppData/LocalLow/DefaultCompany/Beyblade\MultiBeyQA\d59662a26c59475997b156e9191496a2\Screenshots\normal-2-replay.png
+MULTIBEY_QA PASS screenshot written: C:/Users/Prit/AppData/LocalLow/DefaultCompany/Beyblade\MultiBeyQA\d59662a26c59475997b156e9191496a2\Screenshots\normal-4-live.png
+MULTIBEY_QA SCREENSHOT bytes=1901867 path=C:/Users/Prit/AppData/LocalLow/DefaultCompany/Beyblade\MultiBeyQA\d59662a26c59475997b156e9191496a2\Screenshots\normal-4-live.png
+MULTIBEY_QA PASS screenshot written: C:/Users/Prit/AppData/LocalLow/DefaultCompany/Beyblade\MultiBeyQA\d59662a26c59475997b156e9191496a2\Screenshots\normal-4-telemetry.png
+MULTIBEY_QA SCREENSHOT bytes=1881687 path=C:/Users/Prit/AppData/LocalLow/DefaultCompany/Beyblade\MultiBeyQA\d59662a26c59475997b156e9191496a2\Screenshots\normal-4-telemetry.png
+MULTIBEY_QA PASS screenshot written: C:/Users/Prit/AppData/LocalLow/DefaultCompany/Beyblade\MultiBeyQA\d59662a26c59475997b156e9191496a2\Screenshots\normal-4-follow.png
+MULTIBEY_QA SCREENSHOT bytes=1853700 path=C:/Users/Prit/AppData/LocalLow/DefaultCompany/Beyblade\MultiBeyQA\d59662a26c59475997b156e9191496a2\Screenshots\normal-4-follow.png
+MULTIBEY_QA PASS screenshot written: C:/Users/Prit/AppData/LocalLow/DefaultCompany/Beyblade\MultiBeyQA\d59662a26c59475997b156e9191496a2\Screenshots\normal-4-spectating-b3cf771644a842c690881ecfd71f2505.png
+MULTIBEY_QA SCREENSHOT bytes=1985432 path=C:/Users/Prit/AppData/LocalLow/DefaultCompany/Beyblade\MultiBeyQA\d59662a26c59475997b156e9191496a2\Screenshots\normal-4-spectating-b3cf771644a842c690881ecfd71f2505.png
+MULTIBEY_QA PASS screenshot written: C:/Users/Prit/AppData/LocalLow/DefaultCompany/Beyblade\MultiBeyQA\d59662a26c59475997b156e9191496a2\Screenshots\normal-4-result.png
+MULTIBEY_QA SCREENSHOT bytes=1150042 path=C:/Users/Prit/AppData/LocalLow/DefaultCompany/Beyblade\MultiBeyQA\d59662a26c59475997b156e9191496a2\Screenshots\normal-4-result.png
+MULTIBEY_QA PASS screenshot written: C:/Users/Prit/AppData/LocalLow/DefaultCompany/Beyblade\MultiBeyQA\d59662a26c59475997b156e9191496a2\Screenshots\normal-4-replay.png
+MULTIBEY_QA SCREENSHOT bytes=1782346 path=C:/Users/Prit/AppData/LocalLow/DefaultCompany/Beyblade\MultiBeyQA\d59662a26c59475997b156e9191496a2\Screenshots\normal-4-replay.png
+MULTIBEY_QA PASS screenshot written: C:/Users/Prit/AppData/LocalLow/DefaultCompany/Beyblade\MultiBeyQA\d59662a26c59475997b156e9191496a2\Screenshots\normal-4-spectating-ba835126794c4fb18d06215185ccba5d.png
+MULTIBEY_QA SCREENSHOT bytes=2228570 path=C:/Users/Prit/AppData/LocalLow/DefaultCompany/Beyblade\MultiBeyQA\d59662a26c59475997b156e9191496a2\Screenshots\normal-4-spectating-ba835126794c4fb18d06215185ccba5d.png
+MULTIBEY_QA PASS screenshot written: C:/Users/Prit/AppData/LocalLow/DefaultCompany/Beyblade\MultiBeyQA\d59662a26c59475997b156e9191496a2\Screenshots\normal-4-spectating-cd3de07cd08c4126bc5ede920d026eec.png
+MULTIBEY_QA SCREENSHOT bytes=2217777 path=C:/Users/Prit/AppData/LocalLow/DefaultCompany/Beyblade\MultiBeyQA\d59662a26c59475997b156e9191496a2\Screenshots\normal-4-spectating-cd3de07cd08c4126bc5ede920d026eec.png
+MULTIBEY_QA PASS screenshot written: C:/Users/Prit/AppData/LocalLow/DefaultCompany/Beyblade\MultiBeyQA\d59662a26c59475997b156e9191496a2\Screenshots\normal-8-launch.png
+MULTIBEY_QA SCREENSHOT bytes=1625466 path=C:/Users/Prit/AppData/LocalLow/DefaultCompany/Beyblade\MultiBeyQA\d59662a26c59475997b156e9191496a2\Screenshots\normal-8-launch.png
+MULTIBEY_QA PASS screenshot written: C:/Users/Prit/AppData/LocalLow/DefaultCompany/Beyblade\MultiBeyQA\d59662a26c59475997b156e9191496a2\Screenshots\normal-8-live.png
+MULTIBEY_QA SCREENSHOT bytes=1549430 path=C:/Users/Prit/AppData/LocalLow/DefaultCompany/Beyblade\MultiBeyQA\d59662a26c59475997b156e9191496a2\Screenshots\normal-8-live.png
+MULTIBEY_QA PASS screenshot written: C:/Users/Prit/AppData/LocalLow/DefaultCompany/Beyblade\MultiBeyQA\d59662a26c59475997b156e9191496a2\Screenshots\normal-8-telemetry.png
+MULTIBEY_QA SCREENSHOT bytes=1564899 path=C:/Users/Prit/AppData/LocalLow/DefaultCompany/Beyblade\MultiBeyQA\d59662a26c59475997b156e9191496a2\Screenshots\normal-8-telemetry.png
+MULTIBEY_QA PASS screenshot written: C:/Users/Prit/AppData/LocalLow/DefaultCompany/Beyblade\MultiBeyQA\d59662a26c59475997b156e9191496a2\Screenshots\normal-8-follow.png
+MULTIBEY_QA SCREENSHOT bytes=1524186 path=C:/Users/Prit/AppData/LocalLow/DefaultCompany/Beyblade\MultiBeyQA\d59662a26c59475997b156e9191496a2\Screenshots\normal-8-follow.png
+MULTIBEY_QA PASS screenshot written: C:/Users/Prit/AppData/LocalLow/DefaultCompany/Beyblade\MultiBeyQA\d59662a26c59475997b156e9191496a2\Screenshots\normal-8-spectating-05e6a83596a0418ab18d2f7d84452927.png
+MULTIBEY_QA SCREENSHOT bytes=1894541 path=C:/Users/Prit/AppData/LocalLow/DefaultCompany/Beyblade\MultiBeyQA\d59662a26c59475997b156e9191496a2\Screenshots\normal-8-spectating-05e6a83596a0418ab18d2f7d84452927.png
+MULTIBEY_QA PASS screenshot written: C:/Users/Prit/AppData/LocalLow/DefaultCompany/Beyblade\MultiBeyQA\d59662a26c59475997b156e9191496a2\Screenshots\normal-8-result.png
+MULTIBEY_QA SCREENSHOT bytes=1182711 path=C:/Users/Prit/AppData/LocalLow/DefaultCompany/Beyblade\MultiBeyQA\d59662a26c59475997b156e9191496a2\Screenshots\normal-8-result.png
+MULTIBEY_QA PASS screenshot written: C:/Users/Prit/AppData/LocalLow/DefaultCompany/Beyblade\MultiBeyQA\d59662a26c59475997b156e9191496a2\Screenshots\normal-8-replay.png
+MULTIBEY_QA SCREENSHOT bytes=1700722 path=C:/Users/Prit/AppData/LocalLow/DefaultCompany/Beyblade\MultiBeyQA\d59662a26c59475997b156e9191496a2\Screenshots\normal-8-replay.png
+MULTIBEY_QA PASS screenshot written: C:/Users/Prit/AppData/LocalLow/DefaultCompany/Beyblade\MultiBeyQA\d59662a26c59475997b156e9191496a2\Screenshots\career-live.png
+MULTIBEY_QA SCREENSHOT bytes=1616069 path=C:/Users/Prit/AppData/LocalLow/DefaultCompany/Beyblade\MultiBeyQA\d59662a26c59475997b156e9191496a2\Screenshots\career-live.png
+MULTIBEY_QA PASS screenshot written: C:/Users/Prit/AppData/LocalLow/DefaultCompany/Beyblade\MultiBeyQA\d59662a26c59475997b156e9191496a2\Screenshots\career-spectating-6834eecfefa2449ca0b8591a2eef2fcd.png
+MULTIBEY_QA SCREENSHOT bytes=2044844 path=C:/Users/Prit/AppData/LocalLow/DefaultCompany/Beyblade\MultiBeyQA\d59662a26c59475997b156e9191496a2\Screenshots\career-spectating-6834eecfefa2449ca0b8591a2eef2fcd.png
+MULTIBEY_QA PASS screenshot written: C:/Users/Prit/AppData/LocalLow/DefaultCompany/Beyblade\MultiBeyQA\d59662a26c59475997b156e9191496a2\Screenshots\career-result.png
+MULTIBEY_QA SCREENSHOT bytes=1168781 path=C:/Users/Prit/AppData/LocalLow/DefaultCompany/Beyblade\MultiBeyQA\d59662a26c59475997b156e9191496a2\Screenshots\career-result.png
+MULTIBEY_QA PASS screenshot written: C:/Users/Prit/AppData/LocalLow/DefaultCompany/Beyblade\MultiBeyQA\d59662a26c59475997b156e9191496a2\Screenshots\accessibility-125.png
+MULTIBEY_QA SCREENSHOT bytes=132810 path=C:/Users/Prit/AppData/LocalLow/DefaultCompany/Beyblade\MultiBeyQA\d59662a26c59475997b156e9191496a2\Screenshots\accessibility-125.png
+MULTIBEY_QA PASS screenshot written: C:/Users/Prit/AppData/LocalLow/DefaultCompany/Beyblade\MultiBeyQA\d59662a26c59475997b156e9191496a2\Screenshots\normal-8-accessible-setup.png
+MULTIBEY_QA SCREENSHOT bytes=348685 path=C:/Users/Prit/AppData/LocalLow/DefaultCompany/Beyblade\MultiBeyQA\d59662a26c59475997b156e9191496a2\Screenshots\normal-8-accessible-setup.png
+MULTIBEY_QA PASS screenshot written: C:/Users/Prit/AppData/LocalLow/DefaultCompany/Beyblade\MultiBeyQA\d59662a26c59475997b156e9191496a2\Screenshots\normal-8-accessible-telemetry.png
+MULTIBEY_QA SCREENSHOT bytes=1073250 path=C:/Users/Prit/AppData/LocalLow/DefaultCompany/Beyblade\MultiBeyQA\d59662a26c59475997b156e9191496a2\Screenshots\normal-8-accessible-telemetry.png
+MULTIBEY_QA PASS screenshot written: C:/Users/Prit/AppData/LocalLow/DefaultCompany/Beyblade\MultiBeyQA\d59662a26c59475997b156e9191496a2\Screenshots\normal-8-spectating-201c7ee6136040d490aa2a0cd9636700.png
+MULTIBEY_QA SCREENSHOT bytes=1200213 path=C:/Users/Prit/AppData/LocalLow/DefaultCompany/Beyblade\MultiBeyQA\d59662a26c59475997b156e9191496a2\Screenshots\normal-8-spectating-201c7ee6136040d490aa2a0cd9636700.png
+MULTIBEY_QA PASS screenshot written: C:/Users/Prit/AppData/LocalLow/DefaultCompany/Beyblade\MultiBeyQA\d59662a26c59475997b156e9191496a2\Screenshots\normal-8-accessible-result.png
+MULTIBEY_QA SCREENSHOT bytes=1103851 path=C:/Users/Prit/AppData/LocalLow/DefaultCompany/Beyblade\MultiBeyQA\d59662a26c59475997b156e9191496a2\Screenshots\normal-8-accessible-result.png
+MULTIBEY_QA PASS normal keyboard preference untouched
+MULTIBEY_QA PASS display and quality unchanged
+MULTIBEY_QA SUCCESS assertions=362 phase=indexed accessibility All assertions passed
+[Physics::Module] Cleanup current backend.
+[Physics::Module] Id: 0xf2b8ea05
+Input System module state changed to: ShutdownInProgress.
+Input System polling thread exited.
+Input System module state changed to: Shutdown.
