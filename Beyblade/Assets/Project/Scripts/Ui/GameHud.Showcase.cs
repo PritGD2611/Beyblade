@@ -43,7 +43,7 @@ namespace BeybladeCombat
             ClearPreview();
             if (actionsPinned) SetActionsPinned(false);
             menuShell.gameObject.SetActive(false);
-            homeShowcase = Region(menu, "Home showcase", Vector2.zero, Vector2.one);
+            homeShowcase = Region(menuSafe, "Home showcase", Vector2.zero, Vector2.one);
             var backdrop = Region(homeShowcase, "Holographic stadium backdrop", Vector2.zero, Vector2.one);
             backdrop.gameObject.AddComponent<CanvasRenderer>();
             backdrop.gameObject.AddComponent<HudChromeGraphic>().Configure(false, highContrast, true);
@@ -122,11 +122,62 @@ namespace BeybladeCombat
             HomeText(footer, "Home controls", "ARROWS / GAMEPAD   •   SELECT\nENTER / CLICK   •   ACTIVATE",
                 new Vector2(.68f, .04f), new Vector2(.986f, .96f), 20, Ink, TextAnchor.MiddleRight, true);
 
+            LayoutHomeShowcase();
             Canvas.ForceUpdateCanvases();
+            if (homePreview) GetComponent<ModelPreview>()?.BindPreview(homePreview);
             ConfigureHomeNavigation();
             if (EventSystem.current != null)
                 EventSystem.current.SetSelectedGameObject(buttons[currentActions.IndexOf("Play")].gameObject);
             lastSelection = null;
+        }
+
+        // A tall window has room for a full-width equipment stage and two
+        // wider lower panels; a three-column landscape composition wastes its height.
+        private void LayoutHomeShowcase()
+        {
+            if (!homeShowcase) return;
+            bool tall = centralSafeArea.width < centralSafeArea.height * 1.15f;
+            var header = homeShowcase.Find("Home header") as RectTransform;
+            var left = homeShowcase.Find("Mode selection") as RectTransform;
+            var stage = homeShowcase.Find("Live equipment showcase") as RectTransform;
+            var right = homeShowcase.Find("Profile and garage") as RectTransform;
+            var footer = homeShowcase.Find("Home footer") as RectTransform;
+            SetRegionAnchors(header, new Vector2(.02f, tall ? .84f : .88f), new Vector2(.98f, .98f));
+            SetRegionAnchors(left, new Vector2(.02f, tall ? .10f : .13f), new Vector2(tall ? .49f : .265f, tall ? .51f : .86f));
+            SetRegionAnchors(stage, new Vector2(tall ? .02f : .275f, tall ? .53f : .13f), new Vector2(tall ? .98f : .715f, tall ? .82f : .86f));
+            SetRegionAnchors(right, new Vector2(tall ? .51f : .725f, tall ? .10f : .13f), new Vector2(.98f, tall ? .51f : .86f));
+            SetRegionAnchors(footer, new Vector2(.02f, .02f), new Vector2(.98f, tall ? .085f : .11f));
+            SetRegionAnchors(header.Find("Brand") as RectTransform,
+                new Vector2(.012f, tall ? .64f : .39f), new Vector2(tall ? .43f : .36f, .96f));
+            SetRegionAnchors(header.Find("Subtitle") as RectTransform,
+                new Vector2(tall ? .44f : .015f, tall ? .64f : .04f), new Vector2(tall ? .98f : .36f, tall ? .96f : .42f));
+            for (int i = 0; i < HomeHeader.Length; i++)
+            {
+                var action = (RectTransform)buttons[currentActions.IndexOf(HomeHeader[i])].transform;
+                action.anchorMin = new Vector2(tall ? i * .25f : .39f + i * .15f, tall ? .04f : .13f);
+                action.anchorMax = new Vector2(tall ? (i + 1) * .25f : .39f + (i + 1) * .15f, tall ? .62f : .87f);
+            }
+            // Retain a broad live preview and move the main action alongside it
+            // in the shallower portrait stage rather than squeezing its label.
+            SetRegionAnchors(stage.Find("Stage eyebrow") as RectTransform,
+                new Vector2(.04f, tall ? .83f : .9f), new Vector2(tall ? .57f : .96f, .99f));
+            SetRegionAnchors(stage.Find("Equipped top name") as RectTransform,
+                new Vector2(tall ? .61f : .04f, tall ? .63f : .81f), new Vector2(.96f, tall ? .91f : .91f));
+            SetRegionAnchors(stage.Find("Live preview frame") as RectTransform,
+                new Vector2(.02f, tall ? .04f : .23f), new Vector2(tall ? .57f : .98f, tall ? .83f : .82f));
+            SetRegionAnchors(stage.Find("Battle callout") as RectTransform,
+                new Vector2(tall ? .60f : .08f, tall ? .37f : .145f), new Vector2(.96f, tall ? .60f : .23f));
+            var play = (RectTransform)buttons[currentActions.IndexOf("Play")].transform;
+            play.anchorMin = new Vector2(tall ? .60f : .13f, tall ? .08f : .025f);
+            play.anchorMax = new Vector2(tall ? .96f : .87f, tall ? .34f : .145f);
+        }
+
+        private static void SetRegionAnchors(RectTransform rect, Vector2 min, Vector2 max)
+        {
+            if (!rect) return;
+            rect.anchorMin = min;
+            rect.anchorMax = max;
+            rect.offsetMin = rect.offsetMax = Vector2.zero;
         }
 
         private RectTransform HomePanel(Transform parent, string name, Vector2 min, Vector2 max)

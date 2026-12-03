@@ -27,7 +27,7 @@ namespace BeybladeCombat
             if(screen!=Screen.Menu)return;
             if(resultShowcase==null)
             {
-                resultShowcase=Region(menu,"Terminal arena showcase",Vector2.zero,Vector2.one);
+                resultShowcase=Region(menuSafe,"Terminal arena showcase",Vector2.zero,Vector2.one);
                 resultShowcase.SetSiblingIndex(0);
                 Image(Region(resultShowcase,"Result data backing",new Vector2(.43f,0),Vector2.one),Dark,false);
                 Image(Region(resultShowcase,"Showcase divider",new Vector2(.43f,0),new Vector2(.43f,1),
@@ -57,7 +57,10 @@ namespace BeybladeCombat
         bool ApplyResultShowcaseLayout()
         {
             if(!resultShowcaseRequested)return false;
-            bool split=!inspectingArena&&UnityEngine.Screen.width>=1300&&menu.rect.width>=1300f&&menu.rect.width>=menu.rect.height*1.45f;
+            // Terminal camera framing uses the full screen's 43% split. Fall
+            // back to the existing arena-inspection action on capped displays.
+            bool fullWidth=Mathf.Abs(centralSafeArea.width-lastWidth)<1f&&Mathf.Abs(centralSafeArea.height-lastHeight)<1f;
+            bool split=!inspectingArena&&fullWidth&&UnityEngine.Screen.width>=1300&&menuSafe.rect.width>=1300f&&menuSafe.rect.width>=menuSafe.rect.height*1.45f;
             resultShowcase.gameObject.SetActive(split);
             menuBackdrop.color=split?Color.clear:Theme(new Color32(7,13,23,218));
             SetMenuBackdropMotion(!split);

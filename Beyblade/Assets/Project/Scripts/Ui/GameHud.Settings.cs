@@ -15,7 +15,7 @@ namespace BeybladeCombat
         private static readonly string[][] SettingsActions =
         {
             new[] { "Volume +", "Volume -", "Music +", "Music -", "SFX +", "SFX -" },
-            new[] { "Change difficulty", "Cycle graphics quality", "Cycle display mode", "Cycle resolution", "Toggle camera shake", "Toggle camera mode", "VFX quality" },
+            new[] { "Change difficulty", "Cycle graphics quality", "Display settings", "Toggle camera shake", "Toggle camera mode", "VFX quality" },
             new[] { "Accessibility" },
             new[] { "Keyboard controls" }
         };
@@ -108,13 +108,13 @@ namespace BeybladeCombat
         private void LayoutSettingsShowcase()
         {
             if (settingsShowcase == null) return;
-            float backHeight = buttons[settingsReturnIndex].IsInteractable() ? 62f : 102f;
+            float backHeight = buttons[settingsReturnIndex].IsInteractable() ? 54f : 96f;
             actionDock.offsetMax = new Vector2(-44, 60 + backHeight);
             scrollRegion.offsetMin = new Vector2(44, 72 + backHeight);
             Canvas.ForceUpdateCanvases();
-            const float gap = 14f;
-            float width = Mathf.Max(300f, viewport.rect.width - 6f);
-            int columns = width >= 1100f ? 2 : 1;
+            const float gap = 12f;
+            float width = Mathf.Max(1f, viewport.rect.width - 6f);
+            int columns = width >= 990f ? 2 : 1;
             float cardWidth = (width - gap * (columns - 1)) / columns;
 
             // Measure real wrapped values at the final card width. The summary
@@ -127,46 +127,45 @@ namespace BeybladeCombat
                 rect.anchorMin = rect.anchorMax = new Vector2(0, 1);
                 rect.pivot = new Vector2(0, 1);
                 rect.sizeDelta = new Vector2(cardWidth, 300f);
-                card.Columns = cardWidth >= 450f && card.Indices.Count > 1 ? 2 : 1;
-                card.RowHeight = 62f;
+                card.Columns = cardWidth >= 470f && card.Indices.Count > 1 ? 2 : 1;
+                card.RowHeight = 54f;
                 foreach (int index in card.Indices)
-                    if (!buttons[index].IsInteractable()) card.RowHeight = 102f;
+                    if (!buttons[index].IsInteractable()) card.RowHeight = 96f;
             }
             Canvas.ForceUpdateCanvases();
             foreach (var card in settingsCards)
             {
-                card.SummaryHeight = Mathf.Max(54f, card.Summary.preferredHeight + 14f);
+                card.SummaryHeight = Mathf.Max(42f, card.Summary.preferredHeight + 10f);
                 card.Summary.rectTransform.offsetMin = new Vector2(18, -50f - card.SummaryHeight);
                 card.Summary.rectTransform.offsetMax = new Vector2(-18, -50f);
                 int rows = (card.Indices.Count + card.Columns - 1) / card.Columns;
-                card.Height = 50f + card.SummaryHeight + rows * card.RowHeight + Mathf.Max(0, rows - 1) * 8f + 18f;
+                card.Height = 50f + card.SummaryHeight + rows * card.RowHeight + Mathf.Max(0, rows - 1) * 6f + 14f;
             }
-            float y = 0f;
-            for (int start = 0; start < settingsCards.Count; start += columns)
+            // Pack independent column stacks by their actual content height.
+            // Equal-height grid rows left a large blank region below Audio and
+            // forced the final keyboard controls offscreen even when space existed.
+            float leftHeight = 0f, rightHeight = 0f;
+            foreach (var card in settingsCards)
             {
-                float rowHeight = 0f;
-                for (int col = 0; col < columns && start + col < settingsCards.Count; col++)
-                    rowHeight = Mathf.Max(rowHeight, settingsCards[start + col].Height);
-                for (int col = 0; col < columns && start + col < settingsCards.Count; col++)
+                int col = columns == 2 && rightHeight < leftHeight ? 1 : 0;
+                float y = col == 0 ? leftHeight : rightHeight;
+                card.Rect.anchoredPosition = new Vector2(col * (cardWidth + gap), -y);
+                card.Rect.sizeDelta = new Vector2(cardWidth, card.Height);
+                for (int i = 0; i < card.Indices.Count; i++)
                 {
-                    var card = settingsCards[start + col];
-                    card.Rect.anchoredPosition = new Vector2(col * (cardWidth + gap), -y);
-                    card.Rect.sizeDelta = new Vector2(cardWidth, rowHeight);
-                    for (int i = 0; i < card.Indices.Count; i++)
-                    {
-                        int index = card.Indices[i];
-                        int row = i / card.Columns, cell = i % card.Columns;
-                        float top = 50f + card.SummaryHeight + row * (card.RowHeight + 8f);
-                        var rect = (RectTransform)buttons[index].transform;
-                        rect.anchorMin = new Vector2(cell / (float)card.Columns, 1);
-                        rect.anchorMax = new Vector2((cell + 1f) / card.Columns, 1);
-                        rect.offsetMin = new Vector2(cell == 0 ? 14f : 4f, -top - card.RowHeight);
-                        rect.offsetMax = new Vector2(cell == card.Columns - 1 ? -14f : -4f, -top);
-                    }
+                    int index = card.Indices[i];
+                    int row = i / card.Columns, cell = i % card.Columns;
+                    float top = 50f + card.SummaryHeight + row * (card.RowHeight + 6f);
+                    var rect = (RectTransform)buttons[index].transform;
+                    rect.anchorMin = new Vector2(cell / (float)card.Columns, 1);
+                    rect.anchorMax = new Vector2((cell + 1f) / card.Columns, 1);
+                    rect.offsetMin = new Vector2(cell == 0 ? 14f : 4f, -top - card.RowHeight);
+                    rect.offsetMax = new Vector2(cell == card.Columns - 1 ? -14f : -4f, -top);
                 }
-                y += rowHeight + gap;
+                if (col == 0) leftHeight += card.Height + gap;
+                else rightHeight += card.Height + gap;
             }
-            settingsLayout.minHeight = settingsLayout.preferredHeight = Mathf.Max(0, y - gap);
+            settingsLayout.minHeight = settingsLayout.preferredHeight = Mathf.Max(0, Mathf.Max(leftHeight, rightHeight) - gap);
             LayoutRebuilder.ForceRebuildLayoutImmediate(content);
             ConfigureSettingsNavigation();
             Canvas.ForceUpdateCanvases();

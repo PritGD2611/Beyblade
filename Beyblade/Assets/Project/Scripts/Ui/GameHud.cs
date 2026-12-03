@@ -24,7 +24,7 @@ namespace BeybladeCombat
         private Screen screen;
         private Action<string> dispatch;
         private GameObject overlay;
-        private RectTransform menu, battle, launch, viewport, content;
+        private RectTransform menu, menuSafe, battle, launch, viewport, content;
         private RectTransform menuShell, scrollRegion, actionDock, resultsGraph, preview;
         private Image menuBackdrop;
         private Button inspectArena, returnFromInspection;
@@ -61,6 +61,7 @@ namespace BeybladeCombat
         private float hudScale = 1f;
         private bool highContrast;
         private int lastWidth, lastHeight;
+        private Rect lastSafeArea, centralSafeArea;
         private Button launchButton;
         private Text launchFeedback;
         private RectTransform powerMarker;
@@ -113,7 +114,7 @@ namespace BeybladeCombat
             Initialize(dispatch);
             float requestedScale = Mathf.Clamp(float.IsNaN(scale) || float.IsInfinity(scale) ? 1f : scale, 1f, 1.25f);
             bool scaleChanged = !Mathf.Approximately(hudScale, requestedScale);
-            bool sizeChanged = lastWidth != UnityEngine.Screen.width || lastHeight != UnityEngine.Screen.height;
+            bool sizeChanged = DisplayGeometryChanged();
             if (!scaleChanged && !sizeChanged && highContrast == contrast) return;
             hudScale = requestedScale;
             if (highContrast != contrast)
@@ -131,15 +132,7 @@ namespace BeybladeCombat
             }
             if (scaleChanged || sizeChanged)
             {
-                RefreshScale();
-                Canvas.ForceUpdateCanvases();
-                if (preview == null) RestoreMenuShell();
-                else LayoutPreview(true);
-                if (screen == Screen.Battle) LayoutLiveActions();
-                if (homeShowcase != null) ConfigureHomeNavigation();
-                if (careerDashboard != null) ConfigureCareerNavigation();
-                if (settingsShowcase != null) LayoutSettingsShowcase();
-                lastSelection = null;
+                RefreshDisplayLayout();
             }
             Canvas.ForceUpdateCanvases();
         }
@@ -148,10 +141,49 @@ namespace BeybladeCombat
         {
             lastWidth = Mathf.Max(1, UnityEngine.Screen.width);
             lastHeight = Mathf.Max(1, UnityEngine.Screen.height);
-            // Preserve enough virtual height for the results dock and enough width for fighter cards.
-            float baseline = Mathf.Sqrt(lastWidth / 1920f * (lastHeight / 1080f));
-            float cap = Mathf.Min(lastWidth / 1000f, lastHeight / 720f);
-            canvasScaler.scaleFactor = Mathf.Min(baseline * hudScale, cap);
+            lastSafeArea = UnityEngine.Screen.safeArea;
+            Rect anchors = DisplayOptions.SafeAreaAnchors(lastSafeArea, lastWidth, lastHeight);
+            var pixels = new Rect(anchors.x * lastWidth, anchors.y * lastHeight,
+                anchors.width * lastWidth, anchors.height * lastHeight);
+            centralSafeArea = DisplayOptions.CentralSafeArea(pixels, 2f);
+            float width = centralSafeArea.width, height = centralSafeArea.height;
+            // Keep type readable on smaller displays without exhausting the logical
+            // height required by the scroll viewport and live action dock.
+            float baseline = Mathf.Max(.75f, Mathf.Sqrt(width / 1920f * (height / 1080f)));
+            float cap = Mathf.Min(width / 1000f, height / 720f);
+            canvasScaler.scaleFactor = Mathf.Max(.01f, Mathf.Min(baseline * hudScale, cap));
+            ApplySafeArea(menuSafe);
+            ApplySafeArea(battle);
+            ApplySafeArea(launch);
+        }
+
+        private bool DisplayGeometryChanged() => lastWidth != UnityEngine.Screen.width ||
+            lastHeight != UnityEngine.Screen.height || lastSafeArea != UnityEngine.Screen.safeArea;
+
+        private void ApplySafeArea(RectTransform root)
+        {
+            if (!root) return;
+            Rect anchors = DisplayOptions.SafeAreaAnchors(centralSafeArea, lastWidth, lastHeight);
+            root.anchorMin = anchors.min;
+            root.anchorMax = anchors.max;
+            root.offsetMin = root.offsetMax = Vector2.zero;
+        }
+
+        private void RefreshDisplayLayout()
+        {
+            RefreshScale();
+            Canvas.ForceUpdateCanvases();
+            if (preview == null) RestoreMenuShell();
+            else LayoutPreview(true);
+            Canvas.ForceUpdateCanvases();
+            if (screen == Screen.Battle) LayoutLiveActions();
+            if (homeShowcase != null) { LayoutHomeShowcase(); ConfigureHomeNavigation(); }
+            if (careerDashboard != null) { LayoutCareerDashboard(); ConfigureCareerNavigation(); }
+            if (settingsShowcase != null) LayoutSettingsShowcase();
+            else if (shopLayoutActive) LayoutShopActions();
+            else if (actionsPinned) SetActionsPinned(true, pinnedActionCount);
+            Canvas.ForceUpdateCanvases();
+            lastSelection = null;
         }
 
         private static readonly Color[] StandardColors =
@@ -182,6 +214,7 @@ namespace BeybladeCombat
         public void Show(string title, string body, IReadOnlyList<string> actions)
         {
             Initialize(dispatch);
+            ClearDisplayStepperLayout();
             bool hadCareer = ClearCareerDashboard();
             bool hadCareerResults = ClearCareerResults();
             ClearCareerRival();
@@ -295,15 +328,15 @@ namespace BeybladeCombat
                     int column=slot%4,row=slot/4;
                     var legend=Label(Region(resultsGraph,"Slot "+(slot+1)+" legend",
                         new Vector2(column/4f,1),new Vector2((column+1)/4f,1),
-                        new Vector2(14,-72-row*24),new Vector2(-8,-49-row*24)),
-                        $"━  SLOT {slot+1:00}",17,
+                        new Vector2(14,-75-row*27),new Vector2(-8,-49-row*27)),
+                        $"━  SLOT {slot+1:00}",19,
                         ArenaPresentation.CompetitorTint(slot,0),TextAnchor.MiddleLeft,true);
-                    FitText(legend,12,17);
+                    FitText(legend,15,19);
                 }
             }
 
             var plot = Region(resultsGraph, "Plot", Vector2.zero, Vector2.one,
-                new Vector2(86, 62), new Vector2(-34, competitorCount>4?-115:-91));
+                new Vector2(86, 62), new Vector2(-34, competitorCount>4?-121:-91));
             Image(plot, new Color32(12, 20, 33, 255), false);
             for (int i = 0; i <= 4; i++)
             {
@@ -492,7 +525,7 @@ namespace BeybladeCombat
             ClearPreview();
             if (screen != Screen.Menu || texture == null) return;
 
-            preview = Region(menu, "Preview panel", Vector2.zero, Vector2.one);
+            preview = Region(menuSafe, "Preview panel", Vector2.zero, Vector2.one);
             var size = preview.gameObject.AddComponent<LayoutElement>();
             size.minHeight = size.preferredHeight = 320f;
             Image(preview, Panel, false);
@@ -515,12 +548,14 @@ namespace BeybladeCombat
             aspect.aspectRatio = Mathf.Max(1, texture.width) / (float)Mathf.Max(1, texture.height);
             Canvas.ForceUpdateCanvases();
             LayoutPreview(true);
+            Canvas.ForceUpdateCanvases();
+            GetComponent<ModelPreview>()?.BindPreview(image);
         }
 
         private void LayoutPreview(bool force = false)
         {
             if (preview == null) return;
-            Rect available = menu.rect;
+            Rect available = menuSafe.rect;
             bool side = available.width >= available.height * 1.45f && available.width >= 1400f;
             if (!force && side == previewSide) return;
             previewSide = side;
@@ -528,7 +563,7 @@ namespace BeybladeCombat
             {
                 menuShell.anchorMin = new Vector2(.04f, .08f);
                 menuShell.anchorMax = new Vector2(.62f, .92f);
-                preview.SetParent(menu, false);
+                preview.SetParent(menuSafe, false);
                 preview.anchorMin = new Vector2(.64f, .08f);
                 preview.anchorMax = new Vector2(.96f, .92f);
                 preview.offsetMin = preview.offsetMax = Vector2.zero;
@@ -549,9 +584,12 @@ namespace BeybladeCombat
         private void RestoreMenuShell()
         {
             if(ApplyResultShowcaseLayout())return;
-            float margin = settingsShowcase != null ? .035f : shopLayoutActive ? .08f : hudScale > 1.01f || menu.rect.width < 1400f ? .08f : .18f;
-            menuShell.anchorMin = new Vector2(margin, .06f);
-            menuShell.anchorMax = new Vector2(1f - margin, .94f);
+            float width = Mathf.Max(1f, menuSafe.rect.width);
+            float margin = settingsShowcase != null ? .025f : shopLayoutActive ? .05f : width < 1400f ? .035f : .12f;
+            float maximum = settingsShowcase != null ? 1800f : 1500f;
+            margin = Mathf.Max(margin, (1f - maximum / width) * .5f);
+            menuShell.anchorMin = new Vector2(margin, .035f);
+            menuShell.anchorMax = new Vector2(1f - margin, .965f);
         }
 
         private bool ClearPreview()
@@ -664,7 +702,7 @@ namespace BeybladeCombat
             int count = pinned ? Mathf.Clamp(limit, 0, buttons.Count) : 0;
             pinnedActionCount = count;
             actionsPinned = count > 0;
-            int columns = count > 1 ? 2 : 1;
+            int columns = count > 1 ? Mathf.Clamp(Mathf.FloorToInt((menuShell.rect.width - 88f) / 300f), 2, 3) : 1;
             int rows = actionsPinned ? (count + columns - 1) / columns : 0;
             float rowHeight = 62f;
             for (int i = 0; i < count; i++)
@@ -702,6 +740,11 @@ namespace BeybladeCombat
 
         private void ConfigureMenuNavigation()
         {
+            if (displayStepperRows.Count > 0)
+            {
+                ConfigureDisplayStepperNavigation();
+                return;
+            }
             if (shopLayoutActive)
             {
                 ConfigureShopNavigation();
@@ -858,7 +901,7 @@ namespace BeybladeCombat
         {
             int count = battleActions.Count;
             // A narrow six-action dock uses two rows instead of shrinking labels.
-            float width = lastWidth / Mathf.Max(.01f, canvasScaler.scaleFactor);
+            float width = centralSafeArea.width / Mathf.Max(.01f, canvasScaler.scaleFactor);
             liveColumns = Mathf.Max(1, count >= 7 || (count >= 6 && width < 1200f) ? (count + 1) / 2 : count);
             int rows = count == 0 ? 0 : (count + liveColumns - 1) / liveColumns;
             float inset = count <= 2 ? .25f : .06f;
@@ -876,6 +919,7 @@ namespace BeybladeCombat
                 rect.offsetMax = new Vector2(-5, row == 0 ? 0 : -5);
             }
             UpdateBattleStatusLayout();
+            if (indexedRoot && indexedRoot.gameObject.activeSelf && indexedCount > 0) LayoutIndexedHud(indexedCount);
         }
 
         /// <summary>Displays local steering intent and cumulative measured steering energy spent (J).
@@ -1121,6 +1165,7 @@ namespace BeybladeCombat
             if (screen == next) return;
             if (next != Screen.Menu)
             {
+                ClearDisplayStepperLayout();
                 ClearShopLayout();
                 ClearSettingsShowcase();
                 ClearHomeShowcase();
@@ -1161,8 +1206,9 @@ namespace BeybladeCombat
             menu = Region(root, "Menu screen", Vector2.zero, Vector2.one);
             menuBackdrop = Image(menu, new Color32(7, 13, 23, 218), false);
             InstallMenuBackdropVfx(menuBackdrop);
-
-            var shell = menuShell = Region(menu, "Menu panel", new Vector2(.18f, .06f), new Vector2(.82f, .94f));
+            menuSafe = Region(menu, "Menu safe area", Vector2.zero, Vector2.one);
+            ApplySafeArea(menuSafe);
+            var shell = menuShell = Region(menuSafe, "Menu panel", new Vector2(.18f, .06f), new Vector2(.82f, .94f));
             RestoreMenuShell();
             Image(shell, Panel, false);
             AddChrome(shell, false);
@@ -1237,7 +1283,7 @@ namespace BeybladeCombat
                 new Vector2(0, 8), new Vector2(-44, 54)), "Inspect arena", null, true);
             inspectArena.onClick.AddListener(() => SetArenaInspection(true));
             inspectArena.gameObject.SetActive(false);
-            returnFromInspection = CreateLiveButton(Region(menu, "Return from arena inspection", new Vector2(1, 0), new Vector2(1, 0),
+            returnFromInspection = CreateLiveButton(Region(menuSafe, "Return from arena inspection", new Vector2(1, 0), new Vector2(1, 0),
                 new Vector2(-340, 18), new Vector2(-18, 80)), "Return to results view", null, true);
             returnFromInspection.onClick.AddListener(() => SetArenaInspection(false));
             returnFromInspection.gameObject.SetActive(false);
@@ -1254,7 +1300,7 @@ namespace BeybladeCombat
                 labJumpButtons.Add(jump);
             }
             labNavigation.gameObject.SetActive(false);
-            labSummary = Region(menu, "Lab overview panel", new Vector2(.64f, .08f), new Vector2(.96f, .62f));
+            labSummary = Region(menuSafe, "Lab overview panel", new Vector2(.64f, .08f), new Vector2(.96f, .62f));
             Image(labSummary, Panel, false);
             FitText(Label(Region(labSummary, "Overview heading", new Vector2(0, 1), Vector2.one,
                 new Vector2(16, -55), new Vector2(-16, -8)), "CURRENT CONFIGURATION", 22, Ink, TextAnchor.MiddleLeft, true), 16, 22);
@@ -1345,7 +1391,7 @@ namespace BeybladeCombat
         private static void FitText(Text label, int min, int max)
         {
             label.resizeTextForBestFit = true;
-            label.resizeTextMinSize = min;
+            label.resizeTextMinSize = Mathf.Min(max, Mathf.Max(min, 15));
             label.resizeTextMaxSize = max;
         }
 
@@ -1353,6 +1399,7 @@ namespace BeybladeCombat
         {
             battleHudProfile=Resources.Load<BattleHudProfile>("Vfx/BattleHudProfile");
             battle = Region(root, "Battle screen", Vector2.zero, Vector2.one);
+            ApplySafeArea(battle);
             player = BuildFighter(battle, "PLAYER 01", Cyan, false);
             rival = BuildFighter(battle, "OPPONENT 02", Orange, true);
 
@@ -1444,12 +1491,12 @@ namespace BeybladeCombat
             // resolutions. The previous 16.96-unit text box could truncate all glyphs.
             var label = Region(row, "Label", new Vector2(0, .30f), new Vector2(.65f,1),
                 Vector2.zero,new Vector2(-4,0));
-            var heading = Label(label, title, 15, Muted, TextAnchor.MiddleLeft, true);
-            FitText(heading,13,15);
+            var heading = Label(label, title, 18, Muted, TextAnchor.MiddleLeft, true);
+            FitText(heading,15,18);
             heading.verticalOverflow=VerticalWrapMode.Overflow;
             var value = Region(row, "Value", new Vector2(.65f, .30f), Vector2.one);
-            var text = Label(value, "0%", 16, Ink, TextAnchor.MiddleRight, true);
-            FitText(text,13,16);
+            var text = Label(value, "0%", 18, Ink, TextAnchor.MiddleRight, true);
+            FitText(text,15,18);
             text.verticalOverflow=VerticalWrapMode.Overflow;
             var bar = Region(row, "Bar", Vector2.zero, new Vector2(1, .23f));
             Image(bar,Line,false);
@@ -1479,6 +1526,7 @@ namespace BeybladeCombat
         private void BuildLaunch(RectTransform root)
         {
             launch = Region(root, "Launch screen", Vector2.zero, Vector2.one);
+            ApplySafeArea(launch);
             var panel = Region(launch, "Launch console", new Vector2(.10f, 0), new Vector2(.90f, 0),
                 new Vector2(0, 32), new Vector2(0, 307));
             Image(panel, Panel, false);
@@ -1611,16 +1659,14 @@ namespace BeybladeCombat
         private void LateUpdate()
         {
             if (overlay == null) return;
-            if (lastWidth != UnityEngine.Screen.width || lastHeight != UnityEngine.Screen.height)
+            if (DisplayGeometryChanged())
             {
-                RefreshScale();
-                if (preview == null) RestoreMenuShell();
-                else LayoutPreview(true);
-                if (screen == Screen.Battle) LayoutLiveActions();
-                if (homeShowcase != null) ConfigureHomeNavigation();
-                if (careerDashboard != null) ConfigureCareerNavigation();
-                if (settingsShowcase != null) LayoutSettingsShowcase();
-                lastSelection = null;
+                RefreshDisplayLayout();
+            }
+            if (DisplayConfirmationVisible)
+            {
+                MaintainDisplayConfirmationFocus();
+                return;
             }
             if (screen == Screen.Battle)
             {

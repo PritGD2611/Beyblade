@@ -35,6 +35,19 @@ namespace BeybladeCombat
             if(indexedRoot)indexedRoot.gameObject.SetActive(visible);
             if(legacyPlayerRoot)legacyPlayerRoot.gameObject.SetActive(!visible);
             if(legacyRivalRoot)legacyRivalRoot.gameObject.SetActive(!visible);
+            // Side rails occupy the upper arena edges; reserve the center for
+            // multiline status and tactical readout whenever the roster is used.
+            float inset=visible?.27f:.08f;
+            if(battleStatusBanner)
+            {
+                battleStatusBanner.anchorMin=new Vector2(inset,0);
+                battleStatusBanner.anchorMax=new Vector2(1f-inset,0);
+            }
+            if(tacticalPanel)
+            {
+                tacticalPanel.anchorMin=new Vector2(inset,0);
+                tacticalPanel.anchorMax=new Vector2(1f-inset,0);
+            }
         }
 
         private void EnsureIndexedHud()
@@ -79,7 +92,12 @@ namespace BeybladeCombat
 
         private void LayoutIndexedHud(int count)
         {
+            if(indexedCards==null||count<2)return;
             int left=(count+1)/2,right=count-left;
+            float height=Mathf.Max(1,centralSafeArea.height/Mathf.Max(.01f,canvasScaler.scaleFactor));
+            float dockTop=battleActions.Count==0?24f:Mathf.Max(24f,battleActionDock.offsetMax.y);
+            float available=Mathf.Max(1,height-dockTop-36f);
+            float step=Mathf.Min(146f,available/Mathf.Max(left,right));
             for(int i=0;i<indexedCards.Length;i++)
             {
                 var c=indexedCards[i];
@@ -87,12 +105,11 @@ namespace BeybladeCombat
                 if(i>=count)continue;
                 bool rightSide=i>=left;
                 int row=rightSide?i-left:i;
-                int rows=rightSide?right:left;
-                float step=Mathf.Min(.153f,.61f/Mathf.Max(rows,1));
-                float top=.975f-row*step;
-                c.Root.anchorMin=new Vector2(rightSide?.77f:.01f,top-step+.007f);
-                c.Root.anchorMax=new Vector2(rightSide?.99f:.23f,top);
-                c.Root.offsetMin=c.Root.offsetMax=Vector2.zero;
+                float top=-16f-row*step;
+                c.Root.anchorMin=new Vector2(rightSide?.74f:.01f,1f);
+                c.Root.anchorMax=new Vector2(rightSide?.99f:.26f,1f);
+                c.Root.offsetMin=new Vector2(0,top-step+6f);
+                c.Root.offsetMax=new Vector2(0,top);
             }
         }
 
