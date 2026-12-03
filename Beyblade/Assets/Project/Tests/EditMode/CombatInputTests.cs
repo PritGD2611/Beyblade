@@ -73,6 +73,7 @@ namespace BeybladeCombat.Tests
 
         [TestCase("Escape")]
         [TestCase("F3")]
+        [TestCase("F11")]
         [TestCase("Tab")]
         [TestCase("Backspace")]
         [TestCase("LeftCtrl")]

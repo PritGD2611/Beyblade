@@ -5,6 +5,7 @@ using System.Linq;
 using System.Reflection;
 using NUnit.Framework;
 using UnityEngine;
+using UnityEngine.InputSystem;
 using UnityEngine.TestTools;
 using Object = UnityEngine.Object;
 
@@ -393,8 +394,10 @@ namespace BeybladeCombat.Tests
             Type keyType = Resolve("UnityEngine.InputSystem.Key");
             Type stateType = Resolve("UnityEngine.InputSystem.LowLevel.KeyboardState");
             object previous = keyboardType.GetProperty("current").GetValue(null);
-            object keyboard = system.GetMethod("AddDevice", new[] { typeof(string), typeof(string), typeof(string) })
-                .Invoke(null, new object[] { "Keyboard", "HudAccessibilityTestKeyboard", null });
+            object keyboard = null;
+            var originalSettings = InputSystem.settings;
+            var testSettings = Object.Instantiate(originalSettings);
+            bool originalRunInBackground = Application.runInBackground;
             var queue = system.GetMethods().Single(m => m.Name == "QueueStateEvent" && m.IsGenericMethodDefinition)
                 .MakeGenericMethod(stateType);
             var update = system.GetMethod("Update", Type.EmptyTypes);
@@ -412,10 +415,22 @@ namespace BeybladeCombat.Tests
                 queue.Invoke(null, new[] { keyboard, state, (object)(-1d) });
                 update.Invoke(null, null);
                 makeCurrent.Invoke(keyboard, null);
+                foreach (string name in names)
+                    Assert.That(((Keyboard)keyboard)[(Key)Enum.Parse(keyType, name)].isPressed,
+                        Is.True, "Synthetic key delivery: " + name);
                 poll.Invoke(hud, null);
             }
             try
             {
+                // A background Editor routes keyboard events to editor state buffers,
+                // even for synthetic devices. Scope the override to this synchronous
+                // test so the production asset and other tests retain their policy.
+                testSettings.editorInputBehaviorInPlayMode = InputSettings.EditorInputBehaviorInPlayMode.AllDeviceInputAlwaysGoesToGameView;
+                testSettings.backgroundBehavior = InputSettings.BackgroundBehavior.IgnoreFocus;
+                Application.runInBackground = true;
+                InputSystem.settings = testSettings;
+                keyboard = system.GetMethod("AddDevice", new[] { typeof(string), typeof(string), typeof(string) })
+                    .Invoke(null, new object[] { "Keyboard", "HudAccessibilityTestKeyboard", null });
                 Battle();
                 Call(hud, "ShowBattleActions", "Replay pause", "Replay restart", "Replay slower", "Replay faster", "Return to results");
                 Keys("Tab");
@@ -426,6 +441,10 @@ namespace BeybladeCombat.Tests
                 Keys();
                 Keys("Enter");
                 Assert.That(Call(input, "Pressed", replayReturn), Is.True, "Gameplay must still see its return binding.");
+                Keys();
+                Keys("LeftAlt", "Enter");
+                Assert.That(Call(input, "Pressed", replayReturn), Is.False, "Alt+Enter belongs to fullscreen.");
+                Assert.That(Call(input, "Held", replayReturn), Is.False, "Alt+Enter cannot hold a gameplay action.");
                 Keys();
                 Keys("RightArrow");
                 Assert.That((Vector2)Read(input, "BattleDirection"), Is.EqualTo(Vector2.right));
@@ -449,9 +468,13 @@ namespace BeybladeCombat.Tests
             }
             finally
             {
-                system.GetMethods().Single(m => m.Name == "RemoveDevice" && m.GetParameters().Length == 1)
-                    .Invoke(null, new[] { keyboard });
+                if (keyboard != null)
+                    system.GetMethods().Single(m => m.Name == "RemoveDevice" && m.GetParameters().Length == 1)
+                        .Invoke(null, new[] { keyboard });
                 if (previous != null) makeCurrent.Invoke(previous, null);
+                InputSystem.settings = originalSettings;
+                Application.runInBackground = originalRunInBackground;
+                Object.Destroy(testSettings);
                 PlayerPrefs.DeleteKey(storage);
             }
         }
