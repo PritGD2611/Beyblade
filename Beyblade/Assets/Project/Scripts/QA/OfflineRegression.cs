@@ -771,6 +771,12 @@ namespace BeybladeCombat
             yield return KeyPress(Key.F3);
             yield return AwaitResult(MatchMode.SinglePlayer,Difficulty.Normal);
             yield return Capture("normal-8-accessible-result");
+            Check(Field<BattleMatch>(game,"_match")==accessible&&accessible.Finished&&accessible.Count==8&&
+                accessibleArena.ReducedMotion&&Field<bool>(hud,"highContrast")&&
+                Mathf.Approximately(Field<float>(hud,"hudScale"),1.25f),
+                "completed actual eight-top accessible result ready for inspection");
+            yield return ValidateResultInspection("normal-8-accessible-inspect",1.25f,
+                "normal-8-accessible-restored",seventh:false);
             var disk=new ProfileService(ProfilePath);
             Check(!disk.IsReadOnly&&disk.History.Length==profile.History.Length&&disk.Balance==profile.Balance&&disk.Experience==profile.Experience,"indexed progression reload");
             Check(disk.Transactions.Select(t=>t.Id).Distinct().Count()==disk.Transactions.Length,"unique ledger transactions");
@@ -2001,7 +2007,7 @@ namespace BeybladeCombat
                 archives.SequenceEqual(ArchivedIds()), "local lab navigation leaves settings, saves and archive unchanged");
         }
 
-        IEnumerator ValidateResultInspection(string screenshot, float scale)
+        IEnumerator ValidateResultInspection(string screenshot, float scale, string restoredScreenshot=null, bool seventh=true)
         {
             var match = Field<BattleMatch>(game, "_match");
             var arena = Field<ArenaPresentation>(game, "_arena");
@@ -2010,6 +2016,18 @@ namespace BeybladeCombat
             var rootB = Field<Transform>(arena, "_b");
             var beforeA = match.Simulation.A;
             var beforeB = match.Simulation.B;
+            var terminalStates = Enumerable.Range(0,match.Count).Select(match.Simulation.GetState).ToArray();
+            Transform[] indexedRoots = null;
+            if(match.Count>2)
+            {
+                var visuals=Field<Array>(arena,"_indexed");
+                Check(visuals!=null&&visuals.Length==match.Count&&arena.VisualCount==match.Count,
+                    "inspection actual indexed presentation matches finished roster");
+                indexedRoots=visuals.Cast<object>().Select(v=>Field<Transform>(v,"Root")).ToArray();
+                Check(indexedRoots.All(r=>r&&r.gameObject.activeInHierarchy)&&
+                    indexedRoots.Distinct().Count()==match.Count,
+                    "inspection retains all distinct actual competitor roots");
+            }
             float elapsed = match.Simulation.Elapsed;
             var id = Field<string>(game, "_matchId");
             var title = Field<string>(hud, "currentTitle");
@@ -2031,13 +2049,22 @@ namespace BeybladeCombat
             Vector3 a = camera.WorldToViewportPoint(rootA.position), b = camera.WorldToViewportPoint(rootB.position);
             bool InView(Vector3 p) => p.z > 0f && p.x >= 0f && p.x <= 1f && p.y >= 0f && p.y <= 1f;
             Check(InView(a) && InView(b), "inspection camera frames both actual final top roots");
+            if(indexedRoots!=null)
+            {
+                Check(arena.ResultInspectionSlot<0,"inspection uses all-slot indexed framing");
+                for(int slot=0;slot<indexedRoots.Length;slot++)
+                    Check(InView(camera.WorldToViewportPoint(indexedRoots[slot].position)),
+                        "inspection camera frames actual indexed final top root "+slot);
+                Check(terminalStates.SequenceEqual(Enumerable.Range(0,match.Count).Select(match.Simulation.GetState)),
+                    "indexed inspection preserves every authoritative terminal state");
+            }
             float rimRadius=match.Simulation.Arena.Radius*10f;
             float rimHeight=arena.DebugSurfaceHeight(rimRadius)+match.Simulation.Arena.WallHeight*10f;
             Check(Enumerable.Range(0,48).All(i=>{
                 float angle=i*2*Mathf.PI/48;
                 return InView(camera.WorldToViewportPoint(new Vector3(rimRadius*Mathf.Cos(angle),rimHeight,rimRadius*Mathf.Sin(angle))));
             }),"inspection retains actual arena rim in view");
-            yield return Capture(screenshot, seventh: true);
+            yield return Capture(screenshot, seventh: seventh);
             yield return PointerClickVisible("Return to results view");
             Check(ScreenName == "Results" && !Field<bool>(hud, "inspectingArena") && !arena.ResultInspectionActive &&
                 Field<RectTransform>(hud, "menuShell").gameObject.activeInHierarchy &&
@@ -2047,10 +2074,14 @@ namespace BeybladeCombat
             CheckFocusedAction("Inspect arena");
             CheckVisibleAction("Replay");
             CheckVisibleAction("Match analytics");
-            yield return Capture(scale < 1.1f ? "12-results-restored-100" : "17-results-restored-125", seventh: true);
+            yield return Capture(restoredScreenshot ?? (scale < 1.1f ? "12-results-restored-100" : "17-results-restored-125"), seventh: seventh);
             Check(Field<BattleMatch>(game, "_match") == match && match.Simulation.Elapsed == elapsed &&
                 Field<string>(game, "_matchId") == id && match.Simulation.A.Equals(beforeA) && match.Simulation.B.Equals(beforeB),
                 "inspection never advances or replaces authoritative finished match");
+            if(indexedRoots!=null)
+                Check(match.Count==terminalStates.Length&&terminalStates.SequenceEqual(
+                    Enumerable.Range(0,match.Count).Select(match.Simulation.GetState)),
+                    "indexed inspection and return preserve every authoritative terminal state");
             Check(profile.Balance == balance && profile.Experience == xp && profile.History.Length == history &&
                 profile.Transactions.Length == ledger && persisted == ProfileFileSnapshot() && archives.SequenceEqual(ArchivedIds()),
                 "inspection and return leave rewards, profile and archive untouched");
