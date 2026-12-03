@@ -53,3 +53,11 @@ powershell -NoProfile -ExecutionPolicy Bypass -File Documentation/QA/Validate-Mu
 ```
 
 This read-only evidence validator does not relabel the original failed orchestrator; a fresh full recovery invocation on Final2 also passed (see `Final2Recovery`); use the preceding command to reproduce it in a new directory. Manual checks above remain a checklist for a human session, not claims of completed human playtesting.
+
+To reconcile the retained release evidence on the original workstation without launching Unity or the network scenarios:
+
+```powershell
+powershell -NoProfile -ExecutionPolicy Bypass -File Documentation/QA/Validate-MultiBeyReleaseEvidence.ps1
+```
+
+The script requires the retained builds, Git history, QA evidence and isolated save/replay roots. It fails on inconsistent evidence and emits JSON only after its checks succeed. It does not replace a fresh test run after runtime changes, human playtesting or independent-device testing.

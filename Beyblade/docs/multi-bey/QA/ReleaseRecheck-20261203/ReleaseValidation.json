@@ -1,0 +1,59 @@
+{
+    "Status":  "PASS",
+    "Scope":  "Read-only evidence reconciliation, not new gameplay tests",
+    "BuildId":  "build_62b15f86d96e",
+    "ExeSHA256":  "3D2B0639CCC2E3BF326257F74AFCF6832808836A9BDB66B01473FE4D4D093889",
+    "AssemblySHA256":  "EB204F7D6DB9061F240F53CC7A1C5D5B3605A8EDF45D586A1763EE3E34510414",
+    "NativePassed":  408,
+    "Standalone":  [
+                       {
+                           "Resolution":  "1920x1080",
+                           "Assertions":  362,
+                           "Screenshots":  28,
+                           "AssemblySHA256":  "C6EF501CFD60FC2920A88333BA8EDA50F3B0A750C1F0CD0E35FC81BE1F359111",
+                           "Root":  "C:/Users/Prit/AppData/LocalLow/DefaultCompany/Beyblade\\MultiBeyQA\\d59662a26c59475997b156e9191496a2"
+                       },
+                       {
+                           "Resolution":  "1000x600",
+                           "Assertions":  362,
+                           "Screenshots":  28,
+                           "AssemblySHA256":  "C6EF501CFD60FC2920A88333BA8EDA50F3B0A750C1F0CD0E35FC81BE1F359111",
+                           "Root":  "C:/Users/Prit/AppData/LocalLow/DefaultCompany/Beyblade\\MultiBeyQA\\218b6920db4646a89e42f01c7fe50253"
+                       }
+                   ],
+    "StandaloneProcessed":  14,
+    "StandaloneTransactions":  18,
+    "StandaloneReplays":  14,
+    "StandaloneReplayFrames":  7757,
+    "IndexedScenarios":  [
+                             "2-complete",
+                             "4-complete",
+                             "8-complete",
+                             "4-departure"
+                         ],
+    "PartialCapacity":  8,
+    "PartialCompetitors":  2,
+    "OriginalRecoveryExit":  1,
+    "SeparateReplayExit":  0,
+    "CombinedStageEvidence":  "PASS",
+    "ContinuousRecoveryExit":  0,
+    "AuthoritativeRecords":  [
+                                 {
+                                     "id":  "3ee46bb997e54aaf90ec3097dd16947f",
+                                     "frames":  507,
+                                     "sha256":  "437D1F19F9DF5A3B4D0AF176A69007334124F1437ADA55978089664A9210817F"
+                                 },
+                                 {
+                                     "id":  "ea550dd87ace4237b57ca2195f580d4e",
+                                     "frames":  653,
+                                     "sha256":  "B6CA5182923BDA160C5E11D3851E9E76EED5E4206485650C727AEFB4AB74BCFF"
+                                 },
+                                 {
+                                     "id":  "f6d1ee2d29e44c759ad40b7ee1a1bb80",
+                                     "frames":  2,
+                                     "sha256":  "618EF2284C6DC39688597B660CEB3D1DC72F84915E2B457718C17EB49503B273"
+                                 }
+                             ],
+    "AcceptanceRows":  10,
+    "Limitations":  "Final1 graphical/partial and earlier indexed matrix; Final2 QA-only runtime delta and continuous recovery; subjective feel/audio and multi-device coverage remain manual."
+}
