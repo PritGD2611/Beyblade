@@ -33,14 +33,14 @@ Baseline 1280×1024 at 100% HUD scale did not reproduce the reported cut-off Set
 
 | # | Requirement | Current evidence / release disposition |
 |---|---|---|
-| 1 | Fresh native borderless launch; correct UI at 1920×1080 | **Candidate 2 fresh startup and native bounds verified in focused rerun; final UI pending.** Initial external focus attempt failed; `Native-Candidate2Focus/01-fresh-borderless.json` and `Fresh.log:36–40` now establish actual native borderless startup 1920×1080 at 179999/1000 Hz, primary MSI monitor coverage and no caption/resize frame. Candidate 2 exact-size 1920×1080 matrix still has 11 findings; fresh step alone is not overall acceptance. |
-| 2 | Three real modes, actual readback in Settings | **Partially verified on Candidate 2.** Real state QA verifies Windowed 1280×720 and FullScreenWindow 1920×1080, UI actual readback and safe restoration after an exclusive request rejected by DXGI. Exclusive mode success remains unverified. State scenario exited 1 at monitor-stepper assertion; terminal rerun required. |
-| 3 | Supported modes, native mark, refresh and valid filtering | **Pure tests passed; Candidate 2 startup recovered, full enumeration evidence pending.** `DisplayOptions` groups/deduplicates modes and preserves rational rates, filters minimum with lower fallback, identifies native, supports nearest mode. Candidate 1 Windows player threw `NotSupportedException` accessing `DisplayInfo.resolutions`; Candidate 2 reaches verified engine startup without that recorded exception. No synthetic exclusive options; UI disables resolution/refresh in borderless. Need actual monitor list and all exposed rates verified where feasible. Genuine 4:3/5:4 modes should remain if supported. |
+| 1 | Fresh native borderless launch; correct UI at 1920×1080 | **Candidate 5 fresh step and exact 1920×1080 layout pass; release pending.** Earlier focused Candidate 2 raw Win32 evidence establishes actual native borderless startup 1920×1080 at 179999/1000 Hz, primary MSI monitor coverage and no caption/resize frame. Candidate 5 fresh startup passed and 47 exact-size layout captures have zero findings; external native scenario aborted before F11. Fresh and matrix steps do not alone establish overall acceptance. |
+| 2 | Three real modes, actual readback in Settings | **Candidate 5 state scenario passed; exclusive success unverified.** Real state QA verifies Windowed 1280×720 and FullScreenWindow 1920×1080, UI actual readback and safe restoration after an exclusive request rejected by DXGI. Candidate 5 completed 135 assertions, exit 0. External native verification remains incomplete. |
+| 3 | Supported modes, native mark, refresh and valid filtering | **Partially verified; hardware-exclusive limitations remain.** Pure tests and Candidate 3 actual monitor selection/rollback passed; Candidate 4 EditMode includes 26 passing DisplayOptionsTests. No synthetic exclusive options; UI disables resolution in borderless and refresh outside exclusive. Actual enumerated exclusive 50 Hz request was safely rejected on this host. Verify all feasible exposed rates and supported aspect modes without inventing options. |
 | 4 | Window drag/maximize/size and position persistence | **Candidate 2 drag and resizable styles verified; actual maximize FAILED.** Focused external scenario shows Windowed 1280×720 with caption/resize/maximize box and real mouse drag to 1096×694. Native maximize instead becomes borderless 1920×1080, no caption/resize/maximize box, IsZoomed false; manager logs external system mode change and requests FullScreenWindow. Corrected maximize/restore and restart persistence remain pending. |
-| 5 | F11/Alt+Enter, 15s auto-revert, reset | **Partially verified on Candidate 2.** State QA logs synthetic Input System F11 delivery, actual native engine transitions, Keep, explicit Revert, real unscaled timeout and prior isolated record retained. Focused external scenario also verifies OS-level F11/Keep. Alt+Enter, reset, relaunch and remaining state steps not established by these failed scenarios; terminal rerun remains pending. |
-| 6 | All screens, aspect ratios and 2/4/8 HUD, no clip/overlap | **Pending corrected final matrix.** Candidate 2 all 17 requested rows recorded: 14 exact cells (658 captures), one PASS (1280×1024), 13 cells with 630 findings, three high-resolution cells clamped/unverified. New harness audits real coordinator routes, physical font floor 10px, scroll reveal/raycast, siblings and text bounds. Connected eight-slot roster and separate live pause remain unverified; Editor virtual layout can verify rendered geometry only. |
+| 5 | F11/Alt+Enter, 15s auto-revert, reset | **Partially verified on Candidate 5.** Candidate 5 state scenario verifies synthetic F11, actual transitions, Keep/Revert, unscaled timeout, safe reset and isolation. Focused Candidate 2 external scenario verifies OS-level F11/Keep. Candidate 5 external attempts aborted or failed before F11; terminal Alt+Enter, maximize/restore, relaunch and reset-launch verification remain pending. |
+| 6 | All screens, aspect ratios and 2/4/8 HUD, no clip/overlap | **Candidate 5 exact-size matrix passed; three clamped sizes and other coverage remain unverified.** Candidate 5 has all 17 requested rows, 14/14 exact-size passes, 658 captures and zero findings. Connected eight-slot roster and separate live pause remain unverified; Editor virtual layout can verify rendered geometry only. |
 | 7 | Arena, previews and VFX adapt without crop/stretch/blur | **Implemented in source; pending evidence.** `ArenaPresentation`, `ArenaCinematics`, indexed presentation, `ModelPreview` and cinematic changes use aspect/pixel-rect handling, optional lock, bounded RT resizing. Need final captures across aspects, native tests for projection and real preview RT, runtime resize/VFX quality check; pure projection tests alone cannot establish visual fidelity. |
-| 8 | Existing and new tests, clean build, full report/diff/unverified list | **Pending; Candidate 2 clean build, targeted test passed, native/state/matrix failed.** Initial EditMode XML records 387/387 passed; initial PlayMode records 77/83 passed, six failed. Second integrated XML records EditMode 389/389 and PlayMode 83/83 passed. Candidate 1 built cleanly but failed native startup. Candidate 2 built cleanly, targeted Gamepad 1/1 passed; focused native rerun passed three steps but failed maximize; state run failed at 86 PASS markers; 13 exact matrix cells retain findings. Earlier full suite totals are not final Candidate 2 totals. |
+| 8 | Existing and new tests, clean build, full report/diff/unverified list | **Pending terminal verification; ordinary tests and indexed Photon passed.** Candidate 5 EditMode 402/402, corrected ordinary PlayMode 84/84, state 135/135, build clean, exact native matrix 14/14. Indexed 2/4/8 and departure completed exit 0. Explicit virtual initial 0/3 and rerun 0/3 (659 findings), external native incomplete, offline running. Preserve failures and residual visual observations below. |
 
 ## Additional specification traceability (PROMPT.md 3.1–3.6 and Phase 8)
 
@@ -214,6 +214,229 @@ At 2026-12-03T09:54:51.7021374Z, `05-maximized.json` reports style `0x94000000`,
 
 Remaining TSV findings by category: 1366×768 64 text-small; 1600×900 2 text-overflow; 1680×1050 7 text-overflow; 1920×1200 15 text-overflow; 2560×1080 20 text-overflow; 1024×768 88 text-small; 800×600 124 text-small and 4 text-overflow. Across both batches, 14 exact-size cells yielded 658 captures, 630 findings (406 baseline-comparable + 224 supplemental), one passing cell, 13 cells with layout findings, and 31 unverified markers (28 from exact cells and three engine-size mismatches). Compared with 2900 baseline findings over the same 14 exact sizes and 39 common screens, the 406 comparable findings are reduced but nonzero; supplemental findings are reported separately. Candidate 2 matrix execution is complete, not accepted; corrected final matrix and virtual high-resolution evidence remain pending.
 
+## Candidate 3 — build, completed state scenario, external readiness failure, priority matrix
+
+`reports/Build-Candidate3/{build-status.txt,source-commit.txt,hashes.json,build-guid.txt}` record the immutable artifact:
+
+| Field | Recorded value |
+|---|---|
+| Build ID / GUID | `build_3c91bf8edcaf` / `4693fb87c3fd493d990b903226b66441` |
+| Source commit | `eb8c5307e461a42670f51a571ce03155bf70d8a0` |
+| Output | `Builds/WindowsDisplayCandidate3/BeybladeCombatSimulator.exe` |
+| Result / platform | Succeeded / StandaloneWindows64 |
+| Size / duration | 129041923 bytes / 22852 ms |
+| Warnings / errors | **1 / 0** |
+| Recorded build start/end UTC | 2026-12-03T04:31:20.8609357Z / 2026-12-03T04:31:43.7132183Z |
+| EXE SHA-256 | `3D2B0639CCC2E3BF326257F74AFCF6832808836A9BDB66B01473FE4D4D093889` |
+| Assembly SHA-256 | `6C1D9EF6723066DD342A3D8484657F2B012DECEC43FA9731559E0F95D713E353` |
+
+The build status establishes exactly one warning. The exact diagnostic subsequently supplied by prime is: `You are building a player, but you have uncompiled code changes. This means that any post-processing or importing code you may have changed will not affect this player build.` The archived identity files contain the warning count, not the diagnostic text; its wording is retained from prime's handoff. Do not label Candidate 3 warning-free or infer which uncompiled changes were implicated without further evidence.
+
+### State scenario: PASS with explicit exclusive limitation
+
+`reports/State-Candidate3/player.log` contains 135 `DISPLAY_STATE_QA PASS` markers and the terminal `DISPLAY_STATE_QA SUCCESS assertions=135 phase=non-risky frame pacing and native reset All assertions passed`; `exit.txt` is 0. The isolated QA ID is `4737d3a8abef4a59b8934d828c6cc2be`, state root `21cc1723c6cf4c37a0faaab3eaa5c0a2`. Actual player starts Windowed 1280×720, desktop 1920×1080. This run completes the state route that Candidate 2 failed, including the settled monitor-stepper check, draft isolation, actual switch to `12:NE160WUM-NXA:0` FullScreenWindow 1920×1200 @ 165/1, verification of Unity's main window display, confirmation and explicit Revert to `12:MSI G244F E2:0` FullScreenWindow 1920×1080 @ 179999/1000 with committed record preserved. Actual VSync/FPS changes, timing-only commit without geometry confirmation, safe native reset, manager events and production display preference untouched are passing assertions. This is actual engine monitor transition evidence, not a Win32 drag/maximize observation.
+
+Exclusive was again actually requested at 1920×1080 @ 50/1 on MSI, rejected by DXGI `swapchain SetFullscreenState failed (887a0022)`, and recovered to the prior borderless 1920×1080 @ 179999/1000 with the isolated record retained. The scenario explicitly logs `UNVERIFIED exclusive fullscreen`; the 135/135 passing state assertions do not certify successful exclusive mode. Unplug and other scaling levels remain unverified.
+
+### External native scenario: FAILED after fresh startup
+
+`reports/Native-Candidate3/Status.json` matches Candidate 3 hashes, isolated QA ID `9939c23284e14bb9ad89f4515137bcdf`, start/end 2026-12-03T10:02:12.9172629Z / 2026-12-03T10:02:43.6334477Z. One passed step (`Fresh isolated native borderless startup`); focus succeeded via attached-foreground (same session 6, Default desktops). `01-fresh-borderless.json` (PID 25736) establishes actual client, outer and primary monitor 1920×1080 at (0,0), work area 1920×1032, style 0x94000000, no caption/resize/maximize box, visible, 96 DPI, 100% scale, awareness 2, assertionsPassed true. `Fresh.log:36–40` independently verifies FullScreenWindow 1920×1080 @ 179999/1000 on MSI. The next F11 step times out: `Timed out waiting for new engine log marker: ^DISPLAY Keep these settings\? Reverting in 15 s\.` No toggle/confirmation marker follows startup in the log. Status Failed, cleanup exit 0, no post-launch preference fingerprints. Successful foreground focus did not establish coordinator input readiness; this is a readiness failure hypothesis, not proof that F11 was received or rejected by the game. No corrected native maximize/restore proof from Candidate 3.
+
+### Priority matrix (eight exact cells)
+
+`reports/Matrix-Candidate3-Priority/identity.json` names Candidate 3 player and matching EXE SHA-256; `matrix.csv` records 47 captures per exact-size cell, 39 baseline-comparable and eight supplemental, two unverified markers per cell. Stage Final is only the harness label.
+
+| Requested = actual | Exit / result | Captures | Findings |
+|---|---|---:|---:|
+| 800×600 | 0 / PASS | 47 | 0 |
+| 1024×576 | 0 / PASS | 47 | 0 |
+| 1280×720 | 0 / PASS | 47 | 0 |
+| 3840×1080 | 1 / LAYOUT_FINDINGS | 47 | 1 |
+| 900×1200 | 0 / PASS | 47 | 0 |
+| 1920×1080 | 0 / PASS | 47 | 0 |
+| 1280×1024 | 0 / PASS | 47 | 0 |
+| 1440×1080 | 0 / PASS | 47 | 0 |
+
+Total 376 captures, seven passing cells, one comparable finding and zero supplemental findings; 16 unverified markers. The exact remaining finding in `3840x1080/layout.tsv` is `home-125`, `text-overflow`, `Home showcase/Home footer/Home context`: local (1041.63, 86.18), preferred 595.1013×98.05217, text `Physics-driven competitive spinning-top battles Level 1 • 647 SUPI`. Other nine requested matrix cells have not been established on Candidate 3; earlier Candidate 2 results cannot be carried forward as passes.
+
+## Post-Candidate 3 changes and Candidate 4 build snapshot
+
+The exact source delta from Candidate 3 (`eb8c530`) to `dd31aca1b615592e651643c61ee4f363a4b15d3d` comprises three files, 100 insertions and 3 deletions, not compiled into Candidate 3:
+
+- `Assets/Project/Scripts/Core/CombatGame.Display.cs`: Windows standalone-only, isolated native QA GUID detection, `ObserveNativeDisplayQaInput` readiness marker after focused Menu with current enabled keyboard, idle manager/no confirmation and F11 released; logs actual F11 edge/current device, focus, enabled/held, applying/modal and acceptance predicate. Called from real `UpdateDisplayUi`; diagnostic only, no queued input or changed normal toggle behavior.
+- `Assets/Project/Scripts/Ui/GameHud.Showcase.cs`: compact footer anchors change lower .02→.005 and upper .135→.14, using existing lower margin to fit two-line 125% context without taking dashboard space.
+- `Documentation/QA/Invoke-WindowsNativeDisplayQA.ps1`: adds `GetAsyncKeyState`, foreground-owned neutral input wait (300 ms quiet within five seconds), same-GUID READY marker requirements (focused Menu, enabled, idle), captures F11 edge after per-input log offset and requires accepted/current/focused/enabled. No retry or unrelated-window input. Script waits for readiness after verified fresh borderless step and before F11. Source correction is not evidence of successful external input.
+
+Candidate 4 build was underway at assignment and completed during inspection. `reports/Build-Candidate4` now records source `dd31aca1b615592e651643c61ee4f363a4b15d3d`, build `build_b1da36510308`, GUID `c47b6eca7a6a4d0bab10c038bb599798`, `Builds/WindowsDisplayCandidate4/BeybladeCombatSimulator.exe`, Succeeded StandaloneWindows64, 129043459 bytes, 19097 ms, **0 warnings / 0 errors**, recorded start/end UTC 2026-12-03T04:36:46.2526153Z / 2026-12-03T04:37:05.3498559Z. EXE SHA-256 `3D2B0639CCC2E3BF326257F74AFCF6832808836A9BDB66B01473FE4D4D093889`; assembly SHA-256 `C199E2B1DA9C7E4D3097812D9DFA1349ADBFBF475C3AF659E5ACD4FDFF65136B`. Therefore these changes are now represented in Candidate 4 build identity, not in Candidate 3. The observed `Native-Candidate4/Status.json` snapshot was Running with one passed fresh borderless step, no finishedUtc; no terminal scenario claim. The Candidate 4 state/matrix/full regression gates remain pending.
+
+## Candidate 4 — complete native layout matrix, EditMode and aborted external scenario
+
+The Candidate 4 build identity is recorded above. `reports/Native-Candidate4-Tests/EditMode.xml` (364938 bytes) reports 402 total, 402 passed, zero failed/skipped/inconclusive, result Passed, duration 149.0269599 s. The XML includes 23 passing DisplayArenaAspectTests, 26 DisplayOptionsTests and 25 DisplayPersistenceTests. These are Candidate 4 EditMode results, not a final combined suite or Candidate 5 results; a matching final PlayMode run remains pending.
+
+`reports/Matrix-Candidate4/identity.json` identifies the Candidate 4 player and matching EXE SHA-256; all 17 requested rows appear in `matrix.csv`. Fourteen exact-size cells contain 47 captures each (39 comparable and eight supplemental). The three mismatched resolutions remain explicitly unverified, not passes.
+
+| Requested | Actual | Exit / status | Captures | Findings | Unverified |
+|---|---|---|---:|---:|---:|
+| 1280×720 | exact | 0 / PASS | 47 | 0 | 2 |
+| 1366×768 | exact | 0 / PASS | 47 | 0 | 2 |
+| 1280×1024 | exact | 0 / PASS | 47 | 0 | 2 |
+| 1440×1080 | exact | 0 / PASS | 47 | 0 | 2 |
+| 1600×900 | exact | 0 / PASS | 47 | 0 | 2 |
+| 1680×1050 | exact | 0 / PASS | 47 | 0 | 2 |
+| 1920×1080 | exact | 0 / PASS | 47 | 0 | 2 |
+| 1920×1200 | exact | 1 / LAYOUT_FINDINGS | 47 | 3 | 2 |
+| 2560×1080 | exact | 0 / PASS | 47 | 0 | 2 |
+| 2560×1440 | 2560×1207 | 1 / ENGINE_SIZE_UNVERIFIED | 0 | — | 1 |
+| 3440×1440 | 3440×1207 | 1 / ENGINE_SIZE_UNVERIFIED | 0 | — | 1 |
+| 3840×2160 | 3840×1207 | 1 / ENGINE_SIZE_UNVERIFIED | 0 | — | 1 |
+| 1024×768 | exact | 0 / PASS | 47 | 0 | 2 |
+| 800×600 | exact | 0 / PASS | 47 | 0 | 2 |
+| 900×1200 | exact | 0 / PASS | 47 | 0 | 2 |
+| 3840×1080 | exact | 0 / PASS | 47 | 0 | 2 |
+| 1024×576 | exact | 0 / PASS | 47 | 0 | 2 |
+
+Totals: 658 captures, 13/14 exact-size passes, three comparable findings, zero supplemental findings, 31 unverified markers (28 connected-roster/live-pause markers plus three size mismatches). The previous Candidate 3 ultrawide footer finding is absent in Candidate 4. `1920x1200/layout.tsv` records three `text-overflow` findings: home-125 mode description `Tournaments and encounters` (local 313.62×51.14, preferred 333.9366×58.4389); home-125 profile values `LEVEL 1 • 647 SUPI 0 wins / 3 losses • 138 XP` (local 396.39×90.58, preferred 402.2418×108.5294); setup-125 availability reason `Unavailable — Only one owned choice. Earn or buy more in Shop.` (local 669.16×52.16, preferred 758.1879×58.4389). This is a complete Candidate 4 matrix execution, not complete layout acceptance or virtual high-resolution verification.
+
+**External native Candidate 4 aborted, not passed.** `reports/Native-Candidate4/Status.json` retains the raw Running snapshot with one passed fresh isolated native borderless startup step at 2026-12-03T10:08:11.5223676Z, matching Candidate 4 hashes and QA ID `5842588c3d094644aecd21a5f95c4c6c`; `error` and `finishedUtc` are null. `Fresh.log:36–41` verifies FullScreenWindow 1920×1080 @ 179999/1000 on MSI and the exact readiness marker `DISPLAY_NATIVE_QA READY id=5842588c3d094644aecd21a5f95c4c6c frame=4 focused=True screen=Menu keyboard=1 layout=Keyboard enabled=True idle=True`. `Abort.txt` explicitly records prime abort after over 100 seconds following fresh startup: READY existed but the script never recorded readiness/focus completion or injected F11; owned player PID 38608 closed and wrapper PID 38084 stopped. Status.json intentionally preserved as raw Running; not a pass. There is no F11 edge, maximize/restore, relaunch or terminal native success in this run. Do not rewrite the raw status or infer a game input failure from a hung harness.
+
+## Post-Candidate 4 correction and Candidate 5 build snapshot
+
+Commit `d547d6cb765f22eefb1b9313750cd6dc5027486c` (Resolve remaining 16:10 text bounds and bound native activation) changes three files, 62 insertions / 41 deletions: compact home mode description and profile value anchor bounds in `GameHud.Showcase.cs`, availability reason bounds in `GameHud.cs`, and `Documentation/QA/Invoke-WindowsNativeDisplayQA.ps1` removes input queue attachment/synchronous activation, bounds direct activation to 1500 ms and foreground verification to 15 seconds, records phases and partial status, observes held keys, requires owned foreground/neutral input and preserves failed cleanup evidence. These changes were not compiled into Candidate 4; the Candidate 5 build was underway at assignment and completed during review.
+
+`reports/Build-Candidate5` identifies source `d547d6cb765f22eefb1b9313750cd6dc5027486c`, build `build_65212c0f870f`, GUID `866d66af93d94ec1948fe59a8bbddc00`, output `Builds/WindowsDisplayCandidate5/BeybladeCombatSimulator.exe`, Succeeded StandaloneWindows64, 129043459 bytes, 21549 ms, 0 warnings / 0 errors, recorded start/end UTC 2026-12-03T04:45:43.7972948Z / 2026-12-03T04:46:05.3472321Z. EXE SHA-256 `3D2B0639CCC2E3BF326257F74AFCF6832808836A9BDB66B01473FE4D4D093889`; assembly SHA-256 `7AE374B5E908512972AF4E592417C5AEAA9D7045B931090A99521ED8066FFA12`. At inspection `Native-Candidate5/Status.json` was Running, QA ID `9fa38926bc624dfb8018c46ae2b044be`, zero steps, waiting for the isolated native QA persistence key marker; no terminal result claimed. Corrected matrix/native results and final regression remain pending.
+
+## Candidate 5 — corrected 16:10 layout and aborted native harness
+
+The build identity above remains the reference artifact. `reports/Native-Candidate5/Status.json` preserves the raw Running state, matching both Candidate 5 hashes, QA ID `9fa38926bc624dfb8018c46ae2b044be`, and exactly one passed fresh isolated native borderless startup step at 2026-12-03T10:16:50.4102226Z. `Fresh.log:36–41` verifies FullScreenWindow 1920×1080 @ 179999/1000 on MSI and `DISPLAY_NATIVE_QA READY id=9fa38926bc624dfb8018c46ae2b044be frame=4 focused=True screen=Menu keyboard=1 layout=Keyboard enabled=True idle=True`. Status records player PID 25516, same session 6, Default desktops, already-foreground and focused true. The final recorded phase was `Input: wait for neutral keyboard and mouse` at 2026-12-03T10:16:50.4842014Z. `Abort.txt` explicitly records prime abort because the harness stalled in that added scan before F11, despite READY and owned foreground; player/wrapper cleanup was attempted. No F11 edge, completed toggle, maximize/restore or terminal native pass. Preserve raw status and abort separately; no fabricated exit code or cleanup success.
+
+The subsequent QA-only commit `18168eb` (one file, 1 insertion/26 deletions) to `Documentation/QA/Invoke-WindowsNativeDisplayQA.ps1` removes `GetAsyncKeyState`, `HeldKeys`, `Wait-NeutralInput` and its readiness/key/drag call sites. The readiness snapshot now records `foregroundVerified` rather than claiming neutral input; the GUID-scoped READY and F11_EDGE checks, owned foreground verification and bounded activation remain. No production source change is implied by this harness correction. A subsequent run must retain its own evidence and identify the script revision; a QA-only change does not require rebuilding the unchanged player.
+
+`reports/Native-Candidate5-Tests/EditMode.xml` records 402/402 passed, zero failed/skipped, result Passed, duration 148.0281987 s. During recheck, `reports/Native-Candidate5-Tests/PlayMode.xml` (87828 bytes) appeared and records 84 total, 81 passed, three failed, zero skipped/inconclusive, result `Failed(Child)`, duration 48.6062863 s. DisplayBoundPreviewTests and DisplayGamepadNavigationTests passed. Preserve the failed XML and exact failures:
+
+| Failed test (BeybladeCombat.Tests namespace) | Actual assertion / source |
+|---|---|
+| `BattleHudPolishRuntimeTests.ExactTelemetryAndStaticModesPreserveLiveActionContract` | Expected less than 200.0f, actual 210.0f; `BattleHudPolishRuntimeTests.cs:216` |
+| `MatchCinematicBannerTests.RealPhases_ExpireWithoutInventedCountdown_AndRepeatIsIdempotent` | Expected greater than 0.939999998f, actual 0.928034782f; `MatchCinematicBannerTests.cs:67` |
+| `VfxTestbedMenuTests.RealHudSplitRetainsEveryActionAndRestoresGenericLayout` | Expected 0.625f ± 9.99999975E-05f, actual 0.0250000004f; `VfxTestbedMenuTests.cs:91` |
+
+These are observed assertions, not independently diagnosed root causes. `PlayModeRerun.xml` (87827 bytes) repeated exactly these three failures, 81/84 passed, zero skipped/inconclusive, `Failed(Child)`, 65.3351673 s. Both failed runs are preserved. Following test-only commit `0f8751d` (Assert responsive HUD and cinematic geometry instead of legacy fixed bounds; three PlayMode fixture files, 98 insertions/7 deletions), `PlayModeFinal.xml` (84918 bytes) records 84/84 passed, zero failed/skipped/inconclusive, `Passed`, 69.694727 s. All three former failures individually pass, as do DisplayBoundPreviewTests and DisplayGamepadNavigationTests. This establishes the corrected ordinary suite, not explicit virtual test success or a newly built player: the changes are test-only. Together the archived Candidate 5 EditMode and corrected ordinary PlayMode results are 486/486, with the explicit virtual suite reported separately below.
+
+`reports/Matrix-Candidate5/matrix.csv` at final recheck contains all 17 requested rows and fourteen exact-size PASS cells: 1920×1200, 1280×720, 1366×768, 1280×1024, 1440×1080, 1600×900, 1680×1050, 1920×1080, 2560×1080, 1024×768, 800×600, 900×1200, 3840×1080 and 1024×576. Each has 47 captures, zero comparable/supplemental findings and two unverified markers. Thus the specific Candidate 4 1920×1200 three-finding cell is now clean at the exact requested size (47 captures, exit 0). Three additional rows (2560×1440 → 2560×1207; 3440×1440 → 3440×1207; 3840×2160 → 3840×1207) are `ENGINE_SIZE_UNVERIFIED`, exit 1, zero captures and one unverified marker each. Total 658 captures, 14/14 exact passes, zero findings, 31 unverified markers (28 on exact cells and three size mismatches). Candidate 5 native matrix execution is complete; this is not 17/17 acceptance, and virtual/high-resolution coverage and remaining release gates remain pending.
+
+### Candidate 5 completed state scenario
+
+`reports/State-Candidate5/player.log` contains exactly 135 `DISPLAY_STATE_QA PASS` markers and terminal `DISPLAY_STATE_QA SUCCESS assertions=135 phase=non-risky frame pacing and native reset All assertions passed`; `exit.txt` is 0, `qa-id.txt` is `27566683791f493897fdf2f66fd29267`, isolated state root `aca81dac915e4d52b927fb1eee097422`. Actual player starts Windowed 1280×720, desktop 1920×1080, D3D12/Unity 6000.3.8f1. Verified actual engine Windowed/borderless transitions, draft/confirmation/Keep/Revert/timeout, monitor stepper and actual switch to `12:NE160WUM-NXA:0` FullScreenWindow 1920×1200 @ 165/1 then rollback to `12:MSI G244F E2:0` 1920×1080 @ 179999/1000, pacing and safe reset; production display preference untouched assertion passed. The six archived `Screenshots/` files are `state-01-borderless-confirmation.png`, `state-02-kept-borderless.png`, `state-03-windowed-confirmation.png`, `state-04-auto-reverted-borderless.png`, `state-06-reset-native.png`, `state-extra-monitor-confirmation.png`. Actual exclusive request 1920×1080 @ 50/1 again failed with `dxgi: swapchain SetFullscreenState failed (887a0022).` and verified restoration of prior borderless mode. The explicit `UNVERIFIED exclusive fullscreen` marker means successful exclusive operation is not certified despite state PASS/exit 0. Do not equate synthetic state input with external OS maximize/restore or physical hotkey proof.
+
+### Candidate 5 no-neutral external rerun — terminal focus denial
+
+`reports/Native-Candidate5NoNeutral/Status.json` matches Candidate 5 EXE/assembly hashes, isolated QA ID `a57557baa6884374a33397549741dc7b`, start/end UTC 2026-12-03T10:24:23.5577868Z / 2026-12-03T10:24:44.5035872Z. Exactly one step passed (fresh isolated native borderless startup). `Fresh.log:36–41` verifies actual FullScreenWindow 1920×1080 @ 179999/1000 and same-GUID READY at frame 4; raw `01-fresh-borderless.json` preserved. Focus attempt PID 41312, both sessions 6, Default desktops, foreground PID 12052 before and after, method `activation-denied`, focused false. Terminal status Failed, phase `Focus: verify owned foreground (bounded)`, exact error `Cannot focus owned player HWND (activation-denied). Run on unlocked interactive Windows desktop or manually activate the player.` Cleanup closeRequested/exited true, exitCode 0, error null. No F11 sent or completed toggle/maximize/restore. Unlike the original C5 scan hang, the bounded harness terminated and cleaned up; no native scenario pass. Commit `a230c87` (Restore bounded owned-window activation fallback) is QA script-only, one file, 58 insertions/10 deletions; its corrected focus path requires actual rerun evidence, not production rebuild or presumed success.
+
+### Explicit virtual high-resolution suite — initial startup failures
+
+`reports/Native-Candidate5-Tests/VirtualInitial.xml` (14500 bytes) records 0/3 passed, three failed, zero skipped/inconclusive, `Failed(Child)`, duration 2.706117 s. Each explicit `BeybladeCombat.Tests.DisplayVirtualLayoutTests` case (`Layout2560x1440`, `Layout3440x1440`, `Layout3840x2160`) failed with `DISPLAY_LAYOUT_QA FAILURE assertions=6 phase=startup System.InvalidOperationException: QA keyboard layout supports background delivery` at `OfflineRegression.cs:204` / `Check:2836`. Teardown additionally logs `Invalid index 0 7 1`, `Invalid index 1 7 2`, and `Invalid index 2 7 3`, respectively. No high-resolution screen/layout pass is established. Commit `5ce613f` (Isolate graphical Editor input routing and restore virtual GameView sizes) changes only `DisplayVirtualLayoutTests.cs` (86 insertions/19 deletions); its corrected run remains pending at inspection. Preserve initial failed XML; do not weaken the actual virtual size requirement or infer Windows native mode from GameView geometry.
+
+### Candidate 5 scoped-focus external attempt — aborted before F11
+
+`reports/Native-Candidate5ScopedFocus/Status.json` matches Candidate 5 EXE and assembly hashes, QA ID `0f8cbf8131884c4a85d2a89afdb60af5`, start 2026-12-03T10:27:58.0132314Z. Raw Running snapshot records one passed fresh startup at 10:28:04.2092239Z, PID 44596, caller/player session 6, Default desktops, method `attached-foreground`, focused true. `Fresh.log:36–41` records verified FullScreenWindow 1920×1080 @ 179999/1000 on MSI and same-GUID READY at frame 4. Last phase `WaitLog: ^DISPLAY_NATIVE_QA READY id=0f8cbf8131884c4a85d2a89afdb60af5 ` began 10:28:04.3075518Z. `Abort.txt` explicitly records prime abort after the READY wait remained stuck over 44 seconds despite a 30-second timeout; exact blocked call unproven, cleanup attempted, no F11. Keep raw Running and abort note; no terminal success/cleanup exit code inferred. This is distinct from prior scan stall and bounded focus denial.
+
+QA-only commit `4c49415` (Bound native log reading and record precise QA phase traces; one PowerShell file, 128 insertions/36 deletions) adds a bounded worker for shared file reads, marker scan, process-exit observation and trace writes with per-stage diagnostics in `LogWaitTrace.log`, regex timeout, cancellation and deadline-bounded join; status writes and marker offsets are also bounded. This is an authored harness correction, not successful input or native verification. No production rebuild needed for script-only delta; await independent rerun evidence.
+
+### Candidate 5 offline and indexed Photon regression — terminal indexed, active offline
+
+`reports/Offline-Candidate5/Status.json` recorded Running, start 2026-12-03T10:29:19.7315738Z, wrapper PID 10912, player PID 48272, exact Candidate 5 hashes, offline 1920×1080, null exitCode/terminalMarker/error. `Player.log` establishes isolated root `c4cc900e08ce4cd1a935d1dd54cd63a1`, actual Windowed 1920×1080, desktop 1920×1080, Unity 6000.3.8f1/D3D12. At inspection 953 `OFFLINE_QA PASS` markers and no terminal success/failure marker; most recent observed launch action checked the displayed charge and pose. This is partial evidence only, not a completed offline regression.
+
+`reports/Indexed-Candidate5/summary.json` now records all four completed scenarios, each exit 0; prime confirms terminal orchestrator exit 0. Independent per-peer logs contain the actual terminal markers, not merely room creation. Raw summary preserves terminal state vectors and log paths.
+
+| Scenario | Capacity / round | Winner / reason / elapsed (s) | Peer terminal evidence | Host replay ID / frames |
+|---|---|---|---|---|
+| 2-complete | 2 / 2 | 1 / SpinOut / 141.521 | 2 PASSED | `5ef0ed314fad4a9d8f713099ac1f6924` / 484 |
+| 4-complete | 4 / 4 | 0 / SpinOut / 128.242 | 4 PASSED | `5752c68b0c73442d87c4f29f41c381b9` / 438 |
+| 8-complete | 8 / 7 | 5 / SpinOut / 105.579 | 8 PASSED | `cf059334d19445f695976aa3debcd0b4` / 361 |
+| 4-departure | 4 / 4 | 1 / SpinOut / 138.446 | 3 PASSED, slot 2 DEPARTED | `cfd235be9fc744bcb51e06473970234a` / 474 |
+
+The departure host and surviving peers log `BCS_SMOKE INDEXED CONTINUED count=4 departed=2 elapsed=0.888`; the departed peer logs `DEPARTED count=4 slot=2 round=4`. Four host logs independently contain `HOST REPLAY VERIFIED`. This establishes the indexed matrix, not a separate continuous recovery/rejoin/playback scenario or connected graphical roster screenshots. Offline remained Running at recheck (1429 PASS markers at the recorded snapshot, no terminal marker); do not treat that count as a terminal pass.
+
+### Explicit virtual rerun — actual sizes reached, layout findings remain
+
+`reports/Native-Candidate5-Tests/VirtualRerun.xml` (266921 bytes) records 0/3 passed, 3 failed, zero skipped/inconclusive, `Failed(Child)`, 132.5498632 s. Unlike VirtualInitial, each corrected fixture reaches the requested actual Editor GameView dimensions, executes 45 screens and 344 assertions before failing the zero-findings requirement. All three roots were already archived by prime; source and destination were verified read-only by relative path and SHA-256 for all 51 files per root, zero mismatches. Originals remain in `DisplayVirtualLayoutQA/<GUID>`; archives under `reports/Virtual-Candidate5-<GUID>/` retain 45 PNGs, raw TSV, profiles and replays each.
+
+| Exact virtual size | Root GUID | Screens / PNGs | Reachability PASS rows | Text-overflow findings | UNVERIFIED |
+|---|---|---:|---:|---:|---:|
+| 2560×1440 | `8c04366110ab46d5918e2a1ccfc80f72` | 45 / 45 | 396 | 87 | 3 |
+| 3440×1440 | `74cea78d2184482989b3302c10e90483` | 45 / 45 | 396 | 101 | 3 |
+| 3840×2160 | `8f3d7636cbf1484591e70060f41a70ae` | 45 / 45 | 396 | 471 | 3 |
+| Total | three roots | 135 / 135 | 1188 | 659 | 9 |
+
+Each root explicitly leaves connected roster, absent live Pause screen and Editor-native aspect-lock Apply unverified. Findings are all `text-overflow`; no claim that they are all production defects or false positives. The XML terminal failure remains valid pending a measurement audit and corrected rerun.
+
+### Independent measurement and residual visual review (preliminary)
+
+Worker 4 measured actual RPM glyph bounds 220×38 px at scale 1.333, 235×41 at 1.414, and 332×59 at 2.0: approximately 165–166×29 logical units, fitting a 41-unit logical height. Raw TSV reports preferred heights 50.25, 53.03301 and 76 against that same 41-unit rect; division by canvas scale gives approximately 38 logical units. Worker 8 independently measured the 2560×1440 125% Graphics heading: rect 631.6×40 local, scale 1.6667, physical rect 1052.7×66.7, QA preferred physical 1078×165, actual glyph approximately 645×33 px on one line. These independently reported measurements suggest a scale-space mismatch in preferred-size auditing; a double-scale explanation is suspected, not yet proven by a runtime test. Raw findings must remain intact until the diagnosis and regression are verified; no threshold loosening or retrospective PASS.
+
+Worker 5's preliminary visual audit reports the transient GO banner partially obscuring competitors at 900×1200 and 3840×1080, and faint duplicate text behind controls during Astral Wings at 1024×576 (idle clean). The latter cause is unverified; worker investigation underway. These residual visual observations are distinct from zero automated native findings and must not be silently dismissed. The three-worker measurements/observations are attributed handoff evidence, not claimed as this reviewer's independent image measurements.
+
+### Final settings diff verification
+
+`git diff 8d052f4 -- ProjectSettings/ProjectSettings.asset` independently confirms only defaultScreenWidth 1024→1280, defaultScreenHeight 768→720, resizableWindow 0→1. No unrelated YAML settings change is present in that diff.
+
+## Post-Candidate 5 integrated source — verification pending
+
+The following committed changes are beyond the Candidate 5 managed assembly (`d547d6c`). Prime reports integrated recompilation completed cleanly. EditMode was running at initial inspection; on recheck `reports/Native-Candidate6-Tests/EditMode.xml` (364951 bytes) records 402/402 passed, zero failed/skipped/inconclusive, `Passed`, duration 133.3446016 s. This is actual successor EditMode evidence only; new focused PlayMode tests and full PlayMode remain pending. Candidate 6 build identity is now recorded separately below. Preserve the Candidate 5 identity, raw matrix and virtual failures.
+
+| Commit | Verified source change | Required evidence |
+|---|---|---|
+| `9f62cc4` | Matrix script requires managed assembly, rejects competing players and records EXE + DLL SHA-256. Native script separately observes sorted Unity `Screenmanager` registry names, kinds, values and SHA-256 (Base64) fingerprints at fresh/restart/close/failure stages; never restores these engine-owned values. | Fresh identity and native status with engine preference observations; application confirmed-key isolation is not proof Unity engine preferences stay unchanged. |
+| `34ff324` | QA `MeasureLayoutText` regenerates text with actual generation settings, calibrates best-fit units with fixed-size probe, converts raster font sizes once and logs glyph/extents/preferred-local metrics. Rich-text explicit sizes retain logical generation scale. Existing 5% + 2-unit overflow tolerance and 10 physical-pixel floor remain. | `DisplayTextMeasurementTests.BestFitMatchesFixedFontGeometryAtFractionalCanvasScales` and `GenuineTruncationOverflowAndSmallFontStillFail` authored, not yet executed; corrected virtual and native matrix must run. No retrospective reclassification of 659 findings. |
+| `4643e54` | State QA logs actual mode catalog and predeclares native-nearest rational refresh and distinct lower enumerated refresh at the same size/monitor; requires foreground immediately before apply. Checks direct Unity refresh, candidate persistence isolation and desktop/UI rollback independently for each trial. | Actual focused trials, exact readback or explicit refusal/rollback; unfocused trial is inconclusive, absent alternate remains unverified. Candidate 5's 50 Hz refusal is not evidence of native-nearest capability. |
+| `ad8ba4b` | Production battle announcement now compact (24% safe width), positioned below clock/remaining strip, with side-by-side headline/detail and 125% HUD allowance; managed split testbed always enables viewport clear, including ordinary split. Adds focused `BattleAnnouncementUsesCompactHudGapAndRetainsDetail` and `ManagedTestbedClearsWholeOutputAndRestoresCameraOnExit` tests. | Fresh rendered GO/testbed captures at residual cases and focused/full tests; do not assert ghosting/occlusion fixed from source alone. |
+| `6977f62` | Opt-in `-CaptureLobby -CaptureWidth N -CaptureHeight N` indexed harness launches graphical host only, guests remain headless. Host checks actual authoritative all-ready roster, visible UI/action/empty-slot text and viewport fit at requested dimensions; captures real PNG before round starts, requires matching round, decodes PNG dimensions, hashes file and checks binary identity before/after. | Actual full/partial connected lobby captures plus independent peer completion. Default headless mode unchanged; prior indexed results cannot certify graphical roster visibility. |
+
+At latest inspection Candidate 5 offline remains Running (matching hashes, null exitCode/terminalMarker/error), with exactly 1877 `OFFLINE_QA PASS` markers and no terminal SUCCESS/FAILURE marker. The latest log records the `career championship elite_cup attempt 1` phase, including real high-quality launch timing/tilt and selected stadium checks. Candidate 5 indexed matrix remains terminal exit 0 with all four scenario rows and four host replays; do not carry these forward as new-artifact terminal results. New production presentation and QA source require fresh verification.
+
+## Candidate 6 build identity — clean build, recovery complete
+
+`reports/Build-Candidate6/build-identity.json` and `build-status.txt` establish the new Windows standalone artifact. Read-only SHA-256 recomputation of both actual binaries and the `boot.config` GUID check all match the recorded identity. HEAD at inspection matches the recorded source commit.
+
+| Field | Recorded value |
+|---|---|
+| Source commit | `6977f62c742b435d46fb83838c81bcf947eaf5ed` |
+| Build ID / GUID | `build_ebf469a88729` / `264cb88ca20f4c9b91ac207ac917a487` |
+| Output | `Builds/WindowsDisplayCandidate6/BeybladeCombatSimulator.exe` |
+| Platform / result | StandaloneWindows64 / Succeeded |
+| Size / duration | 129059331 bytes / 34360 ms |
+| Warnings / errors | 0 / 0 (empty warning/error arrays) |
+| Recorded build start/end | 2026-12-03T05:34:51.0984302Z / 2026-12-03T05:35:25.4584453Z |
+| Identity captured UTC | 2026-12-03T11:06:06.0497831Z |
+| EXE SHA-256 | `3D2B0639CCC2E3BF326257F74AFCF6832808836A9BDB66B01473FE4D4D093889` |
+| Assembly SHA-256 | `AEDEA898850BFF314C48DC8B3D7F5C05F65D62B841BCD2C7655F27B22940A16A` |
+
+The full output file manifest and build steps are preserved in `build-status.txt`; the unchanged launcher EXE hash alone cannot distinguish Candidate 5 and Candidate 6. The managed assembly hash and build GUID identify the new artifact. Clean build and earlier EditMode results are not proof of native, visual, or online completion.
+
+### Candidate 6 headless continuous recovery and replay — terminal pass
+
+`reports/Recovery-Candidate6/orchestrator-exit.txt` contains 0. Prime confirms the original orchestrator output PASSED and invocation with `-RequirePrestige`; the archived six role logs all name Candidate 6 binary paths and independently contain the required stage markers. Guest and replay logs end with `BCS_SMOKE PASSED recovery` and `BCS_SMOKE PASSED replay playback`, respectively. The actual room was `asia@BCS-99aab2435f55`, protocol 5, Fusion 2.1.4. All six roots are distinct, all roles have `NO LOCAL REWARDS` (22 total markers), none contains `BCS_SMOKE FAILED`. Compared the logs against `Invoke-OnlineRecoverySmoke.ps1` post-playback assertions.
+
+| Stage | Actual evidence |
+|---|---|
+| Admission | Altered catalog rejected; protocol probe 4 vs current 5 rejected (`ConnectionRefused`); two host refusal markers; missing-room diagnostic then successful retry; third peer refused with pair intact round 2. |
+| Launch timeout | Round 2 one launch committed, other absent; both peers reset to round 3, waited 29.949 / 29.881 s (host/guest), negative assertions and ready UI verified. |
+| Launch departure | Round 3 guest voluntary leave clean, host reset, same-room fresh join, both ready round 5. |
+| Completed matches | Host/guest exact results and locked selections match rounds 5 and 6; rematches requested and fresh rounds verified. |
+| Prestige / equal access | Round 6 host `blade_solaris/ratchet_anchor/tip_needle/Right`, guest `blade_frostbite/ratchet_feather/tip_ball/Left`, stadium `bank`; both identical replicated selections and `EXPANDED EQUAL ACCESS` markers. Host actual keyboard J launch charge 0.770074, quality 0.962593, rpm 7462.593, aim 2.752, tilt 9.001, Right; guest pointer launch. |
+| Negative controls | Invalid remote loadout, stale ready, malformed control and RPC spam rejected/bounded; sender throttling and expiry; resets iterations 1–4, authoritative applied control 2–4, live pre-loss control round 7 and abandoned state cleared; stale round 7 request rejected after rejoin round 8. |
+| Recovery | Guest recoverable round 7, reconnect API succeeds same room, both ready/running round 8 (elapsed 0.654/0.671 s). Host `HOST ABRUPT EXIT round=8` then final `NO LOCAL REWARDS`; guest reports host loss Timeout, match abandoned, rejoin failure recoverable, hosts `BCS-99aab2435f55-recovery` round 1, leaves and PASSED. |
+| Host departure semantics | Orchestrator requires ordered running, abrupt exit and final no-rewards evidence before waiting for self-exit or forcibly terminating its owned host. Prime reports forced host departure; per-process logs and exit file alone do not preserve the orchestrator's `mode=orchestrator-forced`/host exit-code line, so no unverified numeric host exit code is asserted. Orchestrator exit 0 is independently archived. |
+
+| Iteration / round | Actual authoritative outcome (elapsed, RPM A/B) | Host replay ID | Frames / playback collisions |
+|---|---|---|---|
+| 1 / 5 | winner 0, SpinOut, 148.475 s, 1033.36 / 0.00 | `dbc904a0d62149b58c09f9d18fc8555c` | 507 / 138 |
+| 2 / 6 | winner 0, SpinOut, 191.342 s, 622.72 / 0.00 | `fa16de232f29433391373fa301cd9451` | 653 / 17 |
+| 3 / 7 | winner 0, Disconnect, 0.279 s (host abandonment) | `fd525f826a954074a11168f7d1a690e2` | 2 / 0 |
+
+All three unique host IDs and frame counts match independent `HOST REPLAY CONTENT VERIFIED` (slots=2) and `HOST REPLAY PLAYED` markers in `replay.log`. Playback uses the original host root `d965a87cffb6429788a6fe0030befc30`, copied into independent playback root `a26e6562d78143f4959123fa06dae084`; archive selection, play, pause, restart and return exercised for each. Guest has `GUEST NO REPLAY` for both completed matches. This is actual continuous recovery/replay pass, not graphical connected-lobby proof.
+
+`reports/Indexed-Candidate6/` is active at inspection, with host and guest logs for `2-complete` and no completed summary row yet. Candidate 5 offline remains separate: raw status Running, 2185 `OFFLINE_QA PASS` markers at inspection, no terminal result. Do not transfer earlier indexed or offline results to the Candidate 6 artifact.
+
 ## Release evidence outstanding
 
-Initial and second integrated XML results are recorded above. Candidate 1 built cleanly but failed actual native startup. Candidate 2 built cleanly; engine startup, focused native fresh bounds, F11/Keep and mouse drag were verified, but focused native maximize failed. Separate state scenario failed at 86 PASS markers; exclusive success remains unverified. All Candidate 2 matrix rows are reconciled, with one exact-size pass, 13 finding cells and three engine-size mismatches. Terminal release status is NOT ACCEPTED. Final revision regression, corrected native and layout verification, complete standalone evidence and remaining release gates remain pending. Populate this ledger from final evidence when present, with build GUID/hash/size, native test result XML and skipped/explicit counts, exact matrix results (including virtual evidence separately), Win32 observation JSON plus matching engine logs and screenshots, real offline and Photon regression and the final file list. Preserve failed candidates and explain their status. Any unexecuted hardware/feature case stays UNVERIFIED and maps to the manual checklist (Phase 8, `PROMPT.md:109–118`).
+Historical failed candidates and harness attempts remain above. Candidate 5 built cleanly, EditMode 402/402 and corrected ordinary PlayMode 84/84 passed, state 135/135 passed, all 14 exact matrix cells passed with 658 captures/zero findings, indexed Photon 2/4/8 and departure completed exit 0. Three native size mismatches and successful exclusive mode remain explicitly unverified. Virtual initial startup failed; rerun reached exact virtual sizes but failed with 659 raw findings. New calibrated QA, exclusive trials, presentation fixes, identity/fingerprint observations and connected-lobby capture are committed; successor EditMode 402/402 and clean Candidate 6 build verified. Candidate 6 continuous recovery/replay terminal exit 0 with prestige and three host recordings played; Candidate 6 indexed headless running, Candidate 5 offline active at 2185 markers. Scoped-focus external native attempt aborted before F11 despite READY; bounded reader correction requires actual rerun. Terminal release status is NOT ACCEPTED. Require new revision focused/full PlayMode, corrected native and virtual matrices, actual focus/native transitions, exclusive trial evidence, residual visual review, connected-lobby capture, terminal offline/indexed evidence, remaining hardware gates and prime acceptance. Preserve all failed candidates and unverified limitations.
