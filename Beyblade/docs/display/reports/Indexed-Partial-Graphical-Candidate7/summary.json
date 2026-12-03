@@ -1,0 +1,24 @@
+﻿{
+    "Scenario":  "8-capacity-2-present",
+    "Capacity":  8,
+    "Room":  "asia@BCS-N2-ed6af101b963",
+    "Round":  2,
+    "Slots":  [
+                  0,
+                  1
+              ],
+    "Result":  "winner=1 reason=SpinOut elapsed=141.546",
+    "Terminal":  "0:2:0:SpinOut:0.00:0.03565:0.00674:0.00000:0.00000:0.0000:0.0000:False:False;1:1:0:None:198.61:-0.03792:-0.00134:-0.00192:0.02188:0.6594:0.0000:False:False",
+    "Logs":  "D:\\Unity\\Beyblade\\Beyblade\\docs\\display\\reports\\Indexed-Partial-Graphical-Candidate7\\8-capacity-2-present",
+    "Exit":  0,
+    "LobbyCapture":  {
+                         "Path":  "D:\\Unity\\Beyblade\\Beyblade\\docs\\display\\reports\\Indexed-Partial-Graphical-Candidate7\\8-capacity-2-present\\connected-lobby.png",
+                         "Width":  1920,
+                         "Height":  1080,
+                         "Count":  2,
+                         "Capacity":  8,
+                         "Round":  2,
+                         "Sha256":  "0D66494C34C19DA406964CF10F3EA3B9337659EBC6D3435804A71323B1C7949E"
+                     },
+    "CompetitorCount":  2
+}

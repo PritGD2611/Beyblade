@@ -30,3 +30,43 @@ Candidate 5's 402/402 EditMode, corrected 84/84 ordinary PlayMode, 135/135 state
 - [ ] Recheck compact GO and full testbed clear on actual residual visual cases; verify camera restoration.
 - [ ] Complete opt-in graphical connected full/partial lobby capture with real authoritative roster, viewport fit, exact decoded PNG, matching round and binary hashes; retain headless regression separately.
 - [ ] Verify application preference isolation and report engine-owned Screenmanager changes separately; no assumption that all Unity preferences are unchanged.
+
+## Current Candidate 6 evidence / Candidate 7 remaining
+
+- [x] C6 fresh isolated no-override native borderless on 1920×1080 primary, OS-delivered automated F11 (`keybd_event`) accepted and Keep committed actual Windowed 1280×720. Decorated resizable/maximize-capable bounds verified, not actual maximize operation.
+- [x] C6 actual D3D12 exclusive native-nearest 179999/1000 and lower 165001/1000 at 1920×1080 applied and reverted, state195/195; primary catalog 12 sizes/81 unique pairs, secondary actual 1920×1200 borderless transfer/rollback.
+- [x] C6 focused text 2/2, engine Screenmanager mutations observed separately from app-managed custom record. State custom isolation passed; failed external final custom fingerprint absent.
+- [ ] C7 complete physical sequence: C6 drag aborted foreground/owner lost; HitTest attempt blocked atomic status write before first observation (zero steps). Preserve failures; repeat fresh, F11, actual drag, maximize/restore, Alt+Enter, timeout, minimize/focus, saved geometry/restart and reset-launch.
+- [ ] C7 exclusive snapshot correlation: both C6 Win32 snapshots missed proven interval despite verified engine apply; use bounded hold `cc02cd7` and retain exact rational/actual log plus timely JSON. Verify other monitor catalog, visible native label, remaining supported pairs.
+- [ ] C7 inspection/camera regression: C5 offline failed repeat Rookie at 125% HUD arena-rim assertion (2996/26, exit1). Archive integrity pass only; `7d3563b` fix pending actual rim/root/paused inspection and full offline test. Retest GO/Astral Wings, native/virtual matrices and real connected graphical roster.
+- [ ] Strict engine isolation requires separate Windows test account/disposable environment; never restore/delete arbitrary registry keys. Actual engine changes are documented, not a passing isolation check.
+- [ ] Hardware-only gaps unchanged: DPI125/150/200, unplug/reconnect, external desktop change, minimize/alt-tab/sleep-wake, physical gamepad, all advertised exclusive pairs and native clamped sizes. C7 final acceptance pending; only prime accepts.
+
+Prior checklist sections preserve historical requirements and results; this section supersedes their pending/running status descriptions, not their raw evidence.
+
+### Retry checkpoint and input scope
+
+- [x] C6 HitTestRetry actual OS-injected drag to1184×624, native maximize IsZoomed true and exact restore passed; actual Alt+Enter/Escape returned mode/size but strict client left shift7px failed. No complete native gate.
+- [x] C6 retry atomic status write transient Win32=1175 recovered; app custom fingerprint unchanged on failed cleanup, engine fingerprint changed.
+- [x] C7 CameraFocused/SettingsFocused 1/1 each, compile clean per prime; full EditMode active. `b159a2e` origin and `48ad898` actual indexed inspection native proof pending.
+- [ ] Repeat C7 exact Revert, timeout, restored geometry, focus/minimize and restart/reset-launch; no tolerance changes. Test manual physical keyboard F11/Alt+Enter/Escape, physical mouse and gamepad separately: Windows `keybd_event`/`mouse_event` automation is not human/device proof. Preserve C6 both exclusive engine successes and independent correlation gap.
+
+- [x] C7 full ordinary EditMode 405/405 and PlayMode 90/90 terminal passed. Manual hardware, native standalone, explicit virtual and remaining release checks still open.
+
+### C7 exact virtual checkpoint
+
+- [x] C7 explicit virtual three exact cells, 135 PNGs/zero findings, three scope gaps per cell. This is Editor GameView, not native display proof. Worker4 unchanged glyph bounds and calibrated measurements verified; C5 raw failures preserved.
+- [x] C7 actual clean standalone build identity verified during recheck. Manual device/native hardware checks, native locked aspect at these sizes and real connected roster/pause scope gaps remain open. No release acceptance.
+
+## Candidate 7 automation and remaining manual checks
+
+Completed automated Windows native 10/10 (real OS-delivered input, exact origin, restart), state retry 211/211 with both exclusive applications observed and rolled back, and 14 exact native matrix cells/658 zero findings. Three exact virtual high-res cells/135 zero findings are separate. Initial C7 state 171 retained both exclusive rejections. Manual checks still open:
+
+- [ ] Physical keyboard, mouse and gamepad navigation/confirmation on hardware (synthetic/OS-automated tests are not physical-device proof).
+- [ ] Actual OS DPI 125%, 150%, 175%, 200%; monitor unplug/replug, desktop mode changes, sleep/wake and mixed-DPI migration; every relevant exclusive rate/monitor (intermittent refusal must revert).
+- [ ] Real native 2560×1440, 3440×1440, 3840×2160 on suitable hardware; tested OS clamped all to height 1207, virtual passes do not substitute.
+- [ ] Connected full/partial roster at other aspect ratios and accessibility scales; C7 full 2/4/8 at 1920×1080 and pre-departure 4/4 terminal passed, partial active. Independently verify actual screenshots/terminal online report, no fake roster; dedicated live Pause absent, report limitation rather than claim pass.
+- [ ] Continuous live VFX transition/preview review and actual terminal offline inspection, remaining real full offline acceptance. Still-frame captures and focused camera tests do not certify every frame.
+- [ ] Verify saved production settings on user hardware, reset-launch behavior as applicable. Unity Screenmanager engine-owned keys may change under actual mode switches even when application custom QA key is isolated; do not clear or restore registry keys as QA.
+
+Release checklist records artifact-specific completed vs pending tests.
