@@ -462,8 +462,6 @@ namespace BeybladeCombat
                         _attemptFailure = "Window changed during positioning: " + Describe(Actual);
                         yield break;
                     }
-                    var position = Screen.mainWindowPosition;
-                    int tolerance = Mathf.CeilToInt(8 * Mathf.Max(1, _dpi / 96f));
 #if UNITY_STANDALONE_WIN && !UNITY_EDITOR
                     if (!TryNativeWindow(out var outer, out var workArea))
                     {
@@ -498,29 +496,40 @@ namespace BeybladeCombat
                             }
                             yield return null;
                         }
-                        position = Screen.mainWindowPosition;
                     }
                     var clamped = DisplayOptions.ClampWindow(new RectInt(rect.position, outer.size), workArea);
-                    if (!ContainsRect(workArea, outer) || !Near(outer.position, clamped.position, tolerance))
+                    // Unity's move coordinates can refer to a different non-client frame
+                    // origin (e.g. invisible resize borders). The saved geometry uses
+                    // GetWindowRect, so verify and correct in that same native space.
+                    UnityEngine.Debug.Log("DISPLAY native positioning requested=" + clamped + " initial=" + outer);
+                    if (!ContainsRect(workArea, outer) || outer.position != clamped.position)
                     {
-                        var correctedPosition = position + clamped.position - outer.position;
-                        var correction = Screen.MoveMainWindowTo(target.Display, correctedPosition);
-                        float correctionDeadline = Time.realtimeSinceStartup + SettleSeconds;
-                        while (correction != null && !correction.isDone && Time.realtimeSinceStartup < correctionDeadline)
-                            yield return null;
-                        yield return null;
-                        RefreshMonitors(true);
-                        Observe();
-                        if (!TryNativeWindow(out outer, out workArea) || !ContainsRect(workArea, outer) ||
-                            !Near(outer.position, clamped.position, tolerance) ||
-                            !Matches(Actual, request))
+                        if (!TrySetNativeWindowOrigin(clamped.position))
                         {
-                            _attemptFailure = "Native window bounds or position did not match the corrected request";
+                            _attemptFailure = "Native window position correction could not be applied";
                             yield break;
+                        }
+                        float correctionDeadline = Time.realtimeSinceStartup + SettleSeconds;
+                        yield return null;
+                        while (true)
+                        {
+                            RefreshMonitors(false);
+                            Observe();
+                            if (TryNativeWindow(out outer, out workArea) && ContainsRect(workArea, outer) &&
+                                outer.position == clamped.position && Matches(Actual, request)) break;
+                            if (Time.realtimeSinceStartup >= correctionDeadline)
+                            {
+                                _attemptFailure = "Native window bounds or position did not match the corrected request: requested " +
+                                    clamped + ", actual " + outer;
+                                yield break;
+                            }
+                            yield return null;
                         }
                     }
                     UnityEngine.Debug.Log("DISPLAY native outer window " + outer + " within " + workArea);
 #else
+                    var position = Screen.mainWindowPosition;
+                    int tolerance = Mathf.CeilToInt(8 * Mathf.Max(1, _dpi / 96f));
                     if (Mathf.Abs(position.x - rect.x) > tolerance || Mathf.Abs(position.y - rect.y) > tolerance)
                     {
                         _attemptFailure = "Window position requested " + rect.position + ", actual " + position;
@@ -799,6 +808,8 @@ namespace BeybladeCombat
             previous.MonitorId = _windowMonitorId;
             Confirmed = previous;
             _windowSavePending = false;
+            UnityEngine.Debug.Log("DISPLAY adopted last normal window origin=" + _window.position +
+                " client=" + _window.size + " monitor=" + _windowMonitorId);
         }
 
         bool TryWindow(out RectInt window)
@@ -901,10 +912,9 @@ namespace BeybladeCombat
 #endif
         }
 
-#if UNITY_STANDALONE_WIN && !UNITY_EDITOR
-        static bool Near(Vector2Int a, Vector2Int b, int tolerance) =>
-            Mathf.Abs(a.x - b.x) <= tolerance && Mathf.Abs(a.y - b.y) <= tolerance;
+        static Vector2Int NativeDesktopOrigin(Vector2Int monitorOrigin, Vector2Int localOrigin) => monitorOrigin + localOrigin;
 
+#if UNITY_STANDALONE_WIN && !UNITY_EDITOR
         static bool ContainsRect(RectInt bounds, RectInt rect) => rect.width > 0 && rect.height > 0 &&
             rect.xMin >= bounds.xMin && rect.yMin >= bounds.yMin && rect.xMax <= bounds.xMax && rect.yMax <= bounds.yMax;
 
@@ -925,6 +935,18 @@ namespace BeybladeCombat
 
         static RectInt RelativeRect(NativeRect rect, NativeRect monitor) => new RectInt(
             rect.Left - monitor.Left, rect.Top - monitor.Top, rect.Right - rect.Left, rect.Bottom - rect.Top);
+
+        static bool TrySetNativeWindowOrigin(Vector2Int monitorLocalOrigin)
+        {
+            var window = WindowHandle();
+            if (window == IntPtr.Zero || !IsWindow(window) || IsIconic(window) || IsZoomed(window) ||
+                !TryMonitorInfo(MonitorFromWindow(window, 2), out var info)) return false;
+            // SetWindowPos for a top-level HWND uses desktop coordinates, including
+            // negative origins on monitors to the left or above the primary display.
+            const uint flags = 0x0001 | 0x0004 | 0x0010 | 0x0200; // NOSIZE | NOZORDER | NOACTIVATE | NOOWNERZORDER
+            var desktopOrigin = NativeDesktopOrigin(new Vector2Int(info.Monitor.Left, info.Monitor.Top), monitorLocalOrigin);
+            return SetWindowPos(window, IntPtr.Zero, desktopOrigin.x, desktopOrigin.y, 0, 0, flags);
+        }
 
         static bool TryMonitorInfo(IntPtr handle, out NativeMonitorInfo info)
         {
@@ -955,6 +977,8 @@ namespace BeybladeCombat
             [MarshalAs(UnmanagedType.ByValTStr, SizeConst = 32)] public string Device;
         }
         [DllImport("user32.dll")] static extern bool GetWindowRect(IntPtr window, out NativeRect rect);
+        [DllImport("user32.dll", SetLastError = true)] static extern bool SetWindowPos(IntPtr window, IntPtr insertAfter,
+            int x, int y, int width, int height, uint flags);
         [DllImport("user32.dll")] static extern bool GetClientRect(IntPtr window, out NativeRect rect);
         [DllImport("user32.dll")] static extern bool IsZoomed(IntPtr window);
         [DllImport("user32.dll")] static extern bool IsIconic(IntPtr window);

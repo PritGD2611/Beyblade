@@ -191,6 +191,16 @@ namespace BeybladeCombat.Tests
             return method.Invoke(null, args);
         }
 
+        [TestCase(0, 0, 305, 136, 305, 136)]
+        [TestCase(-1920, -1200, 305, 136, -1615, -1064)]
+        [TestCase(1920, 240, 305, 136, 2225, 376)]
+        public void NativeWindowOriginUsesMonitorDesktopOffsetWithoutFrameShift(int monitorX, int monitorY,
+            int localX, int localY, int expectedX, int expectedY)
+        {
+            Assert.That(ManagerRule("NativeDesktopOrigin", new Vector2Int(monitorX, monitorY), new Vector2Int(localX, localY)),
+                Is.EqualTo(new Vector2Int(expectedX, expectedY)));
+        }
+
         [TestCase("-screen-width")]
         [TestCase("-SCREEN-HEIGHT")]
         [TestCase("-screen-fullscreen")]
