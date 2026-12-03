@@ -301,6 +301,9 @@ namespace BeybladeCombat
                 Debug.Log(Prefix + " EXCLUSIVE_APPLIED experiment=" + experiment + " actual=" + stateManager.Actual.Width + "x" +
                     stateManager.Actual.Height + " @ " + stateManager.Actual.RefreshRate.numerator + "/" + stateManager.Actual.RefreshRate.denominator);
                 yield return Capture(capture);
+                if (Array.Exists(Environment.GetCommandLineArgs(), a =>
+                    a.Equals("-display-observe-exclusive", StringComparison.OrdinalIgnoreCase)))
+                    yield return ObserveExclusiveState(baseline, requested, experiment);
                 yield return Click("Revert");
                 yield return WaitDisplaySettled();
                 CheckStateActual(baseline, experiment + " exclusive Revert");
@@ -324,6 +327,41 @@ namespace BeybladeCombat
             Check(stateManager.Confirmed.Equals(baseline) && hud.IsDisplaySettingsMenu && !Field<bool>(game, "_displayRefreshPending") &&
                 !Field<bool>(game, "_displayDraftDirty") && Field<DisplayConfiguration>(game, "_displayDraft").Equals(stateManager.Chosen),
                 experiment + " settled rollback restores baseline and consumes UI draft");
+        }
+
+        IEnumerator ObserveExclusiveState(DisplayConfiguration baseline, DisplayConfiguration requested, string experiment)
+        {
+            const float observationSeconds = 2f;
+            // Keep the real 15-second transaction; never extend or restart its timer.
+            Check(stateManager.AwaitingConfirmation && stateManager.SecondsRemaining > observationSeconds + 1f,
+                experiment + " exclusive observation has sufficient confirmation time remaining");
+            float start = Time.realtimeSinceStartup;
+            Debug.Log(Prefix + " EXCLUSIVE_OBSERVE_BEGIN experiment=" + experiment + " seconds=" + observationSeconds +
+                " remaining=" + stateManager.SecondsRemaining);
+            while (true)
+            {
+                var actual = stateManager.Actual;
+                var direct = Screen.currentResolution.refreshRateRatio;
+                CheckQuiet(Application.isFocused && stateManager.AwaitingConfirmation && !stateManager.IsApplying &&
+                    hud.DisplayConfirmationVisible && stateManager.SecondsRemaining > 0f,
+                    experiment + " exclusive observation lost focus or pending confirmation");
+                CheckQuiet(actual.Mode == FullScreenMode.ExclusiveFullScreen && Screen.fullScreenMode == FullScreenMode.ExclusiveFullScreen &&
+                    actual.Width == requested.Width && actual.Height == requested.Height && Screen.width == requested.Width &&
+                    Screen.height == requested.Height && actual.MonitorId == requested.MonitorId &&
+                    SameStateRate(actual.RefreshRate.numerator, actual.RefreshRate.denominator, requested.RefreshNumerator, requested.RefreshDenominator) &&
+                    SameStateRate(direct.numerator, direct.denominator, requested.RefreshNumerator, requested.RefreshDenominator),
+                    experiment + " exclusive observation mode, size, monitor or rational refresh changed");
+                if (Time.realtimeSinceStartup - start >= observationSeconds) break;
+                yield return null;
+            }
+            Check(Application.isFocused && stateManager.AwaitingConfirmation && !stateManager.IsApplying &&
+                hud.DisplayConfirmationVisible && HasButton("Revert") && stateManager.SecondsRemaining > 0f,
+                experiment + " exclusive observation retained focus and active confirmation before Revert");
+            CheckStateActual(requested, experiment + " observed exclusive candidate");
+            Check(stateManager.Confirmed.Equals(baseline), experiment + " observation did not commit candidate");
+            CheckSaved(baseline, experiment + " observation retained pending record");
+            Debug.Log(Prefix + " EXCLUSIVE_OBSERVE_END experiment=" + experiment + " elapsed=" +
+                (Time.realtimeSinceStartup - start) + " remaining=" + stateManager.SecondsRemaining);
         }
 
         void CheckDesktopReadback(DisplayConfiguration baseline, string context)
