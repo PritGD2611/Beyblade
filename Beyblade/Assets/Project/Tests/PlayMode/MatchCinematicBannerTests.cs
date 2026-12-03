@@ -154,6 +154,33 @@ namespace BeybladeCombat.Tests
         }
 
         [UnityTest]
+        public IEnumerator BattleReservationMatchesPhysicalStripAndSurvivesCosmeticExpiry()
+        {
+            object[] bounds={default(Rect)};
+            Assert.That(Call("TryGetBattleReservedScreenBounds",bounds),Is.False);
+            Phase("Launch");
+            Assert.That(Call("TryGetBattleReservedScreenBounds",bounds),Is.False);
+            Phase("Battle",reduced:true);
+            Assert.That(Call("TryGetBattleReservedScreenBounds",bounds),Is.True);
+            Rect reserved=(Rect)bounds[0];
+            Vector2 size=new Vector2(Screen.width,Screen.height);
+            Assert.That(reserved.min,Is.EqualTo(Vector2.Scale(Panel.anchorMin,size)));
+            Assert.That(reserved.max,Is.EqualTo(Vector2.Scale(Panel.anchorMax,size)));
+            Assert.That(reserved.width,Is.GreaterThan(0));
+            Assert.That(reserved.height,Is.GreaterThan(0));
+            Call("Tick",1f);
+            Assert.That(Active,Is.False);
+            Assert.That(Call("TryGetBattleReservedScreenBounds",bounds),Is.True);
+            Assert.That(bounds[0],Is.EqualTo(reserved));
+            Phase("Results",0,0,"SpinOut");
+            Assert.That(Call("TryGetBattleReservedScreenBounds",bounds),Is.False);
+            Phase("Battle");Call("Clear");
+            Assert.That(Call("TryGetBattleReservedScreenBounds",bounds),Is.False);
+            Assert.That(bounds[0],Is.EqualTo(default(Rect)));
+            yield return null;LogAssert.NoUnexpectedReceived();
+        }
+
+        [UnityTest]
         public IEnumerator ManagedTestbedClearsWholeOutputAndRestoresCameraOnExit()
         {
             var root=new GameObject("Testbed clear policy");

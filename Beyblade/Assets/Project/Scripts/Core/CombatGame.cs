@@ -248,13 +248,34 @@ namespace BeybladeCombat
             if(!LiveImpactHud(out _)){if(_impactFeedback.Active)_impactFeedback.Clear();return;}
             _impactFeedback.Tick(Time.unscaledDeltaTime,_hud.PresentationReducedMotion,_hud.PresentationHighContrast);
         }
+        bool ActualIndexedLiveBattle()
+        {
+            if(!_arena||_arena.VisualCount<=2)return false;
+            if(_screen==ScreenMode.Battle)return _match!=null&&!_match.Finished;
+            if(_screen!=ScreenMode.Online||!_online)return false;
+            var match=_online.Match;
+            return match&&match.IsSpawned&&match.Phase==OnlineMatchPhase.Running&&match.CompetitorCount>2;
+        }
+        void PublishIndexedLivePlayfield()
+        {
+            if(!_arena||!_hud)return;
+            _arena.SetIndexedLivePlayfield(ActualIndexedLiveBattle()&&
+                _hud.TryGetIndexedLivePlayfield(out Rect pixels)?pixels:default);
+        }
         void Update()
         {
             if(_hud==null)return;
+            // Indexed HUD is also used by replay and debug duels. Opt out
+            // explicitly whenever this is not an actual indexed live match.
+            if(!ActualIndexedLiveBattle())
+            {
+                _hud.SetIndexedLiveLayout(false);
+                if(_arena)_arena.SetIndexedLivePlayfield(default);
+            }
             ArchiveOnlineMatches();
             var keyboard=Keyboard.current;
-            if(UpdateInputCapture()){UpdateDisplayUi(null);return;}
-            if(UpdateDisplayUi(keyboard))return;
+            if(UpdateInputCapture()){UpdateDisplayUi(null);PublishIndexedLivePlayfield();return;}
+            if(UpdateDisplayUi(keyboard)){PublishIndexedLivePlayfield();return;}
             if(_hud.DisplayConfirmationVisible)keyboard=null;
             if(_screen==ScreenMode.VfxTestbed){UpdateVfxTestbed();return;}
             if(keyboard!=null && keyboard.escapeKey.wasPressedThisFrame)
@@ -293,6 +314,7 @@ namespace BeybladeCombat
                 RenderOfflineMatch();
                 _audio.UpdateIndexedMotion(_liveStates);
                 if(_debug)_simulationDebug.Render(a,b);
+                _hud.SetIndexedLiveLayout(ActualIndexedLiveBattle());
                 if(_match.Simulation.Count>2||_debug)
                     _hud.ShowBattle(_liveStates,_liveEliminated,_liveNames,0,_match.Simulation.Elapsed,_debug?_simulationDebug.TimingSummary+"\n"+_performanceSummary:"LIVE  •  F3 telemetry  •  ESC menu",_debug);
                 else _hud.ShowBattle(a,b,_match.Simulation.Elapsed,_debug?
@@ -300,6 +322,7 @@ namespace BeybladeCombat
                     "LIVE  •  F3 telemetry  •  ESC menu");
                 _hud.ShowTacticalFeedback(_match.Simulation.ControlA,a.ControlEnergySpent,BattleControls());
                 _hud.ShowBattleActions(new[]{"Toggle telemetry","Toggle follow camera","Main menu"});
+                PublishIndexedLivePlayfield();
                 if(_match.Finished)CompleteMatch();
             }
             else if(_screen==ScreenMode.Replay && _playback!=null)
@@ -858,11 +881,13 @@ namespace BeybladeCombat
                 _simulationDebug.SetVisible(_debug);
                 if(_debug)_simulationDebug.Render(match.RenderA,match.RenderB);
                 _audio.UpdateIndexedMotion(_onlineStates);
+                _hud.SetIndexedLiveLayout(ActualIndexedLiveBattle());
                 _hud.ShowBattle(_onlineStates,_onlineEliminated,_onlineNames,match.LocalSlot,match.Elapsed,
                     _debug?$"Fusion tick {_online.Runner.Tick} • local slot {match.LocalSlot}":"HOST-AUTHORITATIVE MATCH  •  ESC leave",_debug);
                 if(match.LocalSlot>=0&&!match.IsEliminated(match.LocalSlot))_online.SubmitControl(_hud.DisplayConfirmationVisible?Vector2.zero:_input.BattleDirection);
                 if(match.LocalSlot>=0)_hud.ShowTacticalFeedback(match.GetControl(match.LocalSlot),match.GetState(match.LocalSlot).ControlEnergySpent,BattleControls());
                 _hud.ShowBattleActions(new[]{"Toggle telemetry","Toggle follow camera","Main menu"});
+                PublishIndexedLivePlayfield();
                 return;
             }
             if(match.Phase==OnlineMatchPhase.Finished)ConsumeOnlineImpacts(match);

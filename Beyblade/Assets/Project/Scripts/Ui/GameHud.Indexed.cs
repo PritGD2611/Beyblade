@@ -18,7 +18,7 @@ namespace BeybladeCombat
             public bool Sampled, Eliminated;
         }
 
-        private RectTransform legacyPlayerRoot, legacyRivalRoot, indexedRoot;
+        private RectTransform legacyPlayerRoot, legacyRivalRoot, indexedRoot, indexedRemainingPanel;
         private IndexedCard[] indexedCards;
         private Text indexedRemaining;
         private int indexedCount, indexedLocalSlot;
@@ -26,18 +26,52 @@ namespace BeybladeCombat
         private bool indexedTelemetry, indexedLastContrast;
         private int indexedLastRemaining=-1;
         private bool indexedLastSpectating;
+        private bool indexedLiveLayout, indexedLiveStyle;
+        private float indexedLiveFooterTop;
+        private readonly Vector3[] indexedHudCorners = new Vector3[4];
+        private TextGenerator indexedHudTextMeasure;
+        private bool IndexedLiveLayoutActive => indexedLiveLayout && screen == Screen.Battle &&
+            indexedRoot && indexedRoot.gameObject.activeSelf;
         // Contacts may arrive before the roster exists or while the duel uses
         // its standard cards. Keep the last impulse independent of UI lifetime.
         private readonly float[] indexedLastImpulse=new float[8];
 
         private void SetIndexedHudVisible(bool visible)
         {
+            bool changed = indexedRoot && indexedRoot.gameObject.activeSelf != visible;
             if(indexedRoot)indexedRoot.gameObject.SetActive(visible);
             if(legacyPlayerRoot)legacyPlayerRoot.gameObject.SetActive(!visible);
             if(legacyRivalRoot)legacyRivalRoot.gameObject.SetActive(!visible);
-            // Side rails occupy the upper arena edges; reserve the center for
-            // multiline status and tactical readout whenever the roster is used.
-            float inset=visible?.27f:.08f;
+            if (!visible && indexedLiveLayout)
+            {
+                indexedLiveLayout = false;
+                ClearTacticalFeedback();
+            }
+            if (changed || indexedLiveStyle != (visible && indexedLiveLayout))
+                ApplyIndexedStatusStyle(visible);
+            if (changed) UpdateBattleStatusLayout();
+        }
+
+        /// <summary>Opt in before presenting an actual indexed live battle. Replay and
+        /// other battle-like screens retain their existing layout. Leaving the indexed
+        /// battle also clears this opt-in.</summary>
+        public void SetIndexedLiveLayout(bool enabled)
+        {
+            if (indexedLiveLayout == enabled) return;
+            indexedLiveLayout = enabled;
+            if (!enabled) ClearTacticalFeedback();
+            if (indexedRoot && indexedRoot.gameObject.activeSelf)
+            {
+                ApplyIndexedStatusStyle(true);
+                UpdateBattleStatusLayout();
+                LayoutIndexedHud(indexedCount);
+            }
+        }
+
+        private void ApplyIndexedStatusStyle(bool visible)
+        {
+            bool compact = visible && indexedLiveLayout;
+            float inset = compact ? .01f : visible ? .27f : .08f;
             if(battleStatusBanner)
             {
                 battleStatusBanner.anchorMin=new Vector2(inset,0);
@@ -48,6 +82,160 @@ namespace BeybladeCombat
                 tacticalPanel.anchorMin=new Vector2(inset,0);
                 tacticalPanel.anchorMax=new Vector2(1f-inset,0);
             }
+            if (indexedLiveStyle == compact) return;
+            indexedLiveStyle = compact;
+            if (compact)
+            {
+                SetIndexedLiveFont(battleStatus, 18, 18);
+                SetIndexedLiveFont(tacticalDirection, 18, 18);
+                SetIndexedLiveFont(tacticalCost, 18, 18);
+                SetIndexedLiveFont(tacticalControls, 18, 18);
+                battleStatus.resizeTextForBestFit = tacticalDirection.resizeTextForBestFit =
+                    tacticalCost.resizeTextForBestFit = tacticalControls.resizeTextForBestFit = false;
+            }
+            else
+            {
+                SetIndexedLiveFont(battleStatus, 20, statusLines > 1 ? 20 : 24);
+                SetIndexedLiveFont(tacticalDirection, 19, 22);
+                SetIndexedLiveFont(tacticalCost, 19, 22);
+                SetIndexedLiveFont(tacticalControls, 20, 20);
+                indexedLiveFooterTop = 0f;
+            }
+        }
+
+        private static void SetIndexedLiveFont(Text text, int min, int max)
+        {
+            text.fontSize = max;
+            FitText(text, min, max);
+        }
+
+        private float IndexedTextHeight(Text text, float width, float minimum, string probe = null)
+        {
+            // Measure at the actual fixed compact font and logical width. The
+            // generator is retained and used only when content/layout changes.
+            string value = probe ?? text.text;
+            if (string.IsNullOrEmpty(value)) return minimum;
+            var settings = text.GetGenerationSettings(new Vector2(Mathf.Max(1f, width), 0f));
+            settings.resizeTextForBestFit = false;
+            settings.verticalOverflow = VerticalWrapMode.Overflow;
+            if (indexedHudTextMeasure == null) indexedHudTextMeasure = new TextGenerator();
+            float height = indexedHudTextMeasure.GetPreferredHeight(value, settings) /
+                Mathf.Max(.001f, settings.scaleFactor);
+            return Mathf.Max(minimum, Mathf.Ceil(height + 12f));
+        }
+
+        private void UpdateIndexedLiveStatusLayout()
+        {
+            // Full-width bottom bands allow long timing and rebound-input text
+            // to wrap without a tall opaque panel across the center of the arena.
+            float width = .98f * centralSafeArea.width / Mathf.Max(.01f, canvasScaler.scaleFactor);
+            float dockTop = battleActions.Count == 0 ? LiveDockBottom :
+                Mathf.Max(LiveDockBottom, battleActionDock.offsetMax.y) + 6f;
+            float statusHeight = IndexedTextHeight(battleStatus, width - 44f, 34f);
+            battleStatusBanner.offsetMin = new Vector2(0, dockTop);
+            float statusTop = dockTop + statusHeight;
+            battleStatusBanner.offsetMax = new Vector2(0, statusTop);
+
+            float controlsHeight = IndexedTextHeight(tacticalControls, width - 24f, 30f);
+            // These two labels retain their full measured direction/energy
+            // strings. Each gets sufficient room for a wrapped fallback.
+            float intentHeight = Mathf.Max(
+                IndexedTextHeight(tacticalDirection, width * .44f - 24f, 30f, "STEERING / DOWN RIGHT"),
+                IndexedTextHeight(tacticalCost, width * .56f - 24f, 30f, "Steering energy spent: 1000000.000 J"));
+            float tacticalBottom = statusTop + 4f;
+            float tacticalTop = tacticalBottom + controlsHeight + intentHeight;
+            tacticalPanel.offsetMin = new Vector2(0, tacticalBottom);
+            tacticalPanel.offsetMax = new Vector2(0, tacticalTop);
+            float split = controlsHeight / (controlsHeight + intentHeight);
+            SetRegionAnchors(tacticalDirection.rectTransform, new Vector2(0, split), new Vector2(.44f, 1));
+            SetRegionAnchors(tacticalCost.rectTransform, new Vector2(.44f, split), Vector2.one);
+            SetRegionAnchors(tacticalControls.rectTransform, Vector2.zero, new Vector2(1, split));
+            tacticalDirection.rectTransform.offsetMin = new Vector2(12, 2);
+            tacticalDirection.rectTransform.offsetMax = new Vector2(-12, -2);
+            tacticalCost.rectTransform.offsetMin = new Vector2(12, 2);
+            tacticalCost.rectTransform.offsetMax = new Vector2(-12, -2);
+            tacticalControls.rectTransform.offsetMin = new Vector2(12, 2);
+            tacticalControls.rectTransform.offsetMax = new Vector2(-12, -2);
+            tacticalDirection.alignment = tacticalCost.alignment = TextAnchor.MiddleCenter;
+            float footerTop = tacticalPanel.gameObject.activeSelf ? tacticalTop : statusTop;
+            if (Mathf.Abs(indexedLiveFooterTop - footerTop) >= .5f)
+            {
+                indexedLiveFooterTop = footerTop;
+                LayoutIndexedHud(indexedCount);
+            }
+        }
+
+        private Rect IndexedScreenBounds(RectTransform rect)
+        {
+            rect.GetWorldCorners(indexedHudCorners);
+            Vector2 min = RectTransformUtility.WorldToScreenPoint(null, indexedHudCorners[0]);
+            Vector2 max = min;
+            for (int i = 1; i < indexedHudCorners.Length; i++)
+            {
+                Vector2 point = RectTransformUtility.WorldToScreenPoint(null, indexedHudCorners[i]);
+                min = Vector2.Min(min, point);
+                max = Vector2.Max(max, point);
+            }
+            return Rect.MinMaxRect(min.x, min.y, max.x, max.y);
+        }
+
+        /// <summary>Returns the actual unobstructed live indexed center lane in
+        /// absolute screen pixels (bottom-left origin). The camera additionally
+        /// intersects this with its own viewport when aspect lock is enabled.</summary>
+        public bool TryGetIndexedLivePlayfield(out Rect screenPixels)
+        {
+            screenPixels = default;
+            if (!IndexedLiveLayoutActive || !battle.gameObject.activeInHierarchy || indexedCount < 2)
+                return false;
+            // Coordinator queries before the camera's LateUpdate. Reconcile
+            // an actual resize here rather than depend on sibling ordering.
+            if (DisplayGeometryChanged()) RefreshDisplayLayout();
+            Rect safe = IndexedScreenBounds(battle);
+            float left = Mathf.Max(safe.xMin, centralSafeArea.xMin);
+            float right = Mathf.Min(safe.xMax, centralSafeArea.xMax);
+            float bottom = Mathf.Max(safe.yMin, centralSafeArea.yMin);
+            float top = Mathf.Min(safe.yMax, centralSafeArea.yMax);
+            for (int i = 0; i < indexedCount; i++)
+            {
+                RectTransform card = indexedCards[i].Root;
+                if (!card.gameObject.activeInHierarchy) continue;
+                Rect bounds = IndexedScreenBounds(card);
+                if (i < (indexedCount + 1) / 2) left = Mathf.Max(left, bounds.xMax);
+                else right = Mathf.Min(right, bounds.xMin);
+            }
+            if (matchClock.gameObject.activeInHierarchy) top = Mathf.Min(top, IndexedScreenBounds(matchClock).yMin);
+            if (indexedRemainingPanel.gameObject.activeInHierarchy)
+                top = Mathf.Min(top, IndexedScreenBounds(indexedRemainingPanel).yMin);
+            IncludeIndexedBottom(battleStatusBanner, ref bottom);
+            IncludeIndexedBottom(tacticalPanel, ref bottom);
+            IncludeIndexedBottom(battleActionDock, ref bottom);
+            IncludeIndexedBottom(liveHintPanel, ref bottom);
+            float padding = Mathf.Max(6f, 8f * canvasScaler.scaleFactor);
+            left += padding; right -= padding; bottom += padding; top -= padding;
+            if (right - left < 32f || top - bottom < 32f ||
+                float.IsNaN(left + right + bottom + top) || float.IsInfinity(left + right + bottom + top))
+                return false;
+            screenPixels = Rect.MinMaxRect(left, bottom, right, top);
+            return true;
+        }
+
+        private void IncludeIndexedBottom(RectTransform panel, ref float bottom)
+        {
+            if (panel && panel.gameObject.activeInHierarchy)
+                bottom = Mathf.Max(bottom, IndexedScreenBounds(panel).yMax);
+        }
+
+        private static bool IndexedStatusShapeChanged(string before, string after)
+        {
+            // Fusion's tick value changes every frame. Numeric substitutions
+            // in a fixed-width readout do not require rebuilding the layout.
+            // The status measurement also reserves a horizontal safety margin.
+            if (before == after) return false;
+            if (before == null || after == null || before.Length != after.Length) return true;
+            for (int i = 0; i < before.Length; i++)
+                if (before[i] != after[i] && !(before[i] >= '0' && before[i] <= '9' &&
+                    after[i] >= '0' && after[i] <= '9')) return true;
+            return false;
         }
 
         private void EnsureIndexedHud()
@@ -55,7 +243,7 @@ namespace BeybladeCombat
             if(indexedRoot)return;
             indexedRoot=Region(battle,"Competitor roster",Vector2.zero,Vector2.one);
             indexedCards=new IndexedCard[8];
-            var remainingPanel=Region(indexedRoot,"Remaining status panel",new Vector2(.26f,1),new Vector2(.74f,1),
+            var remainingPanel=indexedRemainingPanel=Region(indexedRoot,"Remaining status panel",new Vector2(.26f,1),new Vector2(.74f,1),
                 new Vector2(0,-124),new Vector2(0,-89));
             Image(remainingPanel,Theme(Panel),false);
             // Keep the existing direct child lookup used by runtime QA.
@@ -96,6 +284,7 @@ namespace BeybladeCombat
             int left=(count+1)/2,right=count-left;
             float height=Mathf.Max(1,centralSafeArea.height/Mathf.Max(.01f,canvasScaler.scaleFactor));
             float dockTop=battleActions.Count==0?LiveDockBottom:Mathf.Max(LiveDockBottom,battleActionDock.offsetMax.y);
+            if (IndexedLiveLayoutActive) dockTop = Mathf.Max(dockTop, indexedLiveFooterTop);
             float available=Mathf.Max(1,height-dockTop-36f);
             float step=Mathf.Min(146f,available/Mathf.Max(left,right));
             for(int i=0;i<indexedCards.Length;i++)
@@ -214,12 +403,19 @@ namespace BeybladeCombat
             int lines=1;
             if(status!=null)foreach(char ch in status)if(ch=='\n')lines++;
             bool wrap=status!=null&&status.Length>80;
+            bool statusChanged = IndexedLiveLayoutActive &&
+                IndexedStatusShapeChanged(battleStatus.text, status ?? string.Empty);
             if(statusLines!=lines||statusWrap!=wrap)
             {
-                statusLines=lines;statusWrap=wrap;UpdateBattleStatusLayout();
-                battleStatus.fontSize=lines>1?20:24;battleStatus.resizeTextMaxSize=lines>1?20:24;
+                statusLines=lines;statusWrap=wrap;
+                if (!IndexedLiveLayoutActive)
+                {
+                    UpdateBattleStatusLayout();
+                    battleStatus.fontSize=lines>1?20:24;battleStatus.resizeTextMaxSize=lines>1?20:24;
+                }
             }
             SetText(battleStatus,status??string.Empty);
+            if (IndexedLiveLayoutActive && (statusChanged || entering)) UpdateBattleStatusLayout();
         }
 
         public static string FormatLobbySlots(IReadOnlyList<string> names,IReadOnlyList<bool> ready,int capacity,int hostSlot,int localSlot)

@@ -6,7 +6,8 @@ param(
     [string[]]$Sizes = @('1280x720','1366x768','1280x1024','1440x1080','1600x900','1680x1050',
         '1920x1080','1920x1200','2560x1080','2560x1440','3440x1440','3840x2160','1024x768',
         '800x600','900x1200','3840x1080','1024x576'),
-    [ValidateRange(30,1800)][int]$TimeoutSeconds = 300
+    [ValidateRange(30,1800)][int]$TimeoutSeconds = 300,
+    [switch]$RequireAccessibleIndexedLive
 )
 $ErrorActionPreference = 'Stop'
 $playerPath = (Resolve-Path -LiteralPath $Player).Path
@@ -27,9 +28,15 @@ $comparableScreens = @('home','settings','keyboard-controls','vfx-settings','acc
     'replay-paused-8','replay-library','saved-replay-details','accessibility-125','settings-125','home-125','setup-125')
 $supplementalScreens = @('display-settings','display-settings-125','extra-vfx-testbed','extra-surge-astral-wings',
     'extra-surge-fire-phoenix','extra-surge-storm-dragon','extra-locked-battle','extra-locked-replay')
+if ($RequireAccessibleIndexedLive) {
+    if ($Stage -ne 'Final') { throw 'Accessible indexed live gate requires Final stage.' }
+    $supplementalScreens += @('extra-indexed-live-125-adaptive-go','extra-indexed-live-125-adaptive-telemetry-off',
+        'extra-indexed-live-125-adaptive-telemetry-on','extra-indexed-live-125-locked-go',
+        'extra-indexed-live-125-locked-telemetry-off','extra-indexed-live-125-locked-telemetry-on')
+}
 $identity = [ordered]@{ Stage=$Stage; Player=$playerPath; Sha256=(Get-FileHash -LiteralPath $playerPath -Algorithm SHA256).Hash;
     AssemblySha256=(Get-FileHash -LiteralPath $assemblyPath -Algorithm SHA256).Hash;
-    StartedUtc=[DateTime]::UtcNow.ToString('o'); RequestedSizes=$Sizes }
+    StartedUtc=[DateTime]::UtcNow.ToString('o'); RequestedSizes=$Sizes; RequireAccessibleIndexedLive=[bool]$RequireAccessibleIndexedLive }
 $identity | ConvertTo-Json -Depth 4 | Set-Content -LiteralPath (Join-Path $out 'identity.json') -Encoding UTF8
 
 foreach ($size in $Sizes) {

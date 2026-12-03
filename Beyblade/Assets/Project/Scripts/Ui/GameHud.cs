@@ -44,6 +44,7 @@ namespace BeybladeCombat
         private ScrollRect scroll;
         private Text menuTitle, menuBody, battleStatus, elapsedText, launchStatus, chargeText, aimText;
         private RectTransform battleStatusBanner;
+        private RectTransform matchClock;
         private RectTransform battleActionDock;
         private RectTransform tacticalPanel;
         private Text tacticalDirection, tacticalCost, tacticalControls, liveKeyboardHint;
@@ -891,6 +892,11 @@ namespace BeybladeCombat
 
         private void UpdateBattleStatusLayout()
         {
+            if (IndexedLiveLayoutActive)
+            {
+                UpdateIndexedLiveStatusLayout();
+                return;
+            }
             int rows = battleActions.Count > 0 ? (battleActions.Count + liveColumns - 1) / liveColumns : 0;
             float dockHeight = rows > 0 ? rows * 58f + 10f : 0f;
             battleStatusBanner.offsetMin = new Vector2(0, LiveDockBottom + dockHeight);
@@ -948,7 +954,8 @@ namespace BeybladeCombat
             Initialize(dispatch);
             if (screen != Screen.Battle) return;
             tacticalFrame = Time.frameCount;
-            if (!tacticalPanel.gameObject.activeSelf) tacticalPanel.gameObject.SetActive(true);
+            bool becameVisible = !tacticalPanel.gameObject.activeSelf;
+            if (becameVisible) tacticalPanel.gameObject.SetActive(true);
             direction = Vector2.ClampMagnitude(new Vector2(Safe(direction.x), Safe(direction.y)), 1f);
             int x = direction.x < -.2f ? -1 : direction.x > .2f ? 1 : 0;
             int y = direction.y < -.2f ? -1 : direction.y > .2f ? 1 : 0;
@@ -967,14 +974,20 @@ namespace BeybladeCombat
                 displayedCostMilliJ = milliJ;
                 SetText(tacticalCost, $"Steering energy spent: {milliJ / 1000f:F3} J");
             }
+            bool controlsChanged = tacticalControls.text != (controls ?? string.Empty);
             SetText(tacticalControls, controls ?? string.Empty);
+            if (IndexedLiveLayoutActive && (becameVisible || controlsChanged))
+                UpdateBattleStatusLayout();
         }
 
         public void ClearTacticalFeedback()
         {
             tacticalFrame = -1;
             if (tacticalPanel != null && tacticalPanel.gameObject.activeSelf)
+            {
                 tacticalPanel.gameObject.SetActive(false);
+                if (IndexedLiveLayoutActive) UpdateBattleStatusLayout();
+            }
         }
 
         /// <summary>Allocation-free call for the usual live battle actions.</summary>
@@ -1422,7 +1435,7 @@ namespace BeybladeCombat
             player = BuildFighter(battle, "PLAYER 01", Cyan, false);
             rival = BuildFighter(battle, "OPPONENT 02", Orange, true);
 
-            var clock = Region(battle, "Match clock", new Vector2(.42f, 1), new Vector2(.58f, 1),
+            var clock = matchClock = Region(battle, "Match clock", new Vector2(.42f, 1), new Vector2(.58f, 1),
                 new Vector2(4, -86), new Vector2(-4, -16));
             BattleGlass(clock);
             var clockTag = Region(clock, "Clock label", new Vector2(0, .62f), Vector2.one);
@@ -1748,6 +1761,7 @@ namespace BeybladeCombat
 
         private void OnDestroy()
         {
+            if (indexedHudTextMeasure != null) ((IDisposable)indexedHudTextMeasure).Dispose();
             ClearResultShowcase();
             if (overlay != null) Destroy(overlay);
         }

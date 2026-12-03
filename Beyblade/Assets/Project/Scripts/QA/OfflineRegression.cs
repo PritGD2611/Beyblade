@@ -1112,7 +1112,16 @@ namespace BeybladeCombat
         }
 
         ChampionshipPlan championshipPlan;
-        IEnumerator PlanRound(TournamentRoundDefinition round, int attempt, string cupId, int roundIndex)
+        const float ChampionshipChargeMin = .79f, ChampionshipChargeMax = .82f;
+        // The input driver presses on the first displayed charge in this
+        // interval, normally near its lower edge. Sampling only .96 and 1
+        // missed legitimate interior losses. Use the actual gauge formula,
+        // with denser samples near the first attainable timing edge.
+        static readonly float[] ChampionshipForecastCharges =
+            { ChampionshipChargeMin, .7904f, .7908f, .7912f, .792f, .795f, .8f, ChampionshipChargeMax };
+
+        IEnumerator PlanRound(TournamentRoundDefinition round, int attempt, string cupId, int roundIndex,
+            ChampionshipPlan priorLoss = null)
         {
             // Forecast the current roster even on the first attempt. Historical
             // duel-winning configurations are not evidence of a free-for-all win.
@@ -1134,11 +1143,16 @@ namespace BeybladeCombat
             foreach (var candidate in ranked.OrderByDescending(c => c.rating).Take(attempt == 0 ? 3 : 6))
             foreach (var direction in new[] { SpinDirection.Right, SpinDirection.Left })
             {
+                // A retry is a new legal player strategy, not a rewind or
+                // another attempt with a known-losing configuration.
+                if (priorLoss != null && direction == priorLoss.Direction &&
+                    candidate.parts.SequenceEqual(priorLoss.Parts)) continue;
                 var spec = candidate.spec;
                 spec.Direction = direction;
                 var plan = new ChampionshipPlan { Parts = candidate.parts, Direction = direction, Upright = true, Margin = float.PositiveInfinity };
-                foreach (float quality in new[] { .96f, 1f })
+                foreach (float charge in ChampionshipForecastCharges)
                 {
+                    float quality = Mathf.Clamp01(1f - Mathf.Abs(charge - .8f) / .8f);
                     var launch = new LaunchSignature
                     {
                         Rpm = BattleTuning.LaunchRpm(spec, quality), Quality = quality, Angle = 0, Aim = 0, Direction = direction
@@ -1157,7 +1171,7 @@ namespace BeybladeCombat
             var ordered = plans.OrderByDescending(p => p.Wins).ThenByDescending(p => p.Margin).ToArray();
             championshipPlan = ordered[0];
             Debug.Log(Prefix + " CHAMPIONSHIP PLAN " + FormattableString.Invariant(
-                $"round={round.Name} build={string.Join("/", championshipPlan.Parts.Select(p => p.Id))} direction={championshipPlan.Direction} forecastWins={championshipPlan.Wins}/2 worstRpmMargin={championshipPlan.Margin:F1}"));
+                $"round={round.Name} build={string.Join("/", championshipPlan.Parts.Select(p => p.Id))} direction={championshipPlan.Direction} forecastWins={championshipPlan.Wins}/{ChampionshipForecastCharges.Length} worstRpmMargin={championshipPlan.Margin:F1} chargeWindow={ChampionshipChargeMin:F3}-{ChampionshipChargeMax:F3} alternateAfterLoss={priorLoss != null}"));
         }
 
         BattleMatch ForecastChampionshipMatch(TournamentRoundDefinition round, StadiumSpec stadium, TopSpec player,
@@ -1226,6 +1240,8 @@ namespace BeybladeCombat
         IEnumerator ValidateChampionship(TournamentDefinition definition)
         {
             int championships = profile.CompletedTournaments;
+            ChampionshipPlan priorLoss = null;
+            int priorLossRound = -1;
             // Two legitimate attempts maximum. A failed attempt is retained and
             // its elimination is asserted; no rewind or discarded rewards.
             for (int attempt = 0; attempt < 2; attempt++)
@@ -1246,7 +1262,8 @@ namespace BeybladeCombat
                     var expectedRound = profile.ActiveTournament.CurrentRound;
                     Check(Field<StadiumDefinition>(game, "_stadium").Id == expectedRound.StadiumId, "round stadium matches definition");
                     CheckCareerDifficulty(expectedRound.Difficulty, true);
-                    yield return PlanRound(expectedRound, attempt, definition.Id, round);
+                    yield return PlanRound(expectedRound, attempt, definition.Id, round,
+                        round == priorLossRound ? priorLoss : null);
                     yield return ApplyChampionshipPlan();
                     var beforeRound = profile.ChallengeProgress;
                     yield return Click("Tournament battle");
@@ -1270,6 +1287,7 @@ namespace BeybladeCombat
                         roundReplay.Metadata.StadiumId == expectedRound.StadiumId, "actual championship round archived");
                     Check(run.Status == (match.Winner == 0 ? (round == roundCount - 1 ? TournamentStatus.Champion : TournamentStatus.Active)
                         : TournamentStatus.Eliminated), "tournament outcome follows actual simulation result");
+                    if (match.Winner != 0) { priorLoss = championshipPlan; priorLossRound = round; }
                     CheckCareerTitle(run.Status == TournamentStatus.Champion ? run.Name : null);
                     if (definition.Id == "elite_cup" && run.Status != TournamentStatus.Active)
                         yield return CaptureCareer("elite-" + run.Status.ToString().ToLowerInvariant() + "-attempt-" + (attempt + 1));
@@ -2660,8 +2678,8 @@ namespace BeybladeCombat
                 Check(Field<float>(game, "_tilt") <= .001f, "upright launch reached by held tilt key");
             }
             float end = Time.realtimeSinceStartup + 5;
-            float target = poorTiming ? .19f : championship ? .79f : .77f;
-            float upper = poorTiming ? .21f : .82f;
+            float target = poorTiming ? .19f : championship ? ChampionshipChargeMin : .77f;
+            float upper = poorTiming ? .21f : championship ? ChampionshipChargeMax : .82f;
             while ((Field<float>(game, "_charge") < target || Field<float>(game, "_charge") > upper) &&
                 Time.realtimeSinceStartup < end) yield return null;
             Check(Field<float>(game, "_charge") >= target && Field<float>(game, "_charge") <= upper, "launch timing gauge advanced");

@@ -191,6 +191,10 @@ namespace BeybladeCombat
             // historical 39 capture labels and their state remain comparable.
             yield return AuditDisplayVfx();
             yield return AuditLockedArena();
+            // Keep every historical label and scenario above intact. These
+            // additional captures exercise the actual indexed live coordinator
+            // with the densest accessibility configuration, including GO.
+            yield return AuditAccessibleIndexedLive();
             LayoutRecord("pause", "UNVERIFIED", "screen-absent", "", "No independent live Pause screen in coordinator; replay pause captured instead.");
             Debug.Log(Prefix + " LAYOUT_COMPLETE screens=" + layoutScreens + " issues=" + layoutIssues + " report=" + layoutReport);
             Check(layoutIssues == 0, "layout matrix cell has zero findings (see layout.tsv)");
@@ -301,6 +305,204 @@ namespace BeybladeCombat
                 Mathf.Abs(pixels.width / pixels.height - 16f / 9f) > .015f)
                 LayoutRecord(label, "FAIL", "locked-viewport", "arena camera", "pixelRect=" + pixels);
             else LayoutRecord(label, "PASS", "locked-viewport", "arena camera", "pixelRect=" + pixels);
+        }
+
+        IEnumerator AuditAccessibleIndexedLive()
+        {
+            yield return SetQaHudScale(1.25f);
+            yield return Click("Settings");
+            yield return Click("Accessibility");
+            if (!profile.Settings.HighContrast) yield return Click("Toggle high contrast");
+            if (!profile.Settings.ReducedMotion) yield return Click("Toggle reduced motion");
+            yield return Click("Main menu");
+            Check(profile.Settings.HighContrast && profile.Settings.ReducedMotion &&
+                Mathf.Approximately(profile.Settings.HudScale, 1.25f),
+                "supplemental live accessibility settings applied through UI");
+            yield return AuditAccessibleIndexedMatch(false);
+            if (IsEditorLayoutRequested)
+            {
+                LayoutRecord("extra-indexed-live-125-locked", "UNVERIFIED", "editor-native-apply", "",
+                    "Adaptive accessible live match audited; native aspect-lock Apply requires standalone.");
+                yield break;
+            }
+            var manager = DisplaySettingsManager.Instance;
+            Check(manager && !manager.Confirmed.LockAspect, "adaptive framing before indexed lock route");
+            yield return SetIndexedAuditLock(true);
+            yield return AuditAccessibleIndexedMatch(true);
+            yield return SetIndexedAuditLock(false);
+        }
+
+        IEnumerator SetIndexedAuditLock(bool locked)
+        {
+            var manager = DisplaySettingsManager.Instance;
+            yield return Click("Settings");
+            yield return Click("Display settings");
+            yield return Click("Camera framing +");
+            yield return Click("Apply display settings");
+            float deadline = Time.realtimeSinceStartup + 12f;
+            while (manager.IsApplying && Time.realtimeSinceStartup < deadline) yield return null;
+            Check(!manager.IsApplying && !manager.AwaitingConfirmation && manager.Confirmed.LockAspect == locked,
+                "accessible indexed camera framing committed: locked=" + locked);
+            Check(Screen.width == displayWidth && Screen.height == displayHeight, "indexed lock preserves actual dimensions");
+            yield return Click("Back to settings");
+            yield return Click("Main menu");
+        }
+
+        IEnumerator AuditAccessibleIndexedMatch(bool locked)
+        {
+            string label = "extra-indexed-live-125-" + (locked ? "locked" : "adaptive");
+            if (Field<bool>(game, "_debug")) yield return KeyPress(UnityEngine.InputSystem.Key.F3);
+            Check(!Field<bool>(game, "_debug"), "supplemental live telemetry initially off");
+            yield return Click("Play");
+            for (int i = 0; i < 7 && Field<int>(game, "_normalCompetitorCount") != 8; i++)
+                yield return Click("Competitors: " + Field<int>(game, "_normalCompetitorCount"));
+            Check(Field<int>(game, "_normalCompetitorCount") == 8, "actual accessible eight-top setup");
+            yield return Click("Select stadium");
+            yield return Click("Confirm arena");
+            yield return Click("Prepare launch");
+            float deadline = Time.realtimeSinceStartup + 8f;
+            while ((Field<float>(game, "_charge") < .65f || Field<float>(game, "_charge") > .92f) &&
+                Time.realtimeSinceStartup < deadline) yield return null;
+            CheckQuiet(Field<float>(game, "_charge") >= .65f && Field<float>(game, "_charge") <= .92f,
+                "accessible indexed launch charge reached playable band");
+            // Invoke the actual launch button once, then capture the first
+            // rendered Battle frame. Click() normally waits two extra frames,
+            // which could miss the short cosmetic GO announcement on slow GPUs.
+            var launchButton = Buttons().SingleOrDefault(b => CaptionMatches(b, "LAUNCH"));
+            Check(launchButton != null, "accessible indexed launch action available");
+            launchButton.onClick.Invoke();
+            yield return AuditLayout(label + "-go", "Battle", indexedLive: true, requireGo: true);
+            var arena = Field<ArenaPresentation>(game, "_arena");
+            var banner = Field<MatchCinematicBanner>(arena, "_matchBanner");
+            Check(banner.TryGetBattleReservedScreenBounds(out Rect goBounds), "GO reservation exists in actual Battle");
+            deadline = Time.realtimeSinceStartup + 4f;
+            while (banner.Active && Time.realtimeSinceStartup < deadline) yield return null;
+            Check(!banner.Active && ScreenName == "Battle", "actual GO announcement expires during live match");
+            Check(banner.TryGetBattleReservedScreenBounds(out Rect expiredBounds) && expiredBounds == goBounds,
+                "GO reservation retained after cosmetic expiry");
+            yield return AuditLayout(label + "-telemetry-off", "Battle", indexedLive: true);
+            yield return KeyPress(UnityEngine.InputSystem.Key.F3);
+            Check(Field<bool>(game, "_debug"), "actual F3 toggles accessible live telemetry on");
+            yield return AuditLayout(label + "-telemetry-on", "Battle", indexedLive: true);
+            yield return KeyPress(UnityEngine.InputSystem.Key.F3);
+            Check(!Field<bool>(game, "_debug"), "actual F3 toggles accessible live telemetry off");
+            // This supplemental route observes real live frames only. Use the
+            // existing exit action; never force a winner, edit state, or step
+            // the simulation to fabricate a particular pose.
+            yield return Click("Main menu");
+            Check(ScreenName == "Menu" && !hud.TryGetIndexedLivePlayfield(out _),
+                "accessible indexed live HUD reservation cleared on normal exit");
+            Check(Field<Rect>(arena, "_indexedLivePlayfield") == default,
+                "accessible indexed camera reservation cleared on normal exit");
+        }
+
+        void AuditIndexedLiveProjection(string label, bool requireGo)
+        {
+            var match = Field<BattleMatch>(game, "_match");
+            var arena = Field<ArenaPresentation>(game, "_arena");
+            var camera = Field<Camera>(arena, "_camera");
+            var banner = Field<MatchCinematicBanner>(arena, "_matchBanner");
+            Check(ScreenName == "Battle" && match != null && !match.Finished && match.Count == 8 &&
+                arena.VisualCount == 8 && arena.ReducedMotion && hud.PresentationHighContrast &&
+                Mathf.Approximately(Field<float>(hud, "hudScale"), 1.25f),
+                "actual live eight-top accessible presentation at " + label);
+            Check(camera && hud.TryGetIndexedLivePlayfield(out _), "actual HUD playfield exists at " + label);
+            // Independently derive the intersection from the actual camera
+            // pixelRect, reported HUD bounds and the actual banner strip.
+            hud.TryGetIndexedLivePlayfield(out Rect lane);
+            Rect viewport = camera.pixelRect;
+            Rect safe = LayoutIntersect(lane, viewport);
+            Check(banner && banner.TryGetBattleReservedScreenBounds(out _), "actual GO strip bounds at " + label);
+            banner.TryGetBattleReservedScreenBounds(out Rect strip);
+            if (strip.xMin < safe.xMax && strip.xMax > safe.xMin)
+                safe.yMax = Mathf.Min(safe.yMax, strip.yMin - 6f);
+            Check(LayoutContains(Screen.safeArea, lane) && LayoutContains(new Rect(0, 0, Screen.width, Screen.height), viewport) &&
+                safe.width >= Mathf.Max(64f, viewport.width * .10f) &&
+                safe.height >= Mathf.Max(64f, viewport.height * .10f),
+                "usable actual HUD/camera/GO intersection at " + label);
+            Check(Field<bool>(arena, "_indexedLiveFitActive") &&
+                LayoutContains(Field<Rect>(arena, "_indexedLivePlayfield"), lane) &&
+                LayoutContains(lane, Field<Rect>(arena, "_indexedLivePlayfield")),
+                "coordinator published actual live rectangle and camera applied it");
+            if (label.Contains("-locked-")) CheckLockedViewport(label);
+            if (requireGo)
+            {
+                Check(banner.Active && banner.Headline == "GO!", "actual GO visible in capture");
+                Rect actual = LayoutBounds(Field<RectTransform>(banner, "_panel"));
+                Check(LayoutContains(strip, actual) && LayoutContains(actual, strip),
+                    "GO reservation matches rendered announcement bounds");
+            }
+            var battle = Field<RectTransform>(hud, "battle");
+            var panels = battle.GetComponentsInChildren<RectTransform>(false).Where(r =>
+                r.name == "Match clock" || r.name == "Remaining status panel" ||
+                r.name == "Match status" || r.name == "Tactical feedback" ||
+                r.name == "Battle action dock" || r.name == "Live keyboard navigation" ||
+                (r.parent && r.parent.name == "Competitor roster" && r.name.StartsWith("Competitor ", StringComparison.Ordinal))).ToArray();
+            Check(panels.Length == 14, "all six HUD bands and eight actual card bounds available");
+            foreach (var panel in panels)
+            {
+                Rect bounds = LayoutBounds(panel);
+                if (LayoutPositiveOverlap(lane, bounds))
+                    LayoutRecord(label, "FAIL", "indexed-hud-obstruction", LayoutPath(panel), "lane=" + lane + " bounds=" + bounds);
+                if (LayoutPositiveOverlap(strip, bounds))
+                    LayoutRecord(label, "FAIL", "indexed-go-hud-overlap", LayoutPath(panel), "GO=" + strip + " bounds=" + bounds);
+            }
+            bool telemetry = Field<bool>(game, "_debug");
+            var status = Field<Text>(hud, "battleStatus");
+            var timing = Field<SimulationDebugView>(game, "_simulationDebug");
+            Check(status.text == (telemetry ? timing.TimingSummary + "\n" + Field<string>(game, "_performanceSummary") :
+                "LIVE  •  F3 telemetry  •  ESC menu"), "actual timing metrics/normal status retained exactly");
+            var telemetryLabels = battle.GetComponentsInChildren<Text>(false).Where(t => t.name == "Telemetry").ToArray();
+            Check(telemetryLabels.Length == 8 && telemetryLabels.All(t => telemetry == !string.IsNullOrWhiteSpace(t.text)),
+                "actual eight-slot telemetry visibility matches F3 state");
+            LayoutRecord(label, "INFO", "indexed-live-playfield", "arena camera",
+                "hud=" + lane + " viewport=" + viewport + " GO=" + strip + " intersection=" + safe);
+
+            bool Inside(Vector3 world)
+            {
+                Vector3 pixel = camera.WorldToScreenPoint(world);
+                return pixel.z > 0f && !float.IsNaN(pixel.x) && !float.IsNaN(pixel.y) &&
+                    pixel.x >= safe.xMin - LayoutTolerance && pixel.x <= safe.xMax + LayoutTolerance &&
+                    pixel.y >= safe.yMin - LayoutTolerance && pixel.y <= safe.yMax + LayoutTolerance;
+            }
+            var visuals = Field<Array>(arena, "_indexed");
+            int rendererCount = 0, clippedRenderers = 0;
+            Check(visuals.Length == 8, "actual indexed visual roster");
+            for (int slot = 0; slot < visuals.Length; slot++)
+            {
+                var root = Field<Transform>(visuals.GetValue(slot), "Root");
+                Check(root && root.gameObject.activeInHierarchy, "actual indexed visual root " + slot);
+                var meshes = root.GetComponentsInChildren<MeshRenderer>(false)
+                    .Where(r => r.enabled && r.gameObject.activeInHierarchy).ToArray();
+                Check(meshes.Length > 0, "genuine enabled mesh envelope for slot " + slot);
+                foreach (var renderer in meshes)
+                {
+                    rendererCount++;
+                    Bounds bounds = renderer.bounds;
+                    bool fits = true;
+                    for (int corner = 0; corner < 8; corner++)
+                        fits &= Inside(new Vector3((corner & 1) == 0 ? bounds.min.x : bounds.max.x,
+                            (corner & 2) == 0 ? bounds.min.y : bounds.max.y,
+                            (corner & 4) == 0 ? bounds.min.z : bounds.max.z));
+                    if (!fits)
+                    {
+                        clippedRenderers++;
+                        LayoutRecord(label, "FAIL", "indexed-renderer-clipped", LayoutPath(renderer.transform),
+                            "slot=" + slot + " genuine bounds=" + bounds + " intersection=" + safe);
+                    }
+                }
+            }
+            float radius = match.Simulation.Arena.Radius * 10f;
+            float height = arena.DebugSurfaceHeight(radius) + match.Simulation.Arena.WallHeight * 10f;
+            bool rimFits = Enumerable.Range(0, 96).All(i =>
+            {
+                float angle = i * 2f * Mathf.PI / 96;
+                return Inside(new Vector3(radius * Mathf.Cos(angle), height, radius * Mathf.Sin(angle)));
+            });
+            LayoutRecord(label, rimFits ? "PASS" : "FAIL", "indexed-full-rim", "arena",
+                "96 rim samples radius=" + radius + " height=" + height + " intersection=" + safe);
+            LayoutRecord(label, clippedRenderers == 0 ? "PASS" : "INFO", "indexed-renderer-envelope", "eight actual tops",
+                "enabled meshes checked=" + rendererCount + " clipped=" + clippedRenderers + " eight world AABB corners per mesh");
         }
         static string LayoutClean(string value) => (value ?? "").Replace("\t", " ").Replace("\r", " ").Replace("\n", " ");
         void LayoutRecord(string screen, string severity, string check, string element, string detail)
@@ -525,7 +727,8 @@ namespace BeybladeCombat
             return hits.Count > 0 && hits[0].gameObject.transform.IsChildOf(control.transform);
         }
 
-        IEnumerator AuditLayout(string label, string expectedScreen, SpecialMoveCinematic activeSurge = null)
+        IEnumerator AuditLayout(string label, string expectedScreen, SpecialMoveCinematic activeSurge = null,
+            bool indexedLive = false, bool requireGo = false)
         {
             phase = "layout " + label;
             yield return null;
@@ -558,6 +761,16 @@ namespace BeybladeCombat
 
             // Capture the original screen before moving any scroll.
             yield return new WaitForEndOfFrame();
+            if (indexedLive)
+            {
+                AuditIndexedLiveProjection(label, requireGo);
+                if (requireGo)
+                {
+                    var banner = Field<MatchCinematicBanner>(Field<ArenaPresentation>(game, "_arena"), "_matchBanner");
+                    texts = texts.Concat(Field<GameObject>(banner, "_overlay").GetComponentsInChildren<Text>(false)
+                        .Where(t => t.isActiveAndEnabled && !string.IsNullOrWhiteSpace(t.text) && t.color.a > .01f)).ToArray();
+                }
+            }
             var shot = ScreenCapture.CaptureScreenshotAsTexture();
             try
             {

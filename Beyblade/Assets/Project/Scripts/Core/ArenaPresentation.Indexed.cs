@@ -23,6 +23,7 @@ namespace BeybladeCombat
             public float BurstAge;
             public int Landing;
             public TopState State;
+            public MeshRenderer[] Renderers;
         }
 
         IndexedVisual[] _indexed;
@@ -31,6 +32,8 @@ namespace BeybladeCombat
         Vector3 _indexedCameraCenter;
         float _indexedCameraHeight;
         bool _indexedCameraInitialized, _indexedWasFollowing;
+        Rect _indexedLivePlayfield;
+        bool _indexedLiveFitActive,_indexedPlayfieldDirty;
         readonly Rect[] _labelBodies=new Rect[8], _labelRects=new Rect[8];
         readonly bool[] _labelBodyVisible=new bool[8], _labelPlaced=new bool[8];
         static readonly Vector2[] LabelDirections={
@@ -40,6 +43,43 @@ namespace BeybladeCombat
         public bool FollowLocal { get; private set; }
         bool IndexedPresentation => _indexed != null;
         public int VisualCount => IndexedPresentation ? _indexed.Length : _a && _b ? 2 : 0;
+
+        /// <summary>Unobstructed live HUD rectangle in bottom-left physical
+        /// screen pixels (including exclusion of the active GO strip).
+        /// Empty/default clears. This does not change the camera viewport.</summary>
+        public void SetIndexedLivePlayfield(Rect screenPixels)
+        {
+            if(!Finite(screenPixels.xMin)||!Finite(screenPixels.yMin)||
+                !Finite(screenPixels.xMax)||!Finite(screenPixels.yMax)||
+                screenPixels.width<=0||screenPixels.height<=0)screenPixels=default;
+            if(_indexedLivePlayfield==screenPixels)return;
+            _indexedLivePlayfield=screenPixels;
+            _indexedPlayfieldDirty=true;
+        }
+
+        static bool Finite(float value)=>!float.IsNaN(value)&&!float.IsInfinity(value);
+
+        bool TryIndexedLivePlayfield(out Rect safe)
+        {
+            safe=default;
+            if(!_camera||!IndexedPresentation||_cinematics.Phase!=ArenaCameraPhase.Battle||
+                ResultInspectionActive||ResultViewportActive||TestbedViewportActive||
+                _terminalLab||_hasReplayTime||_indexedLivePlayfield.width<=0)return false;
+            Rect viewport=_camera.pixelRect;
+            if(viewport.width<=0||viewport.height<=0||!Finite(_camera.aspect)||_camera.aspect<=0)return false;
+            safe=Rect.MinMaxRect(Mathf.Max(viewport.xMin,_indexedLivePlayfield.xMin),
+                Mathf.Max(viewport.yMin,_indexedLivePlayfield.yMin),
+                Mathf.Min(viewport.xMax,_indexedLivePlayfield.xMax),
+                Mathf.Min(viewport.yMax,_indexedLivePlayfield.yMax));
+            if(_matchBanner&&_matchBanner.TryGetBattleReservedScreenBounds(out Rect go)&&
+                go.xMin<safe.xMax&&go.xMax>safe.xMin)
+                safe.yMax=Mathf.Min(safe.yMax,go.yMin-6f);
+            // A degenerate intersection cannot provide a usable playfield.
+            // Keep the existing finite fit rather than divide by zero or
+            // zoom arbitrarily far; callers must provide a usable HUD gap.
+            return safe.width>=Mathf.Max(64f,viewport.width*.10f)&&
+                safe.height>=Mathf.Max(64f,viewport.height*.10f);
+        }
 
         public void SetFollowLocal(bool enabled)
         {
@@ -99,6 +139,9 @@ namespace BeybladeCombat
                     _indexed[i]=new IndexedVisual{Root=root,Parts=parts,Bases=bases,Spec=spec,Marker=marker,Cue=CreateCue("Slot "+(i+1)+" cue",marker),Launcher=launcher};
                 }
                 maxRadius=Mathf.Max(maxRadius,_indexed[i].Spec.Radius);
+                // Cache once; bounds are read from the actual posed meshes
+                // during live fitting, not allocated every rendered frame.
+                _indexed[i].Renderers=_indexed[i].Root.GetComponentsInChildren<MeshRenderer>(true);
                 var label=new GameObject("Competitor number",typeof(TextMesh));
                 label.transform.SetParent(_stage,false);
                 var mesh=label.GetComponent<TextMesh>();
@@ -140,6 +183,8 @@ namespace BeybladeCombat
             _indexed=null;
             _indexedCameraInitialized=false;
             _indexedWasFollowing=false;
+            _indexedLivePlayfield=default;
+            _indexedLiveFitActive=_indexedPlayfieldDirty=false;
             ResetVisualHitStop();
             _indexedShake=0;
             _indexedShakeTime=0;
@@ -271,6 +316,7 @@ namespace BeybladeCombat
             if(phase!=ArenaCameraPhase.Results&&ResultInspectionActive)SetIndexedInspection(false,-1);
             if(phase!=ArenaCameraPhase.Replay)ClearReplayTime();
             _cinematics.SetPhase(phase,winner);
+            if(phase!=ArenaCameraPhase.Battle)SetIndexedLivePlayfield(default);
             _resultWinner=phase==ArenaCameraPhase.Results?winner:-2;
             if(changed)_indexedCameraInitialized=false;
             UpdateSurfaceMode();
@@ -341,7 +387,7 @@ namespace BeybladeCombat
                     ArenaCinematicsBurst.Apply(v.Parts,v.Bases,v.BurstAge,ReducedMotion);
                 }
             }
-            if(!_presentationPaused||aspectChanged||ResultInspectionActive)
+            if(!_presentationPaused||aspectChanged||ResultInspectionActive||_indexedPlayfieldDirty)
                 TickIndexedCamera(_presentationPaused?0:dt);
             LayoutIndexedLabels();
         }
@@ -359,6 +405,8 @@ namespace BeybladeCombat
             // two-line telemetry + tactical/action dock below.
             Rect safe=Rect.MinMaxRect(viewport.xMin+viewport.width*.235f,viewport.yMin+viewport.height*.37f,
                 viewport.xMin+viewport.width*.765f,viewport.yMin+viewport.height*.85f);
+            if(TryIndexedLivePlayfield(out Rect live))
+                safe=Rect.MinMaxRect(live.xMin+3,live.yMin+3,live.xMax-3,live.yMax-3);
             float unitPerPixel=2f*Mathf.Tan(_camera.fieldOfView*.5f*Mathf.Deg2Rad)/viewport.height;
             for(int i=0;i<_indexed.Length;i++)
             {
@@ -428,6 +476,18 @@ namespace BeybladeCombat
         void TickIndexedCamera(float dt)
         {
             if(!_camera)return;
+            _indexedPlayfieldDirty=false;
+            bool live=TryIndexedLivePlayfield(out Rect playfield);
+            if(live!=_indexedLiveFitActive)
+            {
+                _indexedCameraInitialized=false;
+                _indexedLiveFitActive=live;
+            }
+            if(live)
+            {
+                FitIndexedLiveCamera(playfield,dt);
+                return;
+            }
             var min=new Vector2(float.PositiveInfinity,float.PositiveInfinity);
             var max=new Vector2(float.NegativeInfinity,float.NegativeInfinity);
             float top=0;
@@ -488,6 +548,102 @@ namespace BeybladeCombat
             if(_indexedShakeTime<=0)_indexedShake=0;
             _camera.fieldOfView=fov;
             _camera.transform.position=_indexedCameraCenter+new Vector3(Mathf.Sin(_indexedShakeTime*91f)*punch*.10f,_indexedCameraHeight,Mathf.Cos(_indexedShakeTime*81f)*punch*.10f);
+            _camera.transform.rotation=Quaternion.Euler(90,0,0);
+        }
+
+        // Camera looks straight down; screen x/y correspond to world x/z.
+        // For an asymmetric screen interval [lo,hi], all box corners at
+        // heights bottom..top satisfy lo <= (world-camera)/(H-y) <= hi.
+        // Solve the feasible camera-center interval analytically, including
+        // both depth extremes (important when the HUD gap is off-center).
+        static float RequiredLiveHeight(float min,float max,float bottom,float top,float lo,float hi)
+        {
+            float upperHeight=hi>=0?top:bottom;
+            float lowerHeight=lo>=0?bottom:top;
+            return (max-min+hi*upperHeight-lo*lowerHeight)/(hi-lo);
+        }
+
+        static float ClampLiveCenter(float desired,float min,float max,float bottom,float top,float lo,float hi,float height)
+        {
+            float lower=max-hi*(height-(hi>=0?top:bottom));
+            float upper=min-lo*(height-(lo>=0?bottom:top));
+            return lower<=upper?Mathf.Clamp(desired,lower,upper):(lower+upper)*.5f;
+        }
+
+        void FitIndexedLiveCamera(Rect playfield,float dt)
+        {
+            float radius=_stadium.Radius*WorldScale;
+            Vector3 min=new Vector3(float.PositiveInfinity,float.PositiveInfinity,float.PositiveInfinity);
+            Vector3 max=new Vector3(float.NegativeInfinity,float.NegativeInfinity,float.NegativeInfinity);
+            for(int i=0;i<_indexed.Length;i++)
+            {
+                var v=_indexed[i];
+                if(!v.Root||!v.Root.gameObject.activeInHierarchy)continue;
+                // Include stopped/ring-out roots as long as their actual
+                // render envelope remains present. Keep ring/cue margin.
+                Vector3 p=v.Root.position;
+                float margin=v.Spec.Radius*WorldScale+.65f;
+                min=Vector3.Min(min,p-new Vector3(margin,.15f,margin));
+                max=Vector3.Max(max,p+new Vector3(margin,1f,margin));
+                foreach(var renderer in v.Renderers)
+                {
+                    if(!renderer||!renderer.enabled||!renderer.gameObject.activeInHierarchy)continue;
+                    Bounds b=renderer.bounds;
+                    min=Vector3.Min(min,b.min);
+                    max=Vector3.Max(max,b.max);
+                }
+            }
+            bool fixedFrame=!DynamicCamera||ReducedMotion;
+            if(fixedFrame||!Finite(min.x))
+            {
+                float rim=SurfaceHeight(radius)+Mathf.Max(0,_stadium.WallHeight)*WorldScale;
+                // Fixed framing has a stable baseline for ordinary motion;
+                // only a genuine envelope outside it expands the frame.
+                min=Vector3.Min(min,new Vector3(-radius,SurfaceHeight(0)-.15f,-radius));
+                max=Vector3.Max(max,new Vector3(radius,rim+1.5f,radius));
+            }
+            // Leave physical breathing room for the ring and label placement.
+            // Keep a usable center even in the smallest valid HUD intersection.
+            float pad=Mathf.Min(20f,Mathf.Min(playfield.width,playfield.height)*.10f);
+            Rect safe=Rect.MinMaxRect(playfield.xMin+pad,playfield.yMin+pad,playfield.xMax-pad,playfield.yMax-pad);
+            Rect viewport=_camera.pixelRect;
+            float aspect=_camera.aspect;
+            float fov=ArenaAspect.VerticalFov(43f,aspect);
+            float tan=Mathf.Tan(fov*.5f*Mathf.Deg2Rad);
+            float left=(2*(safe.xMin-viewport.xMin)/viewport.width-1)*tan*aspect;
+            float right=(2*(safe.xMax-viewport.xMin)/viewport.width-1)*tan*aspect;
+            float bottom=(2*(safe.yMin-viewport.yMin)/viewport.height-1)*tan;
+            float top=(2*(safe.yMax-viewport.yMin)/viewport.height-1)*tan;
+            Vector2 center=new Vector2((min.x+max.x)*.5f,(min.z+max.z)*.5f);
+            bool following=FollowLocal&&DynamicCamera&&!ReducedMotion&&
+                _requestedLocalSlot>=0&&_requestedLocalSlot<_indexed.Length&&!_indexed[_requestedLocalSlot].Eliminated;
+            if(following)
+            {
+                var p=_indexed[_requestedLocalSlot].Root.position;
+                center=Vector2.Lerp(center,new Vector2(p.x,p.z),.40f);
+            }
+            if(_indexedWasFollowing&&!following)_indexedCameraInitialized=false;
+            _indexedWasFollowing=following;
+            float t=ReducedMotion||!_indexedCameraInitialized?1:1-Mathf.Exp(-dt*8f);
+            // Smooth the group center, then clamp the actual offset camera to
+            // the feasible interval every frame. No smoothing lag can crop a
+            // root when the group expands or the HUD rectangle changes.
+            _indexedCameraCenter=Vector3.Lerp(_indexedCameraCenter,new Vector3(center.x,0,center.y),t);
+            float required=Mathf.Max(RequiredLiveHeight(min.x,max.x,min.y,max.y,left,right),
+                RequiredLiveHeight(min.z,max.z,min.y,max.y,bottom,top));
+            float desired=Mathf.Max(max.y+radius*1.65f,required)+.35f;
+            _indexedCameraHeight=!_indexedCameraInitialized||desired>_indexedCameraHeight?desired:Mathf.Lerp(_indexedCameraHeight,desired,t);
+            _indexedCameraInitialized=true;
+            _indexedShakeTime=Mathf.Max(0,_indexedShakeTime-dt);
+            float punch=CameraShake&&!ReducedMotion?_indexedShake*_indexedShakeTime/.18f:0;
+            if(_indexedShakeTime<=0)_indexedShake=0;
+            float depth=_indexedCameraHeight-(min.y+max.y)*.5f;
+            float x=_indexedCameraCenter.x-(left+right)*.5f*depth+Mathf.Sin(_indexedShakeTime*91f)*punch*.10f;
+            float z=_indexedCameraCenter.z-(bottom+top)*.5f*depth+Mathf.Cos(_indexedShakeTime*81f)*punch*.10f;
+            x=ClampLiveCenter(x,min.x,max.x,min.y,max.y,left,right,_indexedCameraHeight);
+            z=ClampLiveCenter(z,min.z,max.z,min.y,max.y,bottom,top,_indexedCameraHeight);
+            _camera.fieldOfView=fov;
+            _camera.transform.position=new Vector3(x,_indexedCameraHeight,z);
             _camera.transform.rotation=Quaternion.Euler(90,0,0);
         }
     }

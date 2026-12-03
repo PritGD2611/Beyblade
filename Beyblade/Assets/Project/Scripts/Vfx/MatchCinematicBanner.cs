@@ -26,6 +26,20 @@ namespace BeybladeCombat.Vfx
         public string Headline=>Active?_headline.text:string.Empty;
         public string Detail=>Active?_detail.text:string.Empty;
 
+        /// <summary>Reserve the actual GO strip throughout Battle, even after its
+        /// cosmetic expiry, so reduced-motion framing does not jump.</summary>
+        public bool TryGetBattleReservedScreenBounds(out Rect screenPixels)
+        {
+            screenPixels=default;
+            if(!_hasPhase||_phase!=ArenaCameraPhase.Battle||!_panel)return false;
+            RefreshLayout();
+            var size=new Vector2(_layoutWidth,_layoutHeight);
+            Vector2 min=Vector2.Scale(_panel.anchorMin,size);
+            Vector2 max=Vector2.Scale(_panel.anchorMax,size);
+            screenPixels=Rect.MinMaxRect(min.x,min.y,max.x,max.y);
+            return screenPixels.width>0&&screenPixels.height>0;
+        }
+
         /// <summary>Allocate the overlay once; all announcements reuse the same graphics.</summary>
         public void Initialize()
         {
