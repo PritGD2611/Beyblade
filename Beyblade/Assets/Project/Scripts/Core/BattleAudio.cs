@@ -264,9 +264,13 @@ namespace BeybladeCombat
         public void Impact(float strength)
         {
             if(_replayMode&&_replayPaused)return;
-            if(float.IsNaN(strength)||float.IsInfinity(strength)||strength<.005f||Time.unscaledTime<_nextImpact)return;
+            if(float.IsNaN(strength)||float.IsInfinity(strength)||strength<.005f)return;
+            bool heavy=strength>=.09f;
+            if(Time.unscaledTime<_nextImpact&&(!heavy||_contactVoice.clip==_heavyImpact))return;
+            // A dense eight-top contact batch must not let an earlier light
+            // collision suppress a later heavy one. Keep one bounded voice.
             _nextImpact=Time.unscaledTime+.035f;
-            PlayVoice(_contactVoice,strength>=.09f?_heavyImpact:_impact,Mathf.Clamp(strength*13,.12f,1));
+            PlayVoice(_contactVoice,heavy?_heavyImpact:_impact,Mathf.Clamp(strength*13,.12f,1));
         }
         public void UpdateSpin(float rpm)
         {

@@ -67,6 +67,8 @@ namespace BeybladeCombat
         Renderer[] _renderersA,_renderersB;
         TopState _lastA,_lastB;
         bool _hasPose;
+        float _pendingVisualHitStop, _visualHitStopUntil;
+        int _visualHitStopStartFrame=-1;
         bool _presentationPaused;
         bool _terminalLab;
         bool _launchIgnitionPending;
@@ -731,11 +733,42 @@ namespace BeybladeCombat
         }
         void ClearImpactPresentation()
         {
-            _visualHold=0;_indexedShake=0;_indexedShakeTime=0;
+            ResetVisualHitStop();_indexedShake=0;_indexedShakeTime=0;
             if(_impactVfx)_impactVfx.Clear();
             if(_impactParticles)_impactParticles.Clear();
             if(_venue&&_venue.Post)_venue.Post.ClearImpact();
             _cinematics.ClearShake();
+        }
+        // Contact events arrive while simulation advances (or before rendering a
+        // received network snapshot). Show that next pose first; only then hold.
+        void QueueVisualHitStop(float duration)
+        {
+            if(_visualHitStopStartFrame>=0&&
+                (Time.frameCount<=_visualHitStopStartFrame+1||Time.unscaledTime<_visualHitStopUntil))return;
+            _pendingVisualHitStop=Mathf.Max(_pendingVisualHitStop,Mathf.Clamp(duration,.03f,.06f));
+        }
+        bool ShouldHoldVisualPose()
+        {
+            if(_pendingVisualHitStop>0f)
+            {
+                _visualHitStopUntil=Time.unscaledTime+_pendingVisualHitStop;
+                _visualHitStopStartFrame=Time.frameCount;
+                _pendingVisualHitStop=0f;
+                return false;
+            }
+            if(_visualHitStopStartFrame<0)return false;
+            // A frame-quantized hold must show at least one repeated pose, even
+            // when a slow frame exceeds the requested 30–60 ms interval.
+            if(Time.frameCount<=_visualHitStopStartFrame+1||Time.unscaledTime<_visualHitStopUntil)
+                return true;
+            ResetVisualHitStop();
+            return false;
+        }
+        void ResetVisualHitStop()
+        {
+            _pendingVisualHitStop=0f;
+            _visualHitStopUntil=0f;
+            _visualHitStopStartFrame=-1;
         }
         bool PowerSurgeAllowed=>!IndexedPresentation&&_stage&&_stage.gameObject.activeInHierarchy&&_hasPose&&!StaticTopPresentation;
         bool LiveSurgeSlot(int slot)
@@ -789,7 +822,6 @@ namespace BeybladeCombat
         {
             if(!_stage||!_stage.gameObject.activeInHierarchy||!_a||!_b)return;
             float dt=Time.unscaledDeltaTime;
-            _visualHold=Mathf.Max(0,_visualHold-dt);
             if(IndexedPresentation){LateUpdateIndexed(dt);return;}
             if(_finishVfx)_finishVfx.Tick(dt);
             if(_matchBanner)_matchBanner.Tick(dt);

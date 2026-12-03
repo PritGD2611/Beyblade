@@ -15,6 +15,9 @@ namespace BeybladeCombat
             public LineRenderer Marker;
             public ContactCue Cue;
             public TextMesh Number;
+            public MeshRenderer NumberRenderer;
+            public LineRenderer NumberLeader;
+            public int LabelCandidate=-1;
             public GameObject Launcher;
             public bool Burst, Eliminated;
             public float BurstAge;
@@ -24,10 +27,16 @@ namespace BeybladeCombat
 
         IndexedVisual[] _indexed;
         int _requestedLocalSlot;
-        float _visualHold, _indexedShake, _indexedShakeTime;
+        float _indexedShake, _indexedShakeTime;
         Vector3 _indexedCameraCenter;
         float _indexedCameraHeight;
-        bool _indexedCameraInitialized;
+        bool _indexedCameraInitialized, _indexedWasFollowing;
+        readonly Rect[] _labelBodies=new Rect[8], _labelRects=new Rect[8];
+        readonly bool[] _labelBodyVisible=new bool[8], _labelPlaced=new bool[8];
+        static readonly Vector2[] LabelDirections={
+            Vector2.up,Vector2.right,Vector2.left,Vector2.down,
+            new Vector2(.7071f,.7071f),new Vector2(-.7071f,.7071f),
+            new Vector2(.7071f,-.7071f),new Vector2(-.7071f,-.7071f)};
         public bool FollowLocal { get; private set; }
         bool IndexedPresentation => _indexed != null;
         public int VisualCount => IndexedPresentation ? _indexed.Length : _a && _b ? 2 : 0;
@@ -101,6 +110,14 @@ namespace BeybladeCombat
                 mesh.fontSize=64;
                 mesh.characterSize=.095f;
                 _indexed[i].Number=mesh;
+                _indexed[i].NumberRenderer=label.GetComponent<MeshRenderer>();
+                var leader=new GameObject("Competitor label leader",typeof(LineRenderer)).GetComponent<LineRenderer>();
+                leader.transform.SetParent(_stage,false);
+                leader.sharedMaterial=_indexed[i].Marker.sharedMaterial;
+                leader.useWorldSpace=true;leader.positionCount=2;leader.enabled=false;
+                leader.shadowCastingMode=UnityEngine.Rendering.ShadowCastingMode.Off;
+                leader.receiveShadows=false;
+                _indexed[i].NumberLeader=leader;
             }
             float separation=Mathf.Min(_stadium.Radius*.63f,_stadium.Radius-maxRadius-.005f)*WorldScale;
             for(int i=0;i<_indexed.Length;i++)
@@ -121,7 +138,8 @@ namespace BeybladeCombat
         {
             _indexed=null;
             _indexedCameraInitialized=false;
-            _visualHold=0;
+            _indexedWasFollowing=false;
+            ResetVisualHitStop();
             _indexedShake=0;
             _indexedShakeTime=0;
         }
@@ -133,7 +151,10 @@ namespace BeybladeCombat
                 var v=_indexed[i];
                 SetMarkerColor(v.Marker,IndexedTint(i));
                 v.Number.color=IndexedTint(i);
-                v.Number.text=(i==_requestedLocalSlot?"YOU ":"")+(i+1);
+                // Slot number matches the roster; the local solid cyan ring and
+                // YOU roster badge identify the player without a wide world label.
+                v.Number.text=(i+1).ToString();
+                v.LabelCandidate=-1;
                 v.Marker.widthMultiplier=i==_requestedLocalSlot?.07f:.045f;
             }
         }
@@ -153,13 +174,13 @@ namespace BeybladeCombat
             for(int i=0;i<_indexed.Length;i++)_indexed[i].Spec.Direction=directions[i];
         }
 
-        static bool SameTerminalState(TopState a,TopState b)=>a.Burst==b.Burst&&a.Out==b.Out&&(a.Rpm>0)==(b.Rpm>0);
+        static bool SameTerminalState(TopState a,TopState b)=>a.Burst==b.Burst&&a.Out==b.Out&&(a.Rpm>BattleTuning.StopRpm)==(b.Rpm>BattleTuning.StopRpm);
 
         void ObserveVisualHitStop(float impulse)
         {
             if(ReducedMotion||_presentationPaused||_terminalLab||_hasReplayTime||_cinematics.Phase!=ArenaCameraPhase.Battle||impulse<.035f)return;
             // Snapshot display only; authoritative stepping, network, audio and HUD keep updating.
-            if(_visualHold<=0)_visualHold=Mathf.Lerp(.03f,.06f,Mathf.InverseLerp(.035f,.14f,impulse));
+            QueueVisualHitStop(Mathf.Lerp(.03f,.06f,Mathf.InverseLerp(.035f,.14f,impulse)));
         }
 
         void ObserveIndexedShake(float impulse)
@@ -175,9 +196,17 @@ namespace BeybladeCombat
                 throw new ArgumentException("Snapshot count must match the arena.");
             int survivors=0;
             for(int i=0;i<states.Count;i++)
-                if((eliminated==null||!eliminated[i])&&!states[i].Burst&&!states[i].Out&&states[i].Rpm>0)survivors++;
-            bool hold=_visualHold>0&&_hasPose&&!ReducedMotion&&!_presentationPaused&&!_terminalLab&&!_hasReplayTime&&
+                if((eliminated==null||!eliminated[i])&&!states[i].Burst&&!states[i].Out&&states[i].Rpm>BattleTuning.StopRpm)survivors++;
+            bool eligible=_hasPose&&!ReducedMotion&&!_presentationPaused&&!_terminalLab&&!_hasReplayTime&&
                 _cinematics.Phase==ArenaCameraPhase.Battle&&survivors>1;
+            // Terminal/elimination transitions must never be delayed, including
+            // disconnect flags that do not necessarily change a legacy pose.
+            if(eligible&&IndexedPresentation)
+                for(int i=0;i<_indexed.Length;i++)
+                    if(_indexed[i].Eliminated!=((eliminated!=null&&eliminated[i])||states[i].Burst||states[i].Out||states[i].Rpm<=BattleTuning.StopRpm))
+                    {eligible=false;break;}
+            if(!eligible)ResetVisualHitStop();
+            bool hold=eligible&&ShouldHoldVisualPose();
             if(!IndexedPresentation)
             {
                 if(!hold||!SameTerminalState(states[0],_lastA)||!SameTerminalState(states[1],_lastB))Render(states[0],states[1]);
@@ -187,7 +216,7 @@ namespace BeybladeCombat
             {
                 var v=_indexed[i];
                 var state=states[i];
-                bool outOfMatch=(eliminated!=null&&eliminated[i])||state.Burst||state.Out||state.Rpm<=0;
+                bool outOfMatch=(eliminated!=null&&eliminated[i])||state.Burst||state.Out||state.Rpm<=BattleTuning.StopRpm;
                 if(hold&&v.Eliminated==outOfMatch&&SameTerminalState(v.State,state))continue;
                 bool newlyEliminated=_hasPose&&!v.Eliminated&&outOfMatch;
                 v.State=state;
@@ -200,6 +229,7 @@ namespace BeybladeCombat
                 v.Marker.enabled=!outOfMatch||ResultInspectionActive;
                 if(v.Marker.enabled)PoseMarker(v.Marker,state.Position*WorldScale,v.Spec.Radius,i==_requestedLocalSlot);
                 v.Number.gameObject.SetActive(!outOfMatch||ResultInspectionActive);
+                if(outOfMatch&&!ResultInspectionActive)v.NumberLeader.enabled=false;
             }
             _lastA=states[0];_lastB=states[1];_hasPose=true;
             if(_surfaceVfx)
@@ -302,11 +332,85 @@ namespace BeybladeCombat
                 }
             }
             if(!_presentationPaused)TickIndexedCamera(dt);
+            LayoutIndexedLabels();
+        }
+
+        // At most eight labels, sixteen candidates each; no per-frame allocations.
+        // Use projected pixel bounds rather than a fixed world offset/size, which
+        // caused giant overlapping numbers on close-up and clustered poses.
+        void LayoutIndexedLabels()
+        {
+            if(!_camera)return;
+            Rect viewport=_camera.pixelRect;
+            if(viewport.width<=0||viewport.height<=0)return;
+            float pixels=Mathf.Clamp(viewport.height*.034f,18f,34f);
+            // Leave room for the 125% HUD's clock/status above and its
+            // two-line telemetry + tactical/action dock below.
+            Rect safe=Rect.MinMaxRect(viewport.xMin+viewport.width*.235f,viewport.yMin+viewport.height*.37f,
+                viewport.xMin+viewport.width*.765f,viewport.yMin+viewport.height*.85f);
+            float unitPerPixel=2f*Mathf.Tan(_camera.fieldOfView*.5f*Mathf.Deg2Rad)/viewport.height;
             for(int i=0;i<_indexed.Length;i++)
             {
                 var v=_indexed[i];
-                v.Number.transform.position=v.Root.position+new Vector3(0,.35f,v.Spec.Radius*WorldScale+.26f);
-                v.Number.transform.rotation=_camera.transform.rotation;
+                var p=_camera.WorldToScreenPoint(v.Root.position);
+                bool visible=p.z>_camera.nearClipPlane&&(!v.Eliminated||ResultInspectionActive);
+                _labelBodyVisible[i]=visible;
+                _labelPlaced[i]=false;
+                float radius=(v.Spec.Radius*WorldScale*1.28f)/Mathf.Max(.001f,p.z*unitPerPixel)+3f;
+                _labelBodies[i]=Rect.MinMaxRect(p.x-radius,p.y-radius,p.x+radius,p.y+radius);
+                v.NumberRenderer.enabled=false;
+                v.NumberLeader.enabled=false;
+            }
+            int local=Mathf.Clamp(_requestedLocalSlot,0,_indexed.Length-1);
+            for(int order=0;order<_indexed.Length;order++)
+            {
+                int i=order==0?local:order<=local?order-1:order;
+                if(!_labelBodyVisible[i])continue;
+                if(ResultInspectionActive&&ResultInspectionSlot>=0&&ResultInspectionSlot!=i)continue;
+                var v=_indexed[i];
+                var body=_labelBodies[i];
+                var meshBounds=v.NumberRenderer.localBounds;
+                if(meshBounds.size.y<=.001f||meshBounds.size.x<=.001f)continue;
+                float glyphHeight=meshBounds.size.y;
+                float width=Mathf.Max(pixels*meshBounds.size.x/glyphHeight,pixels*.45f);
+                Vector2 half=new Vector2(width*.5f+3f,pixels*.5f+3f);
+                int chosen=-1;
+                Rect candidate=default;
+                // Retain the previous valid candidate to avoid label hopping.
+                for(int attempt=-1;attempt<16;attempt++)
+                {
+                    int index=attempt<0?v.LabelCandidate:attempt;
+                    if(index<0||(attempt>=0&&index==v.LabelCandidate))continue;
+                    Vector2 d=LabelDirections[index%8];
+                    float distance=body.width*.5f+Mathf.Max(half.x,half.y)+5f+(index>=8?pixels:0);
+                    Vector2 center=body.center+d*distance;
+                    candidate=new Rect(center-half,half*2f);
+                    if(!safe.Contains(candidate.min)||!safe.Contains(candidate.max))continue;
+                    bool collision=false;
+                    for(int j=0;j<_indexed.Length;j++)
+                        if((_labelBodyVisible[j]&&candidate.Overlaps(_labelBodies[j]))||
+                           (_labelPlaced[j]&&candidate.Overlaps(_labelRects[j])))
+                        {collision=true;break;}
+                    if(!collision){chosen=index;break;}
+                }
+                v.LabelCandidate=chosen;
+                if(chosen<0)continue; // roster and ring remain authoritative identity
+                _labelPlaced[i]=true;_labelRects[i]=candidate;
+                float depth=Mathf.Max(_camera.nearClipPlane+.05f,_camera.WorldToScreenPoint(v.Root.position).z-.35f);
+                float scale=pixels*depth*unitPerPixel/glyphHeight;
+                var rotation=_camera.transform.rotation;
+                v.Number.transform.rotation=rotation;
+                v.Number.transform.localScale=Vector3.one*scale;
+                Vector2 c=candidate.center;
+                v.Number.transform.position=_camera.ScreenToWorldPoint(new Vector3(c.x,c.y,depth))-rotation*(meshBounds.center*scale);
+                v.NumberRenderer.enabled=true;
+                Vector2 direction=(c-body.center).normalized;
+                Vector2 start=body.center+direction*(body.width*.5f-2f);
+                Vector2 end=c-direction*(Mathf.Max(half.x,half.y)-2f);
+                v.NumberLeader.widthMultiplier=depth*unitPerPixel*1.4f;
+                v.NumberLeader.SetPosition(0,_camera.ScreenToWorldPoint(new Vector3(start.x,start.y,depth)));
+                v.NumberLeader.SetPosition(1,_camera.ScreenToWorldPoint(new Vector3(end.x,end.y,depth)));
+                v.NumberLeader.enabled=true;
             }
         }
 
@@ -337,11 +441,16 @@ namespace BeybladeCombat
                 if(fixedFrame)top=SurfaceHeight(radius)+Mathf.Max(0,_stadium.WallHeight)*WorldScale+1.5f;
             }
             Vector2 center=(min+max)*.5f;
-            if(FollowLocal&&DynamicCamera&&!ReducedMotion&&!ResultInspectionActive&&_requestedLocalSlot<_indexed.Length&&!_indexed[_requestedLocalSlot].Eliminated)
+            bool following=FollowLocal&&DynamicCamera&&!ReducedMotion&&!ResultInspectionActive&&_cinematics.Phase!=ArenaCameraPhase.Results&&_requestedLocalSlot<_indexed.Length&&!_indexed[_requestedLocalSlot].Eliminated;
+            if(following)
             {
                 var p=_indexed[_requestedLocalSlot].Root.position;
-                center=new Vector2(p.x,p.z);
+                // Bias toward local without forcing the full group to the
+                // edge of the viewport or dramatically zooming out.
+                center=Vector2.Lerp(center,new Vector2(p.x,p.z),.40f);
             }
+            if(_indexedWasFollowing&&!following)_indexedCameraInitialized=false;
+            _indexedWasFollowing=following;
             float t=ReducedMotion||!_indexedCameraInitialized||_cinematics.Phase==ArenaCameraPhase.Replay?1:1-Mathf.Exp(-dt*8f);
             _indexedCameraCenter=Vector3.Lerp(_indexedCameraCenter,new Vector3(center.x,0,center.y),t);
             float extentX=Mathf.Max(Mathf.Abs(min.x-_indexedCameraCenter.x),Mathf.Abs(max.x-_indexedCameraCenter.x));

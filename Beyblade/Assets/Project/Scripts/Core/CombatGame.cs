@@ -382,6 +382,7 @@ namespace BeybladeCombat
             Show(ScreenMode.Results,title,
                 $"{_match.Reason}  •  {report.Duration:F1}s\nLaunch {_launch.Quality:P0}  |  Initial RPM {_launch.Rpm:F0}\nCollisions {report.CollisionCount}  •  Peak impulse {report.PeakImpulse:F3} N·s\nYour final RPM {report.A.FinalRpm:F0} / rival {report.B.FinalRpm:F0}\nAverage stability {report.A.AverageStability:P0} / {report.B.AverageStability:P0}\nScraping {report.A.ScrapingTime:F1}s / {report.B.ScrapingTime:F1}s\nReward +{_profile.Balance-_balanceBefore} SUPI"+context,
                 (_encounter!=null?new[]{"Rematch","Replay","Match analytics","Configure","Encounters","Main menu"}:
+                _mode==MatchMode.SinglePlayer&&FixedRound==null?new[]{"Rematch","Replay","Match analytics","Next arena","Configure","Main menu"}:
                 new[]{tournament==null?"Rematch":pendingTournament?"Retry tournament save":tournament.Status==TournamentStatus.Active?"Next tournament round":"Tournaments","Replay","Match analytics",tournament==null?"Configure":"Career","Main menu"}));
             _hud.ShowResultsGraph(_match.Replay);
             if(_mode==MatchMode.Career)
@@ -625,6 +626,7 @@ namespace BeybladeCombat
                 case "Back to configuration":Configuration();break;
                 case "Prepare launch":PrepareLaunch();break;
                 case "Rematch":Intro();break;
+                case "Next arena":if(_screen==ScreenMode.Results&&_mode==MatchMode.SinglePlayer&&FixedRound==null)Stadium();break;
                 case "Replay":StartIndexedPlayback(_match.Replay,_stadium,_offlineParts,EquippedCosmetic,false,_offlineDirections);break;
                 case "Match analytics":MatchAnalytics();break;
                 case "Results overview":Results();break;
@@ -849,8 +851,11 @@ namespace BeybladeCombat
             }
             if(match.Phase==OnlineMatchPhase.Running)
             {
-                if(!RenderOnlineArena(match,true))return;
+                // Consume authoritative contact events before presenting their pose.
+                if(_onlineStates==null||_onlineStates.Length!=match.CompetitorCount||_arena.VisualCount!=match.CompetitorCount)
+                    if(!BuildOnlineArena(match))return;
                 ConsumeOnlineImpacts(match);
+                if(!RenderOnlineArena(match,true))return;
                 _simulationDebug.SetVisible(_debug);
                 if(_debug)_simulationDebug.Render(match.RenderA,match.RenderB);
                 _audio.UpdateIndexedMotion(_onlineStates);

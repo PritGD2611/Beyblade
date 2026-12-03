@@ -42,9 +42,13 @@ namespace BeybladeCombat
             if(indexedRoot)return;
             indexedRoot=Region(battle,"Competitor roster",Vector2.zero,Vector2.one);
             indexedCards=new IndexedCard[8];
-            indexedRemaining=Label(Region(indexedRoot,"Remaining competitors",new Vector2(.32f,1),new Vector2(.68f,1),
-                new Vector2(0,-120),new Vector2(0,-89)),"",21,Ink,TextAnchor.MiddleCenter,true);
-            FitText(indexedRemaining,14,21);
+            var remainingPanel=Region(indexedRoot,"Remaining status panel",new Vector2(.26f,1),new Vector2(.74f,1),
+                new Vector2(0,-124),new Vector2(0,-89));
+            Image(remainingPanel,Theme(Panel),false);
+            // Keep the existing direct child lookup used by runtime QA.
+            indexedRemaining=Label(Region(indexedRoot,"Remaining competitors",new Vector2(.26f,1),new Vector2(.74f,1),
+                new Vector2(4,-124),new Vector2(-4,-89)),"",24,Theme(Ink),TextAnchor.MiddleCenter,true);
+            FitText(indexedRemaining,16,24);
             for(int i=0;i<8;i++)
             {
                 var root=Region(indexedRoot,"Competitor "+(i+1),Vector2.zero,Vector2.one);
@@ -53,20 +57,20 @@ namespace BeybladeCombat
                 c.Group=root.gameObject.AddComponent<CanvasGroup>();
                 c.Group.interactable=false;c.Group.blocksRaycasts=false;
                 c.Accent=Image(Region(root,"Slot accent",new Vector2(0,1),Vector2.one,new Vector2(0,-4),Vector2.zero),Cyan,false);
-                c.Name=Label(Region(root,"Identity",new Vector2(0,.72f),Vector2.one,new Vector2(8,0),new Vector2(-8,-5)),"",19,Ink,TextAnchor.MiddleLeft,true);
-                FitText(c.Name,12,19);
-                c.Rpm=Label(Region(root,"RPM",new Vector2(0,.43f),new Vector2(1,.73f),new Vector2(8,0),new Vector2(-8,0)),"",26,Ink,TextAnchor.MiddleLeft,true);
-                FitText(c.Rpm,16,26);
-                c.Detail=Label(Region(root,"Stability and stress",new Vector2(0,.19f),new Vector2(1,.45f),new Vector2(8,0),new Vector2(-8,0)),"",17,Ink,TextAnchor.MiddleLeft);
-                FitText(c.Detail,12,17);
-                var stabilityTrack=Region(root,"Stability track",new Vector2(.04f,.16f),new Vector2(.48f,.19f));
+                c.Name=Label(Region(root,"Identity",new Vector2(0,.74f),Vector2.one,new Vector2(8,0),new Vector2(-8,-5)),"",21,Ink,TextAnchor.MiddleLeft,true);
+                FitText(c.Name,13,21);
+                c.Rpm=Label(Region(root,"RPM",new Vector2(0,.48f),new Vector2(1,.74f),new Vector2(8,0),new Vector2(-8,0)),"",28,Ink,TextAnchor.MiddleLeft,true);
+                FitText(c.Rpm,16,28);
+                c.Detail=Label(Region(root,"Stability and stress",new Vector2(0,.26f),new Vector2(1,.48f),new Vector2(8,0),new Vector2(-8,0)),"",19,Ink,TextAnchor.MiddleLeft);
+                FitText(c.Detail,13,19);
+                var stabilityTrack=Region(root,"Stability track",new Vector2(.04f,.23f),new Vector2(.48f,.26f));
                 Image(stabilityTrack,Dark,false);
                 c.Stability=Image(Region(stabilityTrack,"Stability fill",Vector2.zero,Vector2.one),Cyan,false);
-                var stressTrack=Region(root,"Stress track",new Vector2(.52f,.16f),new Vector2(.96f,.19f));
+                var stressTrack=Region(root,"Stress track",new Vector2(.52f,.23f),new Vector2(.96f,.26f));
                 Image(stressTrack,Dark,false);
                 c.Stress=Image(Region(stressTrack,"Stress fill",Vector2.zero,Vector2.one),Orange,false);
-                c.Telemetry=Label(Region(root,"Telemetry",Vector2.zero,new Vector2(1,.16f),new Vector2(8,1),new Vector2(-8,0)),"",14,Muted,TextAnchor.MiddleLeft);
-                FitText(c.Telemetry,10,14);
+                c.Telemetry=Label(Region(root,"Telemetry",Vector2.zero,new Vector2(1,.23f),new Vector2(8,1),new Vector2(-8,0)),"",20,Ink,TextAnchor.MiddleLeft);
+                FitText(c.Telemetry,13,20);
                 indexedCards[i]=c;
                 root.gameObject.SetActive(false);
             }
@@ -159,7 +163,7 @@ namespace BeybladeCombat
                     c.Decay=(rpm-c.PreviousRpm)/(elapsed-c.PreviousTime);
                 if(!c.Sampled||elapsed>c.PreviousTime+.01f)
                 {c.PreviousRpm=rpm;c.PreviousTime=elapsed;c.Sampled=true;}
-                string name=names!=null&&!string.IsNullOrWhiteSpace(names[i])?names[i]:"Competitor "+(i+1);
+                string name=names!=null&&!string.IsNullOrWhiteSpace(names[i])?names[i].Replace('\r',' ').Replace('\n',' '):"Competitor "+(i+1);
                 SetText(c.Name,$"{i+1:00}  {(i==localSlot?"YOU / ":"")}{name}");
                 SetText(c.Rpm,gone?(s.Burst?"BURST":s.Out?"RING OUT":rpm<=BattleTuning.StopRpm?"STOPPED":"ELIMINATED"):$"{rpm:N0} RPM");
                 int stability=Mathf.RoundToInt(Mathf.Clamp01(Safe(s.Stability))*100f);
@@ -175,11 +179,12 @@ namespace BeybladeCombat
                 SetText(c.Telemetry,telemetry?$"{decay:+0;-0;0} RPM/s | {impulse:F3} Ns | {alive:F0}s":"");
                 Color tint=ArenaPresentation.CompetitorTint(i,localSlot);
                 c.Accent.color=gone?Theme(Muted):tint;
-                c.Name.color=gone?Theme(Muted):tint;
+                c.Name.color=gone?Theme(Muted):highContrast?Theme(Ink):tint;
                 c.Rpm.color=gone?Theme(Muted):Theme(Ink);
                 c.Stability.color=gone?Theme(Muted):tint;
                 c.Stress.color=gone?Theme(Muted):Theme(Orange);
                 c.Background.color=Theme(Panel);
+                c.Telemetry.color=gone?Theme(Muted):Theme(Ink);
                 c.Group.alpha=gone?(highContrast?1f:.55f):1f;
             }
             if(remaining!=indexedLastRemaining||localEliminated!=indexedLastSpectating||reset)
