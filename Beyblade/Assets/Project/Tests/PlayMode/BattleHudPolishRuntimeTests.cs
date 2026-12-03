@@ -213,7 +213,41 @@ namespace BeybladeCombat.Tests
                 Assert.AreEqual(1f,color.a);
                 Assert.Less(color.r,.03f);
                 Canvas.ForceUpdateCanvases();
-                Assert.That(player.rect.height,Is.LessThan(200f));
+                // The readable meter rows now require a taller card. Preserve
+                // the compactness invariant relative to the actual safe arena,
+                // and check that none of the authored content spills outside it.
+                var safeArena=(RectTransform)player.parent;
+                Rect BoundsIn(RectTransform target,RectTransform parent)
+                {
+                    var corners=new Vector3[4];
+                    target.GetWorldCorners(corners);
+                    var min=parent.InverseTransformPoint(corners[0]);
+                    var max=parent.InverseTransformPoint(corners[2]);
+                    return Rect.MinMaxRect(min.x,min.y,max.x,max.y);
+                }
+                Rect playerBounds=BoundsIn(player,safeArena);
+                Assert.That(playerBounds.height,Is.LessThanOrEqualTo(safeArena.rect.height/3f),
+                    "Readable fighter card must leave most of the safe arena free.");
+                Assert.That(playerBounds.yMin,Is.GreaterThanOrEqualTo(safeArena.rect.yMin));
+                Assert.That(playerBounds.yMax,Is.LessThanOrEqualTo(safeArena.rect.yMax));
+                Assert.IsFalse(playerBounds.Overlaps(BoundsIn((RectTransform)safeArena.Find("Match clock"),safeArena)));
+                Assert.IsFalse(playerBounds.Overlaps(BoundsIn((RectTransform)safeArena.Find("OPPONENT 02"),safeArena)));
+                foreach(string meter in new[]{"STABILITY","BURST STRESS"})
+                {
+                    var meterRect=(RectTransform)player.Find(meter);
+                    foreach(string part in new[]{"Label","Value","Bar"})
+                    {
+                        var rect=(RectTransform)meterRect.Find(part);
+                        Rect bounds=BoundsIn(rect,player);
+                        Assert.That(bounds.yMin,Is.GreaterThanOrEqualTo(player.rect.yMin-.01f));
+                        Assert.That(bounds.yMax,Is.LessThanOrEqualTo(player.rect.yMax+.01f));
+                        if(part=="Bar") continue;
+                        Assert.That(rect.rect.height,Is.GreaterThan(20f));
+                        var generator=textType.GetProperty("cachedTextGenerator").GetValue(rect.GetComponent(textType));
+                        Assert.That((int)generator.GetType().GetProperty("vertexCount").GetValue(generator),Is.GreaterThan(4),
+                            "125% high-contrast meter text must still render visible glyphs.");
+                    }
+                }
             }
             finally {Object.Destroy(root);}
             yield return null;

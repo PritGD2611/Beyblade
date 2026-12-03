@@ -47,6 +47,39 @@ namespace BeybladeCombat.Tests
         CanvasGroup Group=>_root.GetComponentInChildren<CanvasGroup>(true);
         RectTransform Panel=>_root.GetComponentsInChildren<RectTransform>(true).Single(r=>r.name=="Announcement");
 
+        void AssertAnnouncementGeometry(bool edge)
+        {
+            // The responsive announcement reserves physical space for readable
+            // text instead of forcing a fixed normalized strip on short views.
+            int width=Mathf.Max(1,Screen.width),height=Mathf.Max(1,Screen.height);
+            Rect safe=Screen.safeArea;
+            float left=Mathf.Clamp(safe.xMin,0,width),right=Mathf.Clamp(safe.xMax,0,width);
+            float bottom=Mathf.Clamp(safe.yMin,0,height),top=Mathf.Clamp(safe.yMax,0,height);
+            if(right<=left||top<=bottom){left=bottom=0;right=width;top=height;}
+            float safeHeight=top-bottom;
+            var min=Vector2.Scale(Panel.anchorMin,new Vector2(width,height));
+            var max=Vector2.Scale(Panel.anchorMax,new Vector2(width,height));
+            Assert.That(min.x,Is.GreaterThanOrEqualTo(left-.01f));
+            Assert.That(max.x,Is.LessThanOrEqualTo(right+.01f));
+            Assert.That(min.y,Is.GreaterThanOrEqualTo(bottom-.01f));
+            Assert.That(max.y,Is.LessThanOrEqualTo(top+.01f));
+            Assert.That((min.x+max.x)*.5f,Is.EqualTo((left+right)*.5f).Within(.01f));
+            Assert.That(max.x-min.x,Is.GreaterThan(0f));
+            if(edge)
+            {
+                Assert.That(top-max.y,Is.EqualTo(Mathf.Max(2f,safeHeight*.007f)).Within(.01f),
+                    "Intro and result announcements remain at the safe area's top edge");
+                Assert.That(max.y-min.y,Is.EqualTo(Mathf.Max(28f,safeHeight*.048f)).Within(.01f),
+                    "The edge strip reserves readable physical height");
+            }
+            else
+            {
+                Assert.That((min.y+max.y)*.5f,Is.EqualTo(bottom+safeHeight*.625f).Within(.01f),
+                    "Live announcements stay in the open arena band");
+                Assert.That(max.y-min.y,Is.EqualTo(Mathf.Max(64f,safeHeight*.09f)).Within(.01f));
+            }
+        }
+
         [UnitySetUp]
         public IEnumerator Setup()
         {
@@ -64,10 +97,9 @@ namespace BeybladeCombat.Tests
             float timeScale=Time.timeScale;
             Assert.That(Active,Is.False);
             Phase("Intro");Assert.That(Headline,Is.EqualTo("MATCH INTRO"));
-            Assert.That(Panel.anchorMin.y,Is.GreaterThan(.94f));
+            AssertAnnouncementGeometry(true);
             Phase("Launch");Assert.That(Headline,Is.EqualTo("READY"));
-            Assert.That(Panel.anchorMin.y,Is.GreaterThan(.43f));
-            Assert.That(Panel.anchorMax.y,Is.LessThan(.69f));
+            AssertAnnouncementGeometry(false);
             Call("Tick",10f);Assert.That(Active,Is.False,"Waiting for launch never produces GO");
             Phase("Launch");Assert.That(Active,Is.False,"Repeated phase does not rearm expired message");
             Phase("Battle");Assert.That(Headline,Is.EqualTo("GO!"));
@@ -76,7 +108,7 @@ namespace BeybladeCombat.Tests
             Phase("Results",0,0);Assert.That(Active,Is.False,"No fabricated result without reason");
             Phase("Results",1,1,"Burst");Assert.That(Headline,Is.EqualTo("VICTORY"));
             Assert.That(Detail,Is.EqualTo("BURST FINISH"));
-            Assert.That(Panel.anchorMin.y,Is.GreaterThan(.94f));
+            AssertAnnouncementGeometry(true);
             Phase("Replay");Assert.That(Active,Is.False);
             Phase("Results",1,0,"RingOut");Assert.That(Headline,Is.EqualTo("DEFEAT"));
             Assert.That(Detail,Is.EqualTo("RING OUT"));

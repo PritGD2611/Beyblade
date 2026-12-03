@@ -88,8 +88,33 @@ namespace BeybladeCombat.Tests
 
             Call(_hud, "SetVfxTestbedLayout", true);
             Call(_hud, "PinPrimaryActions", 1);
-            Assert.That(shell.anchorMin.x, Is.EqualTo(.625f).Within(.0001f));
-            Assert.That(shell.anchorMax.x, Is.EqualTo(.995f).Within(.0001f));
+            Canvas.ForceUpdateCanvases();
+            // The original side split remains the landscape contract. A tall
+            // safe area stacks controls below the arena; measure the actual
+            // safe parent rather than assuming a particular Editor Game View.
+            var safe = (RectTransform)shell.parent;
+            Assert.That(safe.rect.width, Is.GreaterThan(0f));
+            Assert.That(safe.rect.height, Is.GreaterThan(0f));
+            bool stacked = safe.rect.width / safe.rect.height < 1.25f;
+            Rect expectedPanel = stacked ? Rect.MinMaxRect(.025f,.025f,.975f,.515f)
+                : Rect.MinMaxRect(.625f,.025f,.995f,.975f);
+            Rect arenaPane = stacked ? new Rect(0,.54f,1,.46f) : new Rect(0,0,.62f,1);
+            Assert.That(shell.anchorMin.x, Is.EqualTo(expectedPanel.xMin).Within(.0001f));
+            Assert.That(shell.anchorMax.x, Is.EqualTo(expectedPanel.xMax).Within(.0001f));
+            Assert.That(shell.anchorMin.y, Is.EqualTo(expectedPanel.yMin).Within(.0001f));
+            Assert.That(shell.anchorMax.y, Is.EqualTo(expectedPanel.yMax).Within(.0001f));
+            var corners = new Vector3[4];
+            shell.GetWorldCorners(corners);
+            var min = safe.InverseTransformPoint(corners[0]);
+            var max = safe.InverseTransformPoint(corners[2]);
+            Rect actualPane = Rect.MinMaxRect((min.x-safe.rect.xMin)/safe.rect.width,
+                (min.y-safe.rect.yMin)/safe.rect.height,(max.x-safe.rect.xMin)/safe.rect.width,
+                (max.y-safe.rect.yMin)/safe.rect.height);
+            Assert.That(actualPane.xMin, Is.EqualTo(expectedPanel.xMin).Within(.0001f));
+            Assert.That(actualPane.xMax, Is.EqualTo(expectedPanel.xMax).Within(.0001f));
+            Assert.That(actualPane.yMin, Is.EqualTo(expectedPanel.yMin).Within(.0001f));
+            Assert.That(actualPane.yMax, Is.EqualTo(expectedPanel.yMax).Within(.0001f));
+            Assert.IsFalse(actualPane.Overlaps(arenaPane), "Controls must not cover the arena pane.");
             Assert.That((Color)Read(backdrop, "color"), Is.EqualTo(Color.clear));
             Assert.That(Buttons().Length, Is.EqualTo(Expected.Length));
 
