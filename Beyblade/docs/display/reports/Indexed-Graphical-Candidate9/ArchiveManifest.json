@@ -1,0 +1,253 @@
+﻿{
+    "scope":  "isolated role files only; absent roots not synthesized",
+    "roles":  [
+                  {
+                      "scenario":  "2-complete",
+                      "role":  "guest-1",
+                      "slot":  1,
+                      "rootId":  "63aa4f6f5354430faa95497c5c12c658",
+                      "rootExists":  false,
+                      "noLocalRewards":  true,
+                      "departed":  false,
+                      "files":  [
+
+                                ]
+                  },
+                  {
+                      "scenario":  "2-complete",
+                      "role":  "host",
+                      "slot":  0,
+                      "rootId":  "3b69e927a9544ec082c489ce0ba027e8",
+                      "rootExists":  true,
+                      "noLocalRewards":  true,
+                      "departed":  false,
+                      "files":  [
+                                    {
+                                        "source":  "C:\\Users\\Prit\\AppData\\LocalLow\\DefaultCompany\\Beyblade\\OnlineQA\\3b69e927a9544ec082c489ce0ba027e8\\Replays\\replay-1a2f90734c9a4438b0ba09606d16bb81.json",
+                                        "archive":  "IsolatedData\\2-complete\\host\\3b69e927a9544ec082c489ce0ba027e8\\Replays\\replay-1a2f90734c9a4438b0ba09606d16bb81.json",
+                                        "bytes":  787232,
+                                        "sha256":  "0D9D444F237781DACDE2A812DF59A4B10C6FB5A50A6F14C0C5C65427B84280A2",
+                                        "payloadChecksum":  "0AC792871DBD54D54B98523C446BC1A8C7693A51F26EB659D3E28B5CF83D4A27",
+                                        "replayId":  "1a2f90734c9a4438b0ba09606d16bb81",
+                                        "frames":  484
+                                    }
+                                ]
+                  },
+                  {
+                      "scenario":  "4-complete",
+                      "role":  "guest-1",
+                      "slot":  1,
+                      "rootId":  "a5cd824d66dd4f5bb87da3168ad8f810",
+                      "rootExists":  false,
+                      "noLocalRewards":  true,
+                      "departed":  false,
+                      "files":  [
+
+                                ]
+                  },
+                  {
+                      "scenario":  "4-complete",
+                      "role":  "guest-2",
+                      "slot":  2,
+                      "rootId":  "e787821b5b5f4329a26de7ffd42feb4c",
+                      "rootExists":  false,
+                      "noLocalRewards":  true,
+                      "departed":  false,
+                      "files":  [
+
+                                ]
+                  },
+                  {
+                      "scenario":  "4-complete",
+                      "role":  "guest-3",
+                      "slot":  3,
+                      "rootId":  "415198d45ff34aaca7fee989236b0cca",
+                      "rootExists":  false,
+                      "noLocalRewards":  true,
+                      "departed":  false,
+                      "files":  [
+
+                                ]
+                  },
+                  {
+                      "scenario":  "4-complete",
+                      "role":  "host",
+                      "slot":  0,
+                      "rootId":  "192d2d1818bf461893a2ec52976df577",
+                      "rootExists":  true,
+                      "noLocalRewards":  true,
+                      "departed":  false,
+                      "files":  [
+                                    {
+                                        "source":  "C:\\Users\\Prit\\AppData\\LocalLow\\DefaultCompany\\Beyblade\\OnlineQA\\192d2d1818bf461893a2ec52976df577\\Replays\\replay-f170ebed97214d109d2a540cea51d579.json",
+                                        "archive":  "IsolatedData\\4-complete\\host\\192d2d1818bf461893a2ec52976df577\\Replays\\replay-f170ebed97214d109d2a540cea51d579.json",
+                                        "bytes":  1472225,
+                                        "sha256":  "3B4A6466E8F7431C6FB8BB6B26ECDA321A29E59D8CB989B7491E8B7079F325AC",
+                                        "payloadChecksum":  "EB01D74AE10A8BF76B228BACE3703A9986EEFB30D7CFE704897DF9A99BBFFF28",
+                                        "replayId":  "f170ebed97214d109d2a540cea51d579",
+                                        "frames":  434
+                                    }
+                                ]
+                  },
+                  {
+                      "scenario":  "8-complete",
+                      "role":  "guest-1",
+                      "slot":  2,
+                      "rootId":  "56eaf8c6454c43899759a718327cf6bd",
+                      "rootExists":  false,
+                      "noLocalRewards":  true,
+                      "departed":  false,
+                      "files":  [
+
+                                ]
+                  },
+                  {
+                      "scenario":  "8-complete",
+                      "role":  "guest-2",
+                      "slot":  1,
+                      "rootId":  "eb9d4a09475e4cee89d8bfaa6d8e619b",
+                      "rootExists":  false,
+                      "noLocalRewards":  true,
+                      "departed":  false,
+                      "files":  [
+
+                                ]
+                  },
+                  {
+                      "scenario":  "8-complete",
+                      "role":  "guest-3",
+                      "slot":  4,
+                      "rootId":  "3f101c2c779049de91439c3541a9ba49",
+                      "rootExists":  false,
+                      "noLocalRewards":  true,
+                      "departed":  false,
+                      "files":  [
+
+                                ]
+                  },
+                  {
+                      "scenario":  "8-complete",
+                      "role":  "guest-4",
+                      "slot":  3,
+                      "rootId":  "8a4a5f4c448d4de7aed9094a56cc9a1e",
+                      "rootExists":  false,
+                      "noLocalRewards":  true,
+                      "departed":  false,
+                      "files":  [
+
+                                ]
+                  },
+                  {
+                      "scenario":  "8-complete",
+                      "role":  "guest-5",
+                      "slot":  5,
+                      "rootId":  "cc805e7ceb1b44b9af95912ea923be95",
+                      "rootExists":  false,
+                      "noLocalRewards":  true,
+                      "departed":  false,
+                      "files":  [
+
+                                ]
+                  },
+                  {
+                      "scenario":  "8-complete",
+                      "role":  "guest-6",
+                      "slot":  6,
+                      "rootId":  "c606b29a585f4b93845470601780b1e7",
+                      "rootExists":  false,
+                      "noLocalRewards":  true,
+                      "departed":  false,
+                      "files":  [
+
+                                ]
+                  },
+                  {
+                      "scenario":  "8-complete",
+                      "role":  "guest-7",
+                      "slot":  7,
+                      "rootId":  "66bfc9f7e5c549588120840ab45e1ad3",
+                      "rootExists":  false,
+                      "noLocalRewards":  true,
+                      "departed":  false,
+                      "files":  [
+
+                                ]
+                  },
+                  {
+                      "scenario":  "8-complete",
+                      "role":  "host",
+                      "slot":  0,
+                      "rootId":  "c0dc52435ee94a59a3d1034b50d9a60f",
+                      "rootExists":  true,
+                      "noLocalRewards":  true,
+                      "departed":  false,
+                      "files":  [
+                                    {
+                                        "source":  "C:\\Users\\Prit\\AppData\\LocalLow\\DefaultCompany\\Beyblade\\OnlineQA\\c0dc52435ee94a59a3d1034b50d9a60f\\Replays\\replay-4816a38b48374775a74268e3a978ccba.json",
+                                        "archive":  "IsolatedData\\8-complete\\host\\c0dc52435ee94a59a3d1034b50d9a60f\\Replays\\replay-4816a38b48374775a74268e3a978ccba.json",
+                                        "bytes":  2397297,
+                                        "sha256":  "E260E6B13490D3B16ED42DF4B6E6CADBBFC158571570877054C5CFFA6789FF34",
+                                        "payloadChecksum":  "500CA0548CC0035589A129465E65C7AE4D4A0A19276DB4BF1C5115497CAED992",
+                                        "replayId":  "4816a38b48374775a74268e3a978ccba",
+                                        "frames":  354
+                                    }
+                                ]
+                  },
+                  {
+                      "scenario":  "4-departure",
+                      "role":  "guest-1",
+                      "slot":  2,
+                      "rootId":  "a5a5204e3ecf4ada9185c4f0e9007cc4",
+                      "rootExists":  false,
+                      "noLocalRewards":  true,
+                      "departed":  false,
+                      "files":  [
+
+                                ]
+                  },
+                  {
+                      "scenario":  "4-departure",
+                      "role":  "guest-2",
+                      "slot":  3,
+                      "rootId":  "b01ae3fa58d942ca93be73474a8d2b8a",
+                      "rootExists":  false,
+                      "noLocalRewards":  true,
+                      "departed":  false,
+                      "files":  [
+
+                                ]
+                  },
+                  {
+                      "scenario":  "4-departure",
+                      "role":  "guest-3",
+                      "slot":  1,
+                      "rootId":  "2e4ee74a5ddb465ea418d0a68d608742",
+                      "rootExists":  false,
+                      "noLocalRewards":  true,
+                      "departed":  true,
+                      "files":  [
+
+                                ]
+                  },
+                  {
+                      "scenario":  "4-departure",
+                      "role":  "host",
+                      "slot":  0,
+                      "rootId":  "d83082a06f2b48d78a89764a0548930d",
+                      "rootExists":  true,
+                      "noLocalRewards":  true,
+                      "departed":  false,
+                      "files":  [
+                                    {
+                                        "source":  "C:\\Users\\Prit\\AppData\\LocalLow\\DefaultCompany\\Beyblade\\OnlineQA\\d83082a06f2b48d78a89764a0548930d\\Replays\\replay-8b3f440f461e41fda16865cd33766c88.json",
+                                        "archive":  "IsolatedData\\4-departure\\host\\d83082a06f2b48d78a89764a0548930d\\Replays\\replay-8b3f440f461e41fda16865cd33766c88.json",
+                                        "bytes":  1518761,
+                                        "sha256":  "F5C7A5AAF0E4C3C0A22980D69B462E59A021903F8A96A72F1B0F800F1E382155",
+                                        "payloadChecksum":  "B6750CEB020140FB6D0E5F590AF335433CE42C261DFA9756C5A0FB89F299612B",
+                                        "replayId":  "8b3f440f461e41fda16865cd33766c88",
+                                        "frames":  484
+                                    }
+                                ]
+                  }
+              ]
+}
