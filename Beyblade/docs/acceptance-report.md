@@ -1,6 +1,6 @@
 # Multi-Bey acceptance report
 
-Status: **native verification passed; standalone release gates pending**. Baseline commit `27766a8` (WindowsVfxPhase8). A test written or a feature implemented does not mark a criterion passed. Record the candidate identity, native test XML, standalone logs/captures, and independent online results before checking any box.
+Status: **checkpoint candidate verified for native, focused offline, and indexed online matrix; final regression pending**. Baseline commit `27766a8` (WindowsVfxPhase8). A test written or a feature implemented does not mark a criterion passed. Evidence below is tied to the named candidate; subsequent changes need a new build and affected regression gates.
 
 | PROMPT.md criterion | Status | Required evidence |
 |---|---|---|
@@ -66,10 +66,43 @@ These imply roughly 702–744 FPS at 1080p and 896–1,006 FPS at 1000×600 for 
 | p95 frame ms | 1.259 | 1.284 | 1.475 |
 
 All three samples include 8,192 retained frame measurements and all entrants alive. Eight-body mean FPS is 11.8% below the same-candidate two-body sample; p95 is 17.2% higher. Historic 2-body evidence is shown above, not treated as a controlled eight-body baseline. 1080p and terminal match evidence remain separate gates.
-- Per-trial duration, type matchups, placement/finish reasons: native results retained above; standalone pending.
-- Standalone offline/visual logs, independent profile audit: pending.
-- Independent online 2/4/8-player logs and authority comparisons: pending.
-- Comparable 2/4/8 live presentation performance and hardware: pending.
-- Release blockers and deviations: pending integration.
+### Completed checkpoint candidate standalone and online gates
+
+`Standalone1000/Status.json`: exit 0, `MULTIBEY_QA SUCCESS assertions=222 phase=indexed Career All assertions passed`. Actual standalone results, all SpinOut, are recorded in `Standalone1000/Player-final.txt`; normalized text copies and screenshots committed as `d151f39`. Raw Player.log remains preserved.
+
+| Mode | Entrants | Simulation seconds | Winner slot | Local placement | Contacts | Mean substep µs |
+|---|---:|---:|---:|---:|---:|---:|
+| Normal | 2 | 139.125 | 1 | 2 | 70 | 6.836 |
+| Normal | 4 | 146.879 | 1 | 3 | 476 | 10.612 |
+| Normal | 8 | 148.742 | 1 | 8 | 2025 | 17.410 |
+| Career | 4 | 216.279 | 1 | 3 | 133 | 9.492 |
+
+Independent `ArchiveAudit-final.json` PASS: four processed match IDs, six ledger transactions, 814 SUPI, 230 XP, valid primary/backup, four replay archives, 2223 frames, verified checksums and terminal indexed placements. All four real matches were losses and all credited KOs were zero. This is evidence of placement progression and replay, not championship victory or a nonzero knockout bonus. Historical v1–v3 migration and old replay reading are covered by native tests; the focused candidate run did not execute its migration route.
+
+| Independent Photon scenario | Winner slot | Simulation seconds | Exit |
+|---|---:|---:|---:|
+| 2 complete | 1 | 141.521 | 0 |
+| 4 complete | 3 | 127.092 | 0 |
+| 8 complete | 4 | 107.450 | 0 |
+| 4 with departure (slot 3) | 2 | 138.700 | 0 |
+
+`IndexedOnline/summary.json` and 18 per-role logs: distinct independent process roots, actual launch/control, matching rounded terminal snapshot signatures across survivors, host-only archive, no local rewards, rematch reset and clean exits. The departure slot is credited a Disconnect elimination; three survivors complete. Full-capacity rooms were tested; partial capacity and completed second rematch were not established by this matrix. Protocol 5, catalog fingerprint `d3e627f18d20ea0160f549b89a202e2354f1019bcb5ff9f5fae9d094217ce6cf`.
+
+### Recovery checkpoint failure and correction (not yet rerun)
+
+`RecoveryCandidate/Exit.txt` is 1. Real incompatible-catalog, protocol-4 admission, missing room retry, full-room refusal, launch timeout and launch departure/rejoin markers passed. Both peers reached correct fresh Ready round 5 after round 3 departure and round 4 waiting. The old QA loop retained round 3 and incorrectly expected round 4, failing before the next match. Raw logs preserved; normalized evidence committed `ae53356`. The driver now checks the independently observed intermediate waiting revision before demanding the exact fresh Ready revision. No production authority rules relaxed. A live rerun remains required.
+
+### Final candidate follow-up scope
+
+Explicit offline Normal Next arena, actual rematch/next-arena launch coverage, partial-room smoke, real indexed Career and persistence integration, and presentation fixes require fresh native/build/standalone evidence. Do not promote the earlier candidate measurements to the later executable without noting the distinction. Subjective knockback feel and human audio listening remain manual. The previous 1000×600 screenshots show overlapping floating labels during clustering, addressed in the follow-up presentation lane; visually confirm the new labels at both resolutions.
+
+### Final1 native and build results
+
+- Strict existing-Editor recompile exit 0. Combined native **407/407** (325 EditMode, 82 PlayMode), no failures, skips or inconclusive, 204.49s. Separate `Native-Final1/XML-325.xml` and `XML-82.xml`, combined `status.json` retained.
+- `MultiBeyFlowRuntimeTests.ActualRematchAndNextArenaCompleteAcrossEveryCount`: 21 actual coordinator-owned fixed-step matches; every count 2–8 completes original, same-venue rematch and different-venue match, fresh IDs, actual arena specification, unchanged profile during navigation and independent archive reload. This is native coordinator/HUD dispatch, not 21 standalone graphical matches.
+- `IndexedCareerIntegrationTests`: actual Rookie Cup 4/4/4 rounds won (192.196, 234.063, 174.746 simulation seconds) and real title/reward persisted. Masters opening 6-slot win at 165.488s; Vortex 7-slot 16 predeclared legal neutral input trials all lost to slot 6 (15 second-place, one fourth), actual second-place elimination committed. No Masters final/title verified by this run. Ordinary tier-five 8-slot Career result (127.721s, local second place) committed/reloaded after legitimate measured encounter wins. Controlled custom four-slot physical burst yielded real credited KO=1 and exact 153 SUPI/115 XP award; it is not stock tournament play. Additional Masters strategy verification pending.
+- `IndexedPersistenceRecoveryTests`: 4-slot checksum-corrupt and 8-slot semantically corrupt primary recovery passed with copied retained Windows9 profile/replay, actual contacts and measured rewards, valid backup, exact legacy data, duplicate rejection and old/new archive reading.
+- `IndexedContactPresentationTests`: actual slots 6/7 collision delivered first post-contact pose, nominal 30–60 ms hold while physics continued, camera response, active impact effects where supported and proper audio cue. Heavy cue preempted light without more voices. `ClusteredIndexedLabelsStaySeparatedAndUseBoundedPixelSize`, survivor camera and scaled high-contrast roster tests passed. Frame-quantized hold can exceed nominal duration at very low FPS; label may be hidden when no safe candidate exists.
+- Final1 player build `build_100ef9140e4d`, Windows x64, 128,922,275 bytes, 28.372s, zero build warnings/errors. Runtime commits `511428c`, `0fb8b60`. `Builds/WindowsMultiBeyFinal1/BeybladeCombatSimulator.exe`; EXE SHA-256 `3D2B0639CCC2E3BF326257F74AFCF6832808836A9BDB66B01473FE4D4D093889`; managed assembly SHA-256 `C6EF501CFD60FC2920A88333BA8EDA50F3B0A750C1F0CD0E35FC81BE1F359111`. Full report `BuildFinal1.json`. Previous candidate executable preserved separately. Final1 standalone/online gates pending actual exit markers.
 
 Manual steps: `Documentation/QA/MultiBeyManualChecklist.md`.

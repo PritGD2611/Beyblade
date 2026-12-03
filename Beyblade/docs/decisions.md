@@ -1,6 +1,6 @@
 # Multi-competitor migration decisions
 
-Status: recommendations from baseline source audit; implementation and acceptance belong to the lead and assigned lanes. Numerical tuning and exact public APIs must follow the final integrated configuration, not this document.
+Status: baseline decisions implemented; final verification tracked separately in `acceptance-report.md`. Numerical tuning and exact public APIs follow the integrated configuration.
 
 | Decision | Rationale / verification |
 |---|---|
@@ -11,3 +11,7 @@ Status: recommendations from baseline source audit; implementation and acceptanc
 | Host authority and explicit room capacity | Protocol bump required from baseline 4; same-tuning/catalog fingerprint required. Preserve source-derived RPC slot and stale-round/sequence checks. Lock match roster during play, use explicit elimination on disconnect and let remaining competitors finish. Host loss retains existing safe recovery/lobby behavior unless an explicitly implemented authoritative migration is proven. |
 | Placement rewards use actual match reports | Existing match-ID idempotency, profile envelope, backup and no online SUPI rules stay intact. Reward inputs must be authoritative placement/knockout data, with graceful migration of legacy saves; no inferred rewards from visual effects. |
 | Keep verification strict and scale deadlines | Longer battles require bounded but sufficient native and standalone watchdogs. Maintain real UI launch, Battle-to-Results, replay integrity and progression assertions; compare observed measured results against new targets. Historical 1v1 results are baselines, not proof of new 4/8-player behavior. |
+| Direct Normal Next arena uses the existing chooser | Do not silently cycle the venue, grant rewards again, or change count/loadout/difficulty. Fixed Career rounds retain their authored venue and use their own next-round action. |
+| Scoped endurance rival changes | New Long game and Vortex Reserve rival tips use ball instead of needle after measured old-strategy losses; retain challenge objectives, authored difficulty, other parts and old saved tournament snapshots. Do not change accepted global physics simply to win a test. |
+| Label collisions and hit-stop are presentation concerns | Numeric identifiers correspond to roster slots. Bounded screen-space candidate positions and pooled leader lines avoid overlap; omit an obstructed label if no legal location exists. Follow is a bias within survivor framing, immediately falling back to group when local eliminates. Display post-contact pose before nominal 30–60 ms hold; keep simulation, network and HUD advancing. Heavy audio may preempt a light cue in the same throttle window. |
+| Keep exact recovery revision checks | Protocol-5 recovery correctly advances through waiting and fresh ready on departure/rejoin. Fix the old test's stale previous-round bookkeeping rather than accepting an arbitrary later revision. Preserve the failed run and rerun the corrected driver. |
