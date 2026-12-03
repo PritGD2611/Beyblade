@@ -1,0 +1,135 @@
+﻿{
+    "status":  "Passed",
+    "phase":  "Completed",
+    "startedUtc":  "2026-12-03T13:18:33.6287633Z",
+    "finishedUtc":  "2026-12-03T13:18:39.9184007Z",
+    "priorNativeStatus":  "D:\\Unity\\Beyblade\\Beyblade\\docs\\display\\reports\\Native-Candidate7-ResetSeedRetry\\Status.json",
+    "buildIdentity":  "D:\\Unity\\Beyblade\\Beyblade\\docs\\display\\reports\\Build-Candidate7\\build-identity.json",
+    "qaId":  "6fbcb28705f74bc980a54cffdc7bfec7",
+    "playerPid":  39520,
+    "exitCode":  0,
+    "error":  null,
+    "preferences":  {
+                        "Before":  {
+                                       "productionFingerprint":  "absent",
+                                       "isolatedFingerprint":  "o2mdaEq+Jlyj0h4+PVjSfiUTR+6YhTBPBSR7hzJS0lo=",
+                                       "engineFingerprint":  "DIfSeo3EBGwes1lVqQKLeI7hUe9JpTb1vWgZG/K6wWw="
+                                   },
+                        "Startup":  {
+                                        "productionFingerprint":  "absent",
+                                        "isolatedFingerprint":  "WnSeBFq/C9Uc6aMtgWn1qY/OsItgRpJQOJ21Tnld9iA=",
+                                        "engineFingerprint":  "u1Sz8jwWtgpzHlF+RWnCllykGU66rPka55BDNtKbGNU="
+                                    },
+                        "AfterClose":  {
+                                           "productionFingerprint":  "absent",
+                                           "isolatedFingerprint":  "WnSeBFq/C9Uc6aMtgWn1qY/OsItgRpJQOJ21Tnld9iA=",
+                                           "engineFingerprint":  "u1Sz8jwWtgpzHlF+RWnCllykGU66rPka55BDNtKbGNU="
+                                       }
+                    },
+    "engineDisplayPreferencesChanged":  true,
+    "cleanup":  {
+                    "pid":  39520,
+                    "closeRequested":  false,
+                    "exited":  true,
+                    "exitCode":  0,
+                    "error":  null
+                },
+    "seedScope":  "verified seed only; full native sequence failed",
+    "seedSourceStatus":  "Failed",
+    "exe":  "D:\\Unity\\Beyblade\\Beyblade\\Builds\\WindowsDisplayCandidate7\\BeybladeCombatSimulator.exe",
+    "exeSha256":  "3D2B0639CCC2E3BF326257F74AFCF6832808836A9BDB66B01473FE4D4D093889",
+    "assemblySha256":  "77F16FE4879C84F1D61E8BF66F26D0F8DCD946FF515473C395781E4693A90215",
+    "historicalEvidence":  [
+                               {
+                                   "path":  "D:\\Unity\\Beyblade\\Beyblade\\docs\\display\\reports\\Native-Candidate7-ResetSeedRetry\\Status.json",
+                                   "sha256":  "EDC05A60EA9CC60F874A42E3C4D2F7BB89CE82238BB875C619B72A29AEFB3ECF"
+                               },
+                               {
+                                   "path":  "D:\\Unity\\Beyblade\\Beyblade\\docs\\display\\reports\\Build-Candidate7\\build-identity.json",
+                                   "sha256":  "74327AA4D5D8764C4CDE40CFEF9D5DBA02C5CB9606C1E4B45947748151D40061"
+                               },
+                               {
+                                   "path":  "D:\\Unity\\Beyblade\\Beyblade\\docs\\display\\reports\\Native-Candidate7-ResetSeedRetry\\01-fresh-borderless.json",
+                                   "sha256":  "4CAEE0CB21A817DF1D13E53B177D33D23D8CC9FC410E0A12C02488D8595A3F8E"
+                               },
+                               {
+                                   "path":  "D:\\Unity\\Beyblade\\Beyblade\\docs\\display\\reports\\Native-Candidate7-ResetSeedRetry\\03-kept-windowed.json",
+                                   "sha256":  "C554FE46C79D603BFD89DF320F5E4C7DC5663734AB10CA5389919DC19BF3E757"
+                               },
+                               {
+                                   "path":  "D:\\Unity\\Beyblade\\Beyblade\\docs\\display\\reports\\Native-Candidate7-ResetSeedRetry\\Fresh.log",
+                                   "sha256":  "915E4877EEB93295657034CA4D172D483A9F9CFA558C360E5413632940CC66AA"
+                               }
+                           ],
+    "isolatedRoot":  "C:\\Users\\Prit\\AppData\\LocalLow\\DefaultCompany\\Beyblade\\DisplayNativeQA\\6fbcb28705f74bc980a54cffdc7bfec7",
+    "seedOnlyVerified":  true,
+    "seedOriginalFailure":  "Resize cursor did not reach verified point.",
+    "expectedDescription":  "FullScreenWindow 1920x1080 @ 179999/1000 monitor=12:MSI G244F E2:0",
+    "arguments":  [
+                      "-display-native-qa",
+                      "-display-native-qa-id",
+                      "6fbcb28705f74bc980a54cffdc7bfec7",
+                      "-reset-display",
+                      "-logFile",
+                      "\"D:\\Unity\\Beyblade\\Beyblade\\docs\\display\\reports\\StartupReset-Candidate7-Retry\\Reset.log\""
+                  ],
+    "engineObservation":  {
+                              "outcome":  "DirectSuccess",
+                              "initialFailure":  null,
+                              "markers":  [
+                                              "DISPLAY native QA persistence key=display.v2.qa.6fbcb28705f74bc980a54cffdc7bfec7",
+                                              "DISPLAY Resetting display at startup.",
+                                              "DISPLAY request FullScreenWindow 1920x1080 @ 179999/1000 monitor=12:MSI G244F E2:0",
+                                              "DISPLAY verified FullScreenWindow 1920x1080 @ 179999/1000 monitor=12:MSI G244F E2:0",
+                                              "DISPLAY Display settings verified."
+                                          ]
+                          },
+    "engineMarkers":  [
+                          "DISPLAY native QA persistence key=display.v2.qa.6fbcb28705f74bc980a54cffdc7bfec7",
+                          "DISPLAY Resetting display at startup.",
+                          "DISPLAY request FullScreenWindow 1920x1080 @ 179999/1000 monitor=12:MSI G244F E2:0",
+                          "DISPLAY verified FullScreenWindow 1920x1080 @ 179999/1000 monitor=12:MSI G244F E2:0",
+                          "DISPLAY Display settings verified."
+                      ],
+    "startupOutcome":  "DirectSuccess",
+    "initialFailure":  null,
+    "resetRecord":  {
+                        "version":  2,
+                        "mode":  1,
+                        "width":  1920,
+                        "height":  1080,
+                        "fpsCap":  -1,
+                        "refreshNumerator":  179999,
+                        "refreshDenominator":  1000,
+                        "monitorId":  "12:MSI G244F E2:0",
+                        "vSync":  false,
+                        "lockAspect":  false,
+                        "renderScale":  1.0,
+                        "windowX":  0,
+                        "windowY":  0,
+                        "windowWidth":  0,
+                        "windowHeight":  0,
+                        "windowMonitorId":  ""
+                    },
+    "ownedHwnd":  "0x60168",
+    "gracefulCloseRequested":  true,
+    "resetRecordAfterClose":  {
+                                  "version":  2,
+                                  "mode":  1,
+                                  "width":  1920,
+                                  "height":  1080,
+                                  "fpsCap":  -1,
+                                  "refreshNumerator":  179999,
+                                  "refreshDenominator":  1000,
+                                  "monitorId":  "12:MSI G244F E2:0",
+                                  "vSync":  false,
+                                  "lockAspect":  false,
+                                  "renderScale":  1.0,
+                                  "windowX":  0,
+                                  "windowY":  0,
+                                  "windowWidth":  0,
+                                  "windowHeight":  0,
+                                  "windowMonitorId":  ""
+                              },
+    "evidenceStable":  true
+}

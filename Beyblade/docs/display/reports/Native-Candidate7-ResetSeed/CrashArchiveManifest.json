@@ -1,0 +1,22 @@
+﻿{
+    "Scope":  "Failed seed; actual player native crash and wrapper resource failure, not native sequence pass",
+    "Status":  "Failed",
+    "Error":  "Exception calling \"WriteStatus\" with \"3\" argument(s): \"Thread failed to start.\"",
+    "PlayerExit":  -2147483645,
+    "CrashLogMatches":  true,
+    "CrashLogSHA256":  "5973FBAD48398615BDBC91741C2BA1453DC611AB4B6684F4BA9E52BE0C871A22",
+    "Files":  [
+                  {
+                      "Name":  "Fresh.log",
+                      "Bytes":  43517,
+                      "SHA256":  "5973FBAD48398615BDBC91741C2BA1453DC611AB4B6684F4BA9E52BE0C871A22"
+                  }
+              ],
+    "PlayerLogFaultLines":  [
+                                "d3d12: Device failed error (8007000e).",
+                                "d3d12: GfxDevice was not out of Local memory",
+                                "d3d12: GfxDevice was not out of Non-Local memory",
+                                "Unrecoverable D3D12 device error! Run with -force-d3d12-debug and see logs for more info.",
+                                "Crash!!!"
+                            ]
+}
