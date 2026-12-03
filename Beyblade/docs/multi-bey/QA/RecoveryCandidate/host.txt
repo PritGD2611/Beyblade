@@ -1,0 +1,73 @@
+Mono path[0] = 'D:/Unity/Beyblade/Beyblade/Builds/WindowsMultiBeyCandidate/BeybladeCombatSimulator_Data/Managed'
+Mono config path = 'D:/Unity/Beyblade/Beyblade/Builds/WindowsMultiBeyCandidate/MonoBleedingEdge/etc'
+Input System module state changed to: Initialized.
+[Physics::Module] Initialized fallback backend.
+[Physics::Module] Id: 0xdecafbad
+Initialize engine version: 6000.3.8f1 (1c7db571dde0)
+[Subsystems] Discovering subsystems at path D:/Unity/Beyblade/Beyblade/Builds/WindowsMultiBeyCandidate/BeybladeCombatSimulator_Data/UnitySubsystems
+Forcing GfxDevice: Null
+GfxDevice: creating device client; kGfxThreadingModeNonThreaded
+NullGfxDevice:
+    Version:  NULL 1.0 [1.0]
+    Renderer: Null Device
+    Vendor:   Unity Technologies
+Begin MonoManager ReloadAssembly
+- Loaded All Assemblies, in  0.112 seconds
+- Finished resetting the current domain, in  0.002 seconds
+[Physics::Module] Selected backend.
+[Physics::Module] Name: PhysX
+[Physics::Module] Id: 0xf2b8ea05
+[Physics::Module] SDK Version: 4.1.2
+[Physics::Module] Integration Version: 1.0.0
+[Physics::Module] Threading Mode: Multi-Threaded
+Microsoft Media Foundation video decoding to texture disabled: graphics device is Null, only Direct3D 11 and Direct3D 12 (only on desktop) are supported for hardware-accelerated video decoding.
+UnloadTime: 0.715200 ms
+BCS_SMOKE ISOLATED root=C:/Users/Prit/AppData/LocalLow/DefaultCompany/Beyblade\OnlineQA\4fbe3a592ea846da91e7be2632b421f0
+BCS_SMOKE UI CLICK Multiplayer
+BCS_SMOKE UI CLICK Edit room code
+BCS_SMOKE UI ROOM ENTERED BCS-7628571eab3e
+BCS_SMOKE UI CLICK Room capacity: 4
+BCS_SMOKE UI CLICK Room capacity: 5
+BCS_SMOKE UI CLICK Room capacity: 6
+BCS_SMOKE UI CLICK Room capacity: 7
+BCS_SMOKE UI CLICK Room capacity: 8
+<color=#144078>[Fusion]</color> [Host] [StartGame] SDK: 2.1.4, CloudConnectionLostMode=MoveSessionToNewRoom, [StartGameArgs: GameMode=Host, SessionName=BCS-7628571eab3e, IsVisible=False, IsOpen=True, Address=, CustomPublicAddress=, SessionProperties=bcs_protocol=[SessionProperty: 5, Type=System.Int32], bcs_catalog=[SessionProperty: d3e627f18d20ea0160f549b89a202e2354f1019bcb5ff9f5fae9d094217ce6cf, Type=System.String], , CustomSTUNServer=, AuthValues=, CustomPhotonAppSettings=, SessionNameGenerator=, ObjectProvider=Beyblade Online Runner (Fusion.NetworkObjectProviderDefault), SceneManager=Beyblade Online Runner (Fusion.NetworkSceneManagerDefault), PlayerCount=2, Scene=, DisableNATPunchthrough=False, DisableRelayFallback=False, DisableServerOffCloudShutdown=False, CustomCallbackInterfaces=, ConnectionToken=Length: 32, CustomLobbyName=, EnableClientSessionCreation=False, HostMigrationToken=, StartGameCancellationToken=System.Threading.CancellationToken, UseCachedRegions=, MatchmakingMode=]
+BCS_SMOKE UI CLICK Host room
+<color=#144078>[Fusion]</color> [Host] [Session] Joined Session=BCS-7628571eab3e at 2026-12-03T04:35:48.5180832Z: Region=asia, Actor=1, PlayerCount=1, Protocol=Udp, CloudDisconnectTimeout=5000ms
+<color=#144078>[Fusion]</color> NetworkRunner started with no scene in StartGameArgs.Scene. No network scene will be loaded and no scene NetworkObjects will be spawned.
+<color=#144078>[Fusion]</color> adding player [Player:1]
+BCS_SMOKE CONNECTED host
+BCS_SMOKE SHARE CODE code=asia@BCS-7628571eab3e room=BCS-7628571eab3e
+<color=#144078>[Fusion]</color> RegisterUniqueIdPlayerMapping actorid:2 id:16453747291541084773, player:[Player:2]
+Online compatibility: refused missing or mismatched catalog/protocol connection token.
+<color=#144078>[Fusion]</color> RegisterUniqueIdPlayerMapping actorid:3 id:1630576560901579702, player:[Player:3]
+Online compatibility: refused missing or mismatched catalog/protocol connection token.
+<color=#144078>[Fusion]</color> RegisterUniqueIdPlayerMapping actorid:4 id:9288407183367375638, player:[Player:4]
+<color=#144078>[Fusion]</color> adding player [Player:4]
+<color=#144078>[Fusion]</color> [Host] [Connect] Player [Player:4] connected: Direct, Port=56566
+BCS_SMOKE THIRD PEER GATE READY slot=0 round=2
+BCS_SMOKE THIRD PEER PAIR INTACT slot=0 round=2
+BCS_SMOKE NO LOCAL REWARDS
+BCS_SMOKE UI CLICK Ready
+BCS_SMOKE UI CLICK LAUNCH
+BCS_SMOKE LAUNCH TIMEOUT ARMED slot=0 round=2 remaining=29.094 launchedA=1 launchedB=0
+BCS_SMOKE NO LOCAL REWARDS
+BCS_SMOKE LAUNCH TIMEOUT RESET slot=0 round=3 previous=2 waited=29.971
+BCS_SMOKE LAUNCH TIMEOUT NEGATIVES slot=0 round=3 previous=2
+BCS_SMOKE LAUNCH TIMEOUT UI READY slot=0 round=3
+BCS_SMOKE UI CLICK Online spin direction
+BCS_SMOKE NO LOCAL REWARDS
+BCS_SMOKE UI CLICK Ready
+BCS_SMOKE UI CLICK LAUNCH
+BCS_SMOKE LAUNCH LEAVE ARMED slot=0 round=3 remaining=29.094 launchedA=1 launchedB=0
+<color=#144078>[Fusion]</color> [Host] [Disconnect] Player [Player:4] disconnected at 2026-12-03T04:37:17.0254471Z: Direct, Port=56566, IdleTime=0.003s, Rtt=11ms, ReceiveWindow=AllPlayerConnections, BytesIn2s=6510 (2.3s), BytesIn10s=28782 (10.3s), LongestReceiveGap2s=49ms, LongestReceiveGap10s=49ms, [DisconnectInfo: Player=[Player:4], ShutdownReason=Ok, NetDisconnectReason=ByRemote, Token=null, PluginDisconnectReason=null, CloudDisconnectCause=null, Message=null] | Cloud=Joined, LastReceive=39ms, Rtt=88ms, LongestDispatchGap=150ms, LongestSendGap=154ms, ReceiveWindow=CloudConnection, BytesIn2s=352 (3.0s), BytesIn10s=1248 (11.0s), LongestReceiveGap2s=330ms, LongestReceiveGap10s=330ms
+BCS_SMOKE NO LOCAL REWARDS
+BCS_SMOKE LAUNCH LEAVE HOST RESET slot=0 round=3 code=asia@BCS-7628571eab3e
+<color=#144078>[Fusion]</color> RegisterUniqueIdPlayerMapping actorid:5 id:64419484101505102, player:[Player:5]
+<color=#144078>[Fusion]</color> adding player [Player:5]
+<color=#144078>[Fusion]</color> [Host] [Connect] Player [Player:5] connected: Direct, Port=50404
+BCS_SMOKE NO LOCAL REWARDS
+BCS_SMOKE LAUNCH LEAVE REJOIN READY slot=0 round=5 previous=3
+BCS_SMOKE LAUNCH LEAVE UI READY slot=0 round=5
+BCS_SMOKE FAILED Round 1: ready/reset timeout or incorrect player slot
+<color=#144078>[Fusion]</color> [Host] [Shutdown] Runner shut down at 2026-12-03T04:37:41.8541589Z: OnShutdown ShutdownReason=Ok, CloudGivenUp=False, [DisconnectInfo: Player=[Player:Invalid(-10)], ShutdownReason=Ok, NetDisconnectReason=null, Token=null, PluginDisconnectReason=null, CloudDisconnectCause=null, Message=null]
