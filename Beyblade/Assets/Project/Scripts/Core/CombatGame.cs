@@ -58,14 +58,22 @@ namespace BeybladeCombat
         bool _careerResultCommitted;
         const float Tick=1f/120f;
 
-        void Start()
+        System.Collections.IEnumerator Start()
         {
             _catalog=CombatCatalog.Load();
-            bool qa=OfflineRegression.IsRequested&&!Application.isEditor;
+            bool qa=OfflineRegression.IsRequested&&(!Application.isEditor||OfflineRegression.IsEditorLayoutRequested);
             bool onlineQa=OnlineSmokeDriver.IsRequested&&!Application.isEditor;
-            _profile=qa?new ProfileService(OfflineRegression.ProfilePath,Resources.Load<RewardRules>("RewardRules")):onlineQa?new ProfileService(OnlineSmokeDriver.ProfilePath,Resources.Load<RewardRules>("RewardRules")):new ProfileService();
-            _replayLibrary=qa?new ReplayLibrary(OfflineRegression.ReplayPath,_catalog):onlineQa?new ReplayLibrary(OnlineSmokeDriver.ReplayPath,_catalog):new ReplayLibrary(_catalog);
-            _input=qa?new CombatInput(OfflineRegression.InputPreferenceKey):onlineQa?new CombatInput(OnlineSmokeDriver.InputPreferenceKey):new CombatInput();
+            bool nativeDisplayQa=!Application.isEditor&&Environment.GetCommandLineArgs().Any(arg=>arg.Equals("-display-native-qa",StringComparison.OrdinalIgnoreCase));
+            var commandLine=Environment.GetCommandLineArgs();
+            int displayQaIndex=Array.FindIndex(commandLine,arg=>arg.Equals("-display-native-qa-id",StringComparison.OrdinalIgnoreCase));
+            string displayQaId=nativeDisplayQa&&displayQaIndex>=0&&displayQaIndex+1<commandLine.Length&&Guid.TryParseExact(commandLine[displayQaIndex+1],"N",out var qaGuid)?qaGuid.ToString("N"):nativeDisplayQa?Guid.NewGuid().ToString("N"):null;
+            string displayQaRoot=nativeDisplayQa?System.IO.Path.Combine(Application.persistentDataPath,"DisplayNativeQA",displayQaId):null;
+            _profile=qa?new ProfileService(OfflineRegression.ProfilePath,Resources.Load<RewardRules>("RewardRules")):onlineQa?new ProfileService(OnlineSmokeDriver.ProfilePath,Resources.Load<RewardRules>("RewardRules")):nativeDisplayQa?new ProfileService(System.IO.Path.Combine(displayQaRoot,"profile.json"),Resources.Load<RewardRules>("RewardRules")):new ProfileService();
+            _replayLibrary=qa?new ReplayLibrary(OfflineRegression.ReplayPath,_catalog):onlineQa?new ReplayLibrary(OnlineSmokeDriver.ReplayPath,_catalog):nativeDisplayQa?new ReplayLibrary(System.IO.Path.Combine(displayQaRoot,"replays"),_catalog):new ReplayLibrary(_catalog);
+            _input=qa?new CombatInput(OfflineRegression.InputPreferenceKey):onlineQa?new CombatInput(OnlineSmokeDriver.InputPreferenceKey):nativeDisplayQa?new CombatInput("display.native.qa."+displayQaId):new CombatInput();
+            var display=gameObject.AddComponent<DisplaySettingsManager>();
+            display.Initialize(_profile.Settings,qa||onlineQa,nativeDisplayQa&&displayQaIndex>=0&&displayQaIndex+1<commandLine.Length&&Guid.TryParseExact(commandLine[displayQaIndex+1],"N",out _)?"display.v2.qa."+displayQaId:null);
+            while(display.IsApplying)yield return null;
             _simulationDebug=gameObject.AddComponent<SimulationDebugView>();
             _difficulty=_profile.Settings.Difficulty; _stadium=_catalog.Stadiums[0];
             _selected=new[]{FirstOwned(PartKind.Blade),FirstOwned(PartKind.Ratchet),FirstOwned(PartKind.Tip)};
@@ -243,10 +251,12 @@ namespace BeybladeCombat
         void Update()
         {
             if(_hud==null)return;
-            if(_screen==ScreenMode.VfxTestbed){UpdateVfxTestbed();return;}
             ArchiveOnlineMatches();
             var keyboard=Keyboard.current;
-            if(UpdateInputCapture())return;
+            if(UpdateInputCapture()){UpdateDisplayUi(null);return;}
+            if(UpdateDisplayUi(keyboard))return;
+            if(_hud.DisplayConfirmationVisible)keyboard=null;
+            if(_screen==ScreenMode.VfxTestbed){UpdateVfxTestbed();return;}
             if(keyboard!=null && keyboard.escapeKey.wasPressedThisFrame)
             {
                 if(OfflineRegression.IsRequested)Debug.Log("QA INPUT Escape device="+keyboard.deviceId+" screen="+_screen+" frame="+Time.frameCount);
@@ -276,7 +286,7 @@ namespace BeybladeCombat
             {
                 _framePerformance.Record(Time.unscaledDeltaTime);
                 if(_debug&&Time.unscaledTime>=_nextPerformanceRefresh){_performanceSummary=_framePerformance.Summary;_nextPerformanceRefresh=Time.unscaledTime+.5f;}
-                _match.Simulation.SetControl(0,_input.BattleDirection);
+                _match.Simulation.SetControl(0,_hud.DisplayConfirmationVisible?Vector2.zero:_input.BattleDirection);
                 _accumulator+=Mathf.Min(Time.unscaledDeltaTime,.15f);
                 while(_accumulator>=Tick&&!_match.Finished){_simulationDebug.MeasureStep(_match,Tick);_accumulator-=Tick;}
                 var a=_match.Simulation.A;var b=_match.Simulation.B;
@@ -509,10 +519,10 @@ namespace BeybladeCombat
         {
             var s=_profile.Settings;
             string cameraMode=_arena.DynamicCamera?"Dynamic":"Classic top-down";
-            Show(ScreenMode.Settings,"Settings",$"Master {s.MasterVolume:P0} | Music {s.MusicVolume:P0} | SFX {s.EffectsVolume:P0}\nAI difficulty {_difficulty}\nQuality {QualitySettings.names[QualitySettings.GetQualityLevel()]}\nDisplay {UnityEngine.Screen.width}×{UnityEngine.Screen.height} / {UnityEngine.Screen.fullScreenMode}\nCamera shake: {(s.CameraShake?"On":"Off")}\nCamera: {cameraMode} (session only)\nKeyboard: arrows, SPACE, ESC, F3",
-                "Volume +","Volume -","Music +","Music -","SFX +","SFX -","Change difficulty","Cycle graphics quality","Cycle display mode","Cycle resolution","Toggle camera shake","Toggle camera mode","VFX quality","Accessibility","Keyboard controls","Main menu");
+            Show(ScreenMode.Settings,"Settings",$"Master {s.MasterVolume:P0} | Music {s.MusicVolume:P0} | SFX {s.EffectsVolume:P0}\nAI difficulty {_difficulty}\nQuality {QualitySettings.names[QualitySettings.GetQualityLevel()]}\n{DisplayStatusSummary()}\nCamera shake: {(s.CameraShake?"On":"Off")}\nCamera: {cameraMode} (session only)\nKeyboard: arrows, SPACE, ESC, F3, F11",
+                "Volume +","Volume -","Music +","Music -","SFX +","SFX -","Change difficulty","Cycle graphics quality","Display settings","Toggle camera shake","Toggle camera mode","VFX quality","Accessibility","Keyboard controls","Main menu");
             _hud.ShowSettingsShowcase(
-                $"Quality: {QualitySettings.names[QualitySettings.GetQualityLevel()]} • VFX {VfxQualitySettings.Tier}\n{UnityEngine.Screen.width}×{UnityEngine.Screen.height} • {UnityEngine.Screen.fullScreenMode}\nCamera shake: {(s.CameraShake?"On":"Off")} • AI: {_difficulty}\nCamera: {cameraMode} (session only)",
+                $"Quality: {QualitySettings.names[QualitySettings.GetQualityLevel()]} • VFX {VfxQualitySettings.Tier}\n{DisplayStatusSummary()}\nCamera shake: {(s.CameraShake?"On":"Off")} • AI: {_difficulty}\nCamera: {cameraMode} (session only)",
                 $"Master {s.MasterVolume:P0}  •  Music {s.MusicVolume:P0}\nEffects {s.EffectsVolume:P0}",
                 $"HUD {s.HudScale:P0}  •  High contrast {(s.HighContrast?"On":"Off")}\nReduced motion {(s.ReducedMotion?"On":"Off")}",
                 $"{LaunchControls()}\n{BattleControls()}\n{ReplayControls()}");
@@ -524,10 +534,7 @@ namespace BeybladeCombat
             _hud.SetPresentationReducedMotion(s.ReducedMotion);
             if(_impactFeedback){_impactFeedback.Clear();_impactFeedback.Tick(0,s.ReducedMotion,s.HighContrast);}
             if(!Application.isEditor&&(OfflineRegression.IsRequested||OnlineSmokeDriver.IsRequested))return;
-            if(s.QualityLevel>=0&&s.QualityLevel<QualitySettings.names.Length)QualitySettings.SetQualityLevel(s.QualityLevel);
-            if(s.ResolutionWidth>0&&s.ResolutionHeight>0)
-                UnityEngine.Screen.SetResolution(s.ResolutionWidth,s.ResolutionHeight,s.DisplayMode>=0?(FullScreenMode)s.DisplayMode:UnityEngine.Screen.fullScreenMode);
-            else if(s.DisplayMode>=0)UnityEngine.Screen.fullScreenMode=(FullScreenMode)s.DisplayMode;
+            if(s.QualityLevel>=0&&s.QualityLevel<QualitySettings.names.Length)DisplaySettingsManager.Instance?.ApplyGraphicsQuality(s.QualityLevel);
         }
         void VfxQualityMenu()
         {
@@ -566,15 +573,6 @@ namespace BeybladeCombat
                 case "Music +":case "Music -":s.MusicVolume=Mathf.Clamp01(s.MusicVolume+(action.EndsWith("+")?.1f:-.1f));break;
                 case "SFX +":case "SFX -":s.EffectsVolume=Mathf.Clamp01(s.EffectsVolume+(action.EndsWith("+")?.1f:-.1f));break;
                 case "Cycle graphics quality":s.QualityLevel=(QualitySettings.GetQualityLevel()+1)%QualitySettings.names.Length;break;
-                case "Cycle display mode":
-                    s.DisplayMode=(int)(UnityEngine.Screen.fullScreenMode==FullScreenMode.Windowed?FullScreenMode.FullScreenWindow:FullScreenMode.Windowed);
-                    break;
-                case "Cycle resolution":
-                    var sizes=UnityEngine.Screen.resolutions.Select(r=>new Vector2Int(r.width,r.height)).Distinct().OrderBy(r=>r.x*r.y).ToArray();
-                    if(sizes.Length==0)sizes=new[]{new Vector2Int(1280,720),new Vector2Int(1600,900),new Vector2Int(1920,1080)};
-                    var current=new Vector2Int(s.ResolutionWidth>0?s.ResolutionWidth:UnityEngine.Screen.width,s.ResolutionHeight>0?s.ResolutionHeight:UnityEngine.Screen.height);
-                    var size=sizes[(Array.IndexOf(sizes,current)+1)%sizes.Length];
-                    s.ResolutionWidth=size.x;s.ResolutionHeight=size.y;break;
                 case "Toggle camera shake":s.CameraShake=!s.CameraShake;break;
             }
             if(_profile.UpdateSettings(s))ApplySettings(s);
@@ -582,6 +580,7 @@ namespace BeybladeCombat
         }
         void HandleAction(string action)
         {
+            if(HandleDisplayAction(action))return;
             if(HandleVfxTestbedAction(action))return;
             if(OfflineRegression.IsRequested && (_screen==ScreenMode.Battle||action=="Exit"))
                 Debug.Log("QA HUD action="+action+" screen="+_screen+" frame="+Time.frameCount+" focus="+Application.isFocused+" keyboard="+(Keyboard.current?.deviceId.ToString()??"none"));
@@ -679,7 +678,7 @@ namespace BeybladeCombat
                         Settings();_hud.RestoreMenuActionFocus(action);
                     }
                     break;
-                case "Volume +":case "Volume -":case "Music +":case "Music -":case "SFX +":case "SFX -":case "Cycle graphics quality":case "Cycle display mode":case "Cycle resolution":case "Toggle camera shake":EditSettings(action);break;
+                case "Volume +":case "Volume -":case "Music +":case "Music -":case "SFX +":case "SFX -":case "Cycle graphics quality":case "Toggle camera shake":EditSettings(action);break;
                 case "Multiplayer":OpenOnline();break;
                 case "Main menu":Menu();break;
                 case "Exit":Application.Quit();break;
@@ -861,7 +860,7 @@ namespace BeybladeCombat
                 _audio.UpdateIndexedMotion(_onlineStates);
                 _hud.ShowBattle(_onlineStates,_onlineEliminated,_onlineNames,match.LocalSlot,match.Elapsed,
                     _debug?$"Fusion tick {_online.Runner.Tick} • local slot {match.LocalSlot}":"HOST-AUTHORITATIVE MATCH  •  ESC leave",_debug);
-                if(match.LocalSlot>=0&&!match.IsEliminated(match.LocalSlot))_online.SubmitControl(_input.BattleDirection);
+                if(match.LocalSlot>=0&&!match.IsEliminated(match.LocalSlot))_online.SubmitControl(_hud.DisplayConfirmationVisible?Vector2.zero:_input.BattleDirection);
                 if(match.LocalSlot>=0)_hud.ShowTacticalFeedback(match.GetControl(match.LocalSlot),match.GetState(match.LocalSlot).ControlEnergySpent,BattleControls());
                 _hud.ShowBattleActions(new[]{"Toggle telemetry","Toggle follow camera","Main menu"});
                 return;
@@ -871,6 +870,7 @@ namespace BeybladeCombat
         }
         void OnDestroy()
         {
+            CloseDisplayUi();
             if(_screen==ScreenMode.VfxTestbed)CloseVfxTestbed();
             StopLab();
             if(_match!=null)_match.Simulation.Collided-=OnImpact;

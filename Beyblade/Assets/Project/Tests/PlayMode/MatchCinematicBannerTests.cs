@@ -121,7 +121,7 @@ namespace BeybladeCombat.Tests
         static readonly string[] Actions =
         {
             "Volume +", "Volume -", "Music +", "Music -", "SFX +", "SFX -",
-            "Change difficulty", "Cycle graphics quality", "Cycle display mode", "Cycle resolution",
+            "Change difficulty", "Cycle graphics quality", "Display settings",
             "Toggle camera shake", Toggle, "VFX quality", "Accessibility", "Keyboard controls", "Main menu"
         };
 

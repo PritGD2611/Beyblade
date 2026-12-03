@@ -39,6 +39,8 @@ namespace BeybladeCombat
         public bool IsCapturing { get; private set; }
         public bool IsInputSuppressed => IsCapturing || releasing;
         public string CaptureMessage { get; private set; } = string.Empty;
+        /// <summary>Explains any legacy F11 binding remapped for the fullscreen shortcut.</summary>
+        public string BindingMigrationNotice { get; private set; } = string.Empty;
 
         public CombatInput() : this(PreferenceKey) { }
 
@@ -61,14 +63,16 @@ namespace BeybladeCombat
         {
             if (IsInputSuppressed) return false;
             var keyboard = Keyboard.current;
-            return keyboard != null && keyboard[GetKey(action)].isPressed;
+            var key = GetKey(action);
+            return keyboard != null && !(key == Key.Enter && keyboard.altKey.isPressed) && keyboard[key].isPressed;
         }
 
         public bool Pressed(CombatAction action)
         {
             if (IsInputSuppressed) return false;
             var keyboard = Keyboard.current;
-            return keyboard != null && keyboard[GetKey(action)].wasPressedThisFrame;
+            var key = GetKey(action);
+            return keyboard != null && !(key == Key.Enter && keyboard.altKey.isPressed) && keyboard[key].wasPressedThisFrame;
         }
 
         public float AimAxis => (Held(CombatAction.AimRight) ? 1f : 0f) -
@@ -194,7 +198,7 @@ namespace BeybladeCombat
         }
 
         // Only ordinary physical keys; excludes modifiers, Escape, Backspace, Tab,
-        // F3 telemetry, lock/system/media/IME keys and invalid enum values.
+        // F3 telemetry, F11 fullscreen, lock/system/media/IME keys and invalid enum values.
         public static bool IsBindableKey(Key key)
         {
             return key == Key.Space || key == Key.Enter ||
@@ -202,7 +206,7 @@ namespace BeybladeCombat
                    (key >= Key.LeftArrow && key <= Key.DownArrow) ||
                    (key >= Key.PageDown && key <= Key.Delete) ||
                    (key >= Key.NumpadEnter && key <= Key.Numpad9) ||
-                   (key >= Key.F1 && key <= Key.F12 && key != Key.F3);
+                   (key >= Key.F1 && key <= Key.F12 && key != Key.F3 && key != Key.F11);
         }
 
         private static bool Validate(Key[] map, CombatAction action, Key key, out string error)
@@ -249,15 +253,42 @@ namespace BeybladeCombat
                 string[] pair = entry.Split('=');
                 if (pair.Length != 2 || !Enum.TryParse(pair[0], out CombatAction action) ||
                     !ValidAction(action) || (legacy && (int)action >= legacyCount) || !seen.Add(action) ||
-                    !Enum.TryParse(pair[1], out Key key) || !IsBindableKey(key))
+                    !Enum.TryParse(pair[1], out Key key) || (!IsBindableKey(key) && key != Key.F11))
                     return;
                 candidate[(int)action] = key;
+            }
+            // Older versions allowed F11. Preserve every other binding and remap
+            // only that key, preferring the action's original default when free.
+            var remapped = new List<string>();
+            foreach (var action in Actions)
+            {
+                int index = (int)action;
+                if (candidate[index] != Key.F11) continue;
+                Key replacement = Defaults[index];
+                if (!Validate(candidate, action, replacement, out _))
+                {
+                    replacement = Key.None;
+                    foreach (Key alternative in Enum.GetValues(typeof(Key)))
+                    {
+                        if (!Validate(candidate, action, alternative, out _)) continue;
+                        replacement = alternative;
+                        break;
+                    }
+                    if (replacement == Key.None) return;
+                }
+                candidate[index] = replacement;
+                remapped.Add(ActionLabel(action) + ": F11 → " + KeyLabel(replacement));
             }
             foreach (var action in Actions)
                 if (!Validate(candidate, action, candidate[(int)action], out _)) return;
             // Apply only the complete validated map, never a partially corrupt one.
             bindings = candidate;
-            if (legacy) Save();
+            if (remapped.Count > 0)
+            {
+                BindingMigrationNotice = "F11 is now fullscreen. Updated keyboard bindings: " + string.Join("; ", remapped) + ".";
+                Debug.Log(BindingMigrationNotice);
+            }
+            if (legacy || remapped.Count > 0) Save();
         }
 
         private void Save()

@@ -16,7 +16,7 @@ namespace BeybladeCombat
         void ShowInputSettings(string message="")
         {
             var actions=(CombatAction[])Enum.GetValues(typeof(CombatAction));
-            Show(ScreenMode.InputSettings,"Keyboard controls","Launch, battle and replay bindings are saved on this device. Tab/Shift+Tab selects live actions; Ctrl+Tab activates. Escape returns to menu; F3 toggles developer telemetry.\n"+message+"\n"+string.Join("\n",actions.Select(a=>$"{a}: {_input.GetBindingLabel(a)}")),
+            Show(ScreenMode.InputSettings,"Keyboard controls","Launch, battle and replay bindings are saved on this device. Tab/Shift+Tab selects live actions; Ctrl+Tab activates. Escape returns to menu; F3 toggles developer telemetry; F11 / Alt+Enter toggle fullscreen.\n"+_input.BindingMigrationNotice+"\n"+message+"\n"+string.Join("\n",actions.Select(a=>$"{a}: {_input.GetBindingLabel(a)}")),
                 actions.Select(a=>"Rebind: "+a).Concat(new[]{"Reset keyboard defaults","Settings","Main menu"}).ToArray());
         }
         void BeginInputRebind(string action)
