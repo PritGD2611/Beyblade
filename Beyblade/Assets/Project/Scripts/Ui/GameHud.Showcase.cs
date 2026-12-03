@@ -175,9 +175,17 @@ namespace BeybladeCombat
             {
                 int index = currentActions.IndexOf(HomeModes[i]);
                 var rect = (RectTransform)buttons[index].transform;
-                menuCaptions[index].rectTransform.anchorMin = new Vector2(0, compact ? .56f : narrow ? .53f : .43f);
+                // The Career description is the longest mode subtitle. At
+                // 1000x600 / 125% the ordinary landscape layout gives it
+                // only 33 logical units, but a real wrap needs two lines
+                // (41+ units). Reserve that height from the single-line
+                // Career caption's band, not from the font-size range.
+                bool careerWrap = HomeModes[i] == "Career" && !tall && !compact && logicalHeight < 850f;
+                float split = compact ? .56f : careerWrap ? .55f : narrow ? .53f : .43f;
+                menuCaptions[index].rectTransform.anchorMin = new Vector2(0, split);
                 SetRegionAnchors(rect.Find("Mode description") as RectTransform,
-                    new Vector2(.06f, compact ? .025f : .08f), new Vector2(compact ? .99f : .92f, compact ? .56f : narrow ? .53f : .43f));
+                    new Vector2(.06f, compact ? .025f : careerWrap ? .035f : .08f),
+                    new Vector2(compact ? .99f : .92f, split));
             }
             SetRegionAnchors(right.Find("Profile heading") as RectTransform,
                 new Vector2(.045f, compact ? .90f : .89f), new Vector2(.955f, .99f));
