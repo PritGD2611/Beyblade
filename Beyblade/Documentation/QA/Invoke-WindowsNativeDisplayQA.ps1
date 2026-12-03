@@ -16,9 +16,11 @@ public static class BcsNativeQaInput {
     [DllImport("user32.dll")] public static extern bool SetCursorPos(int x,int y);
     [DllImport("user32.dll")] public static extern void mouse_event(uint flags,uint dx,uint dy,uint data,UIntPtr extra);
     [DllImport("user32.dll")] public static extern void keybd_event(byte key,byte scan,uint flags,UIntPtr extra);
+    [DllImport("user32.dll")] public static extern uint MapVirtualKey(uint code,uint mapType);
     [DllImport("user32.dll")] public static extern IntPtr SetThreadDpiAwarenessContext(IntPtr context);
-    public static void KeyDown(byte key) { keybd_event(key,0,0,UIntPtr.Zero); }
-    public static void KeyUp(byte key) { keybd_event(key,0,2,UIntPtr.Zero); }
+    static uint Extended(byte key) { return key >= 0x25 && key <= 0x28 ? 1u : 0u; }
+    public static void KeyDown(byte key) { keybd_event(key,(byte)MapVirtualKey(key,0),Extended(key),UIntPtr.Zero); }
+    public static void KeyUp(byte key) { keybd_event(key,(byte)MapVirtualKey(key,0),Extended(key)|2u,UIntPtr.Zero); }
 }
 '@
 }
@@ -36,7 +38,7 @@ $qaId=[Guid]::NewGuid().ToString('N')
 $steps=New-Object 'System.Collections.Generic.List[object]'
 $player=$null
 $log=$null
-$offset=0
+$candidateSeenUtc=$null
 $state=[ordered]@{status='Running';qaId=$qaId;exe=$PlayerExe;exeSha256=(Get-FileHash $PlayerExe).Hash;assemblySha256=(Get-FileHash $assembly).Hash;startedUtc=[DateTime]::UtcNow.ToString('o');steps=$steps;error=$null;finishedUtc=$null}
 function Save-State { $state | ConvertTo-Json -Depth 10 | Set-Content -LiteralPath (Join-Path $OutputDir 'Status.json') -Encoding UTF8 }
 function Require([bool]$condition,[string]$message) { if(!$condition){throw $message} }
@@ -87,7 +89,7 @@ function Focus {
 }
 function Key([byte]$key,[switch]$Alt) {
     Focus
-    if($Alt){[BcsNativeQaInput]::KeyDown(0x12)}
+    if($Alt){[BcsNativeQaInput]::KeyDown(0x12); Start-Sleep -Milliseconds 80}
     try {
         [BcsNativeQaInput]::KeyDown($key)
         Start-Sleep -Milliseconds 100
@@ -95,6 +97,7 @@ function Key([byte]$key,[switch]$Alt) {
         [BcsNativeQaInput]::KeyUp($key)
         if($Alt){[BcsNativeQaInput]::KeyUp(0x12)}
     }
+    Start-Sleep -Milliseconds 150
 }
 function Observe([string]$name,[string]$expected='Observe') {
     $evidencePath=Join-Path $OutputDir ($name+'.json')
@@ -118,7 +121,8 @@ function Start-Player([string]$stage) {
     $argv=@('-display-native-qa','-display-native-qa-id',$qaId,'-logFile',('"'+$script:log+'"'))
     $script:player=Start-Process -FilePath $PlayerExe -WorkingDirectory (Split-Path $PlayerExe) -ArgumentList $argv -PassThru
     [void](Wait-Log 0 ('^DISPLAY native QA persistence key=display\.v2\.qa\.'+[regex]::Escape($qaId)+'$') 30)
-    [void](Wait-Log 0 '^DISPLAY Display settings verified\.$' 30)
+    $startup=Wait-Log 0 '^DISPLAY Display settings verified\.' 30
+    Require ($startup -notmatch 'Preferences could not be saved') 'Startup verification reported a preference save failure.'
     Require ((PreferenceFingerprint ('display.v2.qa.'+$qaId)) -ne 'absent') 'Isolated QA preference record was not persisted.'
     $deadline=[DateTime]::UtcNow.AddSeconds(15)
     do {
@@ -133,6 +137,8 @@ function Candidate([string]$name,[string]$mode,[string]$expected,[switch]$Alt) {
     $before=Mark
     if($Alt){Key 0x0D -Alt}else{Key 0x7A}
     [void](Wait-Log $before '^DISPLAY Keep these settings\? Reverting in 15 s\.' 8)
+    $script:candidateSeenUtc=[DateTime]::UtcNow
+    Start-Sleep -Milliseconds 250
     $candidate=Observe $name $expected
     Verify-Engine $before $mode $candidate
     return $candidate
@@ -142,14 +148,21 @@ function Keep {
     # Revert is deliberately selected by default. Left moves to Keep.
     Key 0x25
     Key 0x0D
-    [void](Wait-Log $before '^DISPLAY Display settings kept\.' 5)
+    $kept=Wait-Log $before '^DISPLAY Display settings kept\.' 5
+    Require ($kept -notmatch 'Preferences could not be saved') 'Keep verified but persistence failed.'
 }
 function Restore([string]$name,[string]$mode,[string]$expected,[switch]$Timeout) {
     $before=Mark
-    $started=[DateTime]::UtcNow
     if(!$Timeout){Key 0x1B}
-    [void](Wait-Log $before '^DISPLAY Previous display settings restored\.' 23)
-    if($Timeout){Require (([DateTime]::UtcNow-$started).TotalSeconds -ge 12) 'Timeout reverted prematurely.'}
+    $revertStart=Wait-Log $before '^DISPLAY Reverting to previously confirmed display settings\.' 20
+    if($Timeout){
+        Require ($null -ne $candidateSeenUtc) 'No candidate timer start recorded.'
+        $elapsed=([DateTime]::UtcNow-$candidateSeenUtc).TotalSeconds
+        $state['timeoutRevertElapsedSeconds']=$elapsed
+        Require ($elapsed -ge 13.5 -and $elapsed -le 18) "Timeout began outside the expected 15-second interval ($elapsed s)."
+    }
+    $restoredStatus=Wait-Log $before '^DISPLAY Previous display settings restored\.' 23
+    Require ($restoredStatus -notmatch 'Preferences could not be saved') 'Revert verified but persistence failed.'
     $restored=Observe $name $expected
     Verify-Engine $before $mode $restored
     return $restored
