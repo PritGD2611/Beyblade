@@ -8,8 +8,8 @@ Status: **checkpoint candidate verified for native, focused offline, and indexed
 | [x] Average 1v1 duration 90–180 s; calm Attack 120–180 s, Stamina 180–300 s | Native passed | Four trials mean 124.13 s; isolated Attack 154.50 s and Stamina 254.00 s; Integrated2 measurements and Integrated3 passing suite |
 | [x] Attack knockback and clean-hit RPM advantage | Native passed | `BattleContactSolverTests` and `MultiBeyImpactRuntimeTests.AttackKnocksStaminaFartherThanReverseAndLosesLessRpmOnCleanHit` passed; subjective feel remains manual |
 | [x] Defense/Stamina/Balance roles | Native passed | Type-specific launch and endurance fixtures, defense absorption/reflection and matched contact tests passed |
-| [ ] Normal 2–8, default 4 | Pending | Count selector 2–8, actual match completion at 2/4/8, rematch and next arena |
-| [ ] Career 4+ with placement rewards and preserved saves | Pending | Actual 4-player and later 8-player stages; placement/reward idempotency, old save fixture and archive audit |
+| [x] Normal 2–8, default 4 | Native and checkpoint standalone passed | 21 actual original/rematch/changed-arena matches across 2–8; checkpoint 2/4/8 standalone completed. Final1 graphical follow-up remains separate. |
+| [x] Career 4+ with placement rewards and preserved saves | Native and checkpoint standalone passed | Actual Rookie 4/4/4 and strict Masters 6/7/8 titles, ordinary tier-five 8-slot match, real controlled KO award, migration/backup/replay/duplicate rejection. |
 | [ ] Online configurable 2–8; host start, join/leave and authority | Pending | Actual independent 2/4/8 clients, partial lobby start, mid-round departure, match completion and per-client replicated states; if unavailable retain explicit manual gap |
 | [ ] Eight-top stable frame rate before/after | Pending | Same candidate/hardware/quality/resolution 2/4/8 samples, mean FPS, p95 frame time, substep time and allocation evidence if available |
 | [ ] HUD, camera and elimination feedback for N=2–8 | Pending | Live captures at 1000×600 and 1920×1080; local highlight, spectator view, all alive within frame and eliminated panels |
@@ -104,5 +104,17 @@ Explicit offline Normal Next arena, actual rematch/next-arena launch coverage, p
 - `IndexedPersistenceRecoveryTests`: 4-slot checksum-corrupt and 8-slot semantically corrupt primary recovery passed with copied retained Windows9 profile/replay, actual contacts and measured rewards, valid backup, exact legacy data, duplicate rejection and old/new archive reading.
 - `IndexedContactPresentationTests`: actual slots 6/7 collision delivered first post-contact pose, nominal 30–60 ms hold while physics continued, camera response, active impact effects where supported and proper audio cue. Heavy cue preempted light without more voices. `ClusteredIndexedLabelsStaySeparatedAndUseBoundedPixelSize`, survivor camera and scaled high-contrast roster tests passed. Frame-quantized hold can exceed nominal duration at very low FPS; label may be hidden when no safe candidate exists.
 - Final1 player build `build_100ef9140e4d`, Windows x64, 128,922,275 bytes, 28.372s, zero build warnings/errors. Runtime commits `511428c`, `0fb8b60`. `Builds/WindowsMultiBeyFinal1/BeybladeCombatSimulator.exe`; EXE SHA-256 `3D2B0639CCC2E3BF326257F74AFCF6832808836A9BDB66B01473FE4D4D093889`; managed assembly SHA-256 `C6EF501CFD60FC2920A88333BA8EDA50F3B0A750C1F0CD0E35FC81BE1F359111`. Full report `BuildFinal1.json`. Previous candidate executable preserved separately. Final1 standalone/online gates pending actual exit markers.
+
+### Final1 strict Masters championship gate
+
+After the 407-case full suite, the additional EditMode test `MastersChampionshipRequiresThreeActualIndexedVictories` compiled strictly and passed (1/1, 22.53s runner duration; 22.265s test). Raw result and runner JSON: `Native-MastersFinal1/EditMode.xml`, `status.json`. Only the test assembly changed; no production physics, progression, catalog or player-build changes were made. The real legal loadout purchases, match simulation, selected input rerun, archive and persistence checks proved the following outcomes:
+
+| Round | Competitors | Actual winner / placement | Build / input | Winning quality-band samples |
+|---|---:|---|---|---:|
+| Opening | 6 | Slot 0 / 1st | Zephyr / Standard / Needle, Left, q=.99, tilt=8, aim=0 | 6/6 |
+| Vortex | 7 | Slot 0 / 1st | Venom / Feather / Needle, Left, q=1, tilt=8, aim=-15 | 3/6 |
+| Final | 8 | Slot 0 / 1st | Venom / Feather / Needle, Left, q=1, tilt=8, aim=-15 | 5/6 |
+
+The first predeclared strategy in each round won; no forced result or modified physics was used. Real Champion status, exact ordered 6/7/8 history and one cup transaction survived reload. Historical neutral-strategy failures remain preserved. Venom is the owned cosmetic-stat equivalent of Zephyr, not a privileged physics upgrade. This is production-simulation/service integration evidence, not graphical tournament navigation. 407/407 combined plus 1/1 additional native case = 408 distinct passing tests across the two invocations.
 
 Manual steps: `Documentation/QA/MultiBeyManualChecklist.md`.

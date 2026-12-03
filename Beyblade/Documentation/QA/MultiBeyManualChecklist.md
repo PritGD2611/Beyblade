@@ -24,3 +24,18 @@ Use independent accounts/clients supported by the existing Fusion flow and isola
 ## Performance comparison
 
 Run 2/4/8 live presentations with the same venue, resolution, VFX quality, hardware, graphics API, frame cap and capture policy. Avoid concurrent processes and profile after loading; collect at least 30 seconds where viable and report actual sample duration/frames. Keep early finishes as separate outcomes instead of extending them artificially. At 1080p High, use mean frame ms/FPS and p95 frame ms; a useful local 60 FPS target is p95 ≤16.67 ms (not a universal hardware guarantee). Record measured physics substeps, mean µs/substep, peak call ms, GC allocations or recorder unavailable, and visible behavior under the maximum number of bodies. Repeat at 1000×600 for layout/capture parity. The historical Phase 8 two-body data is a separate reference with different match conditions; compare the candidate 2/4/8 directly.
+
+## Reproduce automated verification on Final1
+
+From the Unity project root in PowerShell, use a new output directory per invocation. The following commands exercise the real built player, not synthetic completion flags:
+
+```powershell
+$player = 'Builds/WindowsMultiBeyFinal1/BeybladeCombatSimulator.exe'
+powershell -NoProfile -ExecutionPolicy Bypass -File Documentation/QA/Invoke-CareerStandalone.ps1 -PlayerExe $player -OutputDir docs/multi-bey/QA/Repeat1920 -Mode multi-bey -Resolution 1920x1080
+powershell -NoProfile -ExecutionPolicy Bypass -File Documentation/QA/Invoke-CareerStandalone.ps1 -PlayerExe $player -OutputDir docs/multi-bey/QA/Repeat1000 -Mode multi-bey -Resolution 1000x600
+powershell -NoProfile -ExecutionPolicy Bypass -File Documentation/QA/Invoke-IndexedOnlineSmoke.ps1 -PlayerExe $player -OutputDir docs/multi-bey/QA/RepeatIndexed
+powershell -NoProfile -ExecutionPolicy Bypass -File Documentation/QA/Invoke-IndexedOnlineSmoke.ps1 -PlayerExe $player -OutputDir docs/multi-bey/QA/RepeatPartial -PartialOnly
+powershell -NoProfile -ExecutionPolicy Bypass -File Documentation/QA/Invoke-OnlineRecoverySmoke.ps1 -PlayerExe $player -OutputDir docs/multi-bey/QA/RepeatRecovery -RequirePrestige
+```
+
+Run graphical scenarios sequentially, with the foreground player focused for keyboard checks. For a controlled performance comparison do not run native tests or headless clients concurrently. Use actual terminal markers, exit codes, per-peer logs, screenshot inspection and archive/profile audit; see `docs/acceptance-report.md` for candidate-specific results. Automated contact/audio tests do not replace a person's subjective assessment of impact feel or listening to sounds.
