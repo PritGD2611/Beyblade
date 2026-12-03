@@ -5,6 +5,7 @@ using System.Linq;
 using System.Reflection;
 using NUnit.Framework;
 using UnityEngine;
+using UnityEngine.InputSystem;
 using UnityEngine.SceneManagement;
 using UnityEngine.TestTools;
 using Object = UnityEngine.Object;
@@ -25,11 +26,13 @@ namespace BeybladeCombat.Tests
 
         object view, group;
         PropertyInfo selectedSize;
-        int previousIndex, customIndex = -1;
+        int previousIndex, customTotalIndex = -1;
+        object customSize;
         Scene original, loaded;
         GameObject driver;
         Type qa;
-        bool configured, previousRunInBackground;
+        bool configured, previousRunInBackground, capturedRunInBackground;
+        InputSettings originalInputSettings, virtualInputSettings;
 
         // Explicit tests are excluded from the ordinary native regression suite.
         // Select individual cases in the graphical Unity Test Runner.
@@ -62,20 +65,49 @@ namespace BeybladeCombat.Tests
                 Enum.Parse(groupType, "Standalone");
             group = sizesType.GetMethod("GetGroup", Instance).Invoke(sizes, new[] { platformGroup });
             var fixedKind = Enum.Parse(sizeKind, "FixedResolution");
-            var custom = Activator.CreateInstance(sizeType, Instance, null,
-                new[] { fixedKind, (object)width, height, "BCS QA " + width + "x" + height }, null);
+            customSize = Activator.CreateInstance(sizeType, Instance, null,
+                new[] { fixedKind, (object)width, height, "BCS QA " + width + "x" + height + " " + Guid.NewGuid().ToString("N") }, null);
             int builtin = (int)group.GetType().GetMethod("GetBuiltinCount", Instance).Invoke(group, null);
-            customIndex = (int)group.GetType().GetMethod("GetCustomCount", Instance).Invoke(group, null);
-            group.GetType().GetMethod("AddCustomSize", Instance).Invoke(group, new[] { custom });
-            selectedSize.SetValue(view, builtin + customIndex);
+            int customIndex = (int)group.GetType().GetMethod("GetCustomCount", Instance).Invoke(group, null);
+            group.GetType().GetMethod("AddCustomSize", Instance).Invoke(group, new[] { customSize });
+            customTotalIndex = builtin + customIndex;
+            selectedSize.SetValue(view, customTotalIndex);
             editorWindow.GetMethod("Focus", Type.EmptyTypes).Invoke(view, null);
+        }
+
+        void ConfigureInputRouting()
+        {
+            // InputDevice.canRunInBackground is overridden by Editor GameView
+            // focus routing, even for a layout explicitly marked enabled.
+            // Match the real player's routing as InputTestFixture does, but
+            // retain the graphical Editor's actual input runtime and devices.
+            // Clone instead of mutating the project's InputSettings asset.
+            originalInputSettings = InputSystem.settings;
+            virtualInputSettings = Object.Instantiate(originalInputSettings);
+            virtualInputSettings.hideFlags = HideFlags.HideAndDontSave;
+            virtualInputSettings.editorInputBehaviorInPlayMode =
+                InputSettings.EditorInputBehaviorInPlayMode.AllDeviceInputAlwaysGoesToGameView;
+            virtualInputSettings.backgroundBehavior = InputSettings.BackgroundBehavior.ResetAndDisableNonBackgroundDevices;
+            InputSystem.settings = virtualInputSettings;
+            Application.runInBackground = true;
+            Assert.That(InputSystem.settings, Is.SameAs(virtualInputSettings));
         }
 
         IEnumerator Audit(int width, int height)
         {
+            // NUnit may reuse a fixture instance across explicit cases.
+            view = group = customSize = null;
+            selectedSize = null;
+            customTotalIndex = -1;
+            original = loaded = default;
+            driver = null;
+            qa = null;
+            configured = capturedRunInBackground = false;
+            originalInputSettings = virtualInputSettings = null;
             Assert.That(Application.isEditor && !Application.isBatchMode, Is.True,
                 "Virtual screenshot capture requires the graphical Editor; batch mode is not evidence.");
             previousRunInBackground = Application.runInBackground;
+            capturedRunInBackground = true;
             qa = Resolve("BeybladeCombat.OfflineRegression");
             var gameType = Resolve("BeybladeCombat.CombatGame");
             Assert.That(Object.FindObjectsByType(gameType, FindObjectsSortMode.None), Is.Empty,
@@ -87,6 +119,7 @@ namespace BeybladeCombat.Tests
                 yield return null;
             Assert.That(Screen.width, Is.EqualTo(width), "Actual virtual GameView width");
             Assert.That(Screen.height, Is.EqualTo(height), "Actual virtual GameView height");
+            ConfigureInputRouting();
             qa.GetMethod("ConfigureEditorLayout").Invoke(null, new object[] { width, height });
             configured = true;
             var load = SceneManager.LoadSceneAsync(ScenePath, LoadSceneMode.Additive);
@@ -110,20 +143,54 @@ namespace BeybladeCombat.Tests
         [UnityTearDown]
         public IEnumerator Cleanup()
         {
-            if (driver) Object.Destroy(driver);
-            yield return null;
-            if (original.IsValid() && original.isLoaded) SceneManager.SetActiveScene(original);
-            if (loaded.IsValid() && loaded.isLoaded)
+            try
             {
-                var unload = SceneManager.UnloadSceneAsync(loaded);
-                if (unload != null) yield return unload;
+                if (driver) Object.Destroy(driver);
+                yield return null;
+                if (original.IsValid() && original.isLoaded) SceneManager.SetActiveScene(original);
+                if (loaded.IsValid() && loaded.isLoaded)
+                {
+                    var unload = SceneManager.UnloadSceneAsync(loaded);
+                    if (unload != null) yield return unload;
+                }
             }
-            if (configured) qa.GetMethod("ClearEditorLayout").Invoke(null, null);
-            Application.runInBackground = previousRunInBackground;
-            if (view != null && selectedSize != null)
-                selectedSize.SetValue(view, previousIndex);
-            if (group != null && customIndex >= 0)
-                group.GetType().GetMethod("RemoveCustomSize", Instance).Invoke(group, new object[] { customIndex });
+            finally
+            {
+                try
+                {
+                    try
+                    {
+                        if (configured) qa.GetMethod("ClearEditorLayout").Invoke(null, null);
+                    }
+                    finally
+                    {
+                        if (originalInputSettings)
+                        {
+                            InputSystem.settings = originalInputSettings;
+                            Assert.That(InputSystem.settings, Is.SameAs(originalInputSettings));
+                        }
+                    }
+                }
+                finally
+                {
+                    if (virtualInputSettings) Object.Destroy(virtualInputSettings);
+                    if (capturedRunInBackground) Application.runInBackground = previousRunInBackground;
+                    // Unity 6000.3's RemoveCustomSize accepts the combined
+                    // built-in + custom index, not the custom-list index.
+                    if (view != null && selectedSize != null)
+                        selectedSize.SetValue(view, previousIndex);
+                    if (group != null && customTotalIndex >= 0)
+                    {
+                        var type = group.GetType();
+                        int count = (int)type.GetMethod("GetTotalCount", Instance).Invoke(group, null);
+                        Assert.That(customTotalIndex, Is.LessThan(count), "Fixture-owned GameView size still exists");
+                        var owned = type.GetMethod("GetGameViewSize", Instance).Invoke(group, new object[] { customTotalIndex });
+                        Assert.That(owned, Is.SameAs(customSize), "Remove only the fixture-owned GameView size");
+                        type.GetMethod("RemoveCustomSize", Instance).Invoke(group, new object[] { customTotalIndex });
+                        Assert.That((int)type.GetMethod("GetTotalCount", Instance).Invoke(group, null), Is.EqualTo(count - 1));
+                    }
+                }
+            }
         }
     }
 }
