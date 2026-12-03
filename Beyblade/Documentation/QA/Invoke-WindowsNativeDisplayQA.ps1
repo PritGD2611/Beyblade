@@ -1,0 +1,261 @@
+[CmdletBinding(DefaultParameterSetName='Run')]
+param(
+    [Parameter(Mandatory=$true,ParameterSetName='Run')][string]$PlayerExe,
+    [Parameter(Mandatory=$true,ParameterSetName='Run')][string]$OutputDir,
+    [Parameter(Mandatory=$true,ParameterSetName='Compile')][switch]$CompileOnly
+)
+$ErrorActionPreference='Stop'
+if(-not ('BcsNativeQaInput' -as [type])) {
+Add-Type -TypeDefinition @'
+using System;
+using System.Runtime.InteropServices;
+public static class BcsNativeQaInput {
+    [DllImport("user32.dll")] public static extern bool SetForegroundWindow(IntPtr hwnd);
+    [DllImport("user32.dll")] public static extern IntPtr GetForegroundWindow();
+    [DllImport("user32.dll")] public static extern bool ShowWindowAsync(IntPtr hwnd,int command);
+    [DllImport("user32.dll")] public static extern bool SetCursorPos(int x,int y);
+    [DllImport("user32.dll")] public static extern void mouse_event(uint flags,uint dx,uint dy,uint data,UIntPtr extra);
+    [DllImport("user32.dll")] public static extern void keybd_event(byte key,byte scan,uint flags,UIntPtr extra);
+    [DllImport("user32.dll")] public static extern IntPtr SetThreadDpiAwarenessContext(IntPtr context);
+    public static void KeyDown(byte key) { keybd_event(key,0,0,UIntPtr.Zero); }
+    public static void KeyUp(byte key) { keybd_event(key,0,2,UIntPtr.Zero); }
+}
+'@
+}
+$observer=Join-Path $PSScriptRoot 'Observe-WindowsPlayerWindow.ps1'
+if($CompileOnly) { & $observer -CompileOnly; 'Orchestrator interop compiled; no player launched.'; return }
+$PlayerExe=(Resolve-Path -LiteralPath $PlayerExe).Path
+if([IO.Path]::GetExtension($PlayerExe) -ne '.exe'){throw 'Expected Windows standalone executable.'}
+$assembly=Join-Path (Split-Path $PlayerExe) (([IO.Path]::GetFileNameWithoutExtension($PlayerExe))+'_Data/Managed/Assembly-CSharp.dll')
+if(!(Test-Path -LiteralPath $assembly)){throw 'Missing standalone managed assembly.'}
+if(Test-Path -LiteralPath $OutputDir){throw 'Use a fresh evidence directory.'}
+if(Get-Process -Name ([IO.Path]::GetFileNameWithoutExtension($PlayerExe)) -ErrorAction SilentlyContinue){throw 'Close other player instances before native QA.'}
+New-Item -ItemType Directory -Path $OutputDir | Out-Null
+$OutputDir=(Resolve-Path -LiteralPath $OutputDir).Path
+$qaId=[Guid]::NewGuid().ToString('N')
+$steps=New-Object 'System.Collections.Generic.List[object]'
+$player=$null
+$log=$null
+$offset=0
+$state=[ordered]@{status='Running';qaId=$qaId;exe=$PlayerExe;exeSha256=(Get-FileHash $PlayerExe).Hash;assemblySha256=(Get-FileHash $assembly).Hash;startedUtc=[DateTime]::UtcNow.ToString('o');steps=$steps;error=$null;finishedUtc=$null}
+function Save-State { $state | ConvertTo-Json -Depth 10 | Set-Content -LiteralPath (Join-Path $OutputDir 'Status.json') -Encoding UTF8 }
+function Require([bool]$condition,[string]$message) { if(!$condition){throw $message} }
+function Step([string]$name) { $steps.Add([ordered]@{name=$name;utc=[DateTime]::UtcNow.ToString('o');passed=$true}); Save-State; Write-Host "PASS $name" }
+function PreferenceFingerprint([string]$recordKey='display.v2.confirmed') {
+    $key=[Microsoft.Win32.Registry]::CurrentUser.OpenSubKey('Software\DefaultCompany\Beyblade')
+    if(!$key){return 'absent'}
+    try {
+        $pattern='^'+[regex]::Escape($recordKey)+'(?:_h\d+)?$'
+        $values=@($key.GetValueNames() | Where-Object {$_ -match $pattern} | Sort-Object | ForEach-Object { [ordered]@{name=$_;kind=[string]$key.GetValueKind($_);value=$key.GetValue($_)} })
+        if($values.Count -eq 0){return 'absent'}
+        $serialized=ConvertTo-Json -InputObject $values -Depth 8 -Compress
+        $sha=[Security.Cryptography.SHA256]::Create()
+        try { return [Convert]::ToBase64String($sha.ComputeHash([Text.Encoding]::UTF8.GetBytes($serialized))) } finally { $sha.Dispose() }
+    } finally {$key.Dispose()}
+}
+function ProductionFingerprint { PreferenceFingerprint 'display.v2.confirmed' }
+function Mark { if(Test-Path -LiteralPath $log){return @(Get-Content -LiteralPath $log).Count}; return 0 }
+function Wait-Log([int]$from,[string]$pattern,[int]$seconds=12) {
+    $deadline=[DateTime]::UtcNow.AddSeconds($seconds)
+    do {
+        $player.Refresh()
+        if($player.HasExited){throw "Player exited before log marker: $pattern"}
+        if(Test-Path -LiteralPath $log){
+            $lines=@(Get-Content -LiteralPath $log -ErrorAction Stop)
+            for($i=$from;$i -lt $lines.Count;$i++){if($lines[$i] -match $pattern){return $lines[$i]}}
+        }
+        Start-Sleep -Milliseconds 100
+    } while([DateTime]::UtcNow -lt $deadline)
+    throw "Timed out waiting for new engine log marker: $pattern"
+}
+function Window {
+    $player.Refresh()
+    Require (!$player.HasExited) 'Player exited.'
+    $hwnd=$player.MainWindowHandle
+    Require ($hwnd -ne [IntPtr]::Zero) 'Player has no visible main window.'
+    return $hwnd
+}
+function Focus {
+    $hwnd=Window
+    [void][BcsNativeQaInput]::SetForegroundWindow($hwnd)
+    $deadline=[DateTime]::UtcNow.AddSeconds(3)
+    do {
+        if([BcsNativeQaInput]::GetForegroundWindow() -eq $hwnd){return}
+        Start-Sleep -Milliseconds 100
+    } while([DateTime]::UtcNow -lt $deadline)
+    throw 'Cannot focus player. Run on unlocked interactive Windows desktop.'
+}
+function Key([byte]$key,[switch]$Alt) {
+    Focus
+    if($Alt){[BcsNativeQaInput]::KeyDown(0x12)}
+    try {
+        [BcsNativeQaInput]::KeyDown($key)
+        Start-Sleep -Milliseconds 100
+    } finally {
+        [BcsNativeQaInput]::KeyUp($key)
+        if($Alt){[BcsNativeQaInput]::KeyUp(0x12)}
+    }
+}
+function Observe([string]$name,[string]$expected='Observe') {
+    $evidencePath=Join-Path $OutputDir ($name+'.json')
+    # Tee JSON before a failed observer assertion throws, preserving evidence.
+    $raw=& $observer -PlayerPid $player.Id -Expected $expected | Tee-Object -FilePath $evidencePath
+    $value=($raw -join [Environment]::NewLine) | ConvertFrom-Json
+    Require ([bool]$value.assertionsPassed) "Native assertion failed: $name"
+    return $value
+}
+function Same-Client($a,$b,[string]$label,[int]$tolerance=2) {
+    foreach($property in @('left','top','width','height')){
+        Require ([Math]::Abs([int]$a.client.$property-[int]$b.client.$property) -le $tolerance) "$label differs in client $property"
+    }
+}
+function Verify-Engine($from,[string]$mode,$snapshot) {
+    $pattern='^DISPLAY verified '+[regex]::Escape($mode)+' '+$snapshot.client.width+'x'+$snapshot.client.height+' @ \d+/\d+'
+    [void](Wait-Log $from $pattern)
+}
+function Start-Player([string]$stage) {
+    $script:log=Join-Path $OutputDir ($stage+'.log')
+    $argv=@('-display-native-qa','-display-native-qa-id',$qaId,'-logFile',('"'+$script:log+'"'))
+    $script:player=Start-Process -FilePath $PlayerExe -WorkingDirectory (Split-Path $PlayerExe) -ArgumentList $argv -PassThru
+    [void](Wait-Log 0 ('^DISPLAY native QA persistence key=display\.v2\.qa\.'+[regex]::Escape($qaId)+'$') 30)
+    [void](Wait-Log 0 '^DISPLAY Display settings verified\.$' 30)
+    Require ((PreferenceFingerprint ('display.v2.qa.'+$qaId)) -ne 'absent') 'Isolated QA preference record was not persisted.'
+    $deadline=[DateTime]::UtcNow.AddSeconds(15)
+    do {
+        $player.Refresh()
+        if($player.MainWindowHandle -ne [IntPtr]::Zero){break}
+        Start-Sleep -Milliseconds 100
+    } while([DateTime]::UtcNow -lt $deadline)
+    Focus
+    Start-Sleep -Milliseconds 500
+}
+function Candidate([string]$name,[string]$mode,[string]$expected,[switch]$Alt) {
+    $before=Mark
+    if($Alt){Key 0x0D -Alt}else{Key 0x7A}
+    [void](Wait-Log $before '^DISPLAY Keep these settings\? Reverting in 15 s\.' 8)
+    $candidate=Observe $name $expected
+    Verify-Engine $before $mode $candidate
+    return $candidate
+}
+function Keep {
+    $before=Mark
+    # Revert is deliberately selected by default. Left moves to Keep.
+    Key 0x25
+    Key 0x0D
+    [void](Wait-Log $before '^DISPLAY Display settings kept\.' 5)
+}
+function Restore([string]$name,[string]$mode,[string]$expected,[switch]$Timeout) {
+    $before=Mark
+    $started=[DateTime]::UtcNow
+    if(!$Timeout){Key 0x1B}
+    [void](Wait-Log $before '^DISPLAY Previous display settings restored\.' 23)
+    if($Timeout){Require (([DateTime]::UtcNow-$started).TotalSeconds -ge 12) 'Timeout reverted prematurely.'}
+    $restored=Observe $name $expected
+    Verify-Engine $before $mode $restored
+    return $restored
+}
+function Close-Player {
+    Require ($player.CloseMainWindow()) 'Graceful native window close failed.'
+    Require ($player.WaitForExit(15000)) 'Player did not exit after normal close.'
+    Require ($player.ExitCode -eq 0) "Player exited with $($player.ExitCode)."
+}
+function Drag-Resize($snapshot) {
+    Focus
+    $prior=[BcsNativeQaInput]::SetThreadDpiAwarenessContext([IntPtr](-4))
+    Require ($prior -ne [IntPtr]::Zero) 'Cannot establish physical DPI input coordinates.'
+    $held=$false
+    try {
+        $x=[int]$snapshot.window.right-4; $y=[int]$snapshot.window.bottom-4
+        # Drag inward by 96 pixels; requires sufficient original client size.
+        Require ($snapshot.client.width -gt 1120 -and $snapshot.client.height -gt 672) 'Window too small for fixed inward resize fixture.'
+        Require ([BcsNativeQaInput]::SetCursorPos($x,$y)) 'Cannot position resize cursor.'
+        [BcsNativeQaInput]::mouse_event(2,0,0,0,[UIntPtr]::Zero); $held=$true
+        Start-Sleep -Milliseconds 200
+        for($i=1;$i -le 6;$i++){
+            Require ([BcsNativeQaInput]::SetCursorPos(($x-16*$i),($y-16*$i))) 'Resize cursor movement failed.'
+            Start-Sleep -Milliseconds 80
+        }
+    } finally {
+        if($held){[BcsNativeQaInput]::mouse_event(4,0,0,0,[UIntPtr]::Zero)}
+        [void][BcsNativeQaInput]::SetThreadDpiAwarenessContext($prior)
+    }
+    Start-Sleep -Milliseconds 1600
+}
+$productionBefore=ProductionFingerprint
+$state['productionFingerprintBefore']=$productionBefore
+$state['isolatedFingerprintBefore']=PreferenceFingerprint ('display.v2.qa.'+$qaId)
+Require ($state.isolatedFingerprintBefore -eq 'absent') 'Fresh QA key already exists.'
+Save-State
+try {
+    Start-Player 'Fresh'
+    Require ((ProductionFingerprint) -eq $productionBefore) 'Production display record changed at QA startup.'
+    $fresh=Observe '01-fresh-borderless' Borderless
+    Verify-Engine 0 FullScreenWindow $fresh
+    Step 'Fresh isolated native borderless startup'
+    $windowed=Candidate '02-f11-windowed-candidate' Windowed Windowed
+    Keep
+    $windowed=Observe '03-kept-windowed' Windowed
+    Step 'F11 enters windowed and Keep commits'
+    Drag-Resize $windowed
+    $resized=Observe '04-drag-resized' Windowed
+    Require ($resized.client.width -lt $windowed.client.width -and $resized.client.height -lt $windowed.client.height) 'Actual drag did not reduce both client dimensions.'
+    Step 'Native mouse drag changes client geometry'
+    [void][BcsNativeQaInput]::ShowWindowAsync((Window),3)
+    Start-Sleep -Milliseconds 1000
+    $max=Observe '05-maximized' Maximized
+    Require ($max.client.width -gt $resized.client.width -or $max.client.height -gt $resized.client.height) 'Maximize did not enlarge client.'
+    [void][BcsNativeQaInput]::ShowWindowAsync((Window),9)
+    Start-Sleep -Milliseconds 1600
+    $restored=Observe '06-restored' Windowed
+    Same-Client $resized $restored 'Maximize/restore'
+    Step 'Native maximize and restore preserve restored geometry'
+    [void](Candidate '07-alt-enter-borderless' FullScreenWindow Borderless -Alt)
+    $reverted=Restore '08-escape-reverted' Windowed Windowed
+    Same-Client $resized $reverted 'Explicit Revert'
+    Step 'Alt+Enter changes mode and Escape reverts'
+    [void](Candidate '09-timeout-candidate' FullScreenWindow Borderless)
+    $timedOut=Restore '10-timeout-reverted' Windowed Windowed -Timeout
+    Same-Client $resized $timedOut 'Timeout Revert'
+    Step 'Unconfirmed candidate auto-reverts after countdown'
+    [void](Candidate '11-alt-enter-borderless' FullScreenWindow Borderless -Alt)
+    Keep
+    [void](Observe '12-kept-borderless' Borderless)
+    $back=Candidate '13-f11-window-restored' Windowed Windowed
+    Same-Client $resized $back 'Hotkey window restoration'
+    Keep
+    Step 'Both hotkeys keep modes and restore previous window geometry'
+    [void][BcsNativeQaInput]::ShowWindowAsync((Window),6)
+    Start-Sleep -Milliseconds 500
+    # Minimized processes may have no MainWindowHandle; retain prior HWND.
+    Require ([BcsNativeQaInput]::GetForegroundWindow() -ne [IntPtr]([Convert]::ToInt64($back.hwnd.Substring(2),16))) 'Minimize did not cause loss of foreground.'
+    [void][BcsNativeQaInput]::ShowWindowAsync([IntPtr]([Convert]::ToInt64($back.hwnd.Substring(2),16)),9)
+    Start-Sleep -Milliseconds 500
+    Focus
+    $afterFocus=Observe '14-focus-restored' Windowed
+    Same-Client $resized $afterFocus 'Minimize/focus restoration'
+    Step 'Minimize loses focus; restore regains focus and geometry'
+    Close-Player
+    $state['isolatedFingerprintAfterFirstRun']=PreferenceFingerprint ('display.v2.qa.'+$qaId)
+    Require ($state.isolatedFingerprintAfterFirstRun -ne 'absent') 'First run did not persist the isolated QA record.'
+    Require ((ProductionFingerprint) -eq $productionBefore) 'Production display record changed during first QA process.'
+    Start-Player 'Restart'
+    $restart=Observe '15-restart-windowed' Windowed
+    Verify-Engine 0 Windowed $restart
+    Same-Client $resized $restart 'Restart persistence'
+    Step 'Graceful restart restores kept window geometry'
+    Close-Player
+    $state['isolatedFingerprintAfterRestart']=PreferenceFingerprint ('display.v2.qa.'+$qaId)
+    $state['productionFingerprintAfter']=ProductionFingerprint
+    Require ((ProductionFingerprint) -eq $productionBefore) 'Production display record changed during QA.'
+    Step 'Production display preference fingerprint unchanged'
+    $state.status='Passed'
+} catch {
+    $state.status='Failed'
+    $state.error=$_.ToString()
+    throw
+} finally {
+    # Close only the process started by this script, never unrelated applications.
+    if($player -and !$player.HasExited){[void]$player.CloseMainWindow()}
+    $state.finishedUtc=[DateTime]::UtcNow.ToString('o')
+    Save-State
+}
