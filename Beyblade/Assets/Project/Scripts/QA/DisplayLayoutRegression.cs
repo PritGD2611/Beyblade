@@ -364,6 +364,132 @@ namespace BeybladeCombat
             return hit.width > LayoutTolerance && hit.height > LayoutTolerance;
         }
 
+        // Unity's native legacy TextGenerator can report the best-fit size in
+        // raster pixels, not the logical fontSize accepted by generation settings.
+        // Verify the unit at the actual scale with an unconstrained, fixed-size
+        // best-fit probe instead of assuming an Editor/monitor DPI multiplier.
+        static bool LayoutBestFitReturnsPixels(TextGenerationSettings settings)
+        {
+            const int probeSize = 64;
+            float scale = settings.scaleFactor;
+            if (Mathf.Approximately(scale, 1f)) return false;
+            settings.fontSize = probeSize;
+            settings.resizeTextForBestFit = true;
+            settings.resizeTextMinSize = probeSize;
+            settings.resizeTextMaxSize = probeSize;
+            settings.generationExtents = new Vector2(4096, 4096);
+            settings.horizontalOverflow = HorizontalWrapMode.Wrap;
+            settings.verticalOverflow = VerticalWrapMode.Truncate;
+            using (var probe = new TextGenerator())
+            {
+                if (!probe.Populate("M", settings)) throw new InvalidOperationException("Cannot calibrate layout best-fit units");
+                int reported = probe.fontSizeUsedForBestFit;
+                float logicalError = Mathf.Abs(reported - probeSize);
+                float pixelError = Mathf.Abs(reported - probeSize * scale);
+                if (Mathf.Min(logicalError, pixelError) > 1f)
+                    throw new InvalidOperationException("Unknown best-fit size units: probe=" + reported + " scale=" + scale);
+                return pixelError < logicalError;
+            }
+        }
+
+        internal struct LayoutTextMeasurement
+        {
+            public float Width, Height, PhysicalFont;
+            public bool Overflow, TooSmall;
+            public string Diagnostic;
+        }
+
+        internal static LayoutTextMeasurement MeasureLayoutText(Text text)
+        {
+            var size = text.rectTransform.rect.size;
+            var settings = text.GetGenerationSettings(size);
+            float scale = Mathf.Max(.001f, settings.scaleFactor);
+            float screenPerLocal = LayoutBounds(text.rectTransform).height / size.y;
+            int configured = settings.fontSize, cachedFit = text.cachedTextGenerator.fontSizeUsedForBestFit;
+            int fit = 0, vertices = 0, visible = 0, lines = 0;
+            Rect glyphs = default, extents = default;
+            bool pixelFit = false;
+            // A masked/offscreen label may have no current cached mesh. Reproduce
+            // Text.OnPopulateMesh's actual settings without touching the live text.
+            using (var rendered = new TextGenerator())
+            {
+                rendered.Populate(text.text, settings);
+                fit = rendered.fontSizeUsedForBestFit;
+                vertices = rendered.vertexCount;
+                visible = rendered.characterCountVisible;
+                lines = rendered.lineCount;
+                extents = rendered.rectExtents;
+                var raw = rendered.verts;
+                var min = new Vector2(float.PositiveInfinity, float.PositiveInfinity);
+                var max = new Vector2(float.NegativeInfinity, float.NegativeInfinity);
+                // Ignore zero-area quads (spaces, newline and the sentinel).
+                for (int i = 0; i + 3 < raw.Count; i += 4)
+                {
+                    Vector2 lo = raw[i].position, hi = lo;
+                    for (int j = 1; j < 4; j++)
+                    {
+                        lo = Vector2.Min(lo, raw[i + j].position);
+                        hi = Vector2.Max(hi, raw[i + j].position);
+                    }
+                    if (hi.x <= lo.x || hi.y <= lo.y) continue;
+                    min = Vector2.Min(min, lo);
+                    max = Vector2.Max(max, hi);
+                }
+                if (!float.IsInfinity(min.x)) glyphs = Rect.MinMaxRect(min.x, min.y, max.x, max.y);
+            }
+            float nominalLocalFont = settings.fontSize;
+            if (settings.resizeTextForBestFit)
+            {
+                pixelFit = LayoutBestFitReturnsPixels(settings);
+                nominalLocalFont = fit > 0 ? (pixelFit ? fit / scale : fit) : text.resizeTextMinSize;
+                if (fit > 0 && pixelFit)
+                {
+                    if (settings.richText && text.text.IndexOf("<size", StringComparison.OrdinalIgnoreCase) >= 0)
+                    {
+                        // Explicit rich-text sizes are logical units and must
+                        // retain the native scale. Conservatively round the
+                        // recovered base font up rather than shrink a tag.
+                        settings.fontSize = Mathf.CeilToInt(fit / scale);
+                    }
+                    else
+                    {
+                        // Generate in raster space at scale 1, then convert back
+                        // exactly once. Feeding a raster size into the old scaled
+                        // generator would multiply the selected font size twice.
+                        settings.fontSize = fit;
+                        settings.scaleFactor = 1f;
+                        settings.generationExtents = size * scale;
+                    }
+                }
+                else settings.fontSize = fit > 0 ? fit : text.resizeTextMinSize;
+                settings.resizeTextForBestFit = false;
+            }
+            // Use the same unbounded preferred measurement as Unity Text's
+            // ILayoutElement implementation; truncated rendering cannot conceal
+            // required lines or the full width of an Overflow label.
+            float physicalFont = nominalLocalFont * screenPerLocal;
+            float width, height;
+            using (var generator = new TextGenerator())
+            {
+                height = generator.GetPreferredHeight(text.text, settings) / scale;
+                settings.generationExtents = Vector2.zero;
+                width = generator.GetPreferredWidth(text.text, settings) / scale;
+            }
+            return new LayoutTextMeasurement
+            {
+                Width = width, Height = height, PhysicalFont = physicalFont,
+                Overflow = height > size.y * 1.05f + 2f ||
+                    (text.horizontalOverflow == HorizontalWrapMode.Overflow && width > size.x * 1.05f + 2f),
+                TooSmall = physicalFont < 10f,
+                Diagnostic = "configured=" + configured + " bestFit=" + text.resizeTextForBestFit +
+                    " range=" + text.resizeTextMinSize + ".." + text.resizeTextMaxSize +
+                    " cachedFit=" + cachedFit + " regeneratedFit=" + fit + " pixelFit=" + pixelFit +
+                    " ppu=" + scale + " screenPerLocal=" + screenPerLocal + " verts=" + vertices +
+                    " visible=" + visible + " lines=" + lines + " rasterExtents=" + extents + " glyphBounds=" + glyphs +
+                    " physicalFont=" + physicalFont + " preferredLocal=" + width + "x" + height
+            };
+        }
+
         static ScrollRect[] LayoutScrolls(Transform transform) =>
             transform.GetComponentsInParent<ScrollRect>(false)
                 .Where(s => s.isActiveAndEnabled && s.content && transform.IsChildOf(s.content)).ToArray();
@@ -477,33 +603,26 @@ namespace BeybladeCombat
                         LayoutRecord(label, "FAIL", "sibling-overlap", LayoutPath(rects[i]), LayoutPath(rects[j]) + " " + a + " intersects " + b);
                 }
 
+            bool loggedBestFit = false;
             foreach (var text in texts)
             {
                 var rect = text.rectTransform;
                 var size = rect.rect.size;
-                var bounds = LayoutBounds(rect);
                 if (size.x <= 0 || size.y <= 0)
                 {
                     LayoutRecord(label, "FAIL", "text-zero-size", LayoutPath(rect), text.text);
                     continue;
                 }
-                var settings = text.GetGenerationSettings(size);
-                if (text.resizeTextForBestFit)
+                var measured = MeasureLayoutText(text);
+                if (!loggedBestFit && text.resizeTextForBestFit)
                 {
-                    int actual = text.cachedTextGenerator.fontSizeUsedForBestFit;
-                    settings.fontSize = actual > 0 ? actual : text.resizeTextMinSize;
-                    settings.resizeTextForBestFit = false;
+                    loggedBestFit = true;
+                    LayoutRecord(label, "INFO", "text-metrics", LayoutPath(rect), "local=" + size + " " + measured.Diagnostic);
                 }
-                var generator = new TextGenerator();
-                float scale = Mathf.Max(.001f, settings.scaleFactor);
-                float height = generator.GetPreferredHeight(text.text, settings) / scale;
-                float width = generator.GetPreferredWidth(text.text, settings) / scale;
-                float physicalFont = settings.fontSize * bounds.height / size.y;
-                if (height > size.y * 1.05f + 2f ||
-                    (text.horizontalOverflow == HorizontalWrapMode.Overflow && width > size.x * 1.05f + 2f))
-                    LayoutRecord(label, "FAIL", "text-overflow", LayoutPath(rect), "local=" + size + " preferred=" + width + "x" + height + " text=" + text.text);
-                if (physicalFont < 10f)
-                    LayoutRecord(label, "FAIL", "text-small", LayoutPath(rect), "rendered font approximately " + physicalFont.ToString("F1") + "px (minimum 10px) " + text.text);
+                if (measured.Overflow)
+                    LayoutRecord(label, "FAIL", "text-overflow", LayoutPath(rect), "local=" + size + " preferred=" + measured.Width + "x" + measured.Height + " text=" + text.text + " | " + measured.Diagnostic);
+                if (measured.TooSmall)
+                    LayoutRecord(label, "FAIL", "text-small", LayoutPath(rect), "rendered font approximately " + measured.PhysicalFont.ToString("F1") + "px (minimum 10px) " + text.text + " | " + measured.Diagnostic);
             }
             foreach (var scroll in scrolls)
             {
