@@ -15,15 +15,11 @@ public static class BcsNativeQaInput {
     [DllImport("user32.dll")] public static extern short GetAsyncKeyState(int key);
     [DllImport("user32.dll")] public static extern uint GetWindowThreadProcessId(IntPtr hwnd,out uint pid);
     [DllImport("kernel32.dll")] public static extern uint GetCurrentThreadId();
-    [DllImport("user32.dll",SetLastError=true)] public static extern bool AttachThreadInput(uint source,uint target,bool attach);
-    [DllImport("user32.dll")] public static extern bool BringWindowToTop(IntPtr hwnd);
     [DllImport("user32.dll")] public static extern bool IsIconic(IntPtr hwnd);
     [DllImport("user32.dll")] public static extern IntPtr GetThreadDesktop(uint thread);
     [DllImport("user32.dll",SetLastError=true)] public static extern IntPtr OpenInputDesktop(uint flags,bool inherit,uint access);
     [DllImport("user32.dll")] public static extern bool CloseDesktop(IntPtr desktop);
     [DllImport("user32.dll",CharSet=CharSet.Unicode)] public static extern bool GetUserObjectInformation(IntPtr handle,int index,System.Text.StringBuilder buffer,int length,out int needed);
-    [StructLayout(LayoutKind.Sequential)] public struct Message { public IntPtr hwnd; public uint message; public UIntPtr wParam; public IntPtr lParam; public uint time; public int x,y; public uint lPrivate; }
-    [DllImport("user32.dll")] public static extern bool PeekMessage(out Message message,IntPtr hwnd,uint min,uint max,uint remove);
     [DllImport("user32.dll")] public static extern bool ShowWindowAsync(IntPtr hwnd,int command);
     [DllImport("user32.dll")] public static extern bool SetCursorPos(int x,int y);
     [DllImport("user32.dll")] public static extern void mouse_event(uint flags,uint dx,uint dy,uint data,UIntPtr extra);
@@ -45,38 +41,29 @@ public static class BcsNativeQaInput {
         if(handle==IntPtr.Zero) return null;
         try { return DesktopName(handle); } finally { CloseDesktop(handle); }
     }
-    public static string ActivateOwned(IntPtr hwnd,uint pid) {
+    public static int[] HeldKeys() {
+        var held=new System.Collections.Generic.List<int>();
+        for(int key=1;key<=254;key++) if((GetAsyncKeyState(key)&0x8000)!=0) held.Add(key);
+        return held.ToArray();
+    }
+    public static string ActivateOwned(IntPtr hwnd,uint pid,int timeoutMs) {
         if(Owner(hwnd)!=pid) return "owner-mismatch";
         if(GetForegroundWindow()==hwnd) return "already-foreground";
-        if(IsIconic(hwnd)) ShowWindowAsync(hwnd,9);
-        if(SetForegroundWindow(hwnd) && GetForegroundWindow()==hwnd) return "direct";
-        var foreground=GetForegroundWindow();
-        uint foregroundPid,targetPid;
-        uint current=GetCurrentThreadId();
-        uint foregroundThread=GetWindowThreadProcessId(foreground,out foregroundPid);
-        uint targetThread=GetWindowThreadProcessId(hwnd,out targetPid);
-        if(targetPid!=pid || targetThread==0 || foregroundThread==0) return "thread-or-owner-unavailable";
-        // Create a message queue and temporarily attach only the caller to the
-        // foreground/owned target queues. Never inject input into another window.
-        Message message; PeekMessage(out message,IntPtr.Zero,0,0,0);
-        bool attachedForeground=false,attachedTarget=false;
-        try {
-            if(current!=foregroundThread) {
-                attachedForeground=AttachThreadInput(current,foregroundThread,true);
-                if(!attachedForeground) return "foreground-attach-error-"+Marshal.GetLastWin32Error();
-            }
-            if(current!=targetThread && targetThread!=foregroundThread) {
-                attachedTarget=AttachThreadInput(current,targetThread,true);
-                if(!attachedTarget) return "target-attach-error-"+Marshal.GetLastWin32Error();
-            }
-            if(Owner(hwnd)!=pid) return "owner-changed";
-            BringWindowToTop(hwnd);
-            SetForegroundWindow(hwnd);
-            return GetForegroundWindow()==hwnd ? "attached-foreground" : "attached-activation-denied";
-        } finally {
-            if(attachedTarget) AttachThreadInput(current,targetThread,false);
-            if(attachedForeground) AttachThreadInput(current,foregroundThread,false);
-        }
+        // No input-queue attachment or synchronous cross-window activation on
+        // the orchestration thread. If the direct request stalls, fail closed.
+        string result="activation-denied";
+        var worker=new System.Threading.Thread(delegate() {
+            try {
+                if(Owner(hwnd)!=pid){result="owner-changed";return;}
+                if(IsIconic(hwnd)) ShowWindowAsync(hwnd,9);
+                if(Owner(hwnd)!=pid){result="owner-changed";return;}
+                SetForegroundWindow(hwnd);
+                result=GetForegroundWindow()==hwnd ? "direct" : "activation-denied";
+            } catch(Exception ex) {result="activation-error-"+ex.GetType().Name;}
+        });
+        worker.IsBackground=true;
+        worker.Start();
+        return worker.Join(timeoutMs) ? result : "activation-timeout";
     }
 }
 '@
@@ -101,6 +88,7 @@ $inputReady=$false
 $lastInputLogOffset=0
 $state=[ordered]@{status='Running';qaId=$qaId;exe=$PlayerExe;exeSha256=(Get-FileHash $PlayerExe).Hash;assemblySha256=(Get-FileHash $assembly).Hash;startedUtc=[DateTime]::UtcNow.ToString('o');steps=$steps;error=$null;finishedUtc=$null}
 function Save-State { $state | ConvertTo-Json -Depth 10 | Set-Content -LiteralPath (Join-Path $OutputDir 'Status.json') -Encoding UTF8 }
+function Phase([string]$name) { $state['phase']=$name; $state['phaseStartedUtc']=[DateTime]::UtcNow.ToString('o'); Save-State }
 function Require([bool]$condition,[string]$message) { if(!$condition){throw $message} }
 function Step([string]$name) { $steps.Add([ordered]@{name=$name;utc=[DateTime]::UtcNow.ToString('o');passed=$true}); Save-State; Write-Host "PASS $name" }
 function PreferenceFingerprint([string]$recordKey='display.v2.confirmed') {
@@ -127,6 +115,7 @@ function Find-EngineException([string[]]$lines,[int]$from) {
     return $null
 }
 function Wait-Log([int]$from,[string]$pattern,[int]$seconds=12) {
+    Phase ('WaitLog: '+$pattern)
     $deadline=[DateTime]::UtcNow.AddSeconds($seconds)
     do {
         $player.Refresh()
@@ -156,6 +145,7 @@ function Window {
     return $hwnd
 }
 function Focus {
+    Phase 'Focus: inspect owned window and input desktop'
     $hwnd=Window
     $callerDesktop=[BcsNativeQaInput]::CurrentDesktop()
     $inputDesktop=[BcsNativeQaInput]::InputDesktop()
@@ -164,26 +154,36 @@ function Focus {
     $attempt=[ordered]@{utc=[DateTime]::UtcNow.ToString('o');playerPid=$player.Id;playerSession=$player.SessionId;callerSession=$callerSession;callerDesktop=$callerDesktop;inputDesktop=$inputDesktop;foregroundPidBefore=[BcsNativeQaInput]::Owner($foregroundBefore);method=$null;focused=$false}
     $focusAttempts.Add($attempt)
     $state['focusAttempts']=$focusAttempts
+    Save-State
     Require ($callerSession -eq $player.SessionId -and $callerDesktop -and $callerDesktop -eq $inputDesktop) 'Player and QA must share the unlocked input desktop and session.'
-    $deadline=[DateTime]::UtcNow.AddSeconds(5)
+    $attempt.method='checking-foreground'
+    Phase 'Focus: bounded direct activation'
+    if([BcsNativeQaInput]::GetForegroundWindow() -eq $hwnd){$attempt.method='already-foreground'}
+    else{$attempt.method=[BcsNativeQaInput]::ActivateOwned($hwnd,[uint32]$player.Id,1500)}
+    Save-State
+    Require ($attempt.method -ne 'activation-timeout') 'Owned window activation timed out; no keyboard input sent.'
+    if($attempt.method -eq 'activation-denied'){Write-Host 'Activate the owned QA player window manually; waiting for foreground verification.'}
+    Phase 'Focus: verify owned foreground (bounded)'
+    $deadline=[DateTime]::UtcNow.AddSeconds(15)
     do {
-        $attempt.method=[BcsNativeQaInput]::ActivateOwned($hwnd,[uint32]$player.Id)
-        Start-Sleep -Milliseconds 150
         if([BcsNativeQaInput]::GetForegroundWindow() -eq $hwnd -and [BcsNativeQaInput]::Owner($hwnd) -eq $player.Id){
             $attempt.focused=$true
+            Save-State
             return
         }
+        Start-Sleep -Milliseconds 100
     } while([DateTime]::UtcNow -lt $deadline)
     $attempt['foregroundPidAfter']=[BcsNativeQaInput]::Owner([BcsNativeQaInput]::GetForegroundWindow())
     throw "Cannot focus owned player HWND ($($attempt.method)). Run on unlocked interactive Windows desktop or manually activate the player."
 }
 function Wait-NeutralInput {
+    Phase 'Input: wait for neutral keyboard and mouse'
     # Observe only; never release a key held by the operator or inject into another app.
     $deadline=[DateTime]::UtcNow.AddSeconds(5)
     $quietSince=$null
     do {
         Require ([BcsNativeQaInput]::GetForegroundWindow() -eq (Window)) 'Foreground lost while waiting for neutral input.'
-        $held=@(1..254 | Where-Object {([BcsNativeQaInput]::GetAsyncKeyState($_) -band 0x8000) -ne 0})
+        $held=@([BcsNativeQaInput]::HeldKeys())
         if($held.Count -eq 0){
             if($null -eq $quietSince){$quietSince=[DateTime]::UtcNow}
             if(([DateTime]::UtcNow-$quietSince).TotalMilliseconds -ge 300){return}
@@ -193,6 +193,7 @@ function Wait-NeutralInput {
     throw 'Keyboard/mouse did not become neutral on the owned foreground window.'
 }
 function Wait-NativeInputReady {
+    Phase 'Input: initial readiness'
     Focus
     # The marker must be from this process and isolated GUID, not an earlier launch.
     # Accept a marker already emitted in this fresh log if the game was already focused.
@@ -206,11 +207,13 @@ function Wait-NativeInputReady {
     Save-State
 }
 function Key([byte]$key,[switch]$Alt) {
+    Phase ('Input: prepare key 0x{0:X2}' -f $key)
     Require $inputReady 'Native keyboard input attempted before game readiness was verified.'
     Focus
     Wait-NeutralInput
     Require ([BcsNativeQaInput]::GetForegroundWindow() -eq (Window)) 'Foreground lost before keyboard input.'
     $script:lastInputLogOffset=Mark
+    Phase ('Input: send key once 0x{0:X2}' -f $key)
     if($Alt){[BcsNativeQaInput]::KeyDown(0x12); Start-Sleep -Milliseconds 80}
     try {
         [BcsNativeQaInput]::KeyDown($key)
@@ -222,6 +225,7 @@ function Key([byte]$key,[switch]$Alt) {
     Start-Sleep -Milliseconds 150
 }
 function Observe([string]$name,[string]$expected='Observe') {
+    Phase ('Observe: '+$name)
     $evidencePath=Join-Path $OutputDir ($name+'.json')
     # Tee JSON before a failed observer assertion throws, preserving evidence.
     $raw=& $observer -PlayerPid $player.Id -Expected $expected | Tee-Object -FilePath $evidencePath
@@ -239,6 +243,7 @@ function Verify-Engine($from,[string]$mode,$snapshot) {
     [void](Wait-Log $from $pattern)
 }
 function Start-Player([string]$stage) {
+    Phase ('Launch: '+$stage)
     $script:inputReady=$false
     $script:log=Join-Path $OutputDir ($stage+'.log')
     $argv=@('-display-native-qa','-display-native-qa-id',$qaId,'-logFile',('"'+$script:log+'"'))
@@ -299,13 +304,17 @@ function Restore([string]$name,[string]$mode,[string]$expected,[switch]$Timeout)
     return $restored
 }
 function Close-Player {
+    Phase 'Close: owned player'
     Require ($player.CloseMainWindow()) 'Graceful native window close failed.'
     Require ($player.WaitForExit(15000)) 'Player did not exit after normal close.'
     Require ($player.ExitCode -eq 0) "Player exited with $($player.ExitCode)."
 }
 function Drag-Resize($snapshot) {
+    Phase 'Resize: prepare owned window'
     Focus
+    Wait-NeutralInput
     Require ([BcsNativeQaInput]::GetForegroundWindow() -eq (Window)) 'Foreground lost before mouse input.'
+    Phase 'Resize: drag owned window'
     $prior=[BcsNativeQaInput]::SetThreadDpiAwarenessContext([IntPtr](-4))
     Require ($prior -ne [IntPtr]::Zero) 'Cannot establish physical DPI input coordinates.'
     $held=$false
@@ -346,10 +355,12 @@ try {
     $resized=Observe '04-drag-resized' Windowed
     Require ($resized.client.width -lt $windowed.client.width -and $resized.client.height -lt $windowed.client.height) 'Actual drag did not reduce both client dimensions.'
     Step 'Native mouse drag changes client geometry'
+    Phase 'Maximize: request native maximize'
     [void][BcsNativeQaInput]::ShowWindowAsync((Window),3)
     Start-Sleep -Milliseconds 1000
     $max=Observe '05-maximized' Maximized
     Require ($max.client.width -gt $resized.client.width -or $max.client.height -gt $resized.client.height) 'Maximize did not enlarge client.'
+    Phase 'Maximize: restore native window'
     [void][BcsNativeQaInput]::ShowWindowAsync((Window),9)
     Start-Sleep -Milliseconds 1600
     $restored=Observe '06-restored' Windowed
@@ -370,10 +381,12 @@ try {
     Same-Client $resized $back 'Hotkey window restoration'
     Keep
     Step 'Both hotkeys keep modes and restore previous window geometry'
+    Phase 'Focus: minimize native window'
     [void][BcsNativeQaInput]::ShowWindowAsync((Window),6)
     Start-Sleep -Milliseconds 500
     # Minimized processes may have no MainWindowHandle; retain prior HWND.
     Require ([BcsNativeQaInput]::GetForegroundWindow() -ne [IntPtr]([Convert]::ToInt64($back.hwnd.Substring(2),16))) 'Minimize did not cause loss of foreground.'
+    Phase 'Focus: restore minimized window'
     [void][BcsNativeQaInput]::ShowWindowAsync([IntPtr]([Convert]::ToInt64($back.hwnd.Substring(2),16)),9)
     Start-Sleep -Milliseconds 500
     Focus
@@ -395,14 +408,18 @@ try {
     Require ((ProductionFingerprint) -eq $productionBefore) 'Production display record changed during QA.'
     Step 'Production display preference fingerprint unchanged'
     $state.status='Passed'
+    $state['phase']='Completed'
 } catch {
     $state.status='Failed'
     $state.error=$_.ToString()
+    Save-State
     throw
 } finally {
     # Close only the process started by this script, never unrelated applications.
     if($player){
         $cleanup=[ordered]@{pid=$player.Id;closeRequested=$false;exited=$false;exitCode=$null;error=$null}
+        $state['cleanup']=$cleanup
+        Save-State
         try {
             $player.Refresh()
             if(!$player.HasExited){

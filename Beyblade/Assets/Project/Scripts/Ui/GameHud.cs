@@ -651,7 +651,8 @@ namespace BeybladeCombat
             caption.anchorMin = new Vector2(0, enabled ? 0 : .58f);
             caption.offsetMin = new Vector2(22, enabled ? 4 : 0);
             var layout = button.GetComponent<LayoutElement>();
-            layout.minHeight = layout.preferredHeight = enabled ? 62f : 102f;
+            // Reserve a complete second line for long availability explanations.
+            layout.minHeight = layout.preferredHeight = enabled ? 62f : 120f;
             if (settingsShowcase != null)
                 LayoutSettingsShowcase();
             else if (shopLayoutActive)

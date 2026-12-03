@@ -175,14 +175,17 @@ namespace BeybladeCombat
             {
                 int index = currentActions.IndexOf(HomeModes[i]);
                 var rect = (RectTransform)buttons[index].transform;
-                menuCaptions[index].rectTransform.anchorMin = new Vector2(0, compact || narrow ? .53f : .43f);
+                menuCaptions[index].rectTransform.anchorMin = new Vector2(0, compact ? .56f : narrow ? .53f : .43f);
                 SetRegionAnchors(rect.Find("Mode description") as RectTransform,
-                    new Vector2(.06f, .08f), new Vector2(.92f, compact || narrow ? .53f : .43f));
+                    new Vector2(.06f, compact ? .025f : .08f), new Vector2(compact ? .99f : .92f, compact ? .56f : narrow ? .53f : .43f));
             }
             SetRegionAnchors(right.Find("Profile heading") as RectTransform,
                 new Vector2(.045f, compact ? .90f : .89f), new Vector2(.955f, .99f));
             SetRegionAnchors(right.Find("Actual player statistics") as RectTransform,
                 new Vector2(.035f, compact ? .735f : .73f), new Vector2(.965f, compact ? .90f : .89f));
+            SetRegionAnchors(right.Find("Actual player statistics/Profile values") as RectTransform,
+                new Vector2(compact ? .02f : .05f, compact ? .01f : .06f),
+                new Vector2(compact ? .98f : .95f, compact ? .99f : .94f));
             SetRegionAnchors(right.Find("Garage heading") as RectTransform,
                 new Vector2(.045f, compact ? .64f : .635f), new Vector2(.955f, compact ? .735f : .73f));
             SetRegionAnchors(right.Find("Actual garage statistics") as RectTransform,
