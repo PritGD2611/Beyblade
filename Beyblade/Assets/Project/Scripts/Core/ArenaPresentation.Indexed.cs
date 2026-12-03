@@ -313,6 +313,15 @@ namespace BeybladeCombat
                 v.Number.gameObject.SetActive(enabled||!v.Eliminated);
             }
             _indexedCameraInitialized=false;
+            if(enabled)
+            {
+                // Inspect the recorded terminal pose immediately, even when
+                // presentation is paused. Never carry live impact shake into it.
+                _indexedShake=0;
+                _indexedShakeTime=0;
+                TickIndexedCamera(0);
+                LayoutIndexedLabels();
+            }
         }
 
         void LateUpdateIndexed(float dt,bool aspectChanged)
@@ -332,7 +341,8 @@ namespace BeybladeCombat
                     ArenaCinematicsBurst.Apply(v.Parts,v.Bases,v.BurstAge,ReducedMotion);
                 }
             }
-            if(!_presentationPaused||aspectChanged)TickIndexedCamera(_presentationPaused?0:dt);
+            if(!_presentationPaused||aspectChanged||ResultInspectionActive)
+                TickIndexedCamera(_presentationPaused?0:dt);
             LayoutIndexedLabels();
         }
 
@@ -440,6 +450,15 @@ namespace BeybladeCombat
             {
                 min=new Vector2(-radius,-radius);max=new Vector2(radius,radius);
                 if(fixedFrame)top=SurfaceHeight(radius)+Mathf.Max(0,_stadium.WallHeight)*WorldScale+1.5f;
+            }
+            if(ResultInspectionActive&&ResultInspectionSlot<0)
+            {
+                // All-slot inspection includes arena context, even for a
+                // tight terminal cluster. Union rather than replace the
+                // bounds: an actual ring-out root can lie beyond the rim.
+                min=Vector2.Min(min,new Vector2(-radius,-radius));
+                max=Vector2.Max(max,new Vector2(radius,radius));
+                top=Mathf.Max(top,SurfaceHeight(radius)+Mathf.Max(0,_stadium.WallHeight)*WorldScale);
             }
             Vector2 center=(min+max)*.5f;
             bool following=FollowLocal&&DynamicCamera&&!ReducedMotion&&!ResultInspectionActive&&_cinematics.Phase!=ArenaCameraPhase.Results&&_requestedLocalSlot<_indexed.Length&&!_indexed[_requestedLocalSlot].Eliminated;

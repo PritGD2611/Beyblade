@@ -137,6 +137,71 @@ namespace BeybladeCombat.Tests
         }
 
         [UnityTest]
+        public IEnumerator IndexedInspectionFitsRecordedRookieClusterAndOutlyingRootsWhilePaused()
+        {
+            // Terminal coordinates from Candidate5's real failed Rookie final
+            // replay ff6763d8f6e44cf4894e67c419268e08 (bank, four competitors).
+            var stadium=Def("Stadiums","bank");
+            var parts=new[]{
+                Parts("blade_zephyr","ratchet_feather","tip_needle"),
+                Parts("blade_nova","ratchet_standard","tip_ball"),
+                Parts("blade_aegis","ratchet_standard","tip_flat"),
+                Parts("blade_zephyr","ratchet_standard","tip_ball")};
+            var loadouts=Array.CreateInstance(parts[0].GetType(),parts.Length);
+            for(int i=0;i<parts.Length;i++)loadouts.SetValue(parts[i],i);
+            Call(arena,"Build",stadium,loadouts);
+            yield return null;
+            Phase("Battle");
+            var states=Array.CreateInstance(GameType("TopState"),4);
+            states.SetValue(State(new Vector2(-.0023560375f,.037202638f),1857.484375f),0);
+            states.SetValue(State(new Vector2(.018553494f,.044626404f),0),1);
+            states.SetValue(State(new Vector2(-.003206028f,-.057429809f),0),2);
+            states.SetValue(State(new Vector2(.001941249f,-.034680638f),0),3);
+            var eliminated=new[]{false,true,true,true};
+            Call(arena,"Render",states,eliminated);
+            Phase("Results",0);
+            Call(arena,"SetReducedMotion",true);
+            Call(arena,"SetPresentationPaused",true);
+            var roots=new[]{A,B,Stage.Find("Competitor 3"),Stage.Find("Competitor 4")};
+            Assert.That(roots.All(r=>r!=null),Is.True);
+            foreach(float aspect in new[]{16f/9f,.75f,32f/9f})
+            {
+                camera.aspect=aspect;
+                Inspect(true);
+                Assert.That(Active,Is.True);
+                Assert.That(Get(arena,"ResultInspectionSlot"),Is.EqualTo(-1));
+                // Check actual projection synchronously, before any LateUpdate.
+                AssertFit(roots);
+                AssertRimFit();
+                float wideHeight=camera.transform.position.y;
+                Inspect(true,3);
+                Assert.That(Get(arena,"ResultInspectionSlot"),Is.EqualTo(3));
+                AssertFit(roots[3]);
+                Assert.That(camera.transform.position.y,Is.LessThan(wideHeight),"Single-slot focus retains its closer framing");
+                Inspect(true);
+                AssertRimFit();
+            }
+            // Exercise a real visual ring-out root beyond the arena, not a
+            // fabricated victory: keep the supplied terminal position intact.
+            states.SetValue(State(new Vector2(.72f,-.17f),0,outside:true),3);
+            Call(arena,"Render",states,eliminated);
+            camera.aspect=16f/9f;
+            var positions=roots.Select(r=>r.position).ToArray();
+            Inspect(true);
+            AssertFit(roots);
+            AssertRimFit();
+            Assert.That(roots.Select(r=>r.position),Is.EqualTo(positions),"Inspection never moves recorded roots");
+            yield return null;
+            AssertFit(roots);
+            AssertRimFit();
+            Assert.That(roots.Select(r=>r.position),Is.EqualTo(positions));
+            Inspect(false);
+            Assert.That(Active,Is.False);
+            Call(arena,"SetPresentationPaused",false);
+            LogAssert.NoUnexpectedReceived();
+        }
+
+        [UnityTest]
         public IEnumerator FinalInspection_FramesActualBurstAndRingOutGeometry_AndResets()
         {
             Build();yield return null;
