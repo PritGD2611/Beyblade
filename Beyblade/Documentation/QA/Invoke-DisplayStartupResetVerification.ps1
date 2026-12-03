@@ -69,34 +69,56 @@ function Read-LogBounded([string]$path) {
         return [Text.Encoding]::UTF8.GetString($buffer,0,$offset)
     } finally {$stream.Dispose()}
 }
+# Pure parser: accepts only an ordered prefix of the direct or single-recovery
+# transaction. A recovery request is not a terminal success.
+function Get-StartupObservation([string]$raw,[string]$id,[string]$description) {
+    # Only complete lines may satisfy markers (including at end of a live read).
+    $lines=@($raw -split '\r?\n'|Select-Object -SkipLast 1)
+    Require (!($lines -match '^(DISPLAY (preference save failed|Launch display preserved|Headless launch display preserved)|Crash!!!|Unrecoverable D3D12 device error|[A-Za-z0-9_.]+Exception:)') -and
+        !($lines -match 'Preferences could not be saved')) 'Startup reported exception, save failure, crash or preserved launch.'
+    $markers=@($lines|Where-Object {$_ -cmatch '^DISPLAY (native QA persistence key=|Resetting display at startup|request |verified |Display settings verified|Display request failed)'})
+    $expected=@(
+        ('DISPLAY native QA persistence key=display.v2.qa.'+$id),
+        'DISPLAY Resetting display at startup.',
+        ('DISPLAY request '+$description),
+        ('DISPLAY verified '+$description),
+        'DISPLAY Display settings verified.'
+    )
+    $initialFailure=$null
+    $outcome='DirectSuccess'
+    if($markers.Count -gt 3 -and $markers[3] -cmatch '^DISPLAY request failed: (.+)$'){
+        $initialFailure=$Matches[1]
+        $outcome='RecoveredAfterInitialFailure'
+        $expected=@(
+            $expected[0], $expected[1], $expected[2], $markers[3],
+            'DISPLAY Display request failed. Recovering to native borderless.',
+            ('DISPLAY request '+$description),
+            ('DISPLAY verified '+$description),
+            ('DISPLAY Display request failed: '+$initialFailure+'. Native borderless restored.')
+        )
+    }
+    Require ($markers.Count -le $expected.Count) 'Unexpected extra startup transaction marker.'
+    for($i=0;$i -lt $markers.Count;$i++){
+        Require ($markers[$i] -ceq $expected[$i]) "Unexpected startup marker at position ${i}: $($markers[$i])"
+    }
+    [pscustomobject]@{outcome=if($markers.Count -eq $expected.Count){$outcome}else{'Pending'};
+        initialFailure=$initialFailure;markers=$markers}
+}
 function Wait-Startup {
     $clock=[Diagnostics.Stopwatch]::StartNew()
     while($clock.Elapsed.TotalSeconds -lt 30){
         Require (!$player.HasExited) 'Player exited before reset startup verification.'
         $raw=''
         try {$raw=Read-LogBounded $log} catch [IO.IOException] {Start-Sleep -Milliseconds 100; continue}
-        # Only complete lines may satisfy markers.
-        $lines=@($raw -split '\r?\n'|Select-Object -SkipLast 1)
-        Require (!($lines -match '^(DISPLAY (request failed|Display request failed|preference save failed|Launch display preserved|Headless launch display preserved)|Crash!!!|Unrecoverable D3D12 device error|[A-Za-z0-9_.]+Exception:)') -and
-            !($lines -match 'Preferences could not be saved')) 'Startup reported failure, fallback, exception or preserved launch.'
-        if($lines -ccontains 'DISPLAY Display settings verified.'){
-            $markers=@('DISPLAY native QA persistence key=display.v2.qa.'+$qaId)
-            $markers+= 'DISPLAY Resetting display at startup.'
-            $markers+= 'DISPLAY request '+$expectedDescription
-            $markers+= 'DISPLAY verified '+$expectedDescription
-            $markers+= 'DISPLAY Display settings verified.'
-            $previous=-1
-            foreach($marker in $markers){
-                $indices=@(for($i=0;$i -lt $lines.Count;$i++){if($lines[$i] -ceq $marker){$i}})
-                Require ($indices.Count -eq 1 -and $indices[0] -gt $previous) "Missing, repeated or out-of-order startup marker: $marker"
-                $previous=$indices[0]
-            }
-            Require (@($lines|Where-Object {$_ -match '^DISPLAY request '}).Count -eq 1) 'Startup attempted more than the native reset request.'
-            return $markers
+        $observation=Get-StartupObservation $raw $qaId $expectedDescription
+        if($null -eq $state.engineObservation -or $state.engineObservation.markers.Count -ne $observation.markers.Count){
+            $state.engineObservation=$observation
+            Save-State
         }
+        if($observation.outcome -ne 'Pending'){return $observation}
         Start-Sleep -Milliseconds 100
     }
-    throw 'Timed out after 30 seconds waiting for verified startup reset.'
+    throw 'Timed out after 30 seconds waiting for verified startup reset or terminal recovery.'
 }
 function Verify-ResetRecord($snapshot) {
     Require ($snapshot.productionFingerprint -ceq $before.productionFingerprint) 'Production custom display preference changed.'
@@ -181,7 +203,10 @@ try {
     $player=Start-Process -FilePath $exe -WorkingDirectory (Split-Path $exe -Parent) -ArgumentList $argv -PassThru
     $state.playerPid=$player.Id
     Phase 'Await engine verification'
-    $state.engineMarkers=@(Wait-Startup)
+    $engineObservation=Wait-Startup
+    $state.engineMarkers=@($engineObservation.markers)
+    $state.startupOutcome=$engineObservation.outcome
+    $state.initialFailure=$engineObservation.initialFailure
     $startup=Save-Preferences 'Startup'
     $state.resetRecord=Verify-ResetRecord $startup
     Phase 'Independent native geometry'
@@ -212,12 +237,18 @@ try {
     Require ($player.WaitForExit(15000)) 'Owned player did not exit within 15 seconds.'
     $state.exitCode=$player.ExitCode
     Require ($player.ExitCode -eq 0) "Player exited with $($player.ExitCode)."
+    # Re-read the closed log: later failure or an extra request cannot be
+    # hidden by an earlier terminal marker.
+    $terminalObservation=Get-StartupObservation (Read-LogBounded $log) $qaId $expectedDescription
+    Require ($terminalObservation.outcome -ceq $engineObservation.outcome -and
+        $terminalObservation.initialFailure -ceq $engineObservation.initialFailure) 'Terminal engine evidence changed after observation.'
     $after=Save-Preferences 'AfterClose'
     $state.resetRecordAfterClose=Verify-ResetRecord $after
     Require ($after.isolatedFingerprint -ceq $startup.isolatedFingerprint) 'Reset record changed between startup and shutdown.'
     $state.engineDisplayPreferencesChanged=($startup.engineFingerprint -cne $before.engineFingerprint -or $after.engineFingerprint -cne $before.engineFingerprint)
     foreach($f in $state.historicalEvidence){Require ((Get-FileHash -LiteralPath $f.path).Hash -ceq $f.sha256) 'Historical evidence changed.'}
-    $state.status='Passed'; $state.phase='Completed'
+    $state.status=if($engineObservation.outcome -ceq 'RecoveredAfterInitialFailure'){'RecoveredAfterInitialFailure'}else{'Passed'}
+    $state.phase='Completed'
 } catch {
     $failure=$_.ToString(); $state.status='Failed'; $state.error=$failure
     try {Save-State} catch {Write-Warning ('Failed status could not be saved before cleanup: '+$_.ToString())}
@@ -241,7 +272,7 @@ try {
         $state.cleanup=$cleanup
         if($cleanup.error){$state.status='Failed'; if(!$failure){$failure=$cleanup.error; $state.error=$failure}}
     }
-    if($state.status -ne 'Passed' -and $before -and $qaId){
+    if($state.status -eq 'Failed' -and $before -and $qaId){
         try {
             $last=Save-Preferences 'AfterFailureCleanup'
             $state.productionFingerprintUnchangedAfterFailure=($last.productionFingerprint -ceq $before.productionFingerprint)
@@ -259,5 +290,8 @@ try {
         ConvertTo-Json -InputObject $manifest -Depth 4|Set-Content -LiteralPath (Join-Path $OutputDir 'ArchiveManifest.json') -Encoding UTF8
     }
 }
-if($state.status -ne 'Passed'){throw "Startup reset verification failed: $($state.error)"}
-Write-Output 'PASS: isolated startup reset verified by engine, native window, persistence and graceful exit.'
+if($state.status -eq 'RecoveredAfterInitialFailure'){
+    Write-Output 'RECOVERED AFTER INITIAL FAILURE: terminal native borderless recovery verified by engine, native window, persistence and graceful exit; not a clean initial startup pass.'
+} elseif($state.status -eq 'Passed'){
+    Write-Output 'PASS: isolated startup reset verified by engine, native window, persistence and graceful exit.'
+} else {throw "Startup reset verification failed: $($state.error)"}

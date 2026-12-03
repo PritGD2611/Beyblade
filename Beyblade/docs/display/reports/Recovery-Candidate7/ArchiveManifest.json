@@ -1,0 +1,120 @@
+{
+  "Scope": "Original isolated role files only; absent roots not synthesized",
+  "Run": "Recovery-Candidate7",
+  "OrchestratorExit": 0,
+  "Roles": [
+    {
+      "Role": "host",
+      "RootId": "5def40e85d934fce93168c5a58cc3768",
+      "SourceRoot": "C:\\Users\\Prit\\AppData\\LocalLow\\DefaultCompany\\Beyblade\\OnlineQA\\5def40e85d934fce93168c5a58cc3768",
+      "RootExists": true,
+      "ProfileExists": false,
+      "BackupExists": false,
+      "NoLocalRewardsMarkers": 9,
+      "FileCount": 3,
+      "Files": [
+        {
+          "SourceRelativePath": "Replays\\replay-873b1f942c294a65b7c63742f617f9f1.json",
+          "ArchiveRelativePath": "IsolatedData\\host\\5def40e85d934fce93168c5a58cc3768\\Replays\\replay-873b1f942c294a65b7c63742f617f9f1.json",
+          "Bytes": 815436,
+          "SourceSHA256": "DADB8C7B55B92DA19EF9DA03E85696C692A5386D47A75F39BC53C2407B8E1341",
+          "CopySHA256": "DADB8C7B55B92DA19EF9DA03E85696C692A5386D47A75F39BC53C2407B8E1341"
+        },
+        {
+          "SourceRelativePath": "Replays\\replay-b2963e0d316b43d79b85de997b9bd759.json",
+          "ArchiveRelativePath": "IsolatedData\\host\\5def40e85d934fce93168c5a58cc3768\\Replays\\replay-b2963e0d316b43d79b85de997b9bd759.json",
+          "Bytes": 1030351,
+          "SourceSHA256": "F35BA35ABA51673823B3D070C77873601AA9BD2720AB1369EEC4526EF2507B69",
+          "CopySHA256": "F35BA35ABA51673823B3D070C77873601AA9BD2720AB1369EEC4526EF2507B69"
+        },
+        {
+          "SourceRelativePath": "Replays\\replay-c09d37ccabf74b95a243139ff583f1b4.json",
+          "ArchiveRelativePath": "IsolatedData\\host\\5def40e85d934fce93168c5a58cc3768\\Replays\\replay-c09d37ccabf74b95a243139ff583f1b4.json",
+          "Bytes": 4975,
+          "SourceSHA256": "EFC1268F72F2745F68F943EFE6FFF9248FA0F1D4FDA8530C99C6A5E1A32D08C4",
+          "CopySHA256": "EFC1268F72F2745F68F943EFE6FFF9248FA0F1D4FDA8530C99C6A5E1A32D08C4"
+        }
+      ]
+    },
+    {
+      "Role": "guest",
+      "RootId": "5df26a7be4a74e7599b49bbcd777d31c",
+      "SourceRoot": "C:\\Users\\Prit\\AppData\\LocalLow\\DefaultCompany\\Beyblade\\OnlineQA\\5df26a7be4a74e7599b49bbcd777d31c",
+      "RootExists": false,
+      "ProfileExists": false,
+      "BackupExists": false,
+      "NoLocalRewardsMarkers": 9,
+      "FileCount": 0,
+      "Files": []
+    },
+    {
+      "Role": "incompatible",
+      "RootId": "3c1f70ad520349fe9f4735b543d586ab",
+      "SourceRoot": "C:\\Users\\Prit\\AppData\\LocalLow\\DefaultCompany\\Beyblade\\OnlineQA\\3c1f70ad520349fe9f4735b543d586ab",
+      "RootExists": false,
+      "ProfileExists": false,
+      "BackupExists": false,
+      "NoLocalRewardsMarkers": 1,
+      "FileCount": 0,
+      "Files": []
+    },
+    {
+      "Role": "protocol",
+      "RootId": "15f55cacd6404b32a4bb2a657d2ffd7b",
+      "SourceRoot": "C:\\Users\\Prit\\AppData\\LocalLow\\DefaultCompany\\Beyblade\\OnlineQA\\15f55cacd6404b32a4bb2a657d2ffd7b",
+      "RootExists": false,
+      "ProfileExists": false,
+      "BackupExists": false,
+      "NoLocalRewardsMarkers": 1,
+      "FileCount": 0,
+      "Files": []
+    },
+    {
+      "Role": "third",
+      "RootId": "f11368407ead43feb80c70cdda33ad94",
+      "SourceRoot": "C:\\Users\\Prit\\AppData\\LocalLow\\DefaultCompany\\Beyblade\\OnlineQA\\f11368407ead43feb80c70cdda33ad94",
+      "RootExists": false,
+      "ProfileExists": false,
+      "BackupExists": false,
+      "NoLocalRewardsMarkers": 1,
+      "FileCount": 0,
+      "Files": []
+    },
+    {
+      "Role": "replay",
+      "RootId": "460fa817cd3b4dc0ae66768e3151e881",
+      "SourceRoot": "C:\\Users\\Prit\\AppData\\LocalLow\\DefaultCompany\\Beyblade\\OnlineQA\\460fa817cd3b4dc0ae66768e3151e881",
+      "RootExists": true,
+      "ProfileExists": false,
+      "BackupExists": false,
+      "NoLocalRewardsMarkers": 1,
+      "FileCount": 3,
+      "Files": [
+        {
+          "SourceRelativePath": "Replays\\replay-873b1f942c294a65b7c63742f617f9f1.json",
+          "ArchiveRelativePath": "IsolatedData\\replay\\460fa817cd3b4dc0ae66768e3151e881\\Replays\\replay-873b1f942c294a65b7c63742f617f9f1.json",
+          "Bytes": 815436,
+          "SourceSHA256": "DADB8C7B55B92DA19EF9DA03E85696C692A5386D47A75F39BC53C2407B8E1341",
+          "CopySHA256": "DADB8C7B55B92DA19EF9DA03E85696C692A5386D47A75F39BC53C2407B8E1341"
+        },
+        {
+          "SourceRelativePath": "Replays\\replay-b2963e0d316b43d79b85de997b9bd759.json",
+          "ArchiveRelativePath": "IsolatedData\\replay\\460fa817cd3b4dc0ae66768e3151e881\\Replays\\replay-b2963e0d316b43d79b85de997b9bd759.json",
+          "Bytes": 1030351,
+          "SourceSHA256": "F35BA35ABA51673823B3D070C77873601AA9BD2720AB1369EEC4526EF2507B69",
+          "CopySHA256": "F35BA35ABA51673823B3D070C77873601AA9BD2720AB1369EEC4526EF2507B69"
+        },
+        {
+          "SourceRelativePath": "Replays\\replay-c09d37ccabf74b95a243139ff583f1b4.json",
+          "ArchiveRelativePath": "IsolatedData\\replay\\460fa817cd3b4dc0ae66768e3151e881\\Replays\\replay-c09d37ccabf74b95a243139ff583f1b4.json",
+          "Bytes": 4975,
+          "SourceSHA256": "EFC1268F72F2745F68F943EFE6FFF9248FA0F1D4FDA8530C99C6A5E1A32D08C4",
+          "CopySHA256": "EFC1268F72F2745F68F943EFE6FFF9248FA0F1D4FDA8530C99C6A5E1A32D08C4"
+        }
+      ]
+    }
+  ],
+  "FileCount": 6,
+  "TotalBytes": 3701524,
+  "AllSourceCopyHashesMatch": true
+}
