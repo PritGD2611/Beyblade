@@ -102,6 +102,32 @@ namespace BeybladeCombat
                 if (stateManager.GetResolutions(stateManager.Actual.MonitorId).Count > 0)
                 {
                     yield return Click("Display mode +");
+                    var initialExclusiveDraft = Field<DisplayConfiguration>(game, "_displayDraft");
+                    Check(initialExclusiveDraft.Mode == FullScreenMode.ExclusiveFullScreen, "UI chose exclusive mode from actual enumerated options");
+                    var modes = stateManager.GetResolutions(initialExclusiveDraft.MonitorId);
+                    bool supportsAlternateRate = modes.Any(m => m.RefreshRates != null && m.RefreshRates.Length > 1);
+                    bool selectedAlternateRate = false;
+                    if (supportsAlternateRate)
+                    {
+                        for (int i = 0; i < modes.Count && !HasButton("Refresh rate +"); i++)
+                            yield return Click("Resolution +");
+                        Check(HasButton("Refresh rate +"), "actual supported resolution exposes alternate refresh options");
+                        var beforeRate = Field<DisplayConfiguration>(game, "_displayDraft");
+                        yield return Click("Refresh rate +");
+                        var afterRate = Field<DisplayConfiguration>(game, "_displayDraft");
+                        Check(!SameStateRate(beforeRate.RefreshNumerator, beforeRate.RefreshDenominator,
+                            afterRate.RefreshNumerator, afterRate.RefreshDenominator), "real UI selected a different rational refresh rate");
+                        Check(modes.Any(m => m.Width == afterRate.Width && m.Height == afterRate.Height && m.RefreshRates != null &&
+                            m.RefreshRates.Any(rate => SameStateRate(rate.numerator, rate.denominator,
+                                afterRate.RefreshNumerator, afterRate.RefreshDenominator))), "selected refresh is an enumerated mode");
+                        selectedAlternateRate = true;
+                    }
+                    else
+                    {
+                        Check(!HasButton("Refresh rate +") && !HasButton("Refresh rate -"), "refresh steppers disabled without alternate supported rates");
+                        Debug.LogWarning(Prefix + " UNVERIFIED alternate refresh selection: no resolution with multiple enumerated rates");
+                    }
+                    var requestedExclusive = Field<DisplayConfiguration>(game, "_displayDraft");
                     yield return Click("Apply display settings");
                     deadline = Time.realtimeSinceStartup + 15f;
                     while (!stateManager.AwaitingConfirmation && stateManager.IsApplying && Time.realtimeSinceStartup < deadline)
@@ -111,9 +137,13 @@ namespace BeybladeCombat
                         yield return WaitDisplayConfirmation(FullScreenMode.ExclusiveFullScreen);
                         var exclusive = stateManager.Chosen;
                         CheckStateActual(exclusive, "exclusive candidate");
+                        Check(exclusive.Width == requestedExclusive.Width && exclusive.Height == requestedExclusive.Height &&
+                            SameStateRate(exclusive.RefreshNumerator, exclusive.RefreshDenominator,
+                                requestedExclusive.RefreshNumerator, requestedExclusive.RefreshDenominator), "engine applied selected exclusive size and refresh without substitution");
                         Check(stateManager.Confirmed.Equals(fullscreen), "exclusive candidate not committed");
                         CheckSaved(fullscreen, "exclusive pending record");
                         yield return Capture("state-05-exclusive-confirmation");
+                        if (selectedAlternateRate) yield return Capture("state-extra-selected-refresh");
                         yield return Click("Revert");
                         yield return WaitDisplaySettled();
                         CheckStateActual(fullscreen, "exclusive Revert");
@@ -129,6 +159,56 @@ namespace BeybladeCombat
                     }
                 }
                 else Debug.LogWarning(Prefix + " UNVERIFIED exclusive fullscreen: no enumerated modes");
+
+                phase = "actual monitor selection";
+                if (stateManager.Monitors.Count > 1)
+                {
+                    Check(HasButton("Monitor +"), "monitor stepper enabled on multiple connected monitors");
+                    yield return Click("Monitor +");
+                    var target = Field<DisplayConfiguration>(game, "_displayDraft");
+                    Check(target.MonitorId != fullscreen.MonitorId && stateManager.Monitors.Any(m => m.Id == target.MonitorId),
+                        "UI selects a different actually enumerated monitor");
+                    var nativeTarget = stateManager.GetNativeResolution(target.MonitorId);
+                    Check(nativeTarget.width > 0 && nativeTarget.height > 0 && target.Width == nativeTarget.width &&
+                        target.Height == nativeTarget.height, "borderless draft uses target monitor native size");
+                    CheckStateActual(fullscreen, "monitor draft has not moved window");
+                    CheckSaved(fullscreen, "monitor draft has not committed");
+                    yield return Click("Apply display settings");
+                    deadline = Time.realtimeSinceStartup + 20f;
+                    while (!stateManager.AwaitingConfirmation && stateManager.IsApplying && Time.realtimeSinceStartup < deadline)
+                        yield return null;
+                    if (stateManager.AwaitingConfirmation)
+                    {
+                        yield return WaitDisplayConfirmation(FullScreenMode.FullScreenWindow);
+                        var moved = stateManager.Chosen;
+                        Check(moved.MonitorId == target.MonitorId && stateManager.Actual.MonitorId == target.MonitorId,
+                            "native engine reports selected monitor");
+                        Check(moved.Width == nativeTarget.width && moved.Height == nativeTarget.height,
+                            "selected physical monitor uses its actual native resolution");
+                        var selectedMonitor = stateManager.Monitors.Single(m => m.Id == target.MonitorId);
+                        Check(Screen.mainWindowDisplayInfo.Equals(selectedMonitor.Display), "Unity main window display matches enumerated target");
+                        CheckStateActual(moved, "monitor candidate");
+                        CheckSaved(fullscreen, "monitor candidate still unconfirmed");
+                        yield return Capture("state-extra-monitor-confirmation");
+                        yield return Click("Revert");
+                        yield return WaitDisplaySettled();
+                        CheckStateActual(fullscreen, "monitor rollback");
+                        CheckSaved(fullscreen, "monitor rollback preserved committed record");
+                    }
+                    else
+                    {
+                        Check(!stateManager.IsApplying && stateManager.Status.IndexOf("failed", StringComparison.OrdinalIgnoreCase) >= 0,
+                            "unapplied monitor request honestly reports failure");
+                        CheckStateActual(fullscreen, "failed monitor transfer restored original monitor");
+                        CheckSaved(fullscreen, "failed monitor transfer retained previous record");
+                        Debug.LogWarning(Prefix + " UNVERIFIED monitor switching: " + stateManager.Status);
+                    }
+                }
+                else
+                {
+                    Check(!HasButton("Monitor +") && !HasButton("Monitor -"), "monitor steppers disabled without alternate monitor");
+                    Debug.LogWarning(Prefix + " UNVERIFIED monitor switching: no second connected monitor");
+                }
 
                 phase = "non-risky frame pacing and native reset";
                 yield return Click("VSync +");
@@ -195,6 +275,7 @@ namespace BeybladeCombat
             Check(actual.Mode == expected.Mode && actual.Width == expected.Width && actual.Height == expected.Height &&
                 actual.Mode == Screen.fullScreenMode && actual.Width == Screen.width && actual.Height == Screen.height,
                 context + " actual Unity mode and dimensions: " + actual.Mode + " " + actual.Width + "x" + actual.Height);
+            Check(actual.MonitorId == expected.MonitorId, context + " actual monitor identity");
             Check(actual.VSync == expected.VSync && actual.FpsCap == expected.FpsCap &&
                 actual.VSync == (QualitySettings.vSyncCount > 0) && actual.FpsCap == Application.targetFrameRate,
                 context + " actual engine pacing");
@@ -204,6 +285,8 @@ namespace BeybladeCombat
                     (ulong)expected.RefreshNumerator * actual.RefreshRate.denominator,
                     context + " actual exclusive refresh");
         }
+
+        static bool SameStateRate(uint a, uint b, uint c, uint d) => b != 0 && d != 0 && (ulong)a * d == (ulong)c * b;
 
         void CheckSaved(DisplayConfiguration expected, string context)
         {

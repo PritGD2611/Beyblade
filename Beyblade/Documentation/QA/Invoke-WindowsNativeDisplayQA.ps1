@@ -57,15 +57,32 @@ function PreferenceFingerprint([string]$recordKey='display.v2.confirmed') {
 }
 function ProductionFingerprint { PreferenceFingerprint 'display.v2.confirmed' }
 function Mark { if(Test-Path -LiteralPath $log){return @(Get-Content -LiteralPath $log).Count}; return 0 }
+function Find-EngineException([string[]]$lines,[int]$from) {
+    # Match Unity/Mono exception headers, not warnings, filenames, or stack frames.
+    for($i=$from;$i -lt $lines.Count;$i++){
+        if($lines[$i] -match '^\s*(?:Unhandled Exception:\s*)?(?:[\w.]+\.)?\w*Exception\s*:'){
+            return [ordered]@{lineNumber=($i+1);message=$lines[$i].Trim()}
+        }
+    }
+    return $null
+}
 function Wait-Log([int]$from,[string]$pattern,[int]$seconds=12) {
     $deadline=[DateTime]::UtcNow.AddSeconds($seconds)
     do {
         $player.Refresh()
-        if($player.HasExited){throw "Player exited before log marker: $pattern"}
         if(Test-Path -LiteralPath $log){
             $lines=@(Get-Content -LiteralPath $log -ErrorAction Stop)
+            # Read exceptions before checking success or process exit, so the actual
+            # failure wins over an older marker or a generic timeout/exit error.
+            $failure=Find-EngineException $lines $from
+            if($null -ne $failure){
+                $state['engineException']=[ordered]@{log=$log;lineNumber=$failure.lineNumber;message=$failure.message;awaitedMarker=$pattern}
+                throw "Engine exception in $([IO.Path]::GetFileName($log)) line $($failure.lineNumber): $($failure.message)"
+            }
+            if($player.HasExited){throw "Player exited ($($player.ExitCode)) before log marker: $pattern"}
             for($i=$from;$i -lt $lines.Count;$i++){if($lines[$i] -match $pattern){return $lines[$i]}}
         }
+        if($player.HasExited){throw "Player exited ($($player.ExitCode)) before log marker: $pattern"}
         Start-Sleep -Milliseconds 100
     } while([DateTime]::UtcNow -lt $deadline)
     throw "Timed out waiting for new engine log marker: $pattern"
@@ -268,7 +285,20 @@ try {
     throw
 } finally {
     # Close only the process started by this script, never unrelated applications.
-    if($player -and !$player.HasExited){[void]$player.CloseMainWindow()}
+    if($player){
+        $cleanup=[ordered]@{pid=$player.Id;closeRequested=$false;exited=$false;exitCode=$null;error=$null}
+        try {
+            $player.Refresh()
+            if(!$player.HasExited){
+                $cleanup.closeRequested=$player.CloseMainWindow()
+                if(!$player.WaitForExit(15000)){$cleanup.error='Player did not exit after normal close; manual cleanup required.'}
+            }
+            $cleanup.exited=$player.HasExited
+            if($cleanup.exited){$cleanup.exitCode=$player.ExitCode}
+        } catch { $cleanup.error=$_.ToString() }
+        $state['cleanup']=$cleanup
+        if($cleanup.error){Write-Warning $cleanup.error}
+    }
     $state.finishedUtc=[DateTime]::UtcNow.ToString('o')
     Save-State
 }

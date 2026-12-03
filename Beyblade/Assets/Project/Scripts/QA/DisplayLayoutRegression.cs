@@ -6,6 +6,7 @@ using System.Linq;
 using UnityEngine;
 using UnityEngine.EventSystems;
 using UnityEngine.UI;
+using BeybladeCombat.Vfx;
 
 namespace BeybladeCombat
 {
@@ -186,12 +187,121 @@ namespace BeybladeCombat
             yield return Click("Play");
             yield return AuditLayout("setup-125", "Configuration");
             yield return Click("Main menu");
+            // Supplemental screens run after the original matrix route so the
+            // historical 39 capture labels and their state remain comparable.
+            yield return AuditDisplayVfx();
+            yield return AuditLockedArena();
             LayoutRecord("pause", "UNVERIFIED", "screen-absent", "", "No independent live Pause screen in coordinator; replay pause captured instead.");
             Debug.Log(Prefix + " LAYOUT_COMPLETE screens=" + layoutScreens + " issues=" + layoutIssues + " report=" + layoutReport);
             Check(layoutIssues == 0, "layout matrix cell has zero findings (see layout.tsv)");
         }
 
         string layoutRequestedSize;
+
+        IEnumerator AuditDisplayVfx()
+        {
+            yield return SetQaHudScale(1f);
+            yield return Click("Settings");
+            yield return Click("Accessibility");
+            if (profile.Settings.HighContrast) yield return Click("Toggle high contrast");
+            yield return Click("Settings");
+            yield return Click("VFX quality");
+            Check(HasButton("VFX testbed"), "layout matrix includes the opt-in VFX testbed");
+            yield return Click("VFX High");
+            yield return Click("VFX testbed");
+            var arena = Field<ArenaPresentation>(game, "_arena");
+            var surge = Field<SpecialMoveCinematic>(arena, "_powerSurge");
+            Check(arena.TestbedViewportActive && ScreenName == "VfxTestbed", "actual testbed viewport active");
+            yield return AuditLayout("extra-vfx-testbed", "VfxTestbed");
+            foreach (string variant in new[] { "Astral Wings", "Fire Phoenix", "Storm Dragon" })
+            {
+                yield return Click("Special Move: " + variant);
+                Check(surge.Active && surge.VariantName == variant, "actual testbed Surge " + variant);
+                surge.Advance(Mathf.Max(0, 2.65f - surge.Elapsed));
+                yield return AuditLayout("extra-surge-" + variant.ToLowerInvariant().Replace(' ', '-'), "VfxTestbed", surge);
+                Check(surge.Active, "Surge stayed active through capture: " + variant);
+                arena.CancelPowerSurge();
+            }
+            yield return Click("Return to VFX quality");
+            Check(!arena.TestbedViewportActive && !surge.Active, "testbed exit restores arena viewport and ends cinematic");
+            yield return Click("Main menu");
+        }
+
+        IEnumerator AuditLockedArena()
+        {
+            // Editor GameView deliberately cannot Apply native manager changes.
+            if (IsEditorLayoutRequested)
+            {
+                LayoutRecord("extra-lock-aspect", "UNVERIFIED", "editor-native-apply", "", "Native display manager rejects Apply in Editor; lock setting requires standalone evidence.");
+                yield break;
+            }
+            var manager = DisplaySettingsManager.Instance;
+            Check(manager && !manager.Confirmed.LockAspect, "adaptive baseline retained until supplemental lock test");
+            yield return Click("Settings");
+            yield return Click("Display settings");
+            yield return Click("Camera framing +");
+            yield return Click("Apply display settings");
+            float deadline = Time.realtimeSinceStartup + 12f;
+            while (manager.IsApplying && Time.realtimeSinceStartup < deadline) yield return null;
+            Check(!manager.IsApplying && !manager.AwaitingConfirmation && manager.Confirmed.LockAspect,
+                "real camera framing lock committed without a geometry change");
+            Check(Screen.width == displayWidth && Screen.height == displayHeight, "lock preserves native matrix dimensions");
+            yield return Click("Back to settings");
+            yield return Click("Main menu");
+            yield return Click("Play");
+            for (int i = 0; i < 7 && Field<int>(game, "_normalCompetitorCount") != 2; i++)
+                yield return Click("Competitors: " + Field<int>(game, "_normalCompetitorCount"));
+            Check(Field<int>(game, "_normalCompetitorCount") == 2, "supplemental lock uses real duel setup");
+            yield return Click("Select stadium");
+            yield return Click("Confirm arena");
+            yield return Click("Prepare launch");
+            deadline = Time.realtimeSinceStartup + 8f;
+            while ((Field<float>(game, "_charge") < .65f || Field<float>(game, "_charge") > .92f) &&
+                Time.realtimeSinceStartup < deadline) yield return null;
+            CheckQuiet(Field<float>(game, "_charge") >= .65f && Field<float>(game, "_charge") <= .92f,
+                "supplemental locked launch charge reached playable band");
+            yield return Click("LAUNCH");
+            var match = Field<BattleMatch>(game, "_match");
+            Check(ScreenName == "Battle" && match != null && match.Count == 2, "actual locked duel");
+            yield return AuditLayout("extra-locked-battle", "Battle");
+            CheckLockedViewport("extra-locked-battle");
+            var timing = Field<SimulationDebugView>(game, "_simulationDebug");
+            deadline = Time.realtimeSinceStartup + 90f;
+            while (!match.Finished)
+            {
+                CheckQuiet(Time.realtimeSinceStartup < deadline, "supplemental locked duel deadline");
+                for (int step = 0; step < 120 && !match.Finished; step++) timing.MeasureStep(match, 1f / 120f);
+                yield return null;
+            }
+            yield return AwaitResult(MatchMode.SinglePlayer, Difficulty.Normal);
+            yield return Click("Replay");
+            yield return Click("Replay pause");
+            yield return AuditLayout("extra-locked-replay", "Replay");
+            CheckLockedViewport("extra-locked-replay");
+            yield return Click("Return to results");
+            yield return Click("Main menu");
+            yield return Click("Settings");
+            yield return Click("Display settings");
+            yield return Click("Camera framing +");
+            yield return Click("Apply display settings");
+            deadline = Time.realtimeSinceStartup + 12f;
+            while (manager.IsApplying && Time.realtimeSinceStartup < deadline) yield return null;
+            Check(!manager.IsApplying && !manager.AwaitingConfirmation && !manager.Confirmed.LockAspect,
+                "adaptive framing restored after supplemental captures");
+            yield return Click("Back to settings");
+            yield return Click("Main menu");
+        }
+
+        void CheckLockedViewport(string label)
+        {
+            var camera = Camera.main;
+            Check(camera && camera.pixelRect.height > 0, "actual camera viewport available");
+            Rect pixels = camera.pixelRect;
+            if (!LayoutContains(new Rect(0, 0, Screen.width, Screen.height), pixels) ||
+                Mathf.Abs(pixels.width / pixels.height - 16f / 9f) > .015f)
+                LayoutRecord(label, "FAIL", "locked-viewport", "arena camera", "pixelRect=" + pixels);
+            else LayoutRecord(label, "PASS", "locked-viewport", "arena camera", "pixelRect=" + pixels);
+        }
         static string LayoutClean(string value) => (value ?? "").Replace("\t", " ").Replace("\r", " ").Replace("\n", " ");
         void LayoutRecord(string screen, string severity, string check, string element, string detail)
         {
@@ -289,7 +399,7 @@ namespace BeybladeCombat
             return hits.Count > 0 && hits[0].gameObject.transform.IsChildOf(control.transform);
         }
 
-        IEnumerator AuditLayout(string label, string expectedScreen)
+        IEnumerator AuditLayout(string label, string expectedScreen, SpecialMoveCinematic activeSurge = null)
         {
             phase = "layout " + label;
             yield return null;
@@ -302,6 +412,20 @@ namespace BeybladeCombat
                 .Where(s => s.isActiveAndEnabled && !(s is Scrollbar)).ToArray();
             var texts = hud.GetComponentsInChildren<Text>(false)
                 .Where(t => t.isActiveAndEnabled && !string.IsNullOrWhiteSpace(t.text) && t.color.a > .01f).ToArray();
+            if (activeSurge != null)
+            {
+                var overlay = Field<GameObject>(activeSurge, "_overlay");
+                Check(overlay && overlay.activeInHierarchy && activeSurge.View, "actual Surge overlay and render texture visible");
+                var group = overlay.GetComponent<CanvasGroup>();
+                Check(group && !group.blocksRaycasts && !group.interactable, "Surge overlay noninteractive");
+                var frame = overlay.transform.Find("Cinematic frame") as RectTransform;
+                Check(frame, "Surge frame exists");
+                var frameBounds = LayoutBounds(frame);
+                if (!LayoutContains(layoutSafe, frameBounds))
+                    LayoutRecord(label, "FAIL", "surge-frame-clipped", LayoutPath(frame), "frame=" + frameBounds + " safe=" + layoutSafe);
+                texts = texts.Concat(overlay.GetComponentsInChildren<Text>(false)
+                    .Where(t => t.isActiveAndEnabled && !string.IsNullOrWhiteSpace(t.text) && t.color.a > .01f)).ToArray();
+            }
             var scrolls = hud.GetComponentsInChildren<ScrollRect>(false).Where(s => s.isActiveAndEnabled).ToArray();
             var saved = scrolls.Select(s => s.normalizedPosition).ToArray();
             Check(controls.Length > 0, label + " contains active controls");
