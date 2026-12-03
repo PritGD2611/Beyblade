@@ -12,7 +12,6 @@ using System.Runtime.InteropServices;
 public static class BcsNativeQaInput {
     [DllImport("user32.dll")] public static extern bool SetForegroundWindow(IntPtr hwnd);
     [DllImport("user32.dll")] public static extern IntPtr GetForegroundWindow();
-    [DllImport("user32.dll")] public static extern short GetAsyncKeyState(int key);
     [DllImport("user32.dll")] public static extern uint GetWindowThreadProcessId(IntPtr hwnd,out uint pid);
     [DllImport("kernel32.dll")] public static extern uint GetCurrentThreadId();
     [DllImport("user32.dll")] public static extern bool IsIconic(IntPtr hwnd);
@@ -40,11 +39,6 @@ public static class BcsNativeQaInput {
         var handle=OpenInputDesktop(0,false,1);
         if(handle==IntPtr.Zero) return null;
         try { return DesktopName(handle); } finally { CloseDesktop(handle); }
-    }
-    public static int[] HeldKeys() {
-        var held=new System.Collections.Generic.List<int>();
-        for(int key=1;key<=254;key++) if((GetAsyncKeyState(key)&0x8000)!=0) held.Add(key);
-        return held.ToArray();
     }
     public static string ActivateOwned(IntPtr hwnd,uint pid,int timeoutMs) {
         if(Owner(hwnd)!=pid) return "owner-mismatch";
@@ -176,22 +170,6 @@ function Focus {
     $attempt['foregroundPidAfter']=[BcsNativeQaInput]::Owner([BcsNativeQaInput]::GetForegroundWindow())
     throw "Cannot focus owned player HWND ($($attempt.method)). Run on unlocked interactive Windows desktop or manually activate the player."
 }
-function Wait-NeutralInput {
-    Phase 'Input: wait for neutral keyboard and mouse'
-    # Observe only; never release a key held by the operator or inject into another app.
-    $deadline=[DateTime]::UtcNow.AddSeconds(5)
-    $quietSince=$null
-    do {
-        Require ([BcsNativeQaInput]::GetForegroundWindow() -eq (Window)) 'Foreground lost while waiting for neutral input.'
-        $held=@([BcsNativeQaInput]::HeldKeys())
-        if($held.Count -eq 0){
-            if($null -eq $quietSince){$quietSince=[DateTime]::UtcNow}
-            if(([DateTime]::UtcNow-$quietSince).TotalMilliseconds -ge 300){return}
-        }else{$quietSince=$null}
-        Start-Sleep -Milliseconds 50
-    }while([DateTime]::UtcNow -lt $deadline)
-    throw 'Keyboard/mouse did not become neutral on the owned foreground window.'
-}
 function Wait-NativeInputReady {
     Phase 'Input: initial readiness'
     Focus
@@ -201,8 +179,7 @@ function Wait-NativeInputReady {
     $marker=Wait-Log 0 $pattern 30
     Require ($marker -match '\bfocused=True\b' -and $marker -match '\bscreen=Menu\b' -and $marker -match '\benabled=True\b' -and $marker -match '\bidle=True\b') "Game readiness marker was not ready: $marker"
     Require ([BcsNativeQaInput]::GetForegroundWindow() -eq (Window)) 'Foreground lost after game input readiness marker.'
-    Wait-NeutralInput
-    $state['inputReadiness']=[ordered]@{log=$log;marker=$marker;observedUtc=[DateTime]::UtcNow.ToString('o');neutral=$true;playerPid=$player.Id}
+    $state['inputReadiness']=[ordered]@{log=$log;marker=$marker;observedUtc=[DateTime]::UtcNow.ToString('o');foregroundVerified=$true;playerPid=$player.Id}
     $script:inputReady=$true
     Save-State
 }
@@ -210,7 +187,6 @@ function Key([byte]$key,[switch]$Alt) {
     Phase ('Input: prepare key 0x{0:X2}' -f $key)
     Require $inputReady 'Native keyboard input attempted before game readiness was verified.'
     Focus
-    Wait-NeutralInput
     Require ([BcsNativeQaInput]::GetForegroundWindow() -eq (Window)) 'Foreground lost before keyboard input.'
     $script:lastInputLogOffset=Mark
     Phase ('Input: send key once 0x{0:X2}' -f $key)
@@ -312,7 +288,6 @@ function Close-Player {
 function Drag-Resize($snapshot) {
     Phase 'Resize: prepare owned window'
     Focus
-    Wait-NeutralInput
     Require ([BcsNativeQaInput]::GetForegroundWindow() -eq (Window)) 'Foreground lost before mouse input.'
     Phase 'Resize: drag owned window'
     $prior=[BcsNativeQaInput]::SetThreadDpiAwarenessContext([IntPtr](-4))
