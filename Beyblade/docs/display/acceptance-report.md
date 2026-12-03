@@ -40,7 +40,7 @@ Baseline 1280×1024 at 100% HUD scale did not reproduce the reported cut-off Set
 | 5 | F11/Alt+Enter, 15s auto-revert, reset | **Implemented; pending standalone.** `CombatGame.Display.cs:307–347` routes F11 and avoids native Alt+Enter double trigger, handles Keep/Revert, Escape and countdown. Manager waits for readback before confirmation, uses real-time deadline, restores confirmed state, supports `-reset-display` and safe reset. Need actual key presses, candidate verification, timeout, unchanged confirmed record and next launch, recovery. |
 | 6 | All screens, aspect ratios and 2/4/8 HUD, no clip/overlap | **Pending final matrix.** `GameHud.cs` derives safe area and centered max aspect, recalculates virtual scale, keeps backgrounds full. New layout harness audits real coordinator routes, physical font floor 10px, scroll reveal/raycast, siblings and text bounds. Connected eight-slot roster and separate live pause are not covered by disconnected capacity selection/replay pause. Three high-resolution native cells clamped in baseline; Editor virtual layout can separately verify rendered geometry only. |
 | 7 | Arena, previews and VFX adapt without crop/stretch/blur | **Implemented in source; pending evidence.** `ArenaPresentation`, `ArenaCinematics`, indexed presentation, `ModelPreview` and cinematic changes use aspect/pixel-rect handling, optional lock, bounded RT resizing. Need final captures across aspects, native tests for projection and real preview RT, runtime resize/VFX quality check; pure projection tests alone cannot establish visual fidelity. |
-| 8 | Existing and new tests, clean build, full report/diff/unverified list | **Pending.** Baseline artifact succeeded, no final display build or final test XML in report directory at inspection. Do not reuse historical multi-bey totals as final. Document final identity, all native test counts, compile warnings, standalone layout results, online and offline regression, and manual limitations. |
+| 8 | Existing and new tests, clean build, full report/diff/unverified list | **Pending; integrated PlayMode rerun passed.** Initial EditMode XML records 387/387 passed; initial PlayMode records 77/83 passed, six failed. Second PlayMode XML records 83/83 passed, including all six former failures. Final revision regression and build/standalone gates remain pending. Do not reuse historical multi-bey totals as final. Document final identity, all native test counts, compile warnings, standalone layout results, online and offline regression, and manual limitations. |
 
 ## Additional specification traceability (PROMPT.md 3.1–3.6 and Phase 8)
 
@@ -70,6 +70,40 @@ Baseline 1280×1024 at 100% HUD scale did not reproduce the reported cut-off Set
 - `Tests/EditMode/DisplayOptionsTests.cs`: resolution/rational refresh deduplication, minimum/fallback, 10 aspect classifications, nearest resolution/rate, stable monitor IDs and fallback, window/work area and safe-area math. `DisplayPersistenceTests.cs`: 13 pure cases for first-launch defaults, six migration cases, normalization of corrupt values, five supported caps with rational refresh. Pure migration does not establish actual PlayerPrefs round-trip, timed rollback, or real restart; native evidence required. `DisplayArenaAspectTests.cs` covers narrow/wide/extreme projection and lock rect. `Tests/PlayMode/DisplayBoundPreviewTests.cs` exercises real preview resize and texture retention. These are authored tests, not pass counts until result XML is inspected.
 - `Tests/PlayMode/DisplayVirtualLayoutTests.cs` has three explicit graphical Editor tests (2560×1440, 3440×1440, 3840×2160). Explicit tests are skipped by ordinary suite; only individually executed graphical GameView results establish virtual layout and none establish native window state. `Scripts/QA/DisplayLayoutRegression.cs` rejects actual/requested mismatch and records disconnected lobby and missing live Pause as UNVERIFIED. It uses actual 2/4/8 matches and result/replays, accelerating simulation between captures; it is not a real-time performance benchmark.
 
+## Initial integrated native tests — retained evidence, not final acceptance
+
+Read and parsed the actual NUnit XML in `reports/Native-Integrated1/` (both files present, 353129 and 93137 bytes respectively). Results are from the initial integrated source, not a final standalone build.
+
+| Suite / evidence | Total | Passed | Failed | Skipped | Inconclusive | Duration | Result |
+|---|---:|---:|---:|---:|---:|---:|---:|---|
+| `EditMode.xml` | 387 | 387 | 0 | 0 | 0 | 139.096 s | Passed |
+| `PlayMode.xml` | 83 | 77 | 6 | 0 | 0 | 65.716 s | Failed(Child) |
+
+The EditMode XML includes 15 passing `DisplayArenaAspectTests`, 21 passing `DisplayOptionsTests`, and 25 passing `DisplayPersistenceTests`; these supersede the earlier authored-scope snapshot above for executed test counts. The PlayMode XML includes the passing `DisplayBoundPreviewTests` case. The explicit graphical `DisplayVirtualLayoutTests` cases do not appear in either XML; zero reported skipped cases does not mean those explicit cases were executed.
+
+All six initial failures are retained below; each subsequently passed in the second integrated PlayMode run. Assertions identify observed failures, not independently established root causes.
+
+| Test (namespace `BeybladeCombat.Tests`) | Actual failure |
+|---|---|
+| `EighthPassHudNavigationTests.LongResultAndComparisonTextCanBePagedWithPinnedActionsAndInspectionRestoresScroll` | Expected less than 1.0f; actual 1.0f. |
+| `HudAccessibilityRuntimeTests.ReservedKeyboardChordNeverUsesGameplaySubmitOrMovementKeys` | Expected True; actual False. |
+| `TenthPassInputIsolationTests.ExceptionalSetupRestoresDisabledDeviceAndUnsubscribes` | Expected TargetInvocationException; actual null. |
+| `TenthPassInputIsolationTests.ExternalEscapeCanBecomeCurrentWithoutIsolationButNotWithIt` | Expected True; actual False. |
+| `TenthPassInputIsolationTests.HotPlugAndReenableRemainIsolatedUntilCleanup` | Setup unhandled log: InvalidOperationException: probe. |
+| `TenthPassInputIsolationTests.IsolatesEligibleDevicesAndRestoresOnlyThoseItDisabled` | Setup unhandled log: InvalidOperationException: probe. |
+
+The initial EditMode run supports pure logic and the included integration fixtures at that revision, but cannot close the final regression gate after further fixes. The initial PlayMode run is a failed suite, not a passing regression with exclusions. Preserve both original XML files. No final build, native window observation, final matrix, hardware-specific scenario, or post-fix offline/Photon acceptance is inferred from these results.
+
+## Second integrated PlayMode run — verified rerun
+
+Parsed the archived NUnit XML `reports/Native-Integrated2/PlayMode.xml` (83625 bytes).
+
+| Suite / evidence | Total | Passed | Failed | Skipped | Inconclusive | Duration | Result |
+|---|---:|---:|---:|---:|---:|---:|---|
+| `Native-Integrated2/PlayMode.xml` | 83 | 83 | 0 | 0 | 0 | 67.466 s | Passed |
+
+All six named failures from `Native-Integrated1/PlayMode.xml` were individually located in the second XML and have result `Passed`. The real bound-preview resize test also passed. The three explicit graphical virtual-layout cases remain absent from this XML and unverified. This resolves the observed initial PlayMode failures in the second integrated run; it does not change the historical failed first run or establish final-release revision identity. The initial 387/387 EditMode evidence is retained separately; no second EditMode result is claimed here.
+
 ## Release evidence outstanding
 
-As of inspection only the baseline display build existed in `Builds/`; no final display test/build/standalone result was observed. Populate this ledger from final evidence when present, with build GUID/hash/size, native test result XML and skipped/explicit counts, exact matrix results (including virtual evidence separately), Win32 observation JSON plus matching engine logs and screenshots, real offline and Photon regression and the final file list. Preserve failed candidates and explain their status. Any unexecuted hardware/feature case stays UNVERIFIED and maps to the manual checklist (Phase 8, `PROMPT.md:109–118`).
+At the initial integrated test inspection, only the baseline display build existed in `Builds/`. The first XML results and successful second PlayMode run are recorded above; final revision regression, build and standalone evidence remain pending. Populate this ledger from final evidence when present, with build GUID/hash/size, native test result XML and skipped/explicit counts, exact matrix results (including virtual evidence separately), Win32 observation JSON plus matching engine logs and screenshots, real offline and Photon regression and the final file list. Preserve failed candidates and explain their status. Any unexecuted hardware/feature case stays UNVERIFIED and maps to the manual checklist (Phase 8, `PROMPT.md:109–118`).
