@@ -14,6 +14,10 @@ public static class BcsNativeQaInput {
     [DllImport("user32.dll")] public static extern IntPtr GetForegroundWindow();
     [DllImport("user32.dll")] public static extern uint GetWindowThreadProcessId(IntPtr hwnd,out uint pid);
     [DllImport("kernel32.dll")] public static extern uint GetCurrentThreadId();
+    [DllImport("user32.dll",SetLastError=true)] public static extern bool AttachThreadInput(uint source,uint target,bool attach);
+    [DllImport("user32.dll")] public static extern bool BringWindowToTop(IntPtr hwnd);
+    [StructLayout(LayoutKind.Sequential)] public struct Message { public IntPtr hwnd; public uint message; public UIntPtr wParam; public IntPtr lParam; public uint time; public int x,y; public uint lPrivate; }
+    [DllImport("user32.dll")] public static extern bool PeekMessage(out Message message,IntPtr hwnd,uint min,uint max,uint remove);
     [DllImport("user32.dll")] public static extern bool IsIconic(IntPtr hwnd);
     [DllImport("user32.dll")] public static extern IntPtr GetThreadDesktop(uint thread);
     [DllImport("user32.dll",SetLastError=true)] public static extern IntPtr OpenInputDesktop(uint flags,bool inherit,uint access);
@@ -43,21 +47,54 @@ public static class BcsNativeQaInput {
     public static string ActivateOwned(IntPtr hwnd,uint pid,int timeoutMs) {
         if(Owner(hwnd)!=pid) return "owner-mismatch";
         if(GetForegroundWindow()==hwnd) return "already-foreground";
-        // No input-queue attachment or synchronous cross-window activation on
-        // the orchestration thread. If the direct request stalls, fail closed.
+        // All potentially blocking activation/attachment is isolated on this worker.
+        // The orchestrator never injects input while an activation worker is live.
         string result="activation-denied";
+        var cancelled=new System.Threading.CancellationTokenSource();
         var worker=new System.Threading.Thread(delegate() {
+            uint current=GetCurrentThreadId(),foregroundThread=0,targetThread=0;
+            bool attachedForeground=false,attachedTarget=false;
             try {
                 if(Owner(hwnd)!=pid){result="owner-changed";return;}
                 if(IsIconic(hwnd)) ShowWindowAsync(hwnd,9);
-                if(Owner(hwnd)!=pid){result="owner-changed";return;}
+                if(cancelled.IsCancellationRequested || Owner(hwnd)!=pid){result="activation-cancelled-or-owner-changed";return;}
                 SetForegroundWindow(hwnd);
-                result=GetForegroundWindow()==hwnd ? "direct" : "activation-denied";
+                if(GetForegroundWindow()==hwnd){result="direct";return;}
+                if(cancelled.IsCancellationRequested){result="activation-cancelled";return;}
+                uint foregroundPid,targetPid;
+                foregroundThread=GetWindowThreadProcessId(GetForegroundWindow(),out foregroundPid);
+                targetThread=GetWindowThreadProcessId(hwnd,out targetPid);
+                if(targetPid!=pid || targetThread==0 || foregroundThread==0){result="thread-or-owner-unavailable";return;}
+                Message message; PeekMessage(out message,IntPtr.Zero,0,0,0);
+                if(current!=foregroundThread){
+                    attachedForeground=AttachThreadInput(current,foregroundThread,true);
+                    if(!attachedForeground){result="foreground-attach-error-"+Marshal.GetLastWin32Error();return;}
+                }
+                if(cancelled.IsCancellationRequested){result="activation-cancelled";return;}
+                if(current!=targetThread && targetThread!=foregroundThread){
+                    attachedTarget=AttachThreadInput(current,targetThread,true);
+                    if(!attachedTarget){result="target-attach-error-"+Marshal.GetLastWin32Error();return;}
+                }
+                if(cancelled.IsCancellationRequested || Owner(hwnd)!=pid){result="activation-cancelled-or-owner-changed";return;}
+                BringWindowToTop(hwnd);
+                if(cancelled.IsCancellationRequested || Owner(hwnd)!=pid){result="activation-cancelled-or-owner-changed";return;}
+                SetForegroundWindow(hwnd);
+                result=GetForegroundWindow()==hwnd ? "attached-foreground" : "activation-denied";
             } catch(Exception ex) {result="activation-error-"+ex.GetType().Name;}
+            finally {
+                // Both detach attempts must run even if the first reports failure.
+                try {
+                    if(attachedTarget && !AttachThreadInput(current,targetThread,false)) result="target-detach-error-"+Marshal.GetLastWin32Error();
+                } finally {
+                    if(attachedForeground && !AttachThreadInput(current,foregroundThread,false)) result="foreground-detach-error-"+Marshal.GetLastWin32Error();
+                }
+            }
         });
         worker.IsBackground=true;
         worker.Start();
-        return worker.Join(timeoutMs) ? result : "activation-timeout";
+        if(worker.Join(timeoutMs)){cancelled.Dispose();return result;}
+        cancelled.Cancel();
+        return "activation-timeout";
     }
 }
 '@
@@ -151,11 +188,12 @@ function Focus {
     Save-State
     Require ($callerSession -eq $player.SessionId -and $callerDesktop -and $callerDesktop -eq $inputDesktop) 'Player and QA must share the unlocked input desktop and session.'
     $attempt.method='checking-foreground'
-    Phase 'Focus: bounded direct activation'
+    Phase 'Focus: bounded owned activation and scoped attachment'
     if([BcsNativeQaInput]::GetForegroundWindow() -eq $hwnd){$attempt.method='already-foreground'}
-    else{$attempt.method=[BcsNativeQaInput]::ActivateOwned($hwnd,[uint32]$player.Id,1500)}
+    else{$attempt.method=[BcsNativeQaInput]::ActivateOwned($hwnd,[uint32]$player.Id,5000)}
     Save-State
     Require ($attempt.method -ne 'activation-timeout') 'Owned window activation timed out; no keyboard input sent.'
+    Require ($attempt.method -in @('already-foreground','direct','attached-foreground','activation-denied')) "Owned activation failed or attachment cleanup failed ($($attempt.method)); no keyboard input sent."
     if($attempt.method -eq 'activation-denied'){Write-Host 'Activate the owned QA player window manually; waiting for foreground verification.'}
     Phase 'Focus: verify owned foreground (bounded)'
     $deadline=[DateTime]::UtcNow.AddSeconds(15)
@@ -190,13 +228,19 @@ function Key([byte]$key,[switch]$Alt) {
     Require ([BcsNativeQaInput]::GetForegroundWindow() -eq (Window)) 'Foreground lost before keyboard input.'
     $script:lastInputLogOffset=Mark
     Phase ('Input: send key once 0x{0:X2}' -f $key)
-    if($Alt){[BcsNativeQaInput]::KeyDown(0x12); Start-Sleep -Milliseconds 80}
+    $hwnd=Window
+    Require ([BcsNativeQaInput]::GetForegroundWindow() -eq $hwnd) 'Foreground lost immediately before keyboard input.'
+    $altDown=$false
+    $keyDown=$false
     try {
+        if($Alt){[BcsNativeQaInput]::KeyDown(0x12); $altDown=$true; Start-Sleep -Milliseconds 80}
+        Require ([BcsNativeQaInput]::GetForegroundWindow() -eq $hwnd -and [BcsNativeQaInput]::Owner($hwnd) -eq $player.Id) 'Foreground or owner lost before key down.'
         [BcsNativeQaInput]::KeyDown($key)
+        $keyDown=$true
         Start-Sleep -Milliseconds 100
     } finally {
-        [BcsNativeQaInput]::KeyUp($key)
-        if($Alt){[BcsNativeQaInput]::KeyUp(0x12)}
+        if($keyDown){[BcsNativeQaInput]::KeyUp($key)}
+        if($altDown){[BcsNativeQaInput]::KeyUp(0x12)}
     }
     Start-Sleep -Milliseconds 150
 }
@@ -297,10 +341,14 @@ function Drag-Resize($snapshot) {
         $x=[int]$snapshot.window.right-4; $y=[int]$snapshot.window.bottom-4
         # Drag inward by 96 pixels; requires sufficient original client size.
         Require ($snapshot.client.width -gt 1120 -and $snapshot.client.height -gt 672) 'Window too small for fixed inward resize fixture.'
+        $hwnd=Window
+        Require ([BcsNativeQaInput]::GetForegroundWindow() -eq $hwnd) 'Foreground lost immediately before resize cursor movement.'
         Require ([BcsNativeQaInput]::SetCursorPos($x,$y)) 'Cannot position resize cursor.'
+        Require ([BcsNativeQaInput]::GetForegroundWindow() -eq $hwnd -and [BcsNativeQaInput]::Owner($hwnd) -eq $player.Id) 'Foreground or owner lost before mouse down.'
         [BcsNativeQaInput]::mouse_event(2,0,0,0,[UIntPtr]::Zero); $held=$true
         Start-Sleep -Milliseconds 200
         for($i=1;$i -le 6;$i++){
+            Require ([BcsNativeQaInput]::GetForegroundWindow() -eq $hwnd -and [BcsNativeQaInput]::Owner($hwnd) -eq $player.Id) 'Foreground or owner lost during drag.'
             Require ([BcsNativeQaInput]::SetCursorPos(($x-16*$i),($y-16*$i))) 'Resize cursor movement failed.'
             Start-Sleep -Milliseconds 80
         }
