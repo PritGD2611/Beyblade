@@ -209,6 +209,7 @@ namespace BeybladeCombat
             _arena.SetLocalSlot(0);_arena.SetCosmetic(null);_arena.Build(_labStadium,_labA,_labB);_arena.SetVisible(true);
             _arena.SetSpinDirections(sa.Direction,sb.Direction);
             _arena.SetCameraPhase(ArenaCameraPhase.Battle);
+            _arena.BindContactSimulation(_labMatch.Simulation);
             _simulationDebug.Configure(a,b,_labStadium.Spec,10,_arena.DebugSurfaceHeight);
             _simulationDebug.ResetTiming();_simulationDebug.SetVisible(true);
             _labPaused=inspect;_labAccumulator=0;_screen=ScreenMode.LabRunning;
@@ -242,7 +243,7 @@ namespace BeybladeCombat
                 $"LAB {state} • no rewards\nEnergy {a.Energy:F3}/{b.Energy:F3} J | stability {a.Stability:P0}/{b.Stability:P0} | wobble {a.Wobble:F1}/{b.Wobble:F1}°\n"+
                 $"Contacts top/wall {report.TopContacts}/{report.WallContacts} | peak {report.PeakImpulse:F3} N·s | height {a.Height*1000:F1}/{b.Height*1000:F1} mm | gyro {a.GyroSupport:P0}/{b.GyroSupport:P0} | landings {a.LandingCount}/{b.LandingCount}\n"+
                 $"Energy retained {report.A.EnergyRetention:P0}/{report.B.EnergyRetention:P0} | control-adjusted retention {report.A.Efficiency:P0}/{report.B.Efficiency:P0}");
-            _hud.ShowTacticalFeedback(_labPaused||_labMatch.Finished?Vector2.zero:_labMatch.Simulation.ControlA,a.ControlEnergySpent,BattleControls());
+            _hud.ShowTacticalFeedbackWithMomentum(_labPaused||_labMatch.Finished?Vector2.zero:_labMatch.Simulation.ControlA,a.ControlEnergySpent,BattleControls(),a.HitMomentum);
             _hud.ShowBattleActions(_labMatch.Finished?LabFinishedActions:_labPaused?LabPausedActions:LabRunningActions);
         }
 

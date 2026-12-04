@@ -19,6 +19,12 @@ namespace BeybladeCombat
         TopState[] _onlineStates;
         bool[] _onlineEliminated;
         string[] _onlineNames;
+        ModelPreview _onlineArenaPreview;
+        OnlineMatchState _onlineLoadoutMatch;
+        int _onlineLoadoutRound=-1, _onlineLoadoutSlot=-1, _onlineLoadoutRevision=-1;
+        TopSpec? _onlineCurrentSpec, _onlinePreviousSpec;
+        float _onlineLoadoutChangedAt;
+        string _lastOnlineSelectionAction;
         void ArchiveOnlineMatches()
         {
             if(!_online||_replayLibrary==null)return;
@@ -95,6 +101,8 @@ namespace BeybladeCombat
             _arena.SetVisible(false);_simulationDebug.SetVisible(false);_audio.StopSpin();
             ResetOnlineImpacts();
             ClearOnlineSelection();
+            HideOnlineLoadoutPreview();
+            _onlineLoadoutMatch=null;_onlineCurrentSpec=null;_onlinePreviousSpec=null;_lastOnlineSelectionAction=null;
         }
 
         async Task ReconnectOnlineAsync()
@@ -121,9 +129,76 @@ namespace BeybladeCombat
         {
             if(!m.IsSpawned)return "Waiting for room state.";
             var local=m.LocalSlot>=0?OnlineParts(m,m.LocalSlot):null;
-            string name(TopPart[] parts)=>parts==null?"Synchronizing":string.Join(" / ",parts.Select(p=>p.DisplayName));
-            string arena=m.StadiumIndex>=0&&m.StadiumIndex<_catalog.Stadiums.Length?_catalog.Stadiums[m.StadiumIndex].DisplayName:"Synchronizing";
-            return $"Your loadout: {name(local)} • {m.LocalDirection}\nArena: {arena}\n"+_onlineSelectionNotice;
+            var arena=m.StadiumIndex>=0&&m.StadiumIndex<_catalog.Stadiums.Length?_catalog.Stadiums[m.StadiumIndex]:null;
+            string text=$"Arena: {(arena?arena.DisplayName:"Synchronizing")} • {m.RoomCapacity} room slots (supports 2–8 players)";
+            if(arena)text+="\n"+arena.Description;
+            if(local==null)return "Your loadout: Synchronizing\n"+text+"\n"+_onlineSelectionNotice;
+            var spec=Spec(local,m.LocalDirection);
+            if(m.Phase==OnlineMatchPhase.Ready||m.Phase==OnlineMatchPhase.WaitingForPlayers)ObserveOnlineLoadout(m,spec);
+            var p=BattleTuning.Current.GetProfile(spec);
+            var archetype=BattleTuning.GetArchetype(spec);
+            return $"Your loadout: {string.Join(" / ",local.Select(part=>part.DisplayName))} • {m.LocalDirection}\n"+
+                $"{spec.Mass*1000:F0} g • Attack {spec.Attack:F2} • Defense {spec.Defense:F2}\nStamina {spec.Stamina:F2} • Balance {spec.Balance:F2}\n"+
+                $"{archetype} — {OnlineArchetypeDescription(archetype)}\nLaunch range {p.MinRpm:N0}–{p.MaxRpm:N0} RPM\n"+
+                string.Join("\n",local.Select(part=>$"{part.Kind}: {part.DisplayName} — {part.Description}"))+"\n"+text+"\n"+_onlineSelectionNotice;
+        }
+
+        static string OnlineArchetypeDescription(BattleArchetype archetype)
+        {
+            switch(archetype)
+            {
+                case BattleArchetype.Attack:return "Mobile, aggressive strikes.";
+                case BattleArchetype.Defense:return "Resists incoming hits and displacement.";
+                case BattleArchetype.Stamina:return "Preserves spin for longer battles.";
+                default:return "Versatile blend of offense, defense and endurance.";
+            }
+        }
+
+        void ObserveOnlineLoadout(OnlineMatchState m,TopSpec spec)
+        {
+            int slot=m.LocalSlot,revision=m.GetLoadoutRevision(slot);
+            if(_onlineLoadoutMatch!=m||_onlineLoadoutRound!=m.Round||_onlineLoadoutSlot!=slot||!_onlineCurrentSpec.HasValue)
+            {
+                _onlineLoadoutMatch=m;_onlineLoadoutRound=m.Round;_onlineLoadoutSlot=slot;
+                _onlineLoadoutRevision=revision;_onlineCurrentSpec=spec;_onlinePreviousSpec=null;_onlineLoadoutChangedAt=-1f;
+                return;
+            }
+            if(_onlineLoadoutRevision==revision)return;
+            _onlinePreviousSpec=_onlineCurrentSpec;_onlineCurrentSpec=spec;
+            _onlineLoadoutRevision=revision;_onlineLoadoutChangedAt=Time.unscaledTime;
+        }
+
+        void HideOnlineLoadoutPreview()
+        {
+            if(_onlineArenaPreview)_onlineArenaPreview.Hide();
+            if(_preview)_preview.Hide();
+        }
+
+        void ShowOnlineLoadoutPreview(OnlineMatchState m)
+        {
+            if(!m||!m.IsSpawned||(m.Phase!=OnlineMatchPhase.Ready&&m.Phase!=OnlineMatchPhase.WaitingForPlayers)||m.LocalSlot<0)return;
+            var parts=OnlineParts(m,m.LocalSlot);
+            if(parts==null||m.StadiumIndex<0||m.StadiumIndex>=_catalog.Stadiums.Length)return;
+            var stadium=_catalog.Stadiums[m.StadiumIndex];
+            if(!stadium||!stadium.Model)return;
+            var spec=Spec(parts,m.LocalDirection);
+            ObserveOnlineLoadout(m,spec);
+            if(!_onlineArenaPreview)
+            {
+                var studio=new GameObject("Online arena preview studio");
+                studio.transform.SetParent(transform,false);
+                _onlineArenaPreview=studio.AddComponent<ModelPreview>();
+            }
+            _onlineArenaPreview.SetReducedMotion(_profile.Settings.ReducedMotion);
+            _onlineArenaPreview.SetHighContrast(_profile.Settings.HighContrast);
+            _onlineArenaPreview.SetPreviewAspect(1f);
+            _onlineArenaPreview.ShowModel(stadium.Model);
+            _preview.SetSpinDirection(m.LocalDirection);
+            _preview.ShowParts(parts);
+            int selectors=(_pendingOnlineParts==null&&_pendingOnlineStadium<0)?(m.CanSelectLoadout?4:0)+(m.CanSelectStadium?1:0):0;
+            _hud.ShowOnlineLoadout(_preview,_onlineArenaPreview,spec,_onlinePreviousSpec,stadium.DisplayName,selectors,
+                _onlineLoadoutChangedAt>=0f&&Time.unscaledTime-_onlineLoadoutChangedAt<.45f);
+            if(selectors>0&&!string.IsNullOrEmpty(_lastOnlineSelectionAction))_hud.RestoreMenuActionFocus(_lastOnlineSelectionAction);
         }
         bool OnlineSelectionPending(OnlineMatchState m)
         {
@@ -177,6 +252,7 @@ namespace BeybladeCombat
             }
             _pendingOnlineDeadline=Time.unscaledTime+5;
             _onlineSelectionNotice="Synchronizing selection…";
+            _lastOnlineSelectionAction=action;
         }
         string OnlineSlotName(OnlineMatchState m,int slot)
         {
@@ -189,7 +265,15 @@ namespace BeybladeCombat
             var names=new string[m.RoomCapacity];var ready=new bool[m.RoomCapacity];
             for(int i=0;i<names.Length;i++)
             {names[i]=OnlineSlotName(m,i);ready[i]=names[i]!=null&&m.GetReady(i);}
-            return GameHud.FormatLobbySlots(names,ready,m.RoomCapacity,0,m.LocalSlot);
+            var lines=GameHud.FormatLobbySlots(names,ready,m.RoomCapacity,0,m.LocalSlot).Split('\n');
+            for(int i=0;i<lines.Length;i++)
+            {
+                if(names[i]==null)continue;
+                var parts=OnlineParts(m,i);
+                string color=ColorUtility.ToHtmlStringRGB(ArenaPresentation.CompetitorTint(i,m.LocalSlot));
+                lines[i]+=$"  <color=#{color}>●</color> "+(parts==null?"Synchronizing loadout":string.Join(" / ",parts.Select(p=>p.DisplayName))+" • "+m.GetDirection(i));
+            }
+            return string.Join("\n",lines);
         }
 
         bool BuildOnlineArena(OnlineMatchState m)

@@ -39,6 +39,7 @@ namespace BeybladeCombat
         float _showcaseRadius, _showcaseHalfHeight;
         Vector3 _restPosition, _scaledCenter;
         float _aspect = 4f / 3f, _phase, _yaw, _ringYaw;
+        SpinDirection _spinDirection=SpinDirection.Right;
         bool _reducedMotion, _highContrast, _visible, _showcase, _renderScope, _partsPreview;
         VfxQualityTier _previewTier = VfxQualityTier.High;
         bool _textureQualityDirty;
@@ -108,6 +109,9 @@ namespace BeybladeCombat
                 _studioVfx.Tick(0f, true);
             }
         }
+
+        /// <summary>Choose the visible rotation direction without recreating the assembled preview.</summary>
+        public void SetSpinDirection(SpinDirection direction) => _spinDirection=direction;
 
         /// <summary>Optional display aspect. Keeps the same Texture object on resize so
         /// existing RawImage references remain valid. Defaults to 4:3.</summary>
@@ -722,7 +726,7 @@ namespace BeybladeCombat
         {
             if (!_visible || _reducedMotion || !_root) return;
             float dt = Mathf.Min(.1f, Time.unscaledDeltaTime);
-            _yaw = Mathf.Repeat(_yaw + (_showcase ? 19f : 24f) * dt, 360f);
+            _yaw = Mathf.Repeat(_yaw + (_showcase ? 19f : 24f) * dt * (_spinDirection==SpinDirection.Left?-1f:1f), 360f);
             _phase = Mathf.Repeat(_phase + dt * 1.7f, Mathf.PI * 2f);
             _ringYaw = Mathf.Repeat(_ringYaw - 6.65f * dt, 360f);
             Pose();

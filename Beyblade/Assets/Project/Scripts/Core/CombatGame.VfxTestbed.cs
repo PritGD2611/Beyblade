@@ -72,7 +72,7 @@ namespace BeybladeCombat
             ResetVfxTestbedPose();
             _arena.SetTestbedViewport(true);
 
-            Show(ScreenMode.VfxTestbed, "VFX testbed", VfxTestbedBody(), VfxTestbedActions);
+            Show(ScreenMode.VfxTestbed, "VFX testbed", VfxTestbedBody(), VfxTestbedActions.Concat(AiVfxPreviewActions).ToArray());
             _hud.SetVfxTestbedLayout(true);
             _hud.PinPrimaryActions(1);
             _hud.RestoreMenuActionFocus("Light impact");
@@ -94,6 +94,7 @@ namespace BeybladeCombat
 
         void ResetVfxTestbedPose()
         {
+            ResetAiVfxPreview();
             _arena.CancelPowerSurge();
             _vfxTestbedScrapeRemaining = 0f;
             float radius = _vfxTestbedStadium.Spec.Radius;
@@ -176,6 +177,7 @@ namespace BeybladeCombat
 
             // Consume every action in this isolated screen. None can reach the
             // regular coordinator dispatcher, gameplay, rewards or save actions.
+            if(HandleAiVfxPreviewAction(action))return true;
             switch (action)
             {
                 case "Return to VFX quality":
@@ -254,12 +256,14 @@ namespace BeybladeCombat
                 _vfxTestbedA.Wobble = 0f;
             }
             // Explicitly synthetic visual samples, never BattleSimulation snapshots.
+            UpdateAiVfxPreview(dt);
             _arena.Render(_vfxTestbedA, _vfxTestbedB);
         }
 
         void CloseVfxTestbed()
         {
             if (!_vfxTestbedActive) return;
+            ResetAiVfxPreview();
             _vfxTestbedActive = false;
             _vfxTestbedScrapeRemaining = 0f;
             if (_arena)

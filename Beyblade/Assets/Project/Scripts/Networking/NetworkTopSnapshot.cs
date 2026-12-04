@@ -11,15 +11,19 @@ namespace BeybladeCombat
         public int A, B;
         public int AttackerSlot;
         public float NormalImpulse, RpmLossA, RpmLossB;
+        public Vector2 Normal;
+        public NetworkBool Critical;
 
         public static NetworkImpact From(int sequence, Impact impact) => new NetworkImpact
         {
             Sequence = sequence, Point = impact.Point, Impulse = impact.Impulse,
             A = impact.A, B = impact.B, AttackerSlot = impact.AttackerSlot,
-            NormalImpulse = impact.NormalImpulse, RpmLossA = impact.RpmLossA, RpmLossB = impact.RpmLossB
+            NormalImpulse = impact.NormalImpulse, RpmLossA = impact.RpmLossA, RpmLossB = impact.RpmLossB,
+            Normal = impact.Normal, Critical = impact.Critical
         };
         public Impact ToImpact() => new Impact { Point = Point, Impulse = Impulse, A = A, B = B,
-            AttackerSlot = AttackerSlot, NormalImpulse = NormalImpulse, RpmLossA = RpmLossA, RpmLossB = RpmLossB };
+            AttackerSlot = AttackerSlot, NormalImpulse = NormalImpulse, RpmLossA = RpmLossA, RpmLossB = RpmLossB,
+            Normal = Normal, Critical = Critical };
     }
 
     /// <summary>Full authoritative simulator state, packed into Fusion snapshot words.</summary>
@@ -95,6 +99,13 @@ namespace BeybladeCombat
         public static float MaxRpm => BattleTuning.Current.MaxLaunchRpm;
         public const float MaxAngle = 25f;
         public const float MaxAim = 45f;
+
+        /// <summary>Shared timing mapping for the marker, independent of its travel direction.</summary>
+        public static float QualityFromCharge(float charge) => Mathf.Clamp01(1f - Mathf.Abs(charge - LaunchFeedbackConfig.Target) / LaunchFeedbackConfig.Target);
+
+        /// <summary>-1 denotes a legacy signature without a measured marker position.</summary>
+        public static bool ValidTiming(float charge, float quality) => charge == -1f ||
+            (Finite(charge) && charge >= 0f && charge <= 1f && Mathf.Abs(QualityFromCharge(charge) - quality) <= .0001f);
 
         public static bool TryValidateForSpec(float rpm, float angle, float aim, float quality,
             TopSpec spec, out LaunchSignature launch)

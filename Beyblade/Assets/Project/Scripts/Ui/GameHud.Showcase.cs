@@ -15,14 +15,14 @@ namespace BeybladeCombat
         private static readonly string[] HomeActions =
         {
             "Play", "Practice", "Simulation lab", "Career", "Multiplayer", "Configure",
-            "Shop", "Inventory", "Statistics", "Replays", "Settings", "Exit"
+            "Shop", "Inventory", "Statistics", "Replays", "Settings", "How to play", "Exit"
         };
         private static readonly string[] HomeModes = { "Practice", "Simulation lab", "Career", "Multiplayer" };
         private static readonly string[] HomeModeDescriptions =
         {
             "Refine your launch", "Experiment with physics", "Tournaments and encounters", "Online head-to-head"
         };
-        private static readonly string[] HomeHeader = { "Statistics", "Replays", "Settings", "Exit" };
+        private static readonly string[] HomeHeader = { "Statistics", "Replays", "Settings", "How to play", "Exit" };
         private static readonly string[] HomeGarage = { "Configure", "Shop", "Inventory" };
         private static readonly Color Gold = new Color32(255, 213, 108, 255);
 
@@ -57,8 +57,8 @@ namespace BeybladeCombat
             HomeText(header, "Subtitle", "C O M B A T   S I M U L A T O R", new Vector2(.015f, .04f), new Vector2(.36f, .42f),
                 20, Cyan, TextAnchor.MiddleLeft, true);
             for (int i = 0; i < HomeHeader.Length; i++)
-                PlaceHomeAction(HomeHeader[i], header, new Vector2(.39f + i * .15f, .13f),
-                    new Vector2(.39f + (i + 1) * .15f, .87f), 22, false);
+                PlaceHomeAction(HomeHeader[i], header, new Vector2(.39f + i * .12f, .13f),
+                    new Vector2(.39f + (i + 1) * .12f, .87f), 20, false);
 
             var left = HomePanel(homeShowcase, "Mode selection", new Vector2(.02f, .13f), new Vector2(.265f, .86f));
             HomeText(left, "Modes heading", "01   /   GAME MODES", new Vector2(.045f, .88f), new Vector2(.955f, .99f),
@@ -168,8 +168,8 @@ namespace BeybladeCombat
             for (int i = 0; i < HomeHeader.Length; i++)
             {
                 var action = (RectTransform)buttons[currentActions.IndexOf(HomeHeader[i])].transform;
-                action.anchorMin = new Vector2(tall ? i * .25f : .39f + i * .15f, tall ? .04f : .13f);
-                action.anchorMax = new Vector2(tall ? (i + 1) * .25f : .39f + (i + 1) * .15f, tall ? .62f : .87f);
+                action.anchorMin = new Vector2(tall ? i * .2f : .39f + i * .12f, tall ? .04f : .13f);
+                action.anchorMax = new Vector2(tall ? (i + 1) * .2f : .39f + (i + 1) * .12f, tall ? .62f : .87f);
             }
             for (int i = 0; i < HomeModes.Length; i++)
             {

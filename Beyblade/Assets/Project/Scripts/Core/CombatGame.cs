@@ -10,7 +10,7 @@ namespace BeybladeCombat
     /// <summary>Application flow; simulation, presentation, and progression remain independent services.</summary>
     public sealed partial class CombatGame : MonoBehaviour
     {
-        enum ScreenMode { Menu, Configuration, Stadium, Intro, Launch, Battle, Results, Replay, Shop, Inventory, Career, Statistics, Settings, Online, ReplayLibrary, InputSettings, LabSetup, LabRunning, LabReport, VfxTestbed }
+        enum ScreenMode { Menu, Configuration, Stadium, Intro, Launch, Battle, Results, Replay, Shop, Inventory, Career, Statistics, Settings, Online, ReplayLibrary, InputSettings, LabSetup, LabRunning, LabReport, VfxTestbed, Tutorial }
         ScreenMode _screen;
         CombatCatalog _catalog;
         ProfileService _profile;
@@ -101,7 +101,11 @@ namespace BeybladeCombat
         void Show(ScreenMode screen,string title,string body,params string[] actions)
         {
             if(_impactFeedback)_impactFeedback.Clear();
+            HideOnlineLoadoutPreview();
+            _hud.SetOnlineRosterColors(false);
+            _hud.SetBattleLaunchRating(LaunchRating.Unknown);
             _preview.Hide();
+            _preview.SetSpinDirection(screen==ScreenMode.Configuration?_direction:SpinDirection.Right);
             _preview.SetPreviewAspect(screen==ScreenMode.Menu?1.65f:
                 screen==ScreenMode.LabSetup?2.4f:
                 screen==ScreenMode.Configuration||screen==ScreenMode.Shop?.72f:4f/3f);
@@ -121,7 +125,7 @@ namespace BeybladeCombat
             _simulationDebug.SetVisible(false);
             Show(ScreenMode.Menu,"BEYBLADE  /  COMBAT SIMULATOR",
                 $"Physics-driven competitive spinning-top battles\nLevel {_profile.Level}  •  {_profile.Balance:N0} SUPI\n{_notice}",
-                "Play","Practice","Simulation lab","Career","Multiplayer","Configure","Shop","Inventory","Statistics","Replays","Settings","Exit");
+                "Play","Practice","Simulation lab","Career","Multiplayer","Configure","Shop","Inventory","Statistics","Replays","Settings","How to play","Exit");
             // The showcase is a real assembled preview, not an illustration or a simulated result.
             // Keep the exact existing action contract and the underlying profile as the source of truth.
             var loadout=Spec(_selected,_direction);
@@ -209,19 +213,22 @@ namespace BeybladeCombat
         }
         void PrepareLaunch()
         {
+            ResetLaunchFeedback();
             _preview.Hide();_match=null; _launchTime=0;_aim=0;_tilt=8;_charge=0;_screen=ScreenMode.Launch;
             _arena.SetCameraPhase(ArenaCameraPhase.Launch);
             _hud.ShowLaunch(0,0,LaunchControls());
         }
         void StartMatch()
         {
-            float quality=Mathf.Clamp01(1-Mathf.Abs(_charge-.8f)/.8f);
+            float quality=OnlineLaunchRules.QualityFromCharge(_charge);
             var a=Spec(_selected,_direction);
             _launch=new LaunchSignature{Rpm=BattleTuning.LaunchRpm(a,quality),Angle=_tilt,Aim=_aim,Quality=quality,Direction=_direction};
+            CaptureLaunchFeedback(a,_launch);
             _match=CreateOfflineMatch(_launch);
             _arena.SetSpinDirections(_offlineDirections);
             _hud.ResetIndexedTelemetry();
             _match.Simulation.Collided+=OnImpact;
+            _arena.BindContactSimulation(_match.Simulation);
             _matchId=Guid.NewGuid().ToString("N"); _balanceBefore=_profile.Balance;
             _careerXpBefore=_profile.Experience; _careerResultCommitted=false;
             _accumulator=0;_simulationDebug.ResetTiming();_simulationDebug.ClearImpacts();_framePerformance.Reset();_performanceSummary="";_nextPerformanceRefresh=0;_screen=ScreenMode.Battle;_audio.Launch();_arena.LaunchEffects();
@@ -278,6 +285,7 @@ namespace BeybladeCombat
             if(UpdateDisplayUi(keyboard)){PublishIndexedLivePlayfield();return;}
             if(_hud.DisplayConfirmationVisible)keyboard=null;
             if(_screen==ScreenMode.VfxTestbed){UpdateVfxTestbed();return;}
+            if(_screen==ScreenMode.Tutorial){UpdateTutorialNavigation(keyboard);return;}
             if(keyboard!=null && keyboard.escapeKey.wasPressedThisFrame)
             {
                 if(OfflineRegression.IsRequested)Debug.Log("QA INPUT Escape device="+keyboard.deviceId+" screen="+_screen+" frame="+Time.frameCount);
@@ -316,11 +324,11 @@ namespace BeybladeCombat
                 if(_debug)_simulationDebug.Render(a,b);
                 _hud.SetIndexedLiveLayout(ActualIndexedLiveBattle());
                 if(_match.Simulation.Count>2||_debug)
-                    _hud.ShowBattle(_liveStates,_liveEliminated,_liveNames,0,_match.Simulation.Elapsed,_debug?_simulationDebug.TimingSummary+"\n"+_performanceSummary:"LIVE  •  F3 telemetry  •  ESC menu",_debug);
-                else _hud.ShowBattle(a,b,_match.Simulation.Elapsed,_debug?
+                    _hud.ShowBattle(_liveStates,_liveEliminated,_liveNames,0,_match.Simulation.Elapsed,LaunchBattleStatus(_debug?_simulationDebug.TimingSummary+"\n"+_performanceSummary:"LIVE  •  F3 telemetry  •  ESC menu"),_debug);
+                else _hud.ShowBattle(a,b,_match.Simulation.Elapsed,LaunchBattleStatus(_debug?
                     $"A L {a.AngularMomentum:F5} J·s | E {a.Energy:F3} J | wobble {a.Wobble:F1}° | burst {a.BurstStress:P0}\nB L {b.AngularMomentum:F5} | E {b.Energy:F3} | {_simulationDebug.TimingSummary}\n{_performanceSummary}":
-                    "LIVE  •  F3 telemetry  •  ESC menu");
-                _hud.ShowTacticalFeedback(_match.Simulation.ControlA,a.ControlEnergySpent,BattleControls());
+                    "LIVE  •  F3 telemetry  •  ESC menu"));
+                _hud.ShowTacticalFeedbackWithMomentum(_match.Simulation.ControlA,a.ControlEnergySpent,BattleControls(),a.HitMomentum);
                 _hud.ShowBattleActions(new[]{"Toggle telemetry","Toggle follow camera","Main menu"});
                 PublishIndexedLivePlayfield();
                 if(_match.Finished)CompleteMatch();
@@ -408,12 +416,13 @@ namespace BeybladeCombat
             var tournament=_tournamentRound!=null?_profile.ActiveTournament:null;
             var context=_encounter!=null?"\n"+EncounterResultText():tournament==null?"":$"\n{tournament.Name}: {tournament.Status} ({tournament.RoundIndex}/{tournament.Rounds.Length})";
             if(_match.Simulation.Count>2)context+="\n"+string.Join("  •  ",Enumerable.Range(0,_match.Simulation.Count).Select(i=>$"{_liveNames[i]}: #{_match.GetPlacement(i)} ({_match.GetKnockouts(i)} KO)"));
+            context+="\n"+OfflineLaunchRoster();
             bool pendingTournament=_mode==MatchMode.Career&&!_careerResultCommitted&&_tournamentRound!=null&&
                 tournament?.Status==TournamentStatus.Active&&tournament.RunId==_tournamentRunId&&tournament.RoundIndex==_tournamentRoundIndex;
             if(_mode==MatchMode.Career&&!_careerResultCommitted&&_tournamentRound!=null)context+="\nTournament result could not be saved."+
                 (pendingTournament?" Retry saves this completed match without replaying it.":"");
             Show(ScreenMode.Results,title,
-                $"{_match.Reason}  •  {report.Duration:F1}s\nLaunch {_launch.Quality:P0}  |  Initial RPM {_launch.Rpm:F0}\nCollisions {report.CollisionCount}  •  Peak impulse {report.PeakImpulse:F3} N·s\nYour final RPM {report.A.FinalRpm:F0} / rival {report.B.FinalRpm:F0}\nAverage stability {report.A.AverageStability:P0} / {report.B.AverageStability:P0}\nScraping {report.A.ScrapingTime:F1}s / {report.B.ScrapingTime:F1}s\nReward +{_profile.Balance-_balanceBefore} SUPI"+context,
+                $"{_match.Reason}  •  {report.Duration:F1}s\n{OfflineLaunchLine(0)}\nCollisions {report.CollisionCount}  •  Peak impulse {report.PeakImpulse:F3} N·s\nYour final RPM {report.A.FinalRpm:F0} / rival {report.B.FinalRpm:F0}\nAverage stability {report.A.AverageStability:P0} / {report.B.AverageStability:P0}\nScraping {report.A.ScrapingTime:F1}s / {report.B.ScrapingTime:F1}s\nReward +{_profile.Balance-_balanceBefore} SUPI"+context,
                 (_encounter!=null?new[]{"Rematch","Replay","Match analytics","Configure","Encounters","Main menu"}:
                 _mode==MatchMode.SinglePlayer&&FixedRound==null?new[]{"Rematch","Replay","Match analytics","Next arena","Configure","Main menu"}:
                 new[]{tournament==null?"Rematch":pendingTournament?"Retry tournament save":tournament.Status==TournamentStatus.Active?"Next tournament round":"Tournaments","Replay","Match analytics",tournament==null?"Configure":"Career","Main menu"}));
@@ -433,7 +442,7 @@ namespace BeybladeCombat
                 var lines=Enumerable.Range(0,report.Count).Select(i=>
                 {
                     var a=report.GetAnalytics(i);
-                    return $"#{report.GetPlacement(i)}  {_liveNames[i]} • {report.GetKnockouts(i)} KO • {a.TimeAlive:F1}s alive\nRPM {a.PeakRpm:N0} → {a.FinalRpm:N0} | stability {a.AverageStability:P0} | {a.TopContacts} contacts | {a.ControlEnergySpent:F3} J steering";
+                    return $"#{report.GetPlacement(i)}  {_liveNames[i]} • {report.GetKnockouts(i)} KO • {a.TimeAlive:F1}s alive\nRPM {a.PeakRpm:N0} → {a.FinalRpm:N0} | stability {a.AverageStability:P0} | {a.TopContacts} contacts | {a.ControlEnergySpent:F3} J steering\n{OfflineLaunchLine(i)}";
                 });
                 Show(ScreenMode.Results,"Match analytics",_match.Replay.ExplainFinish()+"\n\n"+string.Join("\n\n",lines)+"\n"+_performanceSummary,"Results overview","Replay","Main menu");
                 return;
@@ -443,7 +452,7 @@ namespace BeybladeCombat
             int significant=0;
             for(int i=0;i<_match.Replay.CollisionCount;i++)
                 if(Mathf.Abs(_match.Replay.GetCollision(i).Impact.Impulse)>=.05f)significant++;
-            string explanation=_match.Replay.ExplainFinish()+(_encounter==null?"":"\n"+EncounterResultText());
+            string explanation=_match.Replay.ExplainFinish()+(_encounter==null?"":"\n"+EncounterResultText())+"\n"+OfflineLaunchRoster();
             Show(ScreenMode.Results,"Match analytics",$"{explanation}\n\nYOU / RIVAL\nInitial RPM {initial.A.Rpm:F0} / {initial.B.Rpm:F0} • retained {retention(initial.A,final.A):P0} / {retention(initial.B,final.B):P0}\nEnergy {report.A.InitialEnergy:F3} → {report.A.FinalEnergy:F3} J / {report.B.InitialEnergy:F3} → {report.B.FinalEnergy:F3} J\nEnergy retained {report.A.EnergyRetention:P0}/{report.B.EnergyRetention:P0} • steering spent {report.A.ControlEnergySpent:F3}/{report.B.ControlEnergySpent:F3} J\nControl-adjusted retention {report.A.Efficiency:P0}/{report.B.Efficiency:P0} (final / [initial + steering spent])\nTop contacts {report.TopContacts} • wall contacts {report.WallContacts}\nLandings {report.A.LandingCount}/{report.B.LandingCount} • peak landing impulse {report.A.PeakLandingImpulse:F3}/{report.B.PeakLandingImpulse:F3} N·s\nAverage stability {report.A.AverageStability:P0}/{report.B.AverageStability:P0} • distance {report.A.DistanceTravelled:F2}/{report.B.DistanceTravelled:F2} m\nImpacts ≥0.05 N·s: {significant}{(_match.Replay.CollisionsTruncated?"+ (track capped)":"")}\n{_performanceSummary}","Results overview","Replay","Main menu");
         }
         void Shop()
@@ -543,7 +552,7 @@ namespace BeybladeCombat
             var s=_profile.Settings;
             string cameraMode=_arena.DynamicCamera?"Dynamic":"Classic top-down";
             Show(ScreenMode.Settings,"Settings",$"Master {s.MasterVolume:P0} | Music {s.MusicVolume:P0} | SFX {s.EffectsVolume:P0}\nAI difficulty {_difficulty}\nQuality {QualitySettings.names[QualitySettings.GetQualityLevel()]}\n{DisplayStatusSummary()}\nCamera shake: {(s.CameraShake?"On":"Off")}\nCamera: {cameraMode} (session only)\nKeyboard: arrows, SPACE, ESC, F3, F11",
-                "Volume +","Volume -","Music +","Music -","SFX +","SFX -","Change difficulty","Cycle graphics quality","Display settings","Toggle camera shake","Toggle camera mode","VFX quality","Accessibility","Keyboard controls","Main menu");
+                "Volume +","Volume -","Music +","Music -","SFX +","SFX -","Change difficulty","Cycle graphics quality","Display settings","Toggle camera shake","Toggle camera mode","VFX quality","Accessibility","Keyboard controls","How to play","Main menu");
             _hud.ShowSettingsShowcase(
                 $"Quality: {QualitySettings.names[QualitySettings.GetQualityLevel()]} • VFX {VfxQualitySettings.Tier}\n{DisplayStatusSummary()}\nCamera shake: {(s.CameraShake?"On":"Off")} • AI: {_difficulty}\nCamera: {cameraMode} (session only)",
                 $"Master {s.MasterVolume:P0}  •  Music {s.MusicVolume:P0}\nEffects {s.EffectsVolume:P0}",
@@ -608,6 +617,7 @@ namespace BeybladeCombat
             if(OfflineRegression.IsRequested && (_screen==ScreenMode.Battle||action=="Exit"))
                 Debug.Log("QA HUD action="+action+" screen="+_screen+" frame="+Time.frameCount+" focus="+Application.isFocused+" keyboard="+(Keyboard.current?.deviceId.ToString()??"none"));
             _audio.UiClick();
+            if(HandleTutorialAction(action))return;
             if(HandleLabAction(action))return;
             if(action=="Execute launch"&&_screen==ScreenMode.Launch){StartMatch();return;}
             if(_screen==ScreenMode.Online && action!="Main menu")
@@ -769,7 +779,7 @@ namespace BeybladeCombat
                 if(match.Phase==OnlineMatchPhase.Finished)
                 {
                     body+=$"\n{(match.Winner<0?"Draw":match.Winner==match.LocalSlot?"VICTORY":"DEFEAT")} • {match.Reason} • {match.Elapsed:F1}s\n"+
-                        string.Join("\n",Enumerable.Range(0,match.CompetitorCount).Select(i=>$"Slot {i+1}: #{match.GetPlacement(i)} • {match.GetKnockouts(i)} KO • {(match.GetRematch(i)?"Rematch ready":"Waiting")}"))+
+                        string.Join("\n",Enumerable.Range(0,match.CompetitorCount).Select(i=>$"Slot {i+1}: #{match.GetPlacement(i)} • {match.GetKnockouts(i)} KO • {OnlineLaunchLine(match,i)} • {(match.GetRematch(i)?"Rematch ready":"Waiting")}"))+
                         "\nNo local SUPI awarded for online matches.\n"+(match.LocalSlot==0?_onlineArchiveStatus:"Full replay is recorded by host only.");
                     if(!match.CanRequestRematch)body+="\nRematch unavailable or already requested; waiting for other players.";
                     actions=new[]{"Request rematch","Copy room code","Leave room","Main menu"};
@@ -781,6 +791,7 @@ namespace BeybladeCombat
             if(key==_lobbyKey)return;
             _lobbyKey=key;
             Show(ScreenMode.Online,"ONLINE  /  FUSION",body,actions);
+            if(match&&match.IsSpawned){_hud.SetOnlineRosterColors(true);ShowOnlineLoadoutPreview(match);}
             if(match&&match.IsSpawned&&match.LocalSlot==0&&match.Phase==OnlineMatchPhase.Ready)
                 _hud.SetMenuActionAvailability("Start match",match.CanStartMatch,"At least two players must be ready.");
             if(match&&match.Phase==OnlineMatchPhase.Finished)
@@ -798,16 +809,7 @@ namespace BeybladeCombat
                     _onlineCapacity=_onlineCapacity>=8?2:_onlineCapacity+1;
                 else switch(action)
                 {
-                    case "Execute launch":
-                        var match=_online.Match;
-                        if(match&&match.CanSubmitLaunch)
-                        {
-                            float q=Mathf.Clamp01(1-Mathf.Abs(_charge-.8f)/.8f);
-                            var parts=OnlineParts(match,match.LocalSlot);
-                            if(parts==null)return;
-                            _online.SubmitLaunch(new LaunchSignature{Rpm=BattleTuning.LaunchRpm(Spec(parts,match.LocalDirection),q),Angle=_tilt,Aim=_aim,Quality=q,Direction=match.LocalDirection});
-                        }
-                        return;
+                    case "Execute launch":SubmitMeasuredOnlineLaunch(_online.Match);return;
                     case "Host room":_editingRoom=false;_lobbyKey="";await _online.HostAsync(_roomCode,_onlineCapacity);break;
                     case "Join room":_editingRoom=false;_lobbyKey="";await _online.JoinAsync(_roomCode);break;
                     case "Rejoin previous room":await ReconnectOnlineAsync();break;
@@ -842,6 +844,8 @@ namespace BeybladeCombat
                 _lastOnlinePhase=match.Phase;_lastOnlineRound=match.Round;_lobbyKey="";
                 if(match.Phase==OnlineMatchPhase.Launching)
                 {
+                    ResetLaunchFeedback();
+                    HideOnlineLoadoutPreview();
                     _launchTime=0;_charge=0;_aim=0;_tilt=8;
                     ClearOnlineSelection();
                     BuildOnlineArena(match);
@@ -853,22 +857,23 @@ namespace BeybladeCombat
             }
             if(match.Phase==OnlineMatchPhase.Launching)
             {
-                bool submitted=match.LocalSlot>=0&&match.GetLaunched(match.LocalSlot);
                 bool canSubmit=match.CanSubmitLaunch;
                 if(canSubmit&&!changed&&keyboard!=null&&_input.Pressed(CombatAction.Launch))
                 {
                     // Commit the same displayed launch signature as the pointer path.
                     HandleOnlineAction("Execute launch");
                 }
-                _launchTime+=Time.unscaledDeltaTime;_charge=Mathf.PingPong(_launchTime*.85f,1);
-                if(canSubmit&&keyboard!=null)
+                if(match.CanSubmitLaunch)
                 {
-                    float dt=Time.unscaledDeltaTime;
-                    _aim=Mathf.Clamp(_aim+_input.AimAxis*55*dt,-45,45);
-                    _tilt=Mathf.Clamp(_tilt+_input.TiltAxis*20*dt,0,25);
+                    _launchTime+=Time.unscaledDeltaTime;_charge=Mathf.PingPong(_launchTime*.85f,1);
+                    if(keyboard!=null)
+                    {
+                        float dt=Time.unscaledDeltaTime;
+                        _aim=Mathf.Clamp(_aim+_input.AimAxis*55*dt,-45,45);
+                        _tilt=Mathf.Clamp(_tilt+_input.TiltAxis*20*dt,0,25);
+                    }
                 }
-                _hud.ShowLaunch(_charge,_aim,submitted?"Launch received • waiting for rival":match.LocalLaunchPending?"Launch sent • awaiting confirmation":!match.CanSubmitLaunch?"Launch window closed • waiting for lobby":$"Online launch  •  {match.RemainingLaunchSeconds:F0}s  •  tilt {_tilt:F0}°  •  "+LaunchControls());
-                _hud.SetLaunchInteractable(match.CanSubmitLaunch);
+                PresentOnlineLaunch(match);
                 return;
             }
             if(match.Phase==OnlineMatchPhase.Running)
@@ -883,9 +888,9 @@ namespace BeybladeCombat
                 _audio.UpdateIndexedMotion(_onlineStates);
                 _hud.SetIndexedLiveLayout(ActualIndexedLiveBattle());
                 _hud.ShowBattle(_onlineStates,_onlineEliminated,_onlineNames,match.LocalSlot,match.Elapsed,
-                    _debug?$"Fusion tick {_online.Runner.Tick} • local slot {match.LocalSlot}":"HOST-AUTHORITATIVE MATCH  •  ESC leave",_debug);
+                    LaunchBattleStatus(_debug?$"Fusion tick {_online.Runner.Tick} • local slot {match.LocalSlot}":"HOST-AUTHORITATIVE MATCH  •  ESC leave"),_debug);
                 if(match.LocalSlot>=0&&!match.IsEliminated(match.LocalSlot))_online.SubmitControl(_hud.DisplayConfirmationVisible?Vector2.zero:_input.BattleDirection);
-                if(match.LocalSlot>=0)_hud.ShowTacticalFeedback(match.GetControl(match.LocalSlot),match.GetState(match.LocalSlot).ControlEnergySpent,BattleControls());
+                if(match.LocalSlot>=0)_hud.ShowTacticalFeedbackWithMomentum(match.GetControl(match.LocalSlot),match.GetState(match.LocalSlot).ControlEnergySpent,BattleControls(),match.GetState(match.LocalSlot).HitMomentum);
                 _hud.ShowBattleActions(new[]{"Toggle telemetry","Toggle follow camera","Main menu"});
                 PublishIndexedLivePlayfield();
                 return;

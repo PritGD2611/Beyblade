@@ -39,18 +39,23 @@ namespace BeybladeCombat
         public int A, B;
         public int AttackerSlot;
         public float NormalImpulse, RpmLossA, RpmLossB;
+        public Vector2 Normal;
+        public bool Critical;
 
         public Impact Impact => new Impact { Point = Point, Impulse = Impulse, A = A, B = B,
-            AttackerSlot = AttackerSlot, NormalImpulse = NormalImpulse, RpmLossA = RpmLossA, RpmLossB = RpmLossB };
+            AttackerSlot = AttackerSlot, NormalImpulse = NormalImpulse, RpmLossA = RpmLossA, RpmLossB = RpmLossB,
+            Normal = Normal, Critical = Critical };
 
         internal bool IsValid(float duration, int count = 2) =>
             Time > 0f && Time <= duration &&
             Impulse >= 0f && Impulse <= 10000f &&
             Point.x >= -1000f && Point.x <= 1000f &&
             Point.y >= -1000f && Point.y <= 1000f &&
+            Normal.x >= -1.001f && Normal.x <= 1.001f && Normal.y >= -1.001f && Normal.y <= 1.001f &&
             A >= 0 && A < count && (B == -1 || (B >= 0 && B < count && B != A)) &&
             NormalImpulse >= 0f && NormalImpulse <= Impulse + .0001f &&
             RpmLossA >= 0f && RpmLossA <= 1000000f && RpmLossB >= 0f && RpmLossB <= 1000000f &&
+            (!Critical || B >= 0) &&
             (NormalImpulse == 0f && RpmLossA == 0f && RpmLossB == 0f && AttackerSlot == 0 ||
              AttackerSlot == -1 || B >= 0 && (AttackerSlot == A || AttackerSlot == B));
     }
@@ -249,7 +254,7 @@ namespace BeybladeCombat
             {
                 Time = time, Point = impact.Point, Impulse = impact.Impulse, A = impact.A, B = impact.B,
                 AttackerSlot = impact.AttackerSlot, NormalImpulse = impact.NormalImpulse,
-                RpmLossA = impact.RpmLossA, RpmLossB = impact.RpmLossB
+                RpmLossA = impact.RpmLossA, RpmLossB = impact.RpmLossB, Normal = impact.Normal, Critical = impact.Critical
             };
             if (!collision.IsValid(float.MaxValue, CompetitorCount) ||
                 (collisions.Count > 0 && time < collisions[collisions.Count - 1].Time)) return;

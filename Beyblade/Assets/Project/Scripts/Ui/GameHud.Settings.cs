@@ -17,7 +17,7 @@ namespace BeybladeCombat
             new[] { "Volume +", "Volume -", "Music +", "Music -", "SFX +", "SFX -" },
             new[] { "Change difficulty", "Cycle graphics quality", "Display settings", "Toggle camera shake", "Toggle camera mode", "VFX quality" },
             new[] { "Accessibility" },
-            new[] { "Keyboard controls" }
+            new[] { "Keyboard controls", "How to play" }
         };
         private static readonly string[] SettingsTitles =
         {

@@ -9,6 +9,7 @@ namespace BeybladeCombat
     {
         public PlayerRef Player;
         public NetworkBool Ready, Launched, Rematch;
+        public float LaunchCharge, LaunchQuality, LaunchRpm, LaunchTilt;
         public int Blade, Ratchet, Tip, Revision;
         public SpinDirection Direction;
         public Vector2 Control;
@@ -45,6 +46,7 @@ namespace BeybladeCombat
         private readonly OnlineLoadout?[] _pendingLoadout = new OnlineLoadout?[MaxCapacity];
         private readonly bool?[] _pendingReady = new bool?[MaxCapacity];
         private readonly LaunchSignature?[] _pendingLaunch = new LaunchSignature?[MaxCapacity];
+        private readonly float[] _pendingLaunchCharge = new float[MaxCapacity];
         private readonly bool[] _pendingRematch = new bool[MaxCapacity];
         private readonly OnlineControlInbox[] _controls = new OnlineControlInbox[MaxCapacity];
         private readonly HashSet<PlayerRef> _departed = new HashSet<PlayerRef>();
@@ -72,6 +74,16 @@ namespace BeybladeCombat
         public PlayerRef GetPlayer(int slot) => Cell(slot).Player;
         public bool GetReady(int slot) => Cell(slot).Ready;
         public bool GetLaunched(int slot) => Cell(slot).Launched;
+        /// <summary>Returns the accepted timing marker; legacy callers may only supply quality.</summary>
+        public bool TryGetLaunchTiming(int slot, out float charge, out float quality)
+        {
+            var s = Cell(slot);
+            charge = s.LaunchCharge; quality = s.LaunchQuality;
+            return s.Launched && charge >= 0f;
+        }
+        public float GetLaunchQuality(int slot) => Cell(slot).LaunchQuality;
+        public float GetLaunchRpm(int slot) => Cell(slot).LaunchRpm;
+        public float GetLaunchTilt(int slot) => Cell(slot).LaunchTilt;
         public bool GetRematch(int slot) => Cell(slot).Rematch;
         public int GetLoadoutRevision(int slot) => Cell(slot).Revision;
         public OnlineLoadout GetLoadout(int slot)
@@ -287,6 +299,7 @@ namespace BeybladeCombat
             {
                 var s = Cell(i);
                 s.Ready = s.Launched = s.Rematch = false;
+                s.LaunchCharge = -1f; s.LaunchQuality = s.LaunchRpm = s.LaunchTilt = 0f;
                 s.Elimination = FinishReason.None; s.Placement = s.Knockouts = 0;
                 Slots.Set(i, s); Snapshots.Set(i, default);
             }
@@ -402,13 +415,17 @@ namespace BeybladeCombat
             for (int i = 0; i < CompetitorCount; i++) if (_pendingReady[i] == true) return false;
             _pendingStadium = index; return true;
         }
-        public bool SubmitLaunch(LaunchSignature launch)
+        public bool SubmitLaunch(LaunchSignature launch) => SubmitLaunch(launch, -1f);
+
+        /// <summary>Submits the actual marker position alongside the existing launch signature.</summary>
+        public bool SubmitLaunch(LaunchSignature launch, float charge)
         {
             if (!CanSubmitLaunch || launch.Direction != LocalDirection ||
                 !GetLoadout(LocalSlot).TryResolve(_catalog, out var spec) ||
-                !OnlineLaunchRules.TryValidateForSpec(launch.Rpm, launch.Angle, launch.Aim, launch.Quality, spec, out var validated)) return false;
-            if (HasStateAuthority) { if (!QueueLaunch(LocalSlot, validated)) return false; }
-            else RPC_Launch(Round, validated.Rpm, validated.Angle, validated.Aim, validated.Quality);
+                !OnlineLaunchRules.TryValidateForSpec(launch.Rpm, launch.Angle, launch.Aim, launch.Quality, spec, out var validated) ||
+                !OnlineLaunchRules.ValidTiming(charge, validated.Quality)) return false;
+            if (HasStateAuthority) { if (!QueueLaunch(LocalSlot, validated, charge)) return false; }
+            else RPC_Launch(Round, validated.Rpm, validated.Angle, validated.Aim, validated.Quality, charge);
             _localLaunchRound = Round; return true;
         }
         public bool RequestRematch()
@@ -459,12 +476,13 @@ namespace BeybladeCombat
                 QueueLoadout(Slot(info.Source), new OnlineLoadout(blade, ratchet, tip, direction));
         }
         [Rpc(RpcSources.All, RpcTargets.StateAuthority, HostMode = RpcHostMode.SourceIsHostPlayer)]
-        public void RPC_Launch(int round, float rpm, float angle, float aim, float quality, RpcInfo info = default)
+        public void RPC_Launch(int round, float rpm, float angle, float aim, float quality, float charge = -1f, RpcInfo info = default)
         {
             if (!ValidRpc(round, info, OnlineMatchPhase.Launching) || LaunchDeadline.Expired(Runner)) return;
             int slot = Slot(info.Source);
             if (slot < 0 || GetLaunched(slot)) return;
-            if (OnlineLaunchRules.TryValidateForSpec(rpm, angle, aim, quality, _specs[slot], out var launch)) QueueLaunch(slot, launch);
+            if (OnlineLaunchRules.TryValidateForSpec(rpm, angle, aim, quality, _specs[slot], out var launch) &&
+                OnlineLaunchRules.ValidTiming(charge, launch.Quality)) QueueLaunch(slot, launch, charge);
         }
         [Rpc(RpcSources.All, RpcTargets.StateAuthority, HostMode = RpcHostMode.SourceIsHostPlayer)]
         public void RPC_Rematch(int round, RpcInfo info = default)
@@ -499,11 +517,11 @@ namespace BeybladeCombat
             if (!OnlineLoadout.TryStadium(_catalog, index, out var spec)) return;
             _stadium = spec; StadiumIndex = index; StadiumRevision++;
         }
-        private bool QueueLaunch(int slot, LaunchSignature launch)
+        private bool QueueLaunch(int slot, LaunchSignature launch, float charge)
         {
             if (Phase != OnlineMatchPhase.Launching || LaunchDeadline.Expired(Runner) || slot < 0 ||
                 slot >= CompetitorCount || !OnlineLobbyRules.CanQueueOnce(GetLaunched(slot), _pendingLaunch[slot].HasValue)) return false;
-            _pendingLaunch[slot] = launch; return true;
+            _pendingLaunch[slot] = launch; _pendingLaunchCharge[slot] = charge; return true;
         }
         private bool QueueRematch(int slot)
         {
@@ -524,7 +542,11 @@ namespace BeybladeCombat
                 }
                 else if (Phase == OnlineMatchPhase.Launching && !LaunchDeadline.Expired(Runner) && _pendingLaunch[i].HasValue)
                 {
-                    var s = Cell(i); s.Launched = true; Slots.Set(i, s); _launches[i] = _pendingLaunch[i].Value;
+                    var accepted = _pendingLaunch[i].Value;
+                    var s = Cell(i); s.Launched = true;
+                    s.LaunchCharge = _pendingLaunchCharge[i]; s.LaunchQuality = accepted.Quality;
+                    s.LaunchRpm = accepted.Rpm; s.LaunchTilt = accepted.Angle;
+                    Slots.Set(i, s); _launches[i] = accepted;
                 }
                 else if (Phase == OnlineMatchPhase.Finished && _pendingRematch[i])
                 { var s = Cell(i); s.Rematch = true; Slots.Set(i, s); }

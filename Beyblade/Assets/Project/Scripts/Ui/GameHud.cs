@@ -48,6 +48,8 @@ namespace BeybladeCombat
         private RectTransform battleActionDock;
         private RectTransform tacticalPanel;
         private Text tacticalDirection, tacticalCost, tacticalControls, liveKeyboardHint;
+        private Image tacticalMomentum;
+        private RectTransform tacticalMomentumTrack;
         private readonly List<Outline> battleFocusOutlines = new List<Outline>();
         private int liveFocus = -1, tacticalFrame = -1, displayedCostMilliJ = -1, displayedDirection = -1;
         private RectTransform liveHintPanel;
@@ -576,7 +578,7 @@ namespace BeybladeCombat
             {
                 RestoreMenuShell();
                 preview.SetParent(content, false);
-                preview.SetSiblingIndex(menuBody.transform.GetSiblingIndex() + 1);
+                preview.SetSiblingIndex(menuBody.transform.GetSiblingIndex() + (preview.name=="Online loadout preview"?0:1));
                 preview.anchorMin = Vector2.zero;
                 preview.anchorMax = Vector2.one;
                 preview.offsetMin = preview.offsetMax = Vector2.zero;
@@ -950,6 +952,8 @@ namespace BeybladeCombat
         /// <summary>Displays local steering intent and cumulative measured steering energy spent (J).
         /// Call after ShowBattle every live tactical frame; it is not replay telemetry.</summary>
         public void ShowTacticalFeedback(Vector2 direction, float energyCost, string controls)
+            => ShowTacticalFeedbackWithMomentum(direction,energyCost,controls,-1f);
+        public void ShowTacticalFeedbackWithMomentum(Vector2 direction, float energyCost, string controls,float momentum)
         {
             Initialize(dispatch);
             if (screen != Screen.Battle) return;
@@ -974,8 +978,18 @@ namespace BeybladeCombat
                 displayedCostMilliJ = milliJ;
                 SetText(tacticalCost, $"Steering energy spent: {milliJ / 1000f:F3} J");
             }
-            bool controlsChanged = tacticalControls.text != (controls ?? string.Empty);
-            SetText(tacticalControls, controls ?? string.Empty);
+            bool showMomentum=momentum>=0f;
+            tacticalMomentumTrack.gameObject.SetActive(showMomentum);
+            string readout=controls??string.Empty;
+            if(showMomentum)
+            {
+                float charge=Mathf.Clamp01(Safe(momentum));
+                tacticalMomentum.rectTransform.anchorMax=new Vector2(charge,1f);
+                tacticalMomentum.color=Theme(charge>=1f?TargetGreen:Cyan);
+                readout+=$"  •  Momentum {(int)(charge*100f):000}%"+(charge>=1f?" CRITICAL READY":"");
+            }
+            bool controlsChanged = IndexedStatusShapeChanged(tacticalControls.text,readout);
+            SetText(tacticalControls,readout);
             if (IndexedLiveLayoutActive && (becameVisible || controlsChanged))
                 UpdateBattleStatusLayout();
         }
@@ -1476,6 +1490,10 @@ namespace BeybladeCombat
             tacticalControls = Label(Region(tacticalPanel, "Steering controls", Vector2.zero, new Vector2(1, .5f),
                 new Vector2(16, 4), new Vector2(-16, 0)), "", 20, Muted, TextAnchor.MiddleCenter);
             FitText(tacticalControls, 20, 20);
+            tacticalMomentumTrack=Region(tacticalPanel,"Momentum track",new Vector2(.04f,1),new Vector2(.96f,1),new Vector2(0,-5),Vector2.zero);
+            Image(tacticalMomentumTrack,Dark,false);
+            tacticalMomentum=Image(Region(tacticalMomentumTrack,"Momentum fill",Vector2.zero,new Vector2(0,1)),Cyan,false);
+            tacticalMomentumTrack.gameObject.SetActive(false);
             tacticalPanel.gameObject.SetActive(false);
             UpdateBattleStatusLayout();
         }

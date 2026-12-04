@@ -12,7 +12,7 @@ namespace BeybladeCombat
     /// Increment ProtocolVersion whenever the wire layout, match rules or simulation semantics change.</summary>
     public static class OnlineCompatibility
     {
-        public const int ProtocolVersion = 5;
+        public const int ProtocolVersion = 6;
         public const string ProtocolProperty = "bcs_protocol";
         public const string CatalogProperty = "bcs_catalog";
 
@@ -58,6 +58,7 @@ namespace BeybladeCombat
                 WriteFloat(writer, BattleMatch.SpinOutRpm);
                 WriteFloat(writer, BattleMatch.TimeoutTieRpm);
                 WriteTuningFields(writer, BattleTuning.Current);
+                if (version >= 6) WriteTuningFields(writer, CombatBalanceConfig.Current);
             }
 
             var ids = new HashSet<string>(StringComparer.Ordinal);

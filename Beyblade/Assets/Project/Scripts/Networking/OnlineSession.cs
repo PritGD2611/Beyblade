@@ -423,6 +423,7 @@ namespace BeybladeCombat
         public bool StartRound() => Match?.StartRound() ?? false;
         public bool StartMatch() => StartRound();
         public bool SubmitLaunch(LaunchSignature launch) => Match?.SubmitLaunch(launch) ?? false;
+        public bool SubmitLaunch(LaunchSignature launch, float charge) => Match?.SubmitLaunch(launch, charge) ?? false;
         public bool SubmitControl(Vector2 direction) => Match?.SubmitControl(direction) ?? false;
         public BattleMatch CompletedHostMatch => Match?.CompletedHostMatch;
         public bool RequestRematch() => Match?.RequestRematch() ?? false;
