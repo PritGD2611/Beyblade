@@ -20,21 +20,20 @@ namespace BeybladeCombat
             }
         }
 
-        /// <summary>Creates a stateless slot-B decision function; BattleMatch holds its intent between decisions.</summary>
+        /// <summary>Creates a deterministic slot-B engagement policy; BattleMatch holds intent between decisions.</summary>
         public static Func<BattleSimulation, Vector2> CreateAdaptivePolicy(
             TopSpec self, TopSpec opponent, StadiumSpec stadium, Difficulty difficulty) =>
-            simulation => ChooseControl(self, opponent, stadium, difficulty, simulation.B, simulation.A);
+            EngagementPolicy.Create(1, difficulty);
 
-        /// <summary>Indexed free-for-all policy; selects from living rivals on each decision tick.</summary>
+        /// <summary>Indexed free-for-all engagement policy; also supports authority-owned bots.</summary>
         public static Func<BattleSimulation, Vector2> CreateMultiPolicy(
             int slot, StadiumSpec stadium, Difficulty difficulty) =>
-            simulation =>
-            {
-                int target = ChooseTarget(simulation, slot, difficulty);
-                return target < 0 ? Vector2.zero : ChooseControl(
-                    simulation.GetSpec(slot), simulation.GetSpec(target), stadium, difficulty,
-                    simulation.GetState(slot), simulation.GetState(target));
-            };
+            EngagementPolicy.Create(slot, difficulty);
+
+        /// <summary>Reads the current engagement phase and target (retreat source when disengaging).</summary>
+        public static bool TryGetEngagementState(BattleSimulation simulation, int slot,
+            out AiEngagementState state, out int target) =>
+            EngagementPolicy.TryGetState(simulation, slot, out state, out target);
 
         public static int ChooseTarget(BattleSimulation simulation, int slot, Difficulty difficulty)
         {
@@ -66,7 +65,7 @@ namespace BeybladeCombat
             !state.Burst && !state.Out && state.Rpm > 35f &&
             IsFinite(state.Rpm) && FiniteVector(state.Position) && FiniteVector(state.Velocity);
 
-        /// <summary>Chooses a bounded planar steering intent from public physical state.</summary>
+        /// <summary>Legacy stateless steering heuristic for standalone callers; match policies use engagement cycles.</summary>
         public static Vector2 ChooseControl(TopSpec self, TopSpec opponent, StadiumSpec stadium,
             Difficulty difficulty, TopState state, TopState rival)
         {

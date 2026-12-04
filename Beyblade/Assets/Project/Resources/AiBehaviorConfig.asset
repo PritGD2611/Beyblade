@@ -1,0 +1,67 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: e28d1735d6dc4bd4a98599021610aa5e, type: 3}
+  m_Name: AiBehaviorConfig
+  m_EditorClassIdentifier: Assembly-CSharp::BeybladeCombat.AiBehaviorConfig
+  AttackWindow: 5
+  AttackWindowMultiplier: 1.15
+  BalanceRest: {x: 5, y: 10}
+  AttackRest: {x: 4, y: 7}
+  DefenseRest: {x: 8, y: 12}
+  StaminaRest: {x: 10, y: 15}
+  EasyRest: {x: 10, y: 14}
+  HardRest: {x: 5, y: 7}
+  DifficultyRestBlend: 0.75
+  InitialRest: {x: 0.8, y: 5}
+  TimingJitter: 0.25
+  TargetInterval: {x: 1, y: 2}
+  DisengageTime: {x: 1, y: 2}
+  PairCooldown: {x: 2, y: 4}
+  StrikeTimeout: 0.9
+  CounterDelay: 1
+  MaxContactTime: 0.65
+  AntiIdleTime: 1.5
+  IdleSpeed: 0.065
+  GrudgeSeconds: 6
+  EasyStrikes: 2
+  NormalStrikes: 3
+  HardStrikes: 3
+  DistanceWeight: 1
+  WeaknessWeight: 0.35
+  GrudgeWeight: 0.4
+  RandomWeight: 0.18
+  ExistingTargetBonus: 0.3
+  AttackerPenalty: 0.4
+  MaxSimultaneousAttackers: 2
+  HumanStrikeShare: 0.5
+  PatrolSpeed: 0.36
+  ApproachSpeed: 0.65
+  StrikeSpeed: 1.05
+  RetreatSpeed: 0.65
+  PatrolRadiusFraction: 0.42
+  PatrolRadialGain: 3
+  VelocityGain: 2.1
+  BowlCompensation: 0.72
+  PatrolInput: 0.75
+  RetreatArc: 0.45
+  WallMarginFraction: 0.17
+  WallPredictionSeconds: 0.25
+  StrikeRange: 0.065
+  AvoidanceRange: 0.11
+  EasyLeadSeconds: 0.06
+  HardLeadSeconds: 0.28
+  EasyAimError: 18
+  HardAimError: 5
+  MinimumStrikeRpm: 650
+  FullControlRpm: 1600
+  LowReserveInput: 0.4
+  MinimumStrikeStability: 0.32
