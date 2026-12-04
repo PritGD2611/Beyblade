@@ -45,6 +45,8 @@ namespace BeybladeCombat
     public struct Impact
     {
         public Vector2 Point;
+        public Vector2 Normal;
+        public bool Critical;
         public float Impulse;
         public int A, B;
         // AttackerSlot is -1 for walls or contested collisions.

@@ -95,14 +95,19 @@ namespace BeybladeCombat
         public BattleContactProfile StaminaContact = new BattleContactProfile(.65f, 1f, .78f, .55f, .2f);
         public BattleContactProfile BalanceContact = new BattleContactProfile(1f, .9f, .9f, .4f, .35f);
         [Range(0f, 1f)] public float ContactRestitution = .42f;
-        [Range(0f, 2f)] public float ContactSpinKick = .8f;
+        [Range(0f, 2f)] public float ContactSpinKick = .28f;
         // A brief blade engagement couples only part of each rotor's stored
         // energy into the normal rebound; friction and damage act separately.
         [Range(0f, 1f)] public float ContactMaxSpinEnergyTransfer = .4f;
-        [Range(0f, .5f)] public float ContactFriction = .12f;
+        [Range(0f, .5f)] public float ContactFriction = .07f;
         [Range(0f, .2f)] public float ContactCooldownSeconds = .085f;
         [Range(0f, .1f)] public float ContactHeightTolerance = .012f;
         [Range(0f, .01f)] public float ContactEventMinimum = .0005f;
+        [Range(1f, 1.5f)] public float ContactVisualRadiusMultiplier = 1.28f;
+        [Range(0f, .01f)] public float ContactReleaseMargin = .002f;
+        [Range(.1f, 5f)] public float ContactPressureSpeed = 1f;
+        [Range(.1f, 2f)] public float ContactUnstickSeconds = .65f;
+        [Range(0f, .5f)] public float ContactUnstickSpeed = .12f;
         [Range(.5f, 1f)] public float CleanHitShare = .65f;
         [Range(0f, 200f)] public float ContactRpmLossPerShock = 38f;
         [Range(0f, 1f)] public float ContactDamageSpinFloor = .65f;

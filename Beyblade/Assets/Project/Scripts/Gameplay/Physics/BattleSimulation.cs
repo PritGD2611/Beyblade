@@ -15,6 +15,11 @@ namespace BeybladeCombat
         private readonly TopState[] states;
         private readonly Vector2[] controls;
         private readonly long[,] nextContactTick;
+        // The final column is reserved for wall contacts; each unordered pair has one record.
+        private readonly ContactSample[,] contacts;
+        private readonly long[,] contactStartTicks;
+        private readonly int[] lastAttacker;
+        private readonly long[] lastAttackerTick;
         private double accumulated;
         private long ticks;
         private bool stepping;
@@ -32,6 +37,27 @@ namespace BeybladeCombat
         public Vector2 GetControl(int slot) => controls[CheckSlot(slot)];
         public float Elapsed => (float)(ticks * (double)FixedDelta);
         public event Action<Impact> Collided;
+        public event Action<ContactSample> OnContactStart, OnContactStay, OnContactEnd;
+        public event Action<Impact> OnHit;
+
+        /// <summary>Current visual-contact duration (seconds), zero for separated pairs; b=-1 means wall.</summary>
+        public float GetContactDuration(int a, int b)
+        {
+            CheckSlot(a);
+            if (b == -1) return contacts[a, Count].Duration;
+            CheckSlot(b);
+            return contacts[Mathf.Min(a, b), Mathf.Max(a, b)].Duration;
+        }
+
+        /// <summary>Most recent attributed incoming hit, or -1 if none.</summary>
+        public int GetLastAttacker(int slot) => lastAttacker[CheckSlot(slot)];
+
+        /// <summary>Simulation seconds since the last attributed incoming hit, or infinity if none.</summary>
+        public float GetSecondsSinceLastHit(int slot)
+        {
+            CheckSlot(slot);
+            return lastAttacker[slot] < 0 ? float.PositiveInfinity : (ticks - lastAttackerTick[slot]) * FixedDelta;
+        }
 
         public BattleSimulation(TopSpec a, TopSpec b, StadiumSpec stadium,
             LaunchSignature launchA, LaunchSignature launchB)
@@ -56,10 +82,15 @@ namespace BeybladeCombat
             states = new TopState[specs.Length];
             controls = new Vector2[specs.Length];
             nextContactTick = new long[specs.Length, specs.Length];
+            contacts = new ContactSample[specs.Length, specs.Length + 1];
+            contactStartTicks = new long[specs.Length, specs.Length + 1];
+            lastAttacker = new int[specs.Length];
+            lastAttackerTick = new long[specs.Length];
             arena = Sanitize(stadium);
             float maximumRadius = 0f;
             for (int i = 0; i < Count; i++)
             {
+                lastAttacker[i] = -1;
                 this.specs[i] = Sanitize(specs[i]);
                 maximumRadius = Mathf.Max(maximumRadius, this.specs[i].Radius);
             }
@@ -103,6 +134,7 @@ namespace BeybladeCombat
             controls[slot] = Vector2.zero;
             states[slot].Rpm = 0f;
             FinalizeState(ref states[slot], specs[slot]);
+            EndSlotContacts(slot);
         }
 
         private bool ValidSpawn(Vector2 p, TopSpec spec)
@@ -144,6 +176,8 @@ namespace BeybladeCombat
                         for (int j = i + 1; j < Count; j++) ResolveContact(i, j);
                     for (int i = 0; i < Count; i++) ResolveWall(ref states[i], specs[i], i);
                     for (int i = 0; i < Count; i++) FinalizeState(ref states[i], specs[i]);
+                    for (int i = 0; i < Count; i++)
+                        if (Inactive(states[i])) EndSlotContacts(i);
                 }
             }
             finally { stepping = false; }
@@ -166,7 +200,7 @@ namespace BeybladeCombat
                 Position = position,
                 Velocity = direction * Mathf.Min(travel, tuning.MaxLaunchTravel),
                 Rpm = rpm,
-                Stability = Mathf.Clamp01(0.76f + quality * 0.24f - tilt * 0.008f),
+                Stability = LaunchResult.InitialStability(quality,tilt),
                 Wobble = tilt * 0.42f,
                 // Launcher release drops the tip only a few millimetres. This is
                 // initial launch energy, not a recurring force or a player jump.
@@ -182,9 +216,9 @@ namespace BeybladeCombat
             var tuning = BattleTuning.Current;
             float dt = FixedDelta;
             float initialRpm = s.Rpm;
+            Vector2 previousVelocity = s.Velocity;
             s.TimeAlive += dt;
             s.StaggerSeconds = Mathf.Max(0f, s.StaggerSeconds - dt);
-            s.HitMomentum = Mathf.Max(0f, s.HitMomentum - tuning.ContactMomentumDecay * dt);
             float radius = s.Position.magnitude;
             // A bowl provides a gradual inward restoring acceleration, with more banking near its edge.
             AdvanceVertical(ref s, spec, dt);
@@ -227,6 +261,7 @@ namespace BeybladeCombat
             s.Rpm = newOmega / RpmToRad;
             s.RpmDecayPerSecond = Mathf.Max(0f, (initialRpm - s.Rpm) / dt);
             s.BurstStress = Mathf.Max(0f, s.BurstStress - tuning.BurstRecoveryPerSecond * dt);
+            CombatBalanceMath.AdvanceMomentum(ref s, spec, previousVelocity, dt, CombatBalanceConfig.Current);
         }
 
         // L/(mgh) is the inverse gravity-driven precession rate in seconds.
@@ -258,6 +293,7 @@ namespace BeybladeCombat
         private static void ApplyControl(ref TopState s, TopSpec spec, Vector2 direction, float dt)
         {
             var tuning = BattleTuning.Current;
+            var balance = CombatBalanceConfig.Current;
             float omega = s.Rpm * RpmToRad;
             float inertia = Inertia(spec);
             float spinEnergy = .5f * inertia * omega * omega;
@@ -267,16 +303,19 @@ namespace BeybladeCombat
             Vector2 dv = direction * (tuning.SteeringAcceleration * Mathf.Sqrt(spec.Grip) *
                 Mathf.Lerp(.25f, 1f, support) * Mathf.Lerp(.35f, 1f, s.Stability) * dt);
             float slip = spec.Mass * tuning.SteeringSlipLoss * direction.magnitude * dt;
-            float upperCost = spec.Mass * (s.Velocity.magnitude * dv.magnitude + .5f * dv.sqrMagnitude) + slip;
+            float speed = s.Velocity.magnitude;
+            float upperWork = spec.Mass * (speed * dv.magnitude + .5f * dv.sqrMagnitude);
+            float upperCost = CombatBalanceMath.SteeringCost(upperWork, slip, speed, spec, balance);
             float fraction = upperCost > 0f ? Mathf.Clamp01(spinEnergy / upperCost) : 0f;
             dv *= fraction;
             Vector2 velocity = s.Velocity + dv;
             float work = .5f * spec.Mass * (velocity.sqrMagnitude - s.Velocity.sqrMagnitude);
-            float cost = Mathf.Min(spinEnergy, Mathf.Max(0f, work) + slip * fraction);
+            float cost = Mathf.Min(spinEnergy, CombatBalanceMath.SteeringCost(work, slip * fraction, speed, spec, balance));
             s.Velocity = velocity;
             s.Rpm = Mathf.Sqrt(Mathf.Max(0f, 2f * (spinEnergy - cost) / inertia)) / RpmToRad;
             s.ControlEnergySpent += cost;
-            s.Stability = Mathf.Clamp01(s.Stability - tuning.SteeringStabilityLoss * direction.magnitude * fraction * dt / spec.Balance);
+            s.Stability = Mathf.Clamp01(s.Stability - tuning.SteeringStabilityLoss * direction.magnitude * fraction * dt *
+                CombatBalanceMath.MovementMultiplier(spec, balance) / spec.Balance);
         }
 
         private void ResolveContact(int i, int j)
@@ -284,16 +323,21 @@ namespace BeybladeCombat
             ref TopState a = ref states[i];
             ref TopState b = ref states[j];
             TopSpec specA = specs[i], specB = specs[j];
-            if (Inactive(a) || Inactive(b)) return;
+            if (Inactive(a) || Inactive(b)) { EndContact(i, j); return; }
             var tuning = BattleTuning.Current;
-            // Blades must be near the same elevation to exchange horizontal
-            // impulses; a small launch/impact hop can clear a lower blade.
-            if (Mathf.Abs(a.Height - b.Height) > tuning.ContactHeightTolerance) return;
             Vector2 delta = b.Position - a.Position;
             float dist = delta.magnitude;
             float combinedRadius = specA.Radius + specB.Radius;
-            if (dist >= combinedRadius) return;
             Vector2 n = dist > 1e-6f ? delta / dist : Vector2.right;
+            Vector2 relative = b.Velocity - a.Velocity;
+            float approaching = Vector2.Dot(relative, n);
+            // The floor marker is wider than the blade, and remains visible during hops.
+            // Observe that geometry without changing the actual physical collision radius.
+            float visualRadius = combinedRadius * tuning.ContactVisualRadiusMultiplier;
+            ObserveContact(i, j, a.Position + n * (dist * specA.Radius / combinedRadius), n,
+                relative, visualRadius - dist, visualRadius - combinedRadius, approaching, tuning);
+            // Blades must be near the same elevation to exchange horizontal impulses.
+            if (Mathf.Abs(a.Height - b.Height) > tuning.ContactHeightTolerance || dist >= combinedRadius) return;
             float invA = 1f / specA.Mass;
             float invB = 1f / specB.Mass;
             float invSum = invA + invB;
@@ -301,14 +345,16 @@ namespace BeybladeCombat
             Vector2 correction = n * ((combinedRadius - dist + 0.00002f) / invSum);
             a.Position -= correction * invA;
             b.Position += correction * invB;
-            Vector2 relative = b.Velocity - a.Velocity;
-            float approaching = Vector2.Dot(relative, n);
-            if (approaching >= 0f) return;
-            // During cooldown, still enforce non-penetration and cancel closing
-            // velocity. Repeated solver contacts cannot farm damage or spin kicks.
-            if (ticks < nextContactTick[i, j] || -approaching / invSum < tuning.ContactEventMinimum * .5f)
+            // Gentle passive rebound during cooldown and weak contacts. A sustained
+            // physical engagement may receive a small spin-funded separation nudge.
+            // Neither path creates damaging hit events or resets the damage cooldown.
+            if (approaching >= 0f || ticks < nextContactTick[i, j] ||
+                -approaching / invSum < tuning.ContactEventMinimum * .5f)
             {
-                Vector2 separationImpulse = n * (-approaching / invSum);
+                float separating = approaching < 0f ? -approaching * Mathf.Clamp01(tuning.ContactRestitution) : approaching;
+                if (GetContactDuration(i, j) >= tuning.ContactUnstickSeconds && separating < tuning.ContactUnstickSpeed)
+                    separating = FundSeparation(ref a, ref b, specA, specB, separating, tuning.ContactUnstickSpeed, invSum);
+                Vector2 separationImpulse = n * ((separating - approaching) / invSum);
                 a.Velocity -= separationImpulse * invA;
                 b.Velocity += separationImpulse * invB;
                 return;
@@ -321,22 +367,93 @@ namespace BeybladeCombat
             FinalizeState(ref a, specA);
             FinalizeState(ref b, specB);
             if (hit.Impulse >= tuning.ContactEventMinimum)
-                Collided?.Invoke(new Impact
+                PublishHit(new Impact
                 {
                     A = i, B = j, Point = a.Position + n * specA.Radius, Impulse = hit.Impulse,
                     AttackerSlot = hit.Attacker < 0 ? -1 : hit.Attacker == 0 ? i : j,
-                    NormalImpulse = hit.NormalImpulse, RpmLossA = hit.RpmLossA, RpmLossB = hit.RpmLossB
+                    NormalImpulse = hit.NormalImpulse, RpmLossA = hit.RpmLossA, RpmLossB = hit.RpmLossB,
+                    Normal = n, Critical = hit.Critical
                 });
+        }
+
+        private static float FundSeparation(ref TopState a, ref TopState b, TopSpec sa, TopSpec sb,
+            float currentSpeed, float desiredSpeed, float inverseMass)
+        {
+            float inertiaA = Inertia(sa), inertiaB = Inertia(sb);
+            float omegaA = a.Rpm * RpmToRad, omegaB = b.Rpm * RpmToRad;
+            float energyA = .5f * inertiaA * omegaA * omegaA;
+            float energyB = .5f * inertiaB * omegaB * omegaB;
+            float available = energyA + energyB;
+            if (available <= 0f) return currentSpeed;
+            float work = Mathf.Min(available, .5f * (desiredSpeed * desiredSpeed - currentSpeed * currentSpeed) / inverseMass);
+            float retained = Mathf.Sqrt(Mathf.Clamp01(1f - work / available));
+            a.Rpm *= retained;
+            b.Rpm *= retained;
+            return Mathf.Sqrt(currentSpeed * currentSpeed + 2f * work * inverseMass);
+        }
+
+        private void ObserveContact(int a, int b, Vector2 point, Vector2 normal, Vector2 relative,
+            float overlap, float visualPadding, float normalRelativeSpeed, BattleTuning tuning)
+        {
+            int column = b < 0 ? Count : b;
+            long start = contactStartTicks[a, column];
+            if (overlap < (start == 0 ? 0f : -tuning.ContactReleaseMargin))
+            {
+                EndContact(a, column);
+                return;
+            }
+            float penetration = Mathf.Clamp01(overlap / Mathf.Max(.00001f, visualPadding));
+            float closing = Mathf.Clamp01(-normalRelativeSpeed / Mathf.Max(.00001f, tuning.ContactPressureSpeed));
+            float pressure = Mathf.Clamp01(.5f * penetration + .5f * closing);
+            bool entered = start == 0;
+            if (entered) contactStartTicks[a, column] = start = ticks;
+            var sample = new ContactSample(a, b, point, normal, relative, pressure, (ticks - start + 1) * FixedDelta);
+            contacts[a, column] = sample;
+            if (entered) OnContactStart?.Invoke(sample);
+            else OnContactStay?.Invoke(sample);
+        }
+
+        private void EndContact(int a, int column)
+        {
+            if (contactStartTicks[a, column] == 0) return;
+            ContactSample last = contacts[a, column];
+            contactStartTicks[a, column] = 0;
+            contacts[a, column] = default;
+            OnContactEnd?.Invoke(new ContactSample(last.A, last.B, last.Point, last.Normal,
+                last.RelativeVelocity, 0f, last.Duration));
+        }
+
+        private void EndSlotContacts(int slot)
+        {
+            for (int i = 0; i < Count; i++)
+                if (i != slot) EndContact(Mathf.Min(i, slot), Mathf.Max(i, slot));
+            EndContact(slot, Count);
+        }
+
+        private void PublishHit(Impact impact)
+        {
+            if (impact.B >= 0 && impact.AttackerSlot >= 0)
+            {
+                int defender = impact.AttackerSlot == impact.A ? impact.B : impact.A;
+                lastAttacker[defender] = impact.AttackerSlot;
+                lastAttackerTick[defender] = ticks;
+            }
+            Collided?.Invoke(impact);
+            OnHit?.Invoke(impact);
         }
 
         private void ResolveWall(ref TopState s, TopSpec spec, int index)
         {
-            if (Inactive(s)) return;
+            if (Inactive(s)) { EndContact(index, Count); return; }
             float r = s.Position.magnitude;
             float limit = arena.Radius - spec.Radius;
-            if (r <= limit) return;
-            Vector2 n = s.Position / Mathf.Max(r, 0.00001f);
+            Vector2 n = r > .00001f ? s.Position / r : Vector2.right;
             float outward = Vector2.Dot(s.Velocity, n);
+            var tuning = BattleTuning.Current;
+            float visualPadding = spec.Radius * (tuning.ContactVisualRadiusMultiplier - 1f);
+            ObserveContact(index, -1, n * arena.Radius, n, -s.Velocity,
+                r - limit + visualPadding, visualPadding, -outward, tuning);
+            if (r <= limit) return;
             // Short walls can be climbed by a fast, outward-moving top; taller walls demand more energy.
             float effectiveWall = Mathf.Max(0f, arena.WallHeight - spec.CenterOfMass * 0.35f - s.Height);
             float escape = Mathf.Sqrt(arena.EscapeSpeed * arena.EscapeSpeed + 2f * Gravity * effectiveWall);
@@ -347,7 +464,7 @@ namespace BeybladeCombat
                 s.Out = true;
                 FinalizeState(ref s, spec);
                 s.LastHitImpulse = spec.Mass * outward;
-                Collided?.Invoke(new Impact { A = index, B = -1, AttackerSlot = -1, Point = n * arena.Radius, Impulse = s.LastHitImpulse, NormalImpulse = s.LastHitImpulse });
+                PublishHit(new Impact { A = index, B = -1, AttackerSlot = -1, Point = n * arena.Radius, Normal = n, Impulse = s.LastHitImpulse, NormalImpulse = s.LastHitImpulse });
                 return;
             }
             s.Position = n * (limit - 0.00002f);
@@ -367,7 +484,7 @@ namespace BeybladeCombat
             TryHop(ref s, spec, jn, .04f * .5f * spec.Mass * outward * outward *
                 (1f - arena.Restitution * arena.Restitution));
             FinalizeState(ref s, spec);
-            Collided?.Invoke(new Impact { A = index, B = -1, AttackerSlot = -1, Point = n * arena.Radius, Impulse = magnitude, NormalImpulse = jn });
+            PublishHit(new Impact { A = index, B = -1, AttackerSlot = -1, Point = n * arena.Radius, Normal = n, Impulse = magnitude, NormalImpulse = jn });
         }
 
         private static void TryHop(ref TopState s, TopSpec spec, float impulse, float energy)
@@ -401,6 +518,7 @@ namespace BeybladeCombat
                 s.Rpm = 0f;
                 s.Velocity = Vector2.zero;
                 s.Stability = 0f;
+                s.HitMomentum = 0f;
                 s.Height = s.VerticalVelocity = 0f;
                 s.Grounded = true;
             }

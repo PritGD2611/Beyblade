@@ -13,6 +13,7 @@ namespace BeybladeCombat
             public float Impulse, NormalImpulse, RpmLossA, RpmLossB, DissipatedNormalEnergy;
             // Relative to the supplied pair, or -1 for a contested hit.
             public int Attacker;
+            public bool Critical;
         }
 
         public static Result Resolve(ref TopState a, ref TopState b, TopSpec sa, TopSpec sb,
@@ -27,6 +28,7 @@ namespace BeybladeCombat
             float energyA = SpinEnergy(a.Rpm, inertiaA), energyB = SpinEnergy(b.Rpm, inertiaB);
             var pa = tuning.GetContactProfile(sa);
             var pb = tuning.GetContactProfile(sb);
+            var balance = CombatBalanceConfig.Current;
 
             // The centre motion determines who initiates the hit; relative angle
             // distinguishes a direct collision from a tangential graze.
@@ -35,25 +37,46 @@ namespace BeybladeCombat
             float shareA = approachA / Mathf.Max(.000001f, approachA + approachB);
             float shareB = 1f - shareA;
             float directness = Mathf.Clamp01(closing / Mathf.Max(.000001f, relative.magnitude));
+            int attacker = -1;
+            if (directness >= tuning.CleanHitShare)
+            {
+                if (shareA >= tuning.CleanHitShare) attacker = 0;
+                else if (shareB >= tuning.CleanHitShare) attacker = 1;
+            }
+            // A charge powers the next hit delivered by this top, including a
+            // contested head-on strike. A passive receiver cannot spend it.
+            float restitution = Mathf.Clamp01(tuning.ContactRestitution);
+            bool validHit = (1f + restitution) * closing / invMass >= tuning.ContactEventMinimum;
+            bool criticalA = validHit && approachA > 0f && shareA >= .5f && a.HitMomentum >= 1f;
+            bool criticalB = validHit && approachB > 0f && shareB >= .5f && b.HitMomentum >= 1f;
+            if (attacker < 0 && criticalA != criticalB) attacker = criticalA ? 0 : 1;
+            float knockbackA = criticalA ? balance.CriticalKnockbackMultiplier : 1f;
+            float knockbackB = criticalB ? balance.CriticalKnockbackMultiplier : 1f;
             float driveA = Drive(a, sa, pa, tuning) * pb.KnockbackTaken;
             float driveB = Drive(b, sb, pb, tuning) * pa.KnockbackTaken;
             float drive = shareA * driveA + shareB * driveB;
-            float restitution = Mathf.Clamp01(tuning.ContactRestitution);
             float incomingEnergy = .5f * closing * closing / invMass;
             float passiveRebound = incomingEnergy * restitution * restitution;
-            float requestedRestitution = restitution + tuning.ContactSpinKick * drive * directness;
+            float requestedRestitution = (restitution + tuning.ContactSpinKick * drive * directness) *
+                (shareA * knockbackA + shareB * knockbackB);
             float desiredExtraEnergy = incomingEnergy * requestedRestitution * requestedRestitution - passiveRebound;
 
             // Incoming directional drive determines damage exposure; an attacker
             // pays recoil and reflected energy but a clean hit favours its target.
             // Even a slow-spinning blade can strike hard if its centre is moving
             // quickly: the spin floor affects damage only, never energy creation.
-            float damageDriveA = Mathf.Max(driveA, pa.Drive * Mathf.Sqrt(tuning.ContactDamageSpinFloor * sa.Attack) * pb.KnockbackTaken);
-            float damageDriveB = Mathf.Max(driveB, pb.Drive * Mathf.Sqrt(tuning.ContactDamageSpinFloor * sb.Attack) * pa.KnockbackTaken);
-            float exposureA = shareB * damageDriveB + shareA * pa.Recoil * pb.Reflect;
-            float exposureB = shareA * damageDriveA + shareB * pb.Recoil * pa.Reflect;
-            exposureA *= pa.DamageTaken / Mathf.Sqrt(sa.Defense);
-            exposureB *= pb.DamageTaken / Mathf.Sqrt(sb.Defense);
+            float spinInterplay = sa.Direction == sb.Direction ? 1f : balance.OppositeSpinDamageMultiplier;
+            float damageDriveA = pa.Drive * Mathf.Sqrt(Mathf.Max(tuning.ContactDamageSpinFloor, rpmA / tuning.ReferenceRpm) * sa.Attack) * directness * spinInterplay;
+            float damageDriveB = pb.Drive * Mathf.Sqrt(Mathf.Max(tuning.ContactDamageSpinFloor, rpmB / tuning.ReferenceRpm) * sb.Attack) * directness * spinInterplay;
+            float neutralReflect = Mathf.Max(.001f, 1f + tuning.BalanceContact.Reflect);
+            float recoilA = CombatBalanceMath.RecoilMultiplier(sa, balance) * (1f + pb.Reflect) / neutralReflect *
+                (criticalA ? balance.CriticalRecoilMultiplier : 1f);
+            float recoilB = CombatBalanceMath.RecoilMultiplier(sb, balance) * (1f + pa.Reflect) / neutralReflect *
+                (criticalB ? balance.CriticalRecoilMultiplier : 1f);
+            float exposureA = (shareB * damageDriveB * (criticalB ? balance.CriticalDamageMultiplier : 1f) +
+                shareA * damageDriveA * recoilA) * pa.DamageTaken * CombatBalanceMath.ReceiverResistance(sa, balance);
+            float exposureB = (shareA * damageDriveA * (criticalA ? balance.CriticalDamageMultiplier : 1f) +
+                shareB * damageDriveB * recoilB) * pb.DamageTaken * CombatBalanceMath.ReceiverResistance(sb, balance);
             float weightA = exposureA / Mathf.Max(.000001f, exposureA + exposureB);
             // A finite contact transfers only a fraction of each rotor's spin
             // energy to normal rebound. Do not exhaust either rotor to satisfy
@@ -86,28 +109,21 @@ namespace BeybladeCombat
             float magnitude = impulse.magnitude;
             Damage(ref a, sa, magnitude, exposureA, tuning);
             Damage(ref b, sb, magnitude, exposureB, tuning);
-            int attacker = -1;
-            if (directness >= tuning.CleanHitShare)
-            {
-                if (shareA >= tuning.CleanHitShare) attacker = 0;
-                else if (shareB >= tuning.CleanHitShare) attacker = 1;
-            }
-            if (attacker == 0 && rpmA - a.Rpm <= rpmB - b.Rpm)
-                a.HitMomentum = Mathf.Clamp01(a.HitMomentum + tuning.ContactMomentumGain * directness);
-            else if (attacker == 1 && rpmB - b.Rpm <= rpmA - a.Rpm)
-                b.HitMomentum = Mathf.Clamp01(b.HitMomentum + tuning.ContactMomentumGain * directness);
+            if (criticalA) a.HitMomentum = 0f;
+            else if (validHit && shareB >= .5f) a.HitMomentum *= Mathf.Clamp01(balance.MomentumHitRetention);
+            if (criticalB) b.HitMomentum = 0f;
+            else if (validHit && shareA >= .5f) b.HitMomentum *= Mathf.Clamp01(balance.MomentumHitRetention);
             a.LastHitImpulse = b.LastHitImpulse = magnitude;
             return new Result
             {
-                Impulse = magnitude, NormalImpulse = jn, Attacker = attacker,
+                Impulse = magnitude, NormalImpulse = jn, Attacker = attacker, Critical = criticalA || criticalB,
                 RpmLossA = Mathf.Max(0f, rpmA - a.Rpm), RpmLossB = Mathf.Max(0f, rpmB - b.Rpm),
                 DissipatedNormalEnergy = Mathf.Max(0f, incomingEnergy - passiveRebound)
             };
         }
 
         private static float Drive(TopState s, TopSpec spec, BattleContactProfile profile, BattleTuning tuning)
-            => profile.Drive * Mathf.Sqrt(Mathf.Max(0f, s.Rpm / tuning.ReferenceRpm) * spec.Attack) *
-                (1f + s.HitMomentum * tuning.ContactMomentumDrive);
+            => profile.Drive * Mathf.Sqrt(Mathf.Max(0f, s.Rpm / tuning.ReferenceRpm) * spec.Attack);
 
         private static void Damage(ref TopState s, TopSpec spec, float impulse, float exposure, BattleTuning tuning)
         {

@@ -39,7 +39,7 @@ namespace BeybladeCombat.Tests
         }
 
         [Test]
-        public void CleanAttackBuildsMomentumAndDestabilizesVictimMoreThanReverse()
+        public void CleanAttackDestabilizesVictimMoreThanReverseWithoutCreatingMomentum()
         {
             var attack = Resolve(State(new Vector2(2.4f, 0f), 7000f), State(new Vector2(-.2f, 0f), 7000f),
                 Spec("Attack"), Spec("Stamina"));
@@ -47,11 +47,57 @@ namespace BeybladeCombat.Tests
                 Spec("Stamina"), Spec("Attack"));
             Assert.That(GameApi.Get<int>(attack.hit, "Attacker"), Is.EqualTo(0));
             Assert.That(F(attack.hit, "RpmLossA"), Is.LessThan(F(attack.hit, "RpmLossB")));
-            Assert.That(F(attack.a, "HitMomentum"), Is.GreaterThan(0f));
+            Assert.That(F(attack.a, "HitMomentum"), Is.Zero);
             Assert.That(F(attack.b, "StaggerSeconds"), Is.GreaterThan(0f));
             Assert.That(F(attack.b, "Stability"), Is.LessThan(F(attack.a, "Stability")));
             Assert.That(V(attack.b).x, Is.GreaterThan(V(reverse.b).x));
             Assert.That(F(attack.hit, "NormalImpulse"), Is.GreaterThan(F(reverse.hit, "NormalImpulse")));
+        }
+
+        [Test]
+        public void FullChargeIsConsumedByCriticalAttack()
+        {
+            var sa=Spec("Attack");var sb=Spec("Balance");
+            var normal=Resolve(State(Vector2.right*2f,7000f),State(Vector2.zero,7000f),sa,sb);
+            object charged=State(Vector2.right*2f,7000f);
+            charged.GetType().GetField("HitMomentum").SetValue(charged,1f);
+            var critical=Resolve(charged,State(Vector2.zero,7000f),sa,sb);
+            Assert.That(GameApi.Get<bool>(critical.hit,"Critical"),Is.True);
+            Assert.That(F(critical.a,"HitMomentum"),Is.Zero);
+            Assert.That(F(critical.hit,"NormalImpulse"),Is.GreaterThan(F(normal.hit,"NormalImpulse")));
+            Assert.That(F(critical.b,"Stability"),Is.LessThan(F(normal.b,"Stability")));
+        }
+
+        [Test]
+        public void ArchetypeMovementCostsKeepPhysicalWorkFloor()
+        {
+            var math=GameApi.Type("CombatBalanceMath");
+            var config=GameApi.Type("CombatBalanceConfig").GetProperty("Current").GetValue(null);
+            var mult=math.GetMethod("MovementMultiplier");
+            float M(string type)=>(float)mult.Invoke(null,new[]{Spec(type),config});
+            Assert.That(M("Attack"),Is.InRange(.5f,.7f));
+            Assert.That(M("Balance"),Is.EqualTo(1f).Within(.001f));
+            Assert.That(M("Stamina"),Is.InRange(1.1f,1.2f));
+            Assert.That(M("Defense"),Is.InRange(1.3f,1.5f));
+            float paid=(float)math.GetMethod("SteeringCost").Invoke(null,new[]{(object)1f,0f,1f,Spec("Attack"),config});
+            Assert.That(paid,Is.GreaterThanOrEqualTo(1f));
+        }
+
+        [Test]
+        public void CurvedTravelBuildsChargeAndIdleTravelDecaysIt()
+        {
+            var advance=GameApi.Type("CombatBalanceMath").GetMethod("AdvanceMomentum");
+            var config=GameApi.Type("CombatBalanceConfig").GetProperty("Current").GetValue(null);
+            var spec=Spec("Attack");
+            object state=State(Vector2.up,7000f);
+            var args=new[]{state,spec,(object)Vector2.right,1f,config};
+            advance.Invoke(null,args);
+            float gained=F(args[0],"HitMomentum");
+            Assert.That(gained,Is.GreaterThan(0f));
+            args[0].GetType().GetField("Velocity").SetValue(args[0],Vector2.zero);
+            args[2]=Vector2.up;
+            advance.Invoke(null,args);
+            Assert.That(F(args[0],"HitMomentum"),Is.LessThan(gained));
         }
 
         [Test]
