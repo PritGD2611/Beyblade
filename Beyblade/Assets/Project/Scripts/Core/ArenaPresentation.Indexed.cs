@@ -115,13 +115,13 @@ namespace BeybladeCombat
                     throw new ArgumentException("Each loadout must contain three parts.",nameof(loadouts));
             Build(stadium,loadouts[0],loadouts[1]);
             if (loadouts.Length == 2) return;
+            _effects.ConfigureTopMotion(loadouts.Length);
             _indexed = new IndexedVisual[loadouts.Length];
             _indexed[0] = new IndexedVisual {Root=_a,Parts=_partsA,Bases=_basesA,Spec=_visualSpecA,Marker=_markerA,Cue=_cueA,Launcher=_launcherA};
             _indexed[1] = new IndexedVisual {Root=_b,Parts=_partsB,Bases=_basesB,Spec=_visualSpecB,Marker=_markerB,Cue=_cueB,Launcher=_launcherB};
             if (_teamMarkers) _teamMarkers.SetVisibility(false,false);
             if (_powerSurge) _powerSurge.Cancel();
-            // These effects have two-slot storage. Multi-slot markers and shared impact pools remain active.
-            if (_topMaterials) _topMaterials.SetStatic(true);
+            // Legacy tip particles have two-slot storage; indexed motion uses the pooled ribbons.
             if (_contactSparks) _contactSparks.Clear();
             float maxRadius=0;
             for(int i=0;i<loadouts.Length;i++)
@@ -130,6 +130,7 @@ namespace BeybladeCombat
                 {
                     var p=loadouts[i];
                     var root=CreateTop(p,"Competitor "+(i+1),out var parts);
+                    if(_topMaterials)_topMaterials.AddIndexedSlot(parts,i);
                     var bases=new Vector3[parts.Length];
                     for(int j=0;j<parts.Length;j++)bases[j]=parts[j].localPosition;
                     var spec=_catalog.Assemble(p[0],p[1],p[2],SpinDirection.Right);
@@ -192,6 +193,7 @@ namespace BeybladeCombat
 
         void RefreshIndexedIdentity()
         {
+            if(_topMaterials)_topMaterials.SetLocalSlot(_requestedLocalSlot);
             for(int i=0;i<_indexed.Length;i++)
             {
                 var v=_indexed[i];
@@ -226,7 +228,7 @@ namespace BeybladeCombat
         {
             if(ReducedMotion||_presentationPaused||_terminalLab||_hasReplayTime||_cinematics.Phase!=ArenaCameraPhase.Battle||impulse<.035f)return;
             // Snapshot display only; authoritative stepping, network, audio and HUD keep updating.
-            QueueVisualHitStop(Mathf.Lerp(.03f,.06f,Mathf.InverseLerp(.035f,.14f,impulse)));
+            QueueVisualHitStop(Mathf.Lerp(.03f,.05f,Mathf.InverseLerp(.035f,.14f,impulse)));
         }
 
         void ObserveIndexedShake(float impulse)
@@ -276,8 +278,16 @@ namespace BeybladeCombat
                 if(v.Marker.enabled)PoseMarker(v.Marker,state.Position*WorldScale,v.Spec.Radius,i==_requestedLocalSlot);
                 v.Number.gameObject.SetActive(!outOfMatch||ResultInspectionActive);
                 if(outOfMatch&&!ResultInspectionActive)v.NumberLeader.enabled=false;
+                _effects.RenderSpinMotion(i,v.Root.position,GroundPosition(state),v.Spec.Radius*WorldScale,state.Rotation,
+                    state.Rpm*(v.Spec.Direction==SpinDirection.Left?-1f:1f),state.Stability,state.Velocity*WorldScale,state.Grounded,
+                    IndexedTint(i),!outOfMatch&&!StaticTopPresentation,state.HitMomentum,v.Marker);
             }
+            for(int i=0;i<_indexed.Length;i++)
+                for(int j=i+1;j<_indexed.Length;j++)
+                    ObserveSnapshotPair(i,j,states[i],states[j],_indexed[i].Spec.Radius,_indexed[j].Spec.Radius,
+                        _indexed[i].Eliminated||_indexed[j].Eliminated);
             _lastA=states[0];_lastB=states[1];_hasPose=true;
+            if(_topMaterials)_topMaterials.ObserveIndexed(states,_requestedLocalSlot,StaticTopPresentation);
             if(_surfaceVfx)
             {
                 int first=-1,second=-1;
@@ -319,6 +329,7 @@ namespace BeybladeCombat
             if(phase!=ArenaCameraPhase.Battle)SetIndexedLivePlayfield(default);
             _resultWinner=phase==ArenaCameraPhase.Results?winner:-2;
             if(changed)_indexedCameraInitialized=false;
+            if(phase!=ArenaCameraPhase.Battle&&_effects)_effects.ClearSpinEffects();
             UpdateSurfaceMode();
             if(_atmosphere)_atmosphere.SetStatic(ReducedMotion||phase==ArenaCameraPhase.Results);
         }

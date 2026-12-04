@@ -25,7 +25,9 @@ namespace BeybladeCombat.Vfx
         readonly List<Entry> _entries = new();
         readonly TopVfxTheme[] _themes = new TopVfxTheme[3];
         readonly bool[] _ownedThemes = new bool[3];
-        readonly Vector3[,] _response = new Vector3[2,3];
+        readonly Vector3[,] _response = new Vector3[8,3];
+        readonly TopState[] _indexedStates=new TopState[8];
+        int _indexedCount=2;
         TopState _lastA, _lastB;
         int _localSlot;
         bool _static, _initialized;
@@ -43,6 +45,27 @@ namespace BeybladeCombat.Vfx
             Bind(partsA, 0, shader);
             Bind(partsB, 1, shader);
             PushTeams();
+            PushResponse();
+        }
+
+        /// <summary>Extend the same stage-owned material treatment to every additional competitor.</summary>
+        public void AddIndexedSlot(Transform[] parts,int slot)
+        {
+            if(!_initialized||slot<2||slot>=8||slot!=_indexedCount)return;
+            _indexedCount=slot+1;
+            _indexedStates[slot].Stability=1f;
+            var shader=Resources.Load<Shader>("BCSTopAlloy");
+            if(shader&&shader.isSupported&&_themes[0])Bind(parts,slot,shader);
+            PushTeams();
+        }
+
+        /// <summary>Observe the actual indexed roster with the same per-part response as duels.</summary>
+        public void ObserveIndexed(IReadOnlyList<TopState> states,int localSlot,bool staticMotion)
+        {
+            if(states==null||states.Count!=_indexedCount||_indexedCount<=2)return;
+            for(int i=0;i<_indexedCount;i++)_indexedStates[i]=states[i];
+            _static=staticMotion;
+            SetLocalSlot(localSlot);
             PushResponse();
         }
 
@@ -143,7 +166,7 @@ namespace BeybladeCombat.Vfx
         /// <summary>Keep the local player cyan and the remote opponent amber.</summary>
         public void SetLocalSlot(int localSlot)
         {
-            int next = localSlot == 1 ? 1 : 0;
+            int next = Mathf.Clamp(localSlot,0,_indexedCount-1);
             if (_localSlot == next) return;
             _localSlot = next;
             PushTeams();
@@ -160,15 +183,15 @@ namespace BeybladeCombat.Vfx
         void PushTeams()
         {
             foreach (var entry in _entries)
-                if (entry.Material) entry.Material.SetColor(TeamId, ArenaEffects.SlotTint(entry.Slot == _localSlot ? 0 : 1));
+                if (entry.Material) entry.Material.SetColor(TeamId,_indexedCount>2?ArenaPresentation.CompetitorTint(entry.Slot,_localSlot):ArenaEffects.SlotTint(entry.Slot == _localSlot ? 0 : 1));
         }
 
         void PushResponse()
         {
             if (_entries.Count == 0) return;
-            for (int slot = 0; slot < 2; slot++)
+            for (int slot = 0; slot < _indexedCount; slot++)
             {
-                TopState state = slot == 0 ? _lastA : _lastB;
+                TopState state = _indexedCount>2?_indexedStates[slot]:slot == 0 ? _lastA : _lastB;
                 for (int p = 0; p < 3; p++)
                     _response[slot,p] = _themes[p].Evaluate(state.Rpm, state.Stability, state.BurstStress,
                         state.Rotation, state.Burst || state.Out, _static);

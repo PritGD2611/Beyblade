@@ -31,6 +31,9 @@ namespace BeybladeCombat
         TopTeamMarkers _teamMarkers;
         ImpactVfxController _impactVfx;
         ImpactParticles _impactParticles;
+        ContactVfxController _contactVfx;
+        BattleSimulation _contactSimulation;
+        readonly bool[,] _snapshotContacts=new bool[8,8];
         SpecialMoveCinematic _powerSurge;
         FinishPresentationVfx _finishVfx;
         MatchCinematicBanner _matchBanner;
@@ -215,6 +218,7 @@ namespace BeybladeCombat
 
         public void Build(StadiumDefinition stadium, TopPart[] a, TopPart[] b)
         {
+            BindContactSimulation(null);
             ClearIndexedPresentation();
             _localSlot=_requestedLocalSlot==1?1:0;
             if(_effects)_effects.SetLocalSlot(_localSlot);
@@ -223,6 +227,7 @@ namespace BeybladeCombat
             SetResultInspection(false);
             if (_stage) { _stage.gameObject.SetActive(false); Destroy(_stage.gameObject); }
             _effects.Clear();
+            _effects.ConfigureTopMotion(2);
             ReleaseResources();
             _stadium = stadium.Spec;
             _spinSignA=_spinSignB=1f;
@@ -240,6 +245,8 @@ namespace BeybladeCombat
             _impactParticles.SetSurfaceSampler(SurfaceHeight,_stadium.Radius*WorldScale);
             _impactParticles.SetCamera(_camera);
             _impactParticles.SetReducedMotion(ReducedMotion);
+            _contactVfx=_stage.gameObject.AddComponent<ContactVfxController>();
+            _contactVfx.Initialize();_contactVfx.SetCamera(_camera);_contactVfx.SetReducedMotion(ReducedMotion);
             if(_catalog.ArenaEnvironment) {var env=Instantiate(_catalog.ArenaEnvironment,_stage);env.transform.localScale*=WorldScale;_surfaceVfx.Apply(env,false);}
             if(_catalog.ArenaPodium) {var podium=Instantiate(_catalog.ArenaPodium,_stage);podium.transform.localScale*=WorldScale;_surfaceVfx.Apply(podium,false);}
             BuildDressing(stadium.Id);
@@ -357,6 +364,7 @@ namespace BeybladeCombat
         /// <summary>Choose a presentation phase; winner is the authoritative slot, or -1 for a draw.</summary>
         public void SetCameraPhase(ArenaCameraPhase phase,int winner=-1)
         {
+            if(phase!=ArenaCameraPhase.Battle)BindContactSimulation(null);
             if(IndexedPresentation){SetIndexedPhase(phase,winner);return;}
             if(phase!=ArenaCameraPhase.Results)SetResultViewport(false);
             if(phase!=_cinematics.Phase)
@@ -524,6 +532,7 @@ namespace BeybladeCombat
             if(enabled&&_powerSurge)_powerSurge.Cancel();
             if(_impactVfx)_impactVfx.SetReducedMotion(enabled);
             if(_impactParticles)_impactParticles.SetReducedMotion(enabled);
+            if(_contactVfx)_contactVfx.SetReducedMotion(enabled);
             ClearImpactPresentation();
             UpdateSurfaceMode();
             if(_contactSparks)_contactSparks.SetReducedMotion(enabled);
@@ -609,9 +618,10 @@ namespace BeybladeCombat
             ResultInspectionActive||_cinematics.Phase!=ArenaCameraPhase.Battle;
         void UpdateTopPresentationMode()
         {
+            if(_effects&&StaticTopPresentation)_effects.ClearSpinEffects();
             if(IndexedPresentation)
             {
-                if(_topMaterials)_topMaterials.SetStatic(true);
+                if(_topMaterials)_topMaterials.SetStatic(StaticTopPresentation);
                 if(_contactSparks)_contactSparks.Clear();
                 if(_teamMarkers)_teamMarkers.SetVisibility(false,false);
                 return;
@@ -716,7 +726,7 @@ namespace BeybladeCombat
         }
         void PoseMarker(LineRenderer marker,Vector2 center,float radius,bool local)
         {
-            PoseSurfaceRing(marker,center,radius*WorldScale*1.28f,.045f,!local);
+            PoseSurfaceRing(marker,center,radius*WorldScale*BattleTuning.Current.ContactVisualRadiusMultiplier,.045f,!local);
         }
         void PoseSurfaceRing(LineRenderer line,Vector2 center,float radius,float clearance,bool notched)
         {
@@ -771,9 +781,73 @@ namespace BeybladeCombat
 
         /// <summary>Testbed-only controlled effect, with no automatic special or simulated contact.</summary>
         public void PreviewImpact(Vector2 point,float impulse,bool wall)
+            =>PreviewImpact(point,impulse,wall,false);
+        public void PreviewImpact(Vector2 point,float impulse,bool wall,bool critical)
         {
             if(!TestbedViewportActive)return;
-            PresentImpact(new Impact{Point=point,Impulse=impulse,A=0,B=wall?-1:1},false);
+            PresentImpact(new Impact{Point=point,Impulse=impulse,A=0,B=wall?-1:1,Critical=critical},false);
+        }
+        /// <summary>Isolated developer preview of sustained ring contact.</summary>
+        public void PreviewContact(Vector2 point,float pressure)
+        {
+            if(!TestbedViewportActive||!_contactVfx)return;
+            var sample=new ContactSample(0,1,point,Vector2.right,Vector2.up*.5f,Mathf.Clamp01(pressure),0f);
+            PresentContact(sample);
+        }
+        bool ContactPresentationLive => _stage&&_stage.gameObject.activeInHierarchy&&!_presentationPaused&&!_terminalLab&&
+            !ResultInspectionActive&&!_replayPaused&&(_cinematics.Phase==ArenaCameraPhase.Battle||_cinematics.Phase==ArenaCameraPhase.Replay);
+        Color ContactTint(int slot)=>IndexedPresentation?IndexedTint(slot):_effects.TintForSlot(slot);
+        /// <summary>Consume authoritative fixed-step contact observations without modifying gameplay.</summary>
+        public void PresentContact(ContactSample sample)
+        {
+            if(!_contactVfx||!ContactPresentationLive||sample.A<0||sample.A>=VisualCount||sample.B>=VisualCount)return;
+            var p=sample.Point*WorldScale;
+            float floor=SurfaceHeight(p.magnitude);
+            var normal=new Vector3(sample.Normal.x,0,sample.Normal.y);
+            var relative=new Vector3(sample.RelativeVelocity.x,0,sample.RelativeVelocity.y)*WorldScale;
+            _contactVfx.ObservePair(sample.A,sample.B,new Vector3(p.x,floor+.15f,p.y),new Vector3(p.x,floor+.045f,p.y),
+                normal,relative,sample.Pressure,ContactTint(sample.A),ContactTint(sample.B<0?sample.A:sample.B));
+        }
+        public void EndContact(ContactSample sample)
+        {if(_contactVfx)_contactVfx.EndPair(sample.A,sample.B);}
+        /// <summary>Bind the local authoritative contact stream; remote/replay uses visual snapshots.</summary>
+        public void BindContactSimulation(BattleSimulation simulation)
+        {
+            if(_contactSimulation==simulation)return;
+            if(_contactSimulation!=null)
+            {
+                _contactSimulation.OnContactStart-=PresentContact;
+                _contactSimulation.OnContactStay-=PresentContact;
+                _contactSimulation.OnContactEnd-=EndContact;
+            }
+            _contactSimulation=simulation;
+            if(simulation!=null)
+            {
+                simulation.OnContactStart+=PresentContact;
+                simulation.OnContactStay+=PresentContact;
+                simulation.OnContactEnd+=EndContact;
+            }
+            if(_contactVfx)_contactVfx.Clear();
+            System.Array.Clear(_snapshotContacts,0,_snapshotContacts.Length);
+        }
+        // Network and replay snapshots contain authoritative positions but not a continuous
+        // contact stream. Reconstruct only visual ring proximity; never resolve damage here.
+        void ObserveSnapshotPair(int i,int j,TopState a,TopState b,float radiusA,float radiusB,bool eliminated)
+        {
+            if(!_contactVfx||!ContactPresentationLive||_contactSimulation!=null)return;
+            var tuning=BattleTuning.Current;
+            Vector2 delta=b.Position-a.Position;
+            float distance=delta.magnitude, ringA=radiusA*tuning.ContactVisualRadiusMultiplier,
+                ringB=radiusB*tuning.ContactVisualRadiusMultiplier;
+            if(eliminated||a.Burst||a.Out||b.Burst||b.Out||a.Rpm<=BattleTuning.StopRpm||b.Rpm<=BattleTuning.StopRpm||
+                distance>ringA+ringB+(_snapshotContacts[i,j]?tuning.ContactReleaseMargin:0f))
+            {_snapshotContacts[i,j]=false;_contactVfx.EndPair(i,j);return;}
+            _snapshotContacts[i,j]=true;
+            Vector2 n=distance>1e-6f?delta/distance:Vector2.right;
+            Vector2 relative=b.Velocity-a.Velocity;
+            float pressure=.5f*Mathf.Clamp01(-Vector2.Dot(relative,n)/Mathf.Max(.00001f,tuning.ContactPressureSpeed))+
+                .5f*Mathf.Clamp01((ringA+ringB-distance)/Mathf.Max(.00001f,ringA+ringB-radiusA-radiusB));
+            PresentContact(new ContactSample(i,j,a.Position+n*(distance*radiusA/Mathf.Max(.00001f,radiusA+radiusB)),n,relative,pressure,0f));
         }
         /// <summary>Repeatable visual-only finish cue; never writes a match result.</summary>
         public void PreviewFinish(int winner,FinishReason reason)
@@ -806,17 +880,27 @@ namespace BeybladeCombat
             }
             var contact=new Vector3(pos.x,height,pos.y);
             int slot=impact.A==1?1:0;
-            _effects.Impact(contact,impact.Impulse,direction,wall,slot);
-            if(_impactVfx)_impactVfx.Trigger(contact,new Vector3(pos.x,floor+.04f,pos.y),impact.Impulse,
+            float visualImpulse=impact.Critical?Mathf.Max(.1f,impact.Impulse):impact.Impulse;
+            if(_contactVfx)
+            {
+                Vector3 normal=impact.Normal.sqrMagnitude>.001f?new Vector3(impact.Normal.x,0,impact.Normal.y):direction.normalized;
+                if(_contactSimulation==null&&ContactPresentationLive)
+                    _contactVfx.ObservePair(impact.A,impact.B,contact,new Vector3(pos.x,floor+.045f,pos.y),normal,Vector3.zero,
+                        Mathf.Clamp01(impact.Impulse/.05f),ContactTint(impact.A),ContactTint(wall?impact.A:impact.B));
+                _contactVfx.TriggerHit(contact,new Vector3(pos.x,floor+.045f,pos.y),normal,impact.Impulse,
+                    ContactTint(impact.A),ContactTint(wall?impact.A:impact.B),wall,impact.Critical);
+            }
+            _effects.Impact(contact,visualImpulse,direction,wall,slot);
+            if(_impactVfx)_impactVfx.Trigger(contact,new Vector3(pos.x,floor+.04f,pos.y),visualImpulse,
                 IndexedPresentation?IndexedTint(impact.A):_effects.TintForSlot(slot),
                 IndexedPresentation?IndexedTint(wall?impact.A:impact.B):_effects.TintForSlot(wall?slot:1-slot),wall);
-            if(_impactParticles)_impactParticles.Emit(contact,direction,impact.Impulse,wall,floor);
+            if(_impactParticles)_impactParticles.Emit(contact,direction,visualImpulse,wall,floor);
             if(autoSurge&&!IndexedPresentation&&PowerSurgeAllowed&&_powerSurge&&LiveSurgeSlot(slot))_powerSurge.ObserveImpact(impact.Impulse,wall,slot);
-            if(autoSurge)ObserveVisualHitStop(impact.Impulse);
+            if(autoSurge)ObserveVisualHitStop(visualImpulse);
             if(CameraShake&&!ReducedMotion&&_cinematics.Phase==ArenaCameraPhase.Battle&&!_terminalLab)
             {
-                if(IndexedPresentation)ObserveIndexedShake(impact.Impulse);else _cinematics.Impact(impact.Impulse);
-                if(!wall&&_venue&&_venue.Post)_venue.Post.PulseImpact(impact.Impulse);
+                if(IndexedPresentation)ObserveIndexedShake(visualImpulse);else _cinematics.Impact(visualImpulse);
+                if(!wall&&_venue&&_venue.Post)_venue.Post.PulseImpact(visualImpulse);
             }
         }
         void ClearImpactPresentation()
@@ -824,6 +908,9 @@ namespace BeybladeCombat
             ResetVisualHitStop();_indexedShake=0;_indexedShakeTime=0;
             if(_impactVfx)_impactVfx.Clear();
             if(_impactParticles)_impactParticles.Clear();
+            if(_contactVfx)_contactVfx.Clear();
+            System.Array.Clear(_snapshotContacts,0,_snapshotContacts.Length);
+            if(_effects)_effects.ClearSpinEffects();
             if(_venue&&_venue.Post)_venue.Post.ClearImpact();
             _cinematics.ClearShake();
         }
@@ -833,7 +920,7 @@ namespace BeybladeCombat
         {
             if(_visualHitStopStartFrame>=0&&
                 (Time.frameCount<=_visualHitStopStartFrame+1||Time.unscaledTime<_visualHitStopUntil))return;
-            _pendingVisualHitStop=Mathf.Max(_pendingVisualHitStop,Mathf.Clamp(duration,.03f,.06f));
+            _pendingVisualHitStop=Mathf.Max(_pendingVisualHitStop,Mathf.Clamp(duration,.03f,.05f));
         }
         bool ShouldHoldVisualPose()
         {
@@ -911,6 +998,7 @@ namespace BeybladeCombat
             if(!_stage||!_stage.gameObject.activeInHierarchy||!_a||!_b)return;
             bool aspectChanged=UpdateAspectViewport();
             float dt=Time.unscaledDeltaTime;
+            if(_contactVfx)_contactVfx.Tick(dt);
             if(IndexedPresentation){LateUpdateIndexed(dt,aspectChanged);return;}
             if(_finishVfx)_finishVfx.Tick(dt);
             if(_matchBanner)_matchBanner.Tick(dt);
@@ -1100,9 +1188,10 @@ namespace BeybladeCombat
                 _teamMarkers.SetVisibility(show&&_markerA.enabled,show&&_markerB.enabled);
             }
             _effects.RenderSpinMotion(0,_a.position,GroundPosition(a),_visualSpecA.Radius*WorldScale,a.Rotation,a.Rpm*_spinSignA,a.Stability,a.Velocity*WorldScale,a.Grounded,
-                _effects.TintForSlot(0),spinLive&&!a.Burst&&!a.Out&&a.Rpm>0);
+                _effects.TintForSlot(0),spinLive&&!a.Burst&&!a.Out&&a.Rpm>0,a.HitMomentum,_markerA);
             _effects.RenderSpinMotion(1,_b.position,GroundPosition(b),_visualSpecB.Radius*WorldScale,b.Rotation,b.Rpm*_spinSignB,b.Stability,b.Velocity*WorldScale,b.Grounded,
-                _effects.TintForSlot(1),spinLive&&!b.Burst&&!b.Out&&b.Rpm>0);
+                _effects.TintForSlot(1),spinLive&&!b.Burst&&!b.Out&&b.Rpm>0,b.HitMomentum,_markerB);
+            ObserveSnapshotPair(0,1,a,b,_visualSpecA.Radius,_visualSpecB.Radius,false);
             // Older callers can Render directly after Build before assigning a
             // camera phase. Keep that cosmetic contract while preventing any
             // hidden, paused, inspection or replay render from resurrecting it.
@@ -1166,6 +1255,7 @@ namespace BeybladeCombat
         }
         public void SetVisible(bool visible)
         {
+            if(!visible)BindContactSimulation(null);
             if(!visible)SetTestbedViewport(false);
             if(!visible)SetResultViewport(false);
             if(!visible)ClearMatchCinematic();
@@ -1184,6 +1274,6 @@ namespace BeybladeCombat
             }
         }
         void ReleaseResources(){foreach(var m in _materials) if(m) Destroy(m); _materials.Clear(); foreach(var m in _meshes) if(m) Destroy(m); _meshes.Clear();}
-        void OnDestroy(){SetTestbedViewport(false);SetResultViewport(false);RestoreAspectViewport();if(_letterboxClear)Destroy(_letterboxClear.gameObject);if(_stage)_stage.gameObject.SetActive(false);ReleaseResources();}
+        void OnDestroy(){BindContactSimulation(null);SetTestbedViewport(false);SetResultViewport(false);RestoreAspectViewport();if(_letterboxClear)Destroy(_letterboxClear.gameObject);if(_stage)_stage.gameObject.SetActive(false);ReleaseResources();}
     }
 }

@@ -24,6 +24,7 @@ namespace BeybladeCombat
         Effect _trail,_spinHalo,_cometWake;
         bool _reducedMotion;
         ArenaEnergyVfx _energy;
+        BurstTopMotionVfx _topMotion;
         int _localSlot;
         VfxQualityTier _legacyTier=VfxQualityTier.High;
         // Display palettes are presentation-only, independent of loadout stats.
@@ -145,6 +146,24 @@ namespace BeybladeCombat
         /// <summary>Presentation-only motion history sampled from an authoritative top snapshot.</summary>
         public void RenderSpinMotion(int slot,Vector3 position,Vector3 groundPosition,float radius,float rotation,float signedRpm,float stability,Vector2 velocity,bool grounded,Color tint,bool live)
             =>_energy?.SpinMotion(slot,position,groundPosition,radius,rotation,signedRpm,stability,velocity,grounded,tint,live&&!_reducedMotion);
+        /// <summary>Allocate the bounded motion pool for the actual arena roster at construction.</summary>
+        public void ConfigureTopMotion(int capacity)
+        {
+            if(!_topMotion)_topMotion=gameObject.AddComponent<BurstTopMotionVfx>();
+            _topMotion.Initialize(capacity);
+            _energy?.StopSpin(0);_energy?.StopSpin(1);
+        }
+        /// <summary>All-slot battle motion effects driven by the supplied snapshot, with momentum feedback.</summary>
+        public void RenderSpinMotion(int slot,Vector3 position,Vector3 groundPosition,float radius,float rotation,float signedRpm,float stability,Vector2 velocity,bool grounded,Color tint,bool live,float momentum,LineRenderer marker=null)
+        {
+            if(_topMotion)_topMotion.Observe(slot,position,groundPosition,radius,rotation,signedRpm,stability,velocity,grounded,tint,live&&!_reducedMotion,momentum,marker);
+        }
+        /// <summary>Discard motion history without interrupting contact or launch transients.</summary>
+        public void ClearSpinEffects()
+        {
+            _energy?.StopSpin(0);_energy?.StopSpin(1);
+            if(_topMotion)_topMotion.Clear();
+        }
         public void LaunchIgnition(Vector3 position,int slot,float radius)
         {
             if(_reducedMotion||float.IsNaN(radius)||float.IsInfinity(radius))return;
@@ -241,6 +260,7 @@ namespace BeybladeCombat
         public void Clear()
         {
             _energy?.Clear();
+            if(_topMotion)_topMotion.Clear();
             foreach(var e in _rings)e.Object.SetActive(false);
             foreach(var e in _sparks)e.Object.SetActive(false);
             foreach(var e in _flashes)e.Object.SetActive(false);
@@ -260,6 +280,10 @@ namespace BeybladeCombat
             Advance(_rings,dt);Advance(_sparks,dt);Advance(_flashes,dt);
             Advance(_launchPulses,dt);Advance(_victoryCrowns,dt);
             Advance(_prismIgnitions,dt);Advance(_auroraCoronations,dt);
+        }
+        void LateUpdate()
+        {
+            if(_topMotion)_topMotion.Tick(Time.unscaledDeltaTime);
         }
         void Advance(List<Effect> pool,float dt)
         {
