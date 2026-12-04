@@ -1,0 +1,16 @@
+{
+    "status":  "FailedOrIncomplete",
+    "startedUtc":  "2026-12-03T10:29:19.7315738Z",
+    "wrapperPid":  10912,
+    "playerPid":  48272,
+    "executable":  "D:\\Unity\\Beyblade\\Beyblade\\Builds\\WindowsDisplayCandidate5\\BeybladeCombatSimulator.exe",
+    "exeSha256":  "3D2B0639CCC2E3BF326257F74AFCF6832808836A9BDB66B01473FE4D4D093889",
+    "assemblySha256":  "7AE374B5E908512972AF4E592417C5AEAA9D7045B931090A99521ED8066FFA12",
+    "mode":  "offline",
+    "resolution":  "1920x1080",
+    "exitCode":  1,
+    "terminalMarker":  "OFFLINE_QA FAILURE assertions=2996 phase=career championship rookie_cup attempt 1 System.InvalidOperationException: inspection retains actual arena rim in view",
+    "root":  "C:/Users/Prit/AppData/LocalLow/DefaultCompany/Beyblade\\OfflineQA\\c4cc900e08ce4cd1a935d1dd54cd63a1",
+    "error":  null,
+    "finishedUtc":  "2026-12-03T11:46:38.8560036Z"
+}

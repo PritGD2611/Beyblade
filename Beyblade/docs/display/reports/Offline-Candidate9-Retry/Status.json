@@ -1,0 +1,16 @@
+{
+    "status":  "FailedOrIncomplete",
+    "startedUtc":  "2026-12-03T16:21:09.1421458Z",
+    "wrapperPid":  13236,
+    "playerPid":  31848,
+    "executable":  "D:\\Unity\\Beyblade\\Beyblade\\Builds\\WindowsDisplayPhase8-Candidate9\\BeybladeCombatSimulator.exe",
+    "exeSha256":  "3D2B0639CCC2E3BF326257F74AFCF6832808836A9BDB66B01473FE4D4D093889",
+    "assemblySha256":  "AD65AD6A06724AA8AC4E375798665631E7130C6504D6EC54D98BC07858A66B31",
+    "mode":  "offline",
+    "resolution":  "1920x1080",
+    "exitCode":  1,
+    "terminalMarker":  "OFFLINE_QA FAILURE assertions=2380 phase=career championship endurance_cup attempt 2 System.InvalidOperationException: full legitimate championship not achieved within two actual cup attempts",
+    "root":  "C:/Users/Prit/AppData/LocalLow/DefaultCompany/Beyblade\\OfflineQA\\b779b786682e43b19388b36e2eb127ed",
+    "error":  null,
+    "finishedUtc":  "2026-12-03T17:18:02.6375626Z"
+}

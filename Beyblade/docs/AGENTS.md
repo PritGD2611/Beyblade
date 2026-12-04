@@ -1,106 +1,82 @@
-# AGENTS.md — Beyblade Combat Simulator (Unity) · Display, Resolution & Fullscreen Fix
+# AGENTS.md — Beyblade Combat Simulator (Unity) · AI Behavior, Contact VFX, Balance, Online Loadout, Tutorial
 
-Codex reads this file automatically at the start of every session. The current task is in `PROMPT.md`.
-If you are also keeping the earlier tasks, save their files as `AGENTS_GAMEPLAY.md` / `PROMPT_GAMEPLAY.md` / `PROMPT_VFX.md` and use only this `AGENTS.md` while the display task is active.
+Codex reads this automatically every session. The task is in `PROMPT.md`.
+If older task files exist, rename them (e.g. `AGENTS_RESOLUTION.md`, `PROMPT_RESOLUTION.md`) so only this pair is active.
 
 ---
 
 ## 1. Project summary
 
-Unity game: physics-driven spinning-top combat simulator with a sci-fi UI (cyan/orange neon panels). Known screens: main menu, single-player setup, battle HUD, result/analytics screen, online room/lobby ("ONLINE / FUSION"), and a **Settings** screen ("SYSTEM CONFIGURATION") with sections Audio Mix, Graphics & Gameplay, Accessibility, Keyboard Controls. Earlier work added VFX, N-player (2–8) matches, and a rebalanced combat model. **Do not break any of that.**
+Unity game: physics-driven spinning-top combat simulator with a neon sci-fi UI. Already built in earlier tasks (keep working): 2–8 top free-for-all (Single-player default 4, Career ≥ 4, Online rooms 2–8), ~6–8k RPM launch with long matches, rebalanced collisions, a VFX system, display/fullscreen fixes, launch timing bar, analytics/result screens, Fusion-based online rooms. **Build on them; do not rewrite them.**
 
-## 2. The problem in one paragraph
+## 2. SPEED RULE (important)
 
-On a 1920×1080 desktop the built game always runs as a small floating **Windowed** window. "Cycle resolution" only walks through odd windowed sizes (seen: 1280×1024, 1440×1080, 1680×1050), "Cycle display mode" never produces real fullscreen, the window's maximize button is disabled, and the UI does not adapt: at 1280×1024 the Settings content is **clipped at the bottom** (Keyboard controls button cut off, scrollbar appears) while at 1440×1080 the panel leaves empty margins. The player cannot get a proper full-screen game. See `docs/reference/display/`.
+The last task took 12–14 hours mostly because of heavy testing. **This task must be fast.**
 
-## 3. Hard rules (never violate)
+- **Implement first, verify lightly.** Do not build baseline harnesses, screenshot matrices, resolution matrices, or large test suites.
+- **Test budget (hard cap):** compile clean + at most **~10 small EditMode tests** for pure math (damage/RPM formulas, cooldown/state-machine timing, stat-delta calc) + **one** quick headless balance sim, capped at **~10 minutes of runtime**, and **only if** a runner already exists in the project. No PlayMode suites, no multiplayer test farms, no per-resolution tests.
+- Anything not verified is simply listed under **UNVERIFIED** in the final report with a short manual checklist for the user. That is acceptable.
+- Add an in-game **debug panel / hotkeys** (dev builds) so the user can preview each VFX and AI state in seconds: this replaces most automated testing.
+- Don't run the Unity editor repeatedly for tiny changes; batch changes, compile once per wave.
+- Don't write long docs. One `docs/ai-vfx/NOTES.md` (what changed, where to tune) is enough.
 
-1. **Never edit** `Library/`, `Temp/`, `Logs/`, `obj/`, `UserSettings/`, or generated `*.csproj`/`*.sln`.
-2. **Keep every `.meta` file with its asset.** Never delete or change GUIDs of existing assets.
-3. **Work on a git branch** `feature/display-fullscreen-fix`. Small commits, clear messages. Never force-push or rewrite history.
-4. **Do not break save data or existing settings.** Existing PlayerPrefs/save keys must still load; add migration for any new/renamed key and a test for it.
-5. **ProjectSettings edits are surgical.** `ProjectSettings/ProjectSettings.asset` is a large YAML file: change only the specific fields needed, show the diff in your report, and only the orchestrator edits it (see §9).
-6. **Do not "fake" the fix.** Showing text that says "Fullscreen" is not a fix. The actual `Screen.fullScreenMode`, `Screen.width/height`, and window state must change, and the settings screen must display the **real** current values read back from the engine.
-7. **Don't regress gameplay, VFX, 2–8 player HUD, or networking.** Display code must not touch physics or match rules.
-8. **No secrets, no large binaries (>10 MB).** No copied copyrighted assets.
+## 3. Hard rules
 
-## 4. First thing every session: discover the project
+1. **Never edit** `Library/`, `Temp/`, `Logs/`, `obj/`, `UserSettings/`, generated `*.csproj`/`*.sln`.
+2. **Keep every `.meta` with its asset;** never change existing GUIDs.
+3. **Work on branch** `feature/ai-vfx-balance`; small commits; never force-push.
+4. **Don't break** save data (add migration only if you change a schema), room codes, 2–8 player flow, display/resolution settings, replays, existing VFX hooks.
+5. **Scene/prefab YAML:** prefer new prefabs + C# wiring over hand-editing big YAML. `ProjectSettings` edits only by the orchestrator.
+6. **Gameplay changes are in scope** for: AI behavior, collision/RPM/stability math, movement cost, momentum/critical-hit system, bounce. Everything else gameplay-wise stays as is. **Do not change displayed part stat values.**
+7. **No copied copyrighted art/audio/characters/logos.** The reference videos are for *feel and VFX language only*; create original effects.
+8. **Performance:** pool all repeated effects; no per-frame allocations in hot paths; target 60 FPS with 8 tops (mid-range PC); provide Low/Medium/High scaling through the existing VFX quality setting.
+9. **Everything tunable lives in ScriptableObjects** (e.g. `AiBehaviorConfig`, `CombatBalanceConfig`, `ContactVfxProfile`), not magic numbers in code.
+10. **No new packages** unless unavoidable (list them in the report).
 
-Write findings to `docs/display/PROJECT_NOTES.md`. Do not assume:
+## 4. Discover first (short)
 
-- Unity version; render pipeline (Built-in/URP/HDRP); Input System (old/new); UI system (uGUI / UI Toolkit); TextMeshPro?
-- **Player Settings** (`ProjectSettings/ProjectSettings.asset`): `fullscreenMode`, `defaultScreenWidth/Height`, `resizableWindow`, `allowFullscreenSwitch`, `runInBackground`, `useFlipModelSwapchain`, `visibleInBackground`, `forceSingleInstance`, `d3d11FullscreenMode`/exclusive mode, `usePlayerLog`, and the **"Resolution and Presentation"** block (and `windowsGamepadBackendHint` irrelevant). Report values found.
-- **All code that touches display**: search for `Screen.SetResolution`, `Screen.fullScreen`, `Screen.fullScreenMode`, `Screen.resolutions`, `Screen.currentResolution`, `Screen.width`, `Screen.height`, `Screen.safeArea`, `Display.`, `Application.targetFrameRate`, `QualitySettings.vSyncCount`, `Camera.aspect`, `Camera.rect`, `pixelRect`, `RenderTexture` creation, `CanvasScaler`, `[ExecuteAlways]` layout scripts, any hard-coded `1920`, `1080`, `16f/9f`, `1.777`, `referenceResolution`.
-- **How the settings buttons work**: "Cycle resolution", "Cycle display mode", "Cycle graphics quality", "VFX quality": find the handlers, the hard-coded resolution list (if any), where choices are saved/loaded, and whether anything is applied at startup.
-- **UI construction**: canvases, scalers (reference resolution, match mode), anchors, layout groups, safe-area handling; which screens are built in code vs prefabs; the Settings screen's layout (fixed-size panel? `ScrollRect`?).
-- **Cameras**: main battle camera (FOV/aspect handling, any letterbox script), menu 3D-preview cameras (render textures: fixed size?), VFX cameras/overlay cameras, post-processing, and any full-screen shader/VFX that assumes a fixed aspect.
+Write `docs/ai-vfx/NOTES.md` quickly (≤ 1 page): Unity version, render pipeline, where the AI controller / target selection / steering live; where collisions, RPM loss, stability loss, steering energy cost are computed; where impact/contact events are raised and who listens; where the existing VFX system, trails, team rings, launch bar, setup screen, online lobby, and tutorial-able constants live.
 
 ## 5. Code conventions
 
-- C#, Unity style: `PascalCase` types/methods, `_camelCase` private fields, `[SerializeField] private`. Follow existing project style where it differs.
-- **One owner for display state**: a single `DisplaySettingsManager` (service) is the only code allowed to call `Screen.SetResolution`/set `Screen.fullScreenMode`/`Application.targetFrameRate`/`QualitySettings.vSyncCount`. All UI talks to it; nothing else calls those APIs.
-- **Pure logic is separated from engine calls** (resolution filtering, aspect math, option cycling, validation, migration) so it can be unit-tested in EditMode without a display.
-- Never poll the screen size every frame with allocations; detect changes with a cheap cached `(width, height, fullScreenMode, safeArea)` compare and raise a `DisplayChanged` event.
-- Settings persisted under a versioned key (e.g. `display.v2.*`) with migration from old keys.
-- XML summaries on public APIs; comments for non-obvious math (aspect ratios, FOV conversion).
+C#, Unity style (`PascalCase`, `_camelCase`, `[SerializeField] private`). Namespaces/folders per feature (`Game.Ai`, `Game.Combat`, `Game.Vfx`, `Game.UI`). XML summaries on public APIs. Pure math in static/pure classes (so the few tests are trivial). No `Find*` per frame; cache. No LINQ/alloc in `Update`/`FixedUpdate`.
 
-## 6. Target behavior (summary — full spec in PROMPT.md)
+## 6. Quality bar
 
-- First launch: **borderless fullscreen at the monitor's native resolution** (Fullscreen Window), no manual action needed.
-- Modes: **Fullscreen Window (borderless)**, **Exclusive Fullscreen** (where supported), **Windowed** (resizable, maximizable, remembers size/position).
-- Resolution list built from what the display actually supports (`Screen.resolutions`), de-duplicated, sorted, filtered to sensible minimums (≥ 1280×720), with refresh-rate selection; **native resolution marked "(Native)"**. In borderless fullscreen the resolution always equals the desktop resolution (and the resolution control explains why/is disabled or shows render scale instead).
-- **Every screen's UI fits at every supported aspect ratio** (4:3, 5:4, 16:10, 16:9, 21:9, 32:9, and portrait-window edge cases): no clipping, no overlap, no unexplained margins, scroll only where content truly exceeds height.
-- **No cropping or stretching in the 3D view**: horizontal-plus FOV handling (or pillar/letterbox as an explicit option), menu 3D previews and render textures resize with the screen.
-- **Alt+Enter** and **F11** toggle fullscreen; Esc/gamepad flow unchanged. Changes that risk an unusable screen (exclusive fullscreen / resolution change) show a **"Keep these settings? Reverting in 15 s"** confirmation.
-- Settings screen shows the **actual** current mode/resolution/refresh/aspect read back from the engine, plus the chosen value if it differs.
+- **AI** must look alive: never idle in place for long, never glued to a target, attacks come in readable **bursts followed by rests**.
+- **VFX** must look *extremely* impressive in a single screenshot of normal play and on every contact, but never hide the tops or reduce gameplay readability. HDR emission + Bloom, not flat colors.
+- **Balance** must be fair across archetypes: no type (Attack/Defense/Stamina/Balance) has a systematic advantage from the *movement rules*, and "stand still and wait" must not be the dominant strategy.
 
-## 7. Verification (do this, don't just claim it)
+## 7. Reporting
 
-After each phase:
-1. Project **compiles with zero errors**, no new warnings from your code.
-2. Run all existing tests; add **EditMode tests** for the pure logic (resolution enumeration/filtering, aspect classification, option cycling, validation, settings migration, safe-area math).
-3. Build a **layout test harness**: a PlayMode test (or editor tool) that opens each screen (Main menu, Setup, Battle HUD with 2/4/8 participants, Result, Online lobby, Settings, Pause) at a matrix of resolutions/aspects (e.g. 1280×720, 1366×768, 1280×1024, 1440×1080, 1600×900, 1680×1050, 1920×1080, 1920×1200, 2560×1080, 2560×1440, 3440×1440, 3840×2160, 1024×768, 800×600, and a narrow 900×1200), and asserts: every interactive element's rect is inside the screen safe area, no overlaps between sibling panels, text not truncated beyond a threshold. Save screenshots to `docs/display/screenshots/<WxH>/<screen>.png` when capture is possible.
-4. **Honesty about what the Editor can't prove**: the Editor's Game view ignores real fullscreen/window behavior. If you cannot run a standalone player here, say so plainly and mark window/fullscreen behavior **UNVERIFIED**, and provide the exact manual test checklist (see PROMPT.md Phase 8) for the user to run on a built player. If a Windows standalone build is possible, build it and test via command-line args (e.g. `-screen-fullscreen 1 -screen-width 1920 -screen-height 1080`) and logs.
-5. Update docs in `docs/display/`.
+Short report after each wave: files changed, behavior change, how to see it, what's next. Ask the user a question only when blocked; otherwise decide, note it in `NOTES.md`, continue. Final report: summary, files, tuning cheat-sheet, **UNVERIFIED** list + manual checklist.
 
-## 8. Communication / reporting
+## 8. Sub-agents (use all 8)
 
-- Work in **phases**. After each phase: files changed, behavior change, how to verify, what's next.
-- Be honest about uncertainty and unverified items. Ask the user a question **only when blocked**; otherwise decide, record in `docs/display/DECISIONS.md`, and continue.
-- Final report: root causes found (with evidence), what changed, test matrix results, files list, **UNVERIFIED items**, and known limitations.
+The user wants **all 8 sub-agents** used to finish faster. The main agent is the **orchestrator**. If your setup caps parallel agents below 8, run in waves of the maximum; if sub-agents are unavailable, run roles sequentially and say so.
 
-## 9. Sub-agents (use all 8 for this task)
+| # | Sub-agent | Owns (exclusive write) | Output |
+|---|-----------|------------------------|--------|
+| 1 | **Recon & Contracts** | `docs/ai-vfx/NOTES.md`, `docs/ai-vfx/CONTRACTS.md` | Code map + shared interfaces/events (15–20 min max) |
+| 2 | **AI Behavior** | AI controller, targeting, `AiBehaviorConfig` | Attack/rest cycles, no idling, no sticking |
+| 3 | **Combat Math & Balance** | RPM/stability/steering-cost math, momentum/critical system, `CombatBalanceConfig` | Fair movement rules, archetype balance |
+| 4 | **Collision Physics Feel** | contact detection, bounce/knockback, contact events (start/stay/end) | Small bounce + throw-off; contact data for VFX/AI |
+| 5 | **Contact VFX** | contact/impact/grind sparks, rings, camera punch, `ContactVfxProfile` | Sparks on every contact, constant grind sparks |
+| 6 | **Trails & Top VFX** | neon ribbon trails, spin-blur rings, glow, jet streaks, post tweaks | "Burst-anime" look on the tops |
+| 7 | **Launch Result + Online Loadout UI** | launch result readout, online loadout screen (preview + stats + deltas) | See PROMPT §3.C and §3.D |
+| 8 | **Tutorial Page + Integration** | tutorial page UI/content, debug panel, final integration check, `NOTES.md` polish | Text tutorial, preview tools, one balance sim run |
 
-The user explicitly wants **all 8 sub-agents** used to speed this up. The main Codex agent is the **orchestrator**: it spawns the 8 sub-agents below (in parallel where dependencies allow) and integrates their work. If your Codex setup caps parallel agents below 8, run them in waves of the maximum allowed and say so in the report. If sub-agents are unavailable, do the roles sequentially in the same order and say so.
+**Rules:** contracts first (#1 + orchestrator publish `CONTRACTS.md`: contact events `OnContactStart/Stay/End`, `OnHit(strength, attacker, defender, point, normal)`, `MomentumState`, `LaunchResult`, `PartStatsProvider` interface) → #2–#8 work in parallel against them. Each sub-agent edits **only files it owns**; shared files (scenes, prefabs, asmdefs, ProjectSettings) only by the orchestrator; cross-owner needs go in `docs/ai-vfx/REQUESTS.md`. Use separate branches/worktrees per sub-agent if possible and merge in this order: 4 → 3 → 2 → 5 → 6 → 7 → 8. Each sub-agent ends with a 5-line handoff note (files, API, unverified).
 
-| # | Sub-agent | Owns (exclusive write access) | Main output |
-|---|-----------|-------------------------------|-------------|
-| 1 | **Recon / Root-cause** | `docs/display/PROJECT_NOTES.md`, `docs/display/ROOT_CAUSES.md` (read-only on code) | Where and why the display is wrong, with evidence |
-| 2 | **Display Manager core** | `DisplaySettingsManager` + settings data/persistence/migration | Real fullscreen/windowed switching, startup apply, revert logic |
-| 3 | **Resolution & monitor logic** | resolution enumeration/filter, aspect classification, refresh rate, multi-monitor, DPI | Correct option lists, native detection |
-| 4 | **UI scaling & layout** | CanvasScalers, anchors, safe area, layout of all screens | Every screen fits every aspect |
-| 5 | **Camera & rendering for aspect** | camera rigs, render textures, 3D previews, post/VFX full-screen effects | No crop/stretch, correct FOV, resizable RTs |
-| 6 | **Settings UI/UX & input** | Settings screen, hotkeys (Alt+Enter, F11), confirm/revert dialog, gamepad nav | Clear controls that show real state |
-| 7 | **Build & Player Settings** | `ProjectSettings` edits (via orchestrator), build scripts, CLI args, platform notes | Correct defaults in builds, build-time checks |
-| 8 | **QA / Layout harness / Docs** | `Tests/`, layout harness, `docs/display/` test reports | Resolution matrix results, checklists |
+**Timeboxes:** Wave 0 recon ≈ 15–20 min · Wave 1 parallel build · Wave 2 merge + one tuning pass + one quick sim · done. Don't start extra "polish loops".
 
-**Collaboration rules:**
-1. **Contracts first.** Sub-agent 1 + orchestrator publish `docs/display/CONTRACTS.md` (the `DisplaySettingsManager` API, `DisplayChanged` event, `ResolutionOption` data type, settings schema) **before** 2–7 write code.
-2. **Exclusive file ownership.** A sub-agent edits only files it owns. Needs elsewhere → file a request in `docs/display/REQUESTS.md` or to the orchestrator. Shared files (scenes, prefabs, `*.asmdef`, **ProjectSettings**) are edited **only by the orchestrator**.
-3. **Separate branches/worktrees per sub-agent** where possible (`feature/display-fullscreen-fix/<role>`); orchestrator merges in dependency order. Never force-push.
-4. **Waves:** Wave 0 = #1 · Wave 1 = contracts (orchestrator) · Wave 2 = #2, #3 first, then #4, #5, #6, #7 in parallel against the contracts · Wave 3 = #8 harness + integration · Wave 4 = fix loop from harness findings · Wave 5 = final regression + report.
-5. Each sub-agent ends with a **handoff note**: files changed, public API added, tests added, what's unverified.
-6. **#8 is the gatekeeper**: a wave isn't "done" until tests pass or failures are documented.
+## 9. Common mistakes to avoid
 
-## 10. Things that commonly go wrong (avoid)
-
-- Calling `Screen.SetResolution(w, h, false)` (the old bool overload means *windowed*). Use the `FullScreenMode` overload and pass the intended mode explicitly.
-- Setting resolution and mode in separate calls on the same frame, or reading `Screen.width` immediately after setting it (the change applies at end of frame / next frame). Apply, wait a frame or two, then read back and verify.
-- In **Fullscreen Window** mode the resolution is the desktop's; asking for another size silently does nothing. Don't offer a resolution list that has no effect — explain or offer render scale instead.
-- Hard-coded resolution lists with 5:4/4:3 sizes on a 16:9 monitor; lists containing duplicates by refresh rate; ignoring refresh rate.
-- `Resizable Window` off in Player Settings (maximize button disabled, can't drag-resize); `Allow Fullscreen Switch` off (Alt+Enter dead).
-- Windows display scaling (125–200 %) making a "1920×1080" window larger than the monitor; check DPI-awareness/`Screen.dpi` and Player Settings DPI handling.
-- `CanvasScaler` with fixed `Scale With Screen Size` reference + wrong `Match` → clipped on tall/narrow aspects; layouts built with absolute pixel sizes; scroll views with no content size fitter.
-- Cameras with a locked `aspect`/`rect`, or RenderTextures created once at a fixed size (menu 3D preview becomes stretched/blurry); post-processing/VFX buffers not recreated on resize.
-- Persisting a bad mode (e.g. exclusive at an unsupported refresh rate) with no way back: always have the revert timer and a **reset display settings** path (also a command-line/`-reset-display` flag or key combo at startup).
-- Editor-only success: the Editor Game view has its own aspect dropdown and ignores `Screen.SetResolution` fullscreen. Always test a built player (or mark UNVERIFIED).
+- VFX hooked to events that never fire for N-player matches, or triggered only by "big hits" so sustained contact shows nothing. VFX must use the **contact** (stay) state too.
+- Contact detection using physics bounds smaller/larger than the visible **team ring** circles: when the colored rings overlap, the user expects contact feedback. Check what actually collides.
+- AI that re-targets every frame (jitter) or all AIs targeting the human (gang-up).
+- Fixing "movement is punishing" by simply lowering all movement costs: that makes camping worse. Costs must depend on archetype and be paired with momentum/critical rewards.
+- Bounce that is too bouncy (pinball) or zero (sticky). Target a small, readable rebound.
+- Heavy per-contact spawning without pooling; additive overdraw with 8 tops.
+- Hit-stop that freezes the match timer or desyncs online. Keep any hit-stop visual-only and tiny.
+- Online screens that read **local-only** data; online loadout preview must use the same stat code as single-player.

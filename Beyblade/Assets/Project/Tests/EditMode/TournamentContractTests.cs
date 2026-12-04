@@ -46,6 +46,31 @@ namespace BeybladeCombat.Tests
         }
 
         [Test]
+        public void ThreeEliminationsThenChampionship_RetainsAllPlayedRoundsAndOnlyOneBonus()
+        {
+            object p = Open();
+            for (int attempt = 0; attempt < 4; attempt++)
+            {
+                Assert.That(Start(p), Is.True);
+                string run = RunId(p);
+                Assert.That(Round(p, run, 0, "retry-" + attempt + "-0"), Is.True);
+                Assert.That(Round(p, run, 1, "retry-" + attempt + "-1", attempt == 3), Is.True);
+                if (attempt == 3)
+                    Assert.That(Round(p, run, 2, "retry-3-2"), Is.True);
+                p = Open();
+                Assert.That(Status(p), Is.EqualTo(attempt == 3 ? "Champion" : "Eliminated"));
+                Assert.That(GameApi.Get<int>(p, "CompletedTournaments"), Is.EqualTo(attempt == 3 ? 1 : 0));
+                Assert.That(Round(p, run, 1, "retry-" + attempt + "-1"), Is.False);
+            }
+            Assert.That(GameApi.Get<int>(p, "CareerWins"), Is.EqualTo(6));
+            Assert.That(GameApi.Get<int>(p, "CareerLosses"), Is.EqualTo(3));
+            int bonuses = 0;
+            foreach (var entry in (Array)GameApi.Get(p, "Transactions"))
+                if (GameApi.Get<string>(entry, "Type") == "Tournament reward") bonuses++;
+            Assert.That(bonuses, Is.EqualTo(1));
+        }
+
+        [Test]
         public void ThreeRoundChampionship_PersistsAndRewardsExactlyOnce()
         {
             object p = Open();

@@ -1,148 +1,188 @@
-# PROMPT.md — Fix Fullscreen, Resolution & Display-Mode Problems (Unity)
+# PROMPT.md — Smarter AI, Insane Contact VFX, Fair Movement Balance, Launch Feedback, Online Loadout Preview, Tutorial Page
 
-> Read `AGENTS.md` first and obey it (including §9: **use all 8 sub-agents**). Then read the images in `docs/reference/display/`. Then execute the phases below.
+> Read `AGENTS.md` first and obey it, especially **§2 SPEED RULE (keep testing minimal)** and **§8 (use all 8 sub-agents)**. Then look at the images in `docs/reference/`. Then do the work in the waves at the bottom.
 
 ---
 
 ## 0. Role
 
-You are the **orchestrator** of 8 sub-agents (AGENTS.md §9) working on an existing Unity game (a spinning-top combat simulator). Your job is to **fix the display system** so the game can run in real full screen at the correct resolution, with every screen laying out correctly at any resolution/aspect ratio, and with a Settings screen that really works.
+You are the **orchestrator** of 8 sub-agents on an existing Unity spinning-top combat game (2–8 tops, free-for-all). Deliver the changes below **fast**: implement, compile, tune once, hand over. Do **not** build big test suites (the previous task took 12–14 hours because of that).
 
-## 1. What I observed in my screen recording (you can't watch video, so here it is)
+## 1. What I observed in my recordings (you can't watch video, so here it is)
 
-Frames are in `docs/reference/display/`. The recording is a 1920×1080 desktop, ~75 seconds, repeatedly clicking **Cycle resolution** (and Cycle display mode) in the game's **Settings** screen.
+Frames are in `docs/reference/`.
 
-- The game always runs as a **small floating window** on my desktop (other apps are visible around it). The window title bar shows only minimize and close; the **maximize button is greyed out**. The window never becomes full screen, no matter what I click.
-- The Settings screen's Graphics & Gameplay section shows lines like **"1280×1024 • Windowed"**, later **"1440×1080 • Windowed"**, and in the overview also **1680×1050**. So "Cycle resolution" steps through windowed sizes (including **5:4 and 4:3-ish sizes that don't match my 16:9 monitor**), and the mode always stays **Windowed**. "Cycle display mode" visibly does nothing useful.
-- Each resolution change **resizes and moves the window** rather than filling the screen.
-- **Layout problems**: at **1280×1024** the Settings content is **clipped at the bottom**: the "Keyboard controls" button is cut off and a scrollbar appears. At **1440×1080** everything fits but the UI panel leaves **empty dark margins** around it instead of using the window. The UI doesn't scale/adapt consistently with the window size.
-- Settings screen buttons: Change difficulty, Cycle display mode, Toggle camera shake, VFX quality, Cycle graphics quality, Cycle resolution, Toggle camera mode. Status text also shows "Quality: PC • VFX High", "Camera: Dynamic (session only)".
+**1.1 My game, 4-top match (`4p_battle_ai_idle_and_sticking.jpg`, `4p_battle_late_sticking_no_vfx.jpg`)**
+- HUD shows 4 tops ("YOU", "Zephyr Halo", "Aegis Ring", "Zephyr Halo"). RPM is ~7,000 at launch now, which is good.
+- **AI #2 just spins in place** almost the whole match. It doesn't travel, doesn't approach anyone, doesn't try to hit.
+- **AI #3 sticks to me** from the start to the end of the match. It stays in contact the whole time.
+- Later in the match **AI #3 sticks to AI #4** in the same way. Two tops stay glued together for many seconds.
+- When tops touch (even when their colored team-rings overlap), there is **no sparking and basically no VFX**. Only a small "IMPACT" tag sometimes appears. Contact looks dead.
+- When **I** move around to hit someone, I lose RPM/stability fast; players who **stand still and stay stable win most matches**. Movement is punished too much, especially for Attack types.
+- Physics feel: when tops hit each other they **don't bounce** or get thrown away. They just stick or bump.
 
-## 2. Goals in plain words (from the user)
+**1.2 Target VFX #1 (`target_vfx_burst_neon_trails_sparks.jpg`)** — an anime Beyblade Burst clip. Ignore character/background; look only at the tops and effects:
+- **Long glowing neon ribbon trails** (orange, blue, red, cyan) that follow each top's curved path across the floor, tapering and fading.
+- A **bright jet-streak / speed-line** behind a fast top (cyan-white).
+- **Spin rings and motion blur** around the blade: it looks like a spinning disc with white/blue streaks.
+- On clash: a **huge radial white starburst**, flare, heavy motion blur, saturated colors, sparks flying, and a blown-out bloom flash.
+- Everything is HDR-bright, saturated, high-contrast.
 
-"No matter how many times I change resolution settings, I'm not getting a **full-screen** video/game. **Fix these resolution issues.**"
+**1.3 Target VFX #2 (`target_retro_shockwave_special.jpg`)** — an old console Beyblade game (low fidelity; copy the *ideas*, not the look):
+- Curved swirling light streaks following the tops.
+- A **circular shockwave ring with sparkle particles** at the clash point.
+- Constant bright sparks when tops stay in contact.
+- Energy pillars/bursts/lightning on special moments (already handled by earlier VFX work; reuse for critical hits).
 
-So: the game must be able to go **properly fullscreen** (and by default should), match my monitor's resolution, look correct (no clipping, no stretching, no black or empty margins), and the settings must actually do what they say.
+**1.4 Launch (`match_intro_launch_text.jpg`)**
+- Match intro text: "Space launch • Left/Right aim • Up/Down tilt. Aim for the highlighted timing target to launch. Strong timing increases initial RPM and stability."
+- During launch a horizontal bar moves; there is a **target (e.g. 80%)** and the player presses Space/Launch. The HUD shows "LAUNCH POWER / TARGET 80%", a live percentage (e.g. 53%), "AIM ANGLE", "TILT". After pressing, the player gets **no clear feedback** about how good the timing was.
 
-## 3. Required behavior (spec)
+**1.5 Online room vs Single-player setup (`online_loadout_vs_singleplayer_setup.jpg`)**
+- **Online room screen** only has a text list: "Your loadout: Nova Prism / Feather 70 / Orbit Ball • Right", and buttons "Online next blade / ratchet / tip / spin direction / arena". **No 3D preview, no stats, no arena preview.** Players get confused.
+- **Single-player setup** (the good one) shows an **"Assembled top" 3D preview**, and text with **stats** (e.g. "48 g • Attack 0.79 • Defense 1.51; Stamina 1.15 • Balance 1.05 • Spin Right", archetype description like "Dense defensive perimeter."), arena name and competitors, difficulty. Changing blade/ratchet/tip updates the preview and stats.
 
-**3.1 Display modes**
-- **Fullscreen Window (borderless)**: *default on first launch*; uses the monitor's native desktop resolution; fast alt-tab.
-- **Exclusive Fullscreen**: where the platform supports it; selectable resolution + refresh rate.
-- **Windowed**: resizable by dragging, **maximize button works**, remembers size and position between runs, never larger than the usable desktop area, title bar not off-screen.
-- Mode changes take effect immediately and are **read back and verified** after a frame or two; if the engine didn't apply them, show an honest message and log it.
+## 2. Targets (in plain words)
 
-**3.2 Resolution list**
-- Built from `Screen.resolutions` (real supported modes), de-duplicated, sorted, **minimum 1280×720** (allow lower only if nothing else exists), grouped/labelled by aspect (16:9, 16:10, 21:9, 4:3, 5:4…), with **refresh rate** options, and the **native resolution labelled "(Native)"** and pre-selected.
-- In Fullscreen Window mode the resolution is the desktop's: disable the control and show "Native — 1920×1080", and offer a **Render scale** option (e.g. 50–100 %, default 100 %) as the way to trade quality for speed (only if the render pipeline supports it cleanly; otherwise document and skip).
-- Replace "Cycle resolution" / "Cycle display mode" **cycle buttons** with proper **dropdown or left/right stepper controls** (keyboard, mouse and gamepad friendly) that show the current value, plus an **Apply** (or auto-apply with revert) flow.
-- **Revert safety**: after changing mode/resolution/refresh, show "Keep these settings? Reverting in 15 s" with Keep / Revert; auto-revert if no answer. Always provide **Reset display settings** (Settings button, and a startup flag or key combo e.g. hold Shift on launch) to recover from a bad state.
+1. **AI behaves like a real opponent**: it moves around, comes at you and **hits** (about **5 s of attacking, then 5–10 s of rest**, then again), then **backs off** after a hit ("tap, hit, go far"). It never sits still spinning in place for long, and **never stays glued** to someone.
+2. **VFX are "very, very, very awesome"**: sparks on every contact, **constant grinding sparks** while tops stay in contact, big starburst on hard hits, neon ribbon trails, spin-blur rings, glow. Looks like the Burst clip in 1.2.
+3. **Launch result feedback**: after launching, show exactly **where the bar stopped (percentage)** and how far from the target, so players can improve. Important in multiplayer.
+4. **Online loadout screen** shows the **3D top preview, full stats, how each change affects stats**, and the arena.
+5. **Tutorial page** (read-only, not playable) explaining every stat, tilt angle, the launch bar, hits, and movement rules.
+6. **Fair balance**: movement shouldn't be punishing for Attack types; standing still must not be the winning strategy; **both types have benefits on an equal level**. Add a **momentum / critical-hit** system. Tops should **bounce a little and be thrown a little** when they hit, with RPM losses calculated by type and situation.
 
-**3.3 Hotkeys and system integration**
-- **Alt+Enter** and **F11** toggle between Fullscreen Window and Windowed (remember the last windowed size/position).
-- Works with multiple monitors: choose target display (list monitors by name/resolution), default to the display the window is on; handle monitor unplug/change gracefully (fall back to native of the primary display).
-- Handles **Windows DPI scaling (100–200 %)** so "1920×1080" isn't bigger than the screen; document the Player Settings used.
-- Handles focus loss/regain, minimize/restore, and desktop resolution change while running (react to `DisplayChanged`).
-- Persist settings under versioned keys (`display.v2.*`), with migration from existing keys, and **apply them at startup before the first menu is drawn** (no flash of the wrong size).
+## 3. Detailed requirements
 
-**3.4 Layout correctness at every aspect/resolution**
-- **All screens**: Main menu, Single-player setup, Battle HUD (with **2, 4 and 8** participants — the game now supports 2–8), Pause menu, Result/Analytics screen (with scoreboard for N), Online lobby (up to 8 slots), Settings, Replays/Statistics.
-- No clipped or overlapping elements, no unreachable buttons, no accidental scrollbars unless content truly exceeds the height; no huge empty margins; text stays readable (min font size rule) and not truncated.
-- Support aspects **4:3, 5:4, 16:10, 16:9, 21:9, 32:9**, and a narrow/tall window (e.g. 900×1200) without breaking (may switch to a compact layout). Support minimum window 1024×576 (document if you choose a higher minimum).
-- Use proper anchors, `CanvasScaler` settings (reference resolution + match/expand mode chosen per aspect), layout groups with content size fitters, scroll views where needed, and **safe-area** handling (notches/ultrawide edges). Remove hard-coded pixel layouts. For ultrawide, keep HUD within a central safe region and let backgrounds extend.
-- **Settings screen specifically**: all four sections (Audio, Graphics & Gameplay, Accessibility, Keyboard controls) must be fully visible/reachable at 1280×720 up to 3840×2160 and at 1280×1024; the panel should use available space sensibly (max width on ultrawide), and the page scrolls only if needed with a visible scrollbar and mouse-wheel/gamepad scrolling.
+### A. AI behavior (Sub-agent 2, uses contact data from 4 and balance rules from 3)
 
-**3.5 3D view, cameras and effects**
-- Battle camera uses **Hor+ behavior** (keep the intended horizontal framing; widen on ultrawide, and cap to avoid showing outside the arena/skybox; on narrow/tall, increase vertical FOV so the arena isn't cropped). Offer an option **Pillarbox/Letterbox (lock 16:9)** as an alternative if users prefer; default = Hor+.
-- Menu 3D previews (Assembled top, Current top, pedestal) use **render textures that resize** with their UI rect (and use correct aspect); no stretching/blurry upscaling.
-- Post-processing, bloom, screen-space/full-screen VFX (white-out flashes, speed lines, vignettes), and any off-screen buffers **recreate/resize correctly** when resolution changes; no black bars, no one-frame glitches. Existing VFX quality tiers continue to work.
+Replace "idle or glue" with a readable per-AI **engagement cycle** (all numbers in `AiBehaviorConfig`, jittered ±25 % so AIs don't sync):
 
-**3.6 Settings screen truthfulness**
-- Show **actual** values read from the engine: mode, resolution, refresh rate, aspect, monitor, DPI scale, current FPS cap/VSync, and (if render scale exists) render resolution. If chosen ≠ actual, show both and a short reason.
-- Add VSync (On/Off) and FPS cap (30/60/120/144/Unlimited) options if not present (applied via the display manager).
-- Keep existing controls (Graphics quality, VFX quality, camera shake, camera mode, difficulty, audio, accessibility) working; keep the sci-fi visual style.
+`ROAM (rest) → PICK TARGET → APPROACH → STRIKE → DISENGAGE → (second strike if window remains) → ROAM`
 
-## 4. Phased plan (sub-agent assignment in brackets)
+- **Attack window ≈ 5 s** (up to 2–3 strikes), then **Rest ≈ 5–10 s** (default). During rest the AI **keeps moving** in wide patrol/orbit arcs, so it is never stationary. It can still defend/avoid if hit.
+- **Strike**: pick a path that intercepts the target (lead the target), accelerate (spend steering energy within budget), hit, then **disengage immediately**: steer away along an arc for ~1–2 s and put a **per-pair re-engage cooldown** (~2–4 s) so the same two tops can't re-glue.
+- **Anti-stick**: if two tops have been in continuous contact longer than `maxContactTime` (~0.5–0.8 s), force both AIs into DISENGAGE (and add a small separation steering); this applies to AI-vs-AI too (tops #3 and #4 in my video). Also check physics: sticking is partly caused by low bounce/high friction (see §3.E).
+- **Anti-idle**: if an AI's speed stays under a threshold for > ~1.5 s while alive, force ROAM/APPROACH.
+- **Target selection** (every ~1–2 s, not every frame, to avoid jitter): score by proximity, weakness (low RPM/stability), personality, "who hit me recently" (grudge), and randomness. **Not everyone targets the human**: cap the share of AI strikes aimed at the human to ~50 % in 4+ top matches; cap simultaneous attackers on one target at 2; **stagger attack windows** across AIs so the match has ebb and flow.
+- **Personality by archetype** (derived from part stats, not new stats): Attack = shorter rest (4–7 s), longer attack window; Defense = longer rest (8–12 s), **counter-strikes** soon after being hit; Stamina = long rest (10–15 s), avoids contact, opportunistic hits on weak targets; Balance = middle.
+- **Difficulty** scales rest length, accuracy, reaction delay, and strike frequency (Easy rest 10–14 s, Hard rest 5–7 s). Hard must still feel fair (no perfect aim).
+- The AI respects the **steering energy** rules like the player and avoids striking when its RPM is very low.
+- **Online**: AI bots (if any) use the same behavior, running only on the authority.
 
-Work in order. Commit after each phase and post a short report (files changed, behavior change, how to verify, what's next).
+### B. Contact & hit VFX (Sub-agent 5, based on contact events from 4)
 
-### Phase 0 — Recon & root causes (read-only) [Sub-agent 1; others assist read-only]
-- Follow AGENTS.md §4. Write `docs/display/PROJECT_NOTES.md` and `docs/display/ROOT_CAUSES.md`.
-- **Confirm or reject these hypotheses with evidence** (file/line or setting values):
-  1. Player Settings default to **Windowed** (`fullscreenMode`), **Resizable Window off** (explains the greyed maximize button), **Allow Fullscreen Switch** off, and a small default window size.
-  2. The code calls `Screen.SetResolution(w, h, false)` or `FullScreenMode.Windowed` always; or the "display mode" setting is saved but never applied (or applied before the resolution, so it's overwritten).
-  3. The resolution list is **hard-coded** (including 1280×1024, 1440×1080, 1680×1050) instead of `Screen.resolutions`, and is not filtered by the monitor's aspect/native resolution.
-  4. In borderless fullscreen the code requests a resolution ≠ desktop, so nothing happens.
-  5. UI uses a `CanvasScaler` with a fixed reference resolution/match value (or absolute sizes), so it clips at 5:4 and leaves margins at 4:3; the Settings layout has a fixed-height panel and a scroll view that doesn't size to content.
-  6. Cameras/render textures assume 16:9 or are created once at a fixed size.
-  7. Windows DPI scaling affects the window size.
-- Write `docs/display/PLAN.md` + `docs/display/CONTRACTS.md` (API for `DisplaySettingsManager`, `DisplayChanged` event, `ResolutionOption`, settings schema). **No code changes until both exist.**
+First, **find out why contact currently shows nothing** (events not raised for N-player? VFX only on "big" hits? triggered by a collider smaller than the visible team ring? camera too far?) and fix the root cause. The user expects feedback **when the colored team rings of two tops overlap/touch**; make the contact trigger distance consistent with what is visible.
 
-### Phase 1 — Layout test harness first [Sub-agent 8, with 1]
-- Build the harness from AGENTS.md §7.3 and capture a **baseline** (screenshots + a report listing every clipped/overlapping/unreachable element per screen per resolution). Save to `docs/display/reports/baseline.md`. This proves the problems and later proves the fix.
+Build/extend a `ContactVfxController` driven by `OnContactStart / OnContactStay / OnContactEnd / OnHit(strength, attacker, defender, point, normal)`:
+- **Contact start (every touch)**: bright flash, **radial spark burst** (stretched, heat-gradient white→yellow→orange sparks, gravity, floor bounce), small **shockwave ring** on the floor (blend of both team colors), tiny dust puff, subtle chromatic/distortion pulse. Three tiers (light/medium/heavy) by strength.
+- **Contact stay (grinding)**: a **continuous spark emitter** at the contact point, directed along the relative tangential motion, rate ∝ relative speed × contact pressure; a glowing **contact seam** between the two rings that brightens where they overlap; a small flickering pooled point light on the floor; faint floor scorch glow. When the tops separate, the effect fades in ~0.2 s.
+- **Heavy / critical hit**: **white-hot starburst** (radial spike mesh/sprite, like the Burst clip), bigger ring plus a vertical energy ring, short **lightning arcs** in the attacker's color, brief bloom flash, **camera punch** (visual child transform only), tiny visual hit-stop (≤ 50 ms, visual only, never touches the match timer or online sync).
+- **Wall hits**: sparks along the wall + ring glow flare at that segment.
+- **Budget/perf**: pool everything; **max N simultaneous grind emitters** (e.g., 6 with 8 tops) chosen by contact strength; Low/Medium/High tiers via the existing VFX quality setting; no per-frame allocations. Never obscure the tops for more than a few frames.
+- Provide an **in-game debug panel/hotkeys** to trigger: light/medium/heavy hit, grind, critical hit, wall hit, so I can preview quickly.
 
-### Phase 2 — Display Manager core [Sub-agent 2; Sub-agent 3 supplies option lists]
-- Implement `DisplaySettingsManager` (single owner of display APIs): set mode + resolution + refresh with the correct `Screen.SetResolution(w, h, FullScreenMode, RefreshRate)` overload, apply-then-verify over 1–2 frames, persistence with versioned keys + migration, **startup apply**, `DisplayChanged` event, revert timer API, reset-to-defaults, and logging of every request/result.
-- Windowed mode: remember size/position (clamp to visible desktop), restore on switch back.
-- Hotkeys Alt+Enter / F11 (coordinate with Sub-agent 6).
+### C. Top-level VFX: "Burst anime" look (Sub-agent 6)
 
-### Phase 3 — Resolution & monitor logic [Sub-agent 3]
-- Pure, unit-tested code: enumerate from `Screen.resolutions`, dedupe by size (keep refresh variants), filter (≥ 1280×720), classify aspect, mark native, choose sensible defaults, find nearest-valid for saved values that no longer exist (monitor changed), multi-monitor list/selection, DPI handling notes. Render-scale option if feasible.
+- **Neon ribbon trails** on every top: long (≈1.5–3 s), tapering, HDR-emissive, team-color gradient, curved and smooth following the actual path; brighter/wider with speed; **trail intensity grows with momentum charge** (see §3.D) so charge is visible.
+- **Spin-blur ring**: additive rotating disc/streak ring around the blade whose speed follows RPM; fades at low RPM (low RPM = visible wobble and dimmer ring).
+- **Jet-streak/speed lines** behind a top during a fast dash (cyan-white), plus tiny **tip sparks** when the tip scrapes the floor at speed.
+- **Aura/glow**: HDR emissive accents and fresnel rim in team color; brighter at high RPM, red-shifts with low stability (existing fatigue effect can be reused).
+- **Overlapping team rings** glow brighter at the intersection (this doubles as a "contact imminent" cue).
+- Tune Bloom/Volume so it looks punchy but the HUD stays clean. Keep all 8 team colors distinct. **Don't reduce gameplay readability.** Reuse earlier VFX assets/prefabs where they exist instead of recreating them.
 
-### Phase 4 — UI scaling & layout [Sub-agent 4]
-- Audit and fix every screen (list in §3.4). Choose a consistent canvas strategy (e.g. `Scale With Screen Size`, reference 1920×1080, `Match` driven by aspect: width-biased for wide, height-biased for tall/narrow, or a custom adaptive scaler), anchors/stretch, layout groups, scroll views, safe area. Add compact layouts for narrow aspects. Ensure 8-participant HUD and scoreboard fit.
-- Fix the **Settings** layout first (it's the screen in my recording): no clipping at 1280×1024 and no dead margins at 1440×1080.
+### D. Balance: movement costs, momentum/critical system, RPM loss (Sub-agent 3)
 
-### Phase 5 — Camera & rendering for aspect [Sub-agent 5]
-- Implement Hor+ camera handling (+ optional lock-16:9 letterbox mode), resizable menu render textures, and resize-safe post/VFX buffers. Verify the existing VFX system (white-out, speed lines, vignette, bloom) still looks right at ultrawide and tall aspects; fix issues in your own code and hand requests to the VFX owners via `REQUESTS.md`.
+All values in `CombatBalanceConfig`. Keep the model **simple, readable and documented in one table** in `NOTES.md`.
 
-### Phase 6 — Settings UI/UX & input [Sub-agent 6]
-- Replace the cycle buttons with real dropdown/stepper controls; add Display Mode, Resolution, Refresh rate, Monitor, VSync, FPS cap, (Render scale), Apply / Keep-or-Revert dialog, Reset display settings. Show **actual vs chosen** values. Keyboard/mouse/gamepad navigation. Alt+Enter and F11. Keep the neon style and all existing settings.
+1. **Movement (steering) cost depends on archetype.** `moveCost = baseCost × speedFactor × archetypeMoveMult`. Derive `archetypeMoveMult` continuously from the existing stats: **Attack-leaning tops ≈ 0.5–0.7× (cheap to move)**, Balance ≈ 1.0×, Stamina ≈ 1.1–1.2×, **Defense-leaning ≈ 1.3–1.5× (moving costs more; it's okay to punish them)**. Never change displayed stat values.
+2. **Momentum / Charge (the "circling" reward).** Each top builds `Momentum 0..1` while it **moves continuously along a curved/orbiting path** (e.g., accumulates ≥ ~270° of heading change or sweeps around the arena at speed above a threshold within ~3–4 s). Gain rate scales with Attack (Attack builds fastest, Defense slowest but non-zero). It **decays** when the top is slow/stationary and drops when the top is hit. At full momentum the **next hit is a Critical**: ×1.3–1.6 RPM/stability damage to the receiver, ×1.25 knockback, and the attacker's own recoil loss ×0.6; then momentum is consumed. Optional small **RPM rebate** while charging (capped, never net-positive overall). Show momentum with trail glow (§3.C) and a small HUD pip/bar on the player's panel.
+3. **Hit resolution (both tops lose, fairly).** For each hit compute strength from **relative speed along the contact normal**, masses, hit angle, and spin directions. Attribute an **aggressor** (the top with the larger approach speed along the normal). Then:
+   - Receiver RPM loss ∝ `strength × attackerOffense / (1 + k × receiverDefense)` × situational (critical, spin-direction interplay).
+   - Attacker recoil loss = a **smaller share** of that (≈ 0.4–0.7× at equal stats), shrinking further for Attack types; **head-on equal-speed hits cost both about equally**.
+   - Stability loss is computed separately with the same logic (Balance resists it).
+   - Defense-type receivers lose less RPM and are thrown less; Stamina types lose little on hits but deal weak hits; Attack types deal the most.
+4. **Stillness is not a strategy.** Stationary tops get no bonus. The AI behavior (§3.A) forces hits to happen, and cheap movement/momentum for attackers makes attacking profitable. Don't make camping *worse* artificially either; just make sure hits reliably reach campers.
+5. **Fair across types**: keep Attack/Defense/Stamina/Balance close to even from the movement rules. **Targets (check with one quick sim, see §5):** in mirrored 1v1 sims with equal-skill AI, no archetype wins more than **~55–58 %** against any other; a "never moves" camper loses or draws against an active equal-stat opponent more often than it wins (≤ ~45 %). If a target can't be met in the time-box, report the numbers and leave it tunable.
+6. Everything must work for **2–8 tops** and online (authority resolves it).
 
-### Phase 7 — Build & Player Settings [Sub-agent 7; orchestrator applies edits]
-- Set sensible defaults in Player Settings for Windows standalone: **Fullscreen Mode = Fullscreen Window**, **Resizable Window = on**, **Allow Fullscreen Switch = on**, reasonable default window size (e.g. 1280×720, never above desktop), correct DPI handling, Run In Background as appropriate. Show the exact diff in `ProjectSettings.asset`. Add a **build-time check** (editor script/CI step) that fails or warns if these settings regress, and document the command-line args (`-screen-fullscreen`, `-screen-width`, `-screen-height`, `-popupwindow`, `-window-mode`) that can override display at launch.
-- Note mobile/WebGL/Mac/Linux handling only if the project targets them; otherwise document as out of scope.
+### E. Collision physics feel (Sub-agent 4)
 
-### Phase 8 — QA, fix loop, docs [Sub-agent 8 leads; all assist]
-- Re-run the harness at the full matrix (AGENTS.md §7.3) and compare with baseline; sub-agents fix findings; repeat until clean.
-- **EditMode tests** for all pure logic; PlayMode layout tests per screen; settings migration test.
-- If a standalone build can run here, test with CLI args and logs. Otherwise mark window/fullscreen behavior **UNVERIFIED** and produce `docs/display/MANUAL_TEST_CHECKLIST.md` for me, covering at minimum:
-  1. Fresh install → launches borderless fullscreen at native resolution.
-  2. Alt+Enter / F11 toggles and restores the previous window size/position.
-  3. Windowed: drag-resize, maximize button works, size remembered after restart.
-  4. Exclusive fullscreen at each listed resolution/refresh; revert dialog works and auto-reverts.
-  5. Change desktop scaling to 125 % / 150 % and re-test.
-  6. Multi-monitor: move window, switch target display, unplug a monitor while running.
-  7. Alt-tab, minimize/restore, sleep/wake.
-  8. Walk through each screen at 1280×720, 1280×1024, 1440×1080, 1920×1080, 2560×1080, 3840×2160 — nothing clipped or stretched; 3D previews not stretched; battle camera not cropped.
-  9. Hold Shift on launch / use Reset display settings after forcing a bad config.
-- Docs: `docs/display/DISPLAY_GUIDE.md` (how it works, how to add screens correctly, how to debug), `DECISIONS.md`, `CHANGELOG.md`.
+- **Small, readable bounce**: restitution ≈ 0.35–0.55 (config). **Both** tops get pushed apart after a hit; no pinball, no sticky.
+- Throw-off is modest: attacker rebounds ≈ 3–8 % of arena radius; receiver is thrown ≈ 8–20 % on a normal hit and up to ≈ 30 % on a critical; heavy hits near the wall can ring out.
+- Reduce contact friction/sticking so tops can't remain glued; an "unstick" nudge is allowed after `maxContactTime`.
+- Emit stable events for everything else: `OnContactStart/Stay/End(pair, point, normal, relativeVelocity, pressure)`, `OnHit(...)`. These feed VFX (B), AI (A) and balance (D). Publish them in `CONTRACTS.md` first.
+- Use continuous detection/sub-stepping only if fast hits tunnel. Don't rewrite the physics model.
 
-## 5. Constraints (summary — full list in AGENTS.md)
+### F. Launch result feedback (Sub-agent 7)
 
-- One owner of display APIs (`DisplaySettingsManager`); pure logic unit-tested; no per-frame allocations.
-- Don't fake it: the **real** engine state must change and be read back and shown.
-- Don't break gameplay, VFX, N-player UI, networking, or save data. Existing settings keys must migrate.
-- ProjectSettings edits are surgical and made only by the orchestrator, with the diff reported.
-- Be honest about what you could not run or verify.
+- On launch press, **freeze the bar marker** and show a clear readout for ~3 s (and keep a compact version on the HUD/intro roster): `LAUNCH 76% • TARGET 80% • −4% (LATE/EARLY arrow) • GOOD`, plus the resulting bonus (e.g. "+X RPM, +Y stability") using real values.
+- Rating tiers in config (example: Perfect ±2 %, Great ±5 %, Good ±10 %, Poor ±20 %, Miss beyond), color-coded with a short animation and sound hook.
+- **Multiplayer**: every player sees their own result immediately; the intro roster and the **result screen** show each player's launch % and rating (so people can compare and improve). Add "Launch quality" to the match analytics line (it already prints "Launch 76%").
+- Optional: show "Average of last 5 launches" in the player profile.
 
-## 6. Acceptance criteria (I will check these)
+### G. Online loadout screen with preview and stats (Sub-agent 7)
 
-1. On a 1920×1080 monitor, a fresh launch is **fullscreen (borderless) at 1920×1080**, with no clipped or misplaced UI.
-2. In Settings I can choose **Fullscreen Window / Exclusive Fullscreen / Windowed**, and the choice **actually applies**. The screen shows the **real** mode and resolution afterward.
-3. The resolution list shows only modes my monitor supports, **native is marked and selected**, refresh rates are selectable, and 5:4/4:3 junk modes don't appear on a 16:9 monitor (unless the display truly supports them).
-4. In Windowed mode the window is **resizable and maximizable**; size/position persist.
-5. **Alt+Enter / F11** work. A bad setting **auto-reverts** in 15 s, and **Reset display settings** always recovers.
-6. **All screens** (including the Settings screen at 1280×1024, and the 2/4/8-player HUD) have **no clipping/overlap** at every size in the test matrix; ultrawide and 4:3/5:4 look intentional.
-7. The battle camera and menu 3D previews are **not cropped, stretched, or blurry** at any supported aspect; VFX still look right.
-8. All existing tests pass; new tests added; project compiles clean; the final report lists root causes with evidence, before/after harness results, files changed, the `ProjectSettings` diff, and **everything UNVERIFIED** with the manual checklist.
+Make the online room screen match the quality of the single-player setup:
+- **3D "Assembled top" preview** (reuse the same component), updating live as blade/ratchet/tip/spin direction change; plays the same part-swap flash/animation.
+- **Stats panel** using the **same stat code as single-player** (no duplicated logic): Attack, Defense, Stamina, Balance, mass (g), spin direction, archetype tag + description, estimated launch RPM range. Show **bars with ▲/▼ deltas** versus the previous selection, with a short flash on change, and a short description for each selected part.
+- **Arena panel**: stadium name, thumbnail/preview, description, and player capacity supported.
+- **Roster panel** for up to 8 slots: slot color, name, host marker, ready state, and loadout summary (your own is detailed; others show a compact summary and optional mini preview).
+- Keep the existing flow (room code, host/join, capacity 2–8, "equal access to all published parts, no SUPI rewards"). Use ◀ ▶ selectors or keep the buttons, but the preview/stats must be visible while choosing. Layout must work with the display/resolution scaling already built.
 
-## 7. How to start
+### H. Tutorial page (Sub-agent 8)
 
-1. Create branch `feature/display-fullscreen-fix`; read `AGENTS.md` (especially §9 on the 8 sub-agents) and the images in `docs/reference/display/`.
-2. **Wave 0**: spawn Sub-agent 1 for Phase 0 (notes, root causes, plan, contracts); Sub-agent 8 starts the harness skeleton in parallel.
-3. After the contracts exist, **Wave 2**: Sub-agents 2 and 3 first (core + option logic), then 4, 5, 6, 7 in parallel on their owned files, each on its own branch/worktree.
-4. Merge in dependency order (core → resolution logic → UI scaling → camera → settings UI → project settings), run Sub-agent 8's harness, and fix until clean.
-5. Post a report after each wave. Ask me a question **only when blocked**; otherwise decide, document, and continue.
+A **read-only "How to play" page** (not a playable tutorial) reachable from the **Main menu** and from **Settings**. Scrollable, with a section jump list, keyboard/mouse/gamepad navigation, in the existing neon style. Text must be **accurate to the code**: read the real formulas/constants (and where possible generate numbers from the configs so the page can't go stale). Sections:
+1. **Quick start & controls** (Space launch, Left/Right aim, Up/Down tilt, steering keys, pause, F3 telemetry).
+2. **Launch**: how the moving bar works, the target %, what "launch power" does, how ratings change initial RPM and stability, aim angle, **tilt angle** (explain exactly what it changes in the game, based on the code), and tips for timing.
+3. **Every stat**: Attack, Defense, Stamina, Balance, Mass, Spin direction; and in-match values: RPM, Stability, Burst Stress, Steering energy; what raises/lowers each.
+4. **Parts**: blade, ratchet, tip: what each contributes, with 1–2 line examples.
+5. **Movement**: steering spends spin energy; different cost per type; **Momentum/Charge and Critical hits** (how to build it by circling, what a critical does).
+6. **Hits**: what makes a hit strong (speed, mass, angle, spin direction), bounce and knockback, why both tops lose RPM and how the split works.
+7. **How you win/lose**: Spin-out, Burst, Ring-out; free-for-all placement and KO credit.
+8. **Types and matchups** and a short **strategy tips** list; **online** notes (equal parts access, room capacity 2–8).
+Keep it concise, clear, with small tables for stats.
 
-If something here conflicts with how the project is actually built (for example UI Toolkit instead of uGUI, or a different render pipeline), say exactly what you found, choose the closest equivalent, and continue.
+## 4. Constraints (full list in AGENTS.md)
+
+- Don't break: 2–8 player flow, online rooms, display/resolution settings, saves, existing VFX hooks, replays.
+- Don't change displayed part stats. Everything tunable in ScriptableObjects. Pool all VFX. 60 FPS target with 8 tops.
+- Original effects only; the reference clips are for feel, not for copying assets.
+- **Keep testing minimal** (AGENTS.md §2). No harness-first phases, no screenshot/resolution/multiplayer test matrices.
+
+## 5. Verification (light, as per the speed rule)
+
+- Project compiles clean.
+- ≤ ~10 small EditMode tests for pure math only (momentum gain/decay, aggressor attribution and loss split, cooldown/state timing, stat-delta calc).
+- **One** quick headless sim **only if a runner already exists** (≤ ~10 min): archetype mirror matches + camper-vs-active, to report the §3.D numbers. If no runner exists, skip it and mark UNVERIFIED.
+- Everything else → **UNVERIFIED** list + short manual checklist for me (below). The debug panel makes this fast.
+
+**Manual checklist for me (include it in the final report):**
+1. 4-top match: AIs roam, strike in bursts, retreat; none sits idle; none stays glued.
+2. Touch two tops: sparks on contact, constant sparks while grinding, starburst on hard/critical hits, shockwave ring.
+3. Neon trails and spin-blur ring look like the Burst clip; trails glow brighter with momentum.
+4. Circle with an Attack top → momentum fills → next hit is a critical; Defense moves are costlier.
+5. Hits bounce a little, throw both tops, both lose RPM according to type.
+6. Launch → result readout with % and rating; shown for all players in online.
+7. Online room → 3D preview + stats + deltas + arena preview + roster.
+8. Tutorial page from Main menu and Settings, readable and accurate.
+
+## 6. Acceptance criteria
+
+1. No AI stays idle in place or glued to anyone for long; strike/rest rhythm is clearly visible (~5 s attack, 5–10 s rest by default).
+2. Every contact produces visible VFX; sustained contact produces constant sparks; hard/critical hits look spectacular; trails and spin rings look close to the Burst reference.
+3. Attack-type movement is no longer a losing strategy; Defense moving costs more; momentum→critical works; campers don't dominate; archetypes are within the target balance (or numbers reported with tuning knobs).
+4. Tops bounce slightly and are thrown a bit on hits, with type-aware RPM loss for both.
+5. Launch result (% and rating) is shown after launch and in the roster/results (online included).
+6. Online loadout screen shows 3D preview, stats with deltas, arena preview, and roster.
+7. Tutorial page exists, is accurate, and is reachable from Main menu and Settings.
+8. Compiles clean, ≤ ~10 small tests, final report with files list, tuning cheat-sheet, **UNVERIFIED** items, and the manual checklist.
+
+## 7. How to start (waves, timeboxed)
+
+1. Create branch `feature/ai-vfx-balance`; read `AGENTS.md` and the reference images.
+2. **Wave 0 (≈15–20 min)**: Sub-agent 1 writes `NOTES.md` + `CONTRACTS.md` (events, `MomentumState`, `LaunchResult`, `PartStatsProvider`); in parallel, Sub-agent 8 starts the tutorial page skeleton and the debug panel.
+3. **Wave 1**: Sub-agents 2–8 work in parallel on their owned files (separate branches/worktrees if possible).
+4. **Wave 2**: merge in order 4 → 3 → 2 → 5 → 6 → 7 → 8, compile once, do **one** tuning pass (and the optional single sim), write the final report. No extra polish loops.
+5. Ask me a question **only when blocked**; otherwise decide, note it, and continue.
+
+If something here doesn't match how the project is built, say exactly what you found, pick the closest equivalent, and continue.

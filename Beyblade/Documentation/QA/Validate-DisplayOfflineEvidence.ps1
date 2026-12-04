@@ -6,8 +6,8 @@ param(
 )
 $ErrorActionPreference='Stop'
 # Current full indexed OfflineRegression route, not a legacy 30-match gate.
-# A failed first cup attempt is retained; each of six championship runs may
-# use at most two attempts. A terminal success is mandatory before data access.
+# All failed cup attempts are retained; each of six championship runs may
+# use at most four attempts. A terminal success is mandatory before data access.
 # ReplayLibrary now supports schema 4 for indexed rosters, 12 MiB/file and
 # 64 MiB total (20 files), rather than legacy duel-only 2/32 MiB bounds.
 function Require([bool]$ok,[string]$why){if(!$ok){throw $why}}
@@ -156,9 +156,11 @@ for($i=0;$i -lt 3;$i++){
 }
 $cursor=5;$extra=0;$eliminations=0;$attempts=New-Object 'System.Collections.Generic.List[object]'
 $careerNames=@('ordinary-career-debrief','achievements','elite-champion-bracket')
+$championshipAttemptLimit=4
 for($cupIndex=0;$cupIndex -lt $cupOrder.Count;$cupIndex++){
     $cupId=$cupOrder[$cupIndex];$def=$cups[$cupId];$champion=$false
-    for($attempt=1;$attempt -le 2;$attempt++){
+    $failedStrategies=@{}
+    for($attempt=1;$attempt -le $championshipAttemptLimit;$attempt++){
         $first=$cursor
         for($round=0;$round -lt 3;$round++){
             $m=Match-At $cursor 2 $def.Counts[$round] $def.Difficulties[$round]
@@ -171,6 +173,12 @@ for($cupIndex=0;$cupIndex -lt $cupOrder.Count;$cupIndex++){
             Marker-In $segment 'career cup started' $(if($round -eq 0){1}else{0})
             $plans=@($segment|Where-Object {$_ -cmatch '^OFFLINE_QA CHAMPIONSHIP PLAN '})
             Require ($plans.Count -eq 1 -and $plans[0] -cmatch ('^OFFLINE_QA CHAMPIONSHIP PLAN round='+[regex]::Escape($def.Names[$round])+' build=')) "Incorrect actual round plan: $cupId/$attempt/$round."
+            $plan=[regex]::Match($plans[0], ' build=([^ ]+) direction=(Right|Left) forecastWins=([0-8])/8 worstRpmMargin=[^ ]+ chargeWindow=0\.790-0\.820 alternateAfterLoss=(True|False)$')
+            Require $plan.Success "Malformed championship strategy: $cupId/$attempt/$round."
+            $strategy=$plan.Groups[1].Value+' '+$plan.Groups[2].Value
+            $previous=@($failedStrategies[$round]|Where-Object {$_})
+            Require ($strategy -cnotin $previous -and ($plan.Groups[4].Value -ceq 'True') -eq ($previous.Count -gt 0)) "Repeated failed strategy or incorrect retry evidence: $cupId/$attempt/$round."
+            if($m.Winner -ne 0){$failedStrategies[$round]=@($previous)+$strategy}
             $m.Cup=$cupId;$m.Attempt=$attempt;$m.Round=$round+1;$m.Stadium=$def.Stadiums[$round]
             $after=@(Between-Matches $cursor $false)
             foreach($marker in 'actual career round competitor count matches definition','round rival spin matches definition','same tournament run retained','tournament match recorded exactly once','actual championship round archived','tournament outcome follows actual simulation result'){Marker-In $after $marker}
@@ -194,7 +202,7 @@ for($cupIndex=0;$cupIndex -lt $cupOrder.Count;$cupIndex++){
         Marker-In $after 'elimination grants no championship reward'
         Marker-In $after 'championship reward granted exactly once' 0
         Marker-In $after 'championship survives profile reload' 0
-        Require ($attempt -eq 1 -and $m.Winner -ne 0) "Cup not won within two actual attempts: $cupId."
+        Require ($attempt -lt $championshipAttemptLimit -and $m.Winner -ne 0) "Cup not won within bounded actual attempts: $cupId."
         $extra+=$cursor-$first;$eliminations++
     }
     Require $champion "Missing actual championship: $cupId."

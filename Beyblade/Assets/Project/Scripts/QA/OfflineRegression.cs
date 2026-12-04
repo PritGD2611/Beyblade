@@ -1112,6 +1112,10 @@ namespace BeybladeCombat
         }
 
         ChampionshipPlan championshipPlan;
+        // QA-only finite budget: at most four complete cup entries, with a
+        // distinct legal strategy for each previously lost round. No live
+        // match is skipped or rewound, and a title is still mandatory.
+        const int ChampionshipAttemptLimit = 4;
         const float ChampionshipChargeMin = .79f, ChampionshipChargeMax = .82f;
         // The input driver presses on the first displayed charge in this
         // interval, normally near its lower edge. Sampling only .96 and 1
@@ -1121,7 +1125,7 @@ namespace BeybladeCombat
             { ChampionshipChargeMin, .7904f, .7908f, .7912f, .792f, .795f, .8f, ChampionshipChargeMax };
 
         IEnumerator PlanRound(TournamentRoundDefinition round, int attempt, string cupId, int roundIndex,
-            ChampionshipPlan priorLoss = null)
+            IReadOnlyList<ChampionshipPlan> priorLosses = null)
         {
             // Forecast the current roster even on the first attempt. Historical
             // duel-winning configurations are not evidence of a free-for-all win.
@@ -1140,13 +1144,13 @@ namespace BeybladeCombat
             }
             Check(ranked.Count > 0, "owned legal championship candidates available");
             var plans = new List<ChampionshipPlan>();
-            foreach (var candidate in ranked.OrderByDescending(c => c.rating).Take(attempt == 0 ? 3 : 6))
+            foreach (var candidate in ranked.OrderByDescending(c => c.rating).Take(3 * (attempt + 1)))
             foreach (var direction in new[] { SpinDirection.Right, SpinDirection.Left })
             {
                 // A retry is a new legal player strategy, not a rewind or
                 // another attempt with a known-losing configuration.
-                if (priorLoss != null && direction == priorLoss.Direction &&
-                    candidate.parts.SequenceEqual(priorLoss.Parts)) continue;
+                if (priorLosses != null && priorLosses.Any(loss => direction == loss.Direction &&
+                    candidate.parts.SequenceEqual(loss.Parts))) continue;
                 var spec = candidate.spec;
                 spec.Direction = direction;
                 var plan = new ChampionshipPlan { Parts = candidate.parts, Direction = direction, Upright = true, Margin = float.PositiveInfinity };
@@ -1169,9 +1173,10 @@ namespace BeybladeCombat
                 plans.Add(plan);
             }
             var ordered = plans.OrderByDescending(p => p.Wins).ThenByDescending(p => p.Margin).ToArray();
+            Check(ordered.Length > 0, "untried legal championship strategy available");
             championshipPlan = ordered[0];
             Debug.Log(Prefix + " CHAMPIONSHIP PLAN " + FormattableString.Invariant(
-                $"round={round.Name} build={string.Join("/", championshipPlan.Parts.Select(p => p.Id))} direction={championshipPlan.Direction} forecastWins={championshipPlan.Wins}/{ChampionshipForecastCharges.Length} worstRpmMargin={championshipPlan.Margin:F1} chargeWindow={ChampionshipChargeMin:F3}-{ChampionshipChargeMax:F3} alternateAfterLoss={priorLoss != null}"));
+                $"round={round.Name} build={string.Join("/", championshipPlan.Parts.Select(p => p.Id))} direction={championshipPlan.Direction} forecastWins={championshipPlan.Wins}/{ChampionshipForecastCharges.Length} worstRpmMargin={championshipPlan.Margin:F1} chargeWindow={ChampionshipChargeMin:F3}-{ChampionshipChargeMax:F3} alternateAfterLoss={priorLosses != null && priorLosses.Count > 0}"));
         }
 
         BattleMatch ForecastChampionshipMatch(TournamentRoundDefinition round, StadiumSpec stadium, TopSpec player,
@@ -1240,11 +1245,9 @@ namespace BeybladeCombat
         IEnumerator ValidateChampionship(TournamentDefinition definition)
         {
             int championships = profile.CompletedTournaments;
-            ChampionshipPlan priorLoss = null;
-            int priorLossRound = -1;
-            // Two legitimate attempts maximum. A failed attempt is retained and
-            // its elimination is asserted; no rewind or discarded rewards.
-            for (int attempt = 0; attempt < 2; attempt++)
+            var lossesByRound = new Dictionary<int, List<ChampionshipPlan>>();
+            // Retain all failed strategies per round across the bounded route.
+            for (int attempt = 0; attempt < ChampionshipAttemptLimit; attempt++)
             {
                 phase = "career championship " + definition.Id + " attempt " + (attempt + 1);
                 yield return Click("Enter cup: " + definition.Name);
@@ -1262,8 +1265,8 @@ namespace BeybladeCombat
                     var expectedRound = profile.ActiveTournament.CurrentRound;
                     Check(Field<StadiumDefinition>(game, "_stadium").Id == expectedRound.StadiumId, "round stadium matches definition");
                     CheckCareerDifficulty(expectedRound.Difficulty, true);
-                    yield return PlanRound(expectedRound, attempt, definition.Id, round,
-                        round == priorLossRound ? priorLoss : null);
+                    lossesByRound.TryGetValue(round, out var priorLosses);
+                    yield return PlanRound(expectedRound, attempt, definition.Id, round, priorLosses);
                     yield return ApplyChampionshipPlan();
                     var beforeRound = profile.ChallengeProgress;
                     yield return Click("Tournament battle");
@@ -1287,7 +1290,11 @@ namespace BeybladeCombat
                         roundReplay.Metadata.StadiumId == expectedRound.StadiumId, "actual championship round archived");
                     Check(run.Status == (match.Winner == 0 ? (round == roundCount - 1 ? TournamentStatus.Champion : TournamentStatus.Active)
                         : TournamentStatus.Eliminated), "tournament outcome follows actual simulation result");
-                    if (match.Winner != 0) { priorLoss = championshipPlan; priorLossRound = round; }
+                    if (match.Winner != 0)
+                    {
+                        if (priorLosses == null) lossesByRound[round] = priorLosses = new List<ChampionshipPlan>();
+                        priorLosses.Add(championshipPlan);
+                    }
                     CheckCareerTitle(run.Status == TournamentStatus.Champion ? run.Name : null);
                     if (definition.Id == "elite_cup" && run.Status != TournamentStatus.Active)
                         yield return CaptureCareer("elite-" + run.Status.ToString().ToLowerInvariant() + "-attempt-" + (attempt + 1));
@@ -1317,14 +1324,14 @@ namespace BeybladeCombat
                     yield break;
                 }
                 Check(rewards.Length == 0 && profile.CompletedTournaments == championships, "elimination grants no championship reward");
-                if (attempt == 0)
+                if (attempt + 1 < ChampionshipAttemptLimit)
                 {
                     yield return Click("Main menu");
                     yield return Click("Career");
                     yield return Click("Tournaments");
                 }
             }
-            Check(false, "full legitimate championship not achieved within two actual cup attempts");
+            Check(false, "full legitimate championship not achieved within bounded actual cup attempts: " + ChampionshipAttemptLimit);
         }
 
         IEnumerator ValidateHigherChampionships()

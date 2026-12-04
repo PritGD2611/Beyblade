@@ -1,0 +1,398 @@
+﻿{
+    "status":  "Failed",
+    "qaId":  "1aad21d8c9e344a3aed262a6b961fd92",
+    "exe":  "D:\\Unity\\Beyblade\\Beyblade\\Builds\\WindowsDisplayCandidate6\\BeybladeCombatSimulator.exe",
+    "exeSha256":  "3D2B0639CCC2E3BF326257F74AFCF6832808836A9BDB66B01473FE4D4D093889",
+    "assemblySha256":  "AEDEA898850BFF314C48DC8B3D7F5C05F65D62B841BCD2C7655F27B22940A16A",
+    "startedUtc":  "2026-12-03T11:49:57.5488751Z",
+    "steps":  [
+                  {
+                      "name":  "Fresh isolated native borderless startup",
+                      "utc":  "2026-12-03T11:50:03.5315040Z",
+                      "passed":  true
+                  },
+                  {
+                      "name":  "F11 enters windowed and Keep commits",
+                      "utc":  "2026-12-03T11:50:05.1148408Z",
+                      "passed":  true
+                  }
+              ],
+    "error":  "Foreground or owner lost during drag.",
+    "finishedUtc":  "2026-12-03T11:50:06.0409103Z",
+    "productionFingerprintBefore":  "absent",
+    "isolatedFingerprintBefore":  "absent",
+    "engineDisplayPreferences":  [
+                                     {
+                                         "stage":  "BeforeFresh",
+                                         "utc":  "2026-12-03T11:49:57.6432741Z",
+                                         "fingerprint":  "u1Sz8jwWtgpzHlF+RWnCllykGU66rPka55BDNtKbGNU=",
+                                         "changedFromBaseline":  false,
+                                         "values":  [
+                                                        {
+                                                            "name":  "Screenmanager Fullscreen mode Default_h401710285",
+                                                            "kind":  "DWord",
+                                                            "value":  1
+                                                        },
+                                                        {
+                                                            "name":  "Screenmanager Fullscreen mode_h3630240806",
+                                                            "kind":  "DWord",
+                                                            "value":  1
+                                                        },
+                                                        {
+                                                            "name":  "Screenmanager Native RefreshRate Denominator_h3121420550",
+                                                            "kind":  "DWord",
+                                                            "value":  1000
+                                                        },
+                                                        {
+                                                            "name":  "Screenmanager Native RefreshRate Numerator_h4243137005",
+                                                            "kind":  "DWord",
+                                                            "value":  179999
+                                                        },
+                                                        {
+                                                            "name":  "Screenmanager RefreshRate Denominator_h3597814599",
+                                                            "kind":  "DWord",
+                                                            "value":  1000
+                                                        },
+                                                        {
+                                                            "name":  "Screenmanager RefreshRate Numerator_h3473131500",
+                                                            "kind":  "DWord",
+                                                            "value":  165001
+                                                        },
+                                                        {
+                                                            "name":  "Screenmanager Resolution Height Default_h1380706816",
+                                                            "kind":  "DWord",
+                                                            "value":  720
+                                                        },
+                                                        {
+                                                            "name":  "Screenmanager Resolution Height_h2627697771",
+                                                            "kind":  "DWord",
+                                                            "value":  1080
+                                                        },
+                                                        {
+                                                            "name":  "Screenmanager Resolution Use Native Default_h1405981789",
+                                                            "kind":  "DWord",
+                                                            "value":  1
+                                                        },
+                                                        {
+                                                            "name":  "Screenmanager Resolution Use Native_h1405027254",
+                                                            "kind":  "DWord",
+                                                            "value":  1
+                                                        },
+                                                        {
+                                                            "name":  "Screenmanager Resolution Width Default_h680557497",
+                                                            "kind":  "DWord",
+                                                            "value":  1280
+                                                        },
+                                                        {
+                                                            "name":  "Screenmanager Resolution Width_h182942802",
+                                                            "kind":  "DWord",
+                                                            "value":  1920
+                                                        },
+                                                        {
+                                                            "name":  "Screenmanager Resolution Window Height_h1684712807",
+                                                            "kind":  "DWord",
+                                                            "value":  720
+                                                        },
+                                                        {
+                                                            "name":  "Screenmanager Resolution Window Width_h2524650974",
+                                                            "kind":  "DWord",
+                                                            "value":  1280
+                                                        },
+                                                        {
+                                                            "name":  "Screenmanager Stereo 3D_h1665754519",
+                                                            "kind":  "DWord",
+                                                            "value":  1
+                                                        },
+                                                        {
+                                                            "name":  "Screenmanager Window Position X_h4088080503",
+                                                            "kind":  "DWord",
+                                                            "value":  0
+                                                        },
+                                                        {
+                                                            "name":  "Screenmanager Window Position Y_h4088080502",
+                                                            "kind":  "DWord",
+                                                            "value":  0
+                                                        }
+                                                    ]
+                                     },
+                                     {
+                                         "stage":  "FreshStartup",
+                                         "utc":  "2026-12-03T11:50:03.0587731Z",
+                                         "fingerprint":  "u1Sz8jwWtgpzHlF+RWnCllykGU66rPka55BDNtKbGNU=",
+                                         "changedFromBaseline":  false,
+                                         "values":  [
+                                                        {
+                                                            "name":  "Screenmanager Fullscreen mode Default_h401710285",
+                                                            "kind":  "DWord",
+                                                            "value":  1
+                                                        },
+                                                        {
+                                                            "name":  "Screenmanager Fullscreen mode_h3630240806",
+                                                            "kind":  "DWord",
+                                                            "value":  1
+                                                        },
+                                                        {
+                                                            "name":  "Screenmanager Native RefreshRate Denominator_h3121420550",
+                                                            "kind":  "DWord",
+                                                            "value":  1000
+                                                        },
+                                                        {
+                                                            "name":  "Screenmanager Native RefreshRate Numerator_h4243137005",
+                                                            "kind":  "DWord",
+                                                            "value":  179999
+                                                        },
+                                                        {
+                                                            "name":  "Screenmanager RefreshRate Denominator_h3597814599",
+                                                            "kind":  "DWord",
+                                                            "value":  1000
+                                                        },
+                                                        {
+                                                            "name":  "Screenmanager RefreshRate Numerator_h3473131500",
+                                                            "kind":  "DWord",
+                                                            "value":  165001
+                                                        },
+                                                        {
+                                                            "name":  "Screenmanager Resolution Height Default_h1380706816",
+                                                            "kind":  "DWord",
+                                                            "value":  720
+                                                        },
+                                                        {
+                                                            "name":  "Screenmanager Resolution Height_h2627697771",
+                                                            "kind":  "DWord",
+                                                            "value":  1080
+                                                        },
+                                                        {
+                                                            "name":  "Screenmanager Resolution Use Native Default_h1405981789",
+                                                            "kind":  "DWord",
+                                                            "value":  1
+                                                        },
+                                                        {
+                                                            "name":  "Screenmanager Resolution Use Native_h1405027254",
+                                                            "kind":  "DWord",
+                                                            "value":  1
+                                                        },
+                                                        {
+                                                            "name":  "Screenmanager Resolution Width Default_h680557497",
+                                                            "kind":  "DWord",
+                                                            "value":  1280
+                                                        },
+                                                        {
+                                                            "name":  "Screenmanager Resolution Width_h182942802",
+                                                            "kind":  "DWord",
+                                                            "value":  1920
+                                                        },
+                                                        {
+                                                            "name":  "Screenmanager Resolution Window Height_h1684712807",
+                                                            "kind":  "DWord",
+                                                            "value":  720
+                                                        },
+                                                        {
+                                                            "name":  "Screenmanager Resolution Window Width_h2524650974",
+                                                            "kind":  "DWord",
+                                                            "value":  1280
+                                                        },
+                                                        {
+                                                            "name":  "Screenmanager Stereo 3D_h1665754519",
+                                                            "kind":  "DWord",
+                                                            "value":  1
+                                                        },
+                                                        {
+                                                            "name":  "Screenmanager Window Position X_h4088080503",
+                                                            "kind":  "DWord",
+                                                            "value":  0
+                                                        },
+                                                        {
+                                                            "name":  "Screenmanager Window Position Y_h4088080502",
+                                                            "kind":  "DWord",
+                                                            "value":  0
+                                                        }
+                                                    ]
+                                     },
+                                     {
+                                         "stage":  "AfterFailureCleanup",
+                                         "utc":  "2026-12-03T11:50:06.0372607Z",
+                                         "fingerprint":  "q61ODK1++6Dsq2b1PTSpx7RsJPDar+L0koijAUXZzVs=",
+                                         "changedFromBaseline":  true,
+                                         "values":  [
+                                                        {
+                                                            "name":  "Screenmanager Fullscreen mode Default_h401710285",
+                                                            "kind":  "DWord",
+                                                            "value":  1
+                                                        },
+                                                        {
+                                                            "name":  "Screenmanager Fullscreen mode_h3630240806",
+                                                            "kind":  "DWord",
+                                                            "value":  3
+                                                        },
+                                                        {
+                                                            "name":  "Screenmanager Native RefreshRate Denominator_h3121420550",
+                                                            "kind":  "DWord",
+                                                            "value":  1000
+                                                        },
+                                                        {
+                                                            "name":  "Screenmanager Native RefreshRate Numerator_h4243137005",
+                                                            "kind":  "DWord",
+                                                            "value":  179999
+                                                        },
+                                                        {
+                                                            "name":  "Screenmanager RefreshRate Denominator_h3597814599",
+                                                            "kind":  "DWord",
+                                                            "value":  1000
+                                                        },
+                                                        {
+                                                            "name":  "Screenmanager RefreshRate Numerator_h3473131500",
+                                                            "kind":  "DWord",
+                                                            "value":  165001
+                                                        },
+                                                        {
+                                                            "name":  "Screenmanager Resolution Height Default_h1380706816",
+                                                            "kind":  "DWord",
+                                                            "value":  720
+                                                        },
+                                                        {
+                                                            "name":  "Screenmanager Resolution Height_h2627697771",
+                                                            "kind":  "DWord",
+                                                            "value":  720
+                                                        },
+                                                        {
+                                                            "name":  "Screenmanager Resolution Use Native Default_h1405981789",
+                                                            "kind":  "DWord",
+                                                            "value":  1
+                                                        },
+                                                        {
+                                                            "name":  "Screenmanager Resolution Use Native_h1405027254",
+                                                            "kind":  "DWord",
+                                                            "value":  0
+                                                        },
+                                                        {
+                                                            "name":  "Screenmanager Resolution Width Default_h680557497",
+                                                            "kind":  "DWord",
+                                                            "value":  1280
+                                                        },
+                                                        {
+                                                            "name":  "Screenmanager Resolution Width_h182942802",
+                                                            "kind":  "DWord",
+                                                            "value":  1280
+                                                        },
+                                                        {
+                                                            "name":  "Screenmanager Resolution Window Height_h1684712807",
+                                                            "kind":  "DWord",
+                                                            "value":  720
+                                                        },
+                                                        {
+                                                            "name":  "Screenmanager Resolution Window Width_h2524650974",
+                                                            "kind":  "DWord",
+                                                            "value":  1280
+                                                        },
+                                                        {
+                                                            "name":  "Screenmanager Stereo 3D_h1665754519",
+                                                            "kind":  "DWord",
+                                                            "value":  1
+                                                        },
+                                                        {
+                                                            "name":  "Screenmanager Window Position X_h4088080503",
+                                                            "kind":  "DWord",
+                                                            "value":  312
+                                                        },
+                                                        {
+                                                            "name":  "Screenmanager Window Position Y_h4088080502",
+                                                            "kind":  "DWord",
+                                                            "value":  136
+                                                        }
+                                                    ]
+                                     }
+                                 ],
+    "engineDisplayPreferencesChanged":  true,
+    "phase":  "Resize: drag owned window",
+    "phaseStartedUtc":  "2026-12-03T11:50:05.1690187Z",
+    "lastLogWait":  {
+                        "log":  "D:\\Unity\\Beyblade\\Beyblade\\docs\\display\\reports\\Native-Candidate6\\Fresh.log",
+                        "pattern":  "^DISPLAY Display settings kept\\.",
+                        "from":  48,
+                        "kind":  "matched",
+                        "stage":  "marker scan match line=49",
+                        "lineNumber":  49,
+                        "message":  "DISPLAY Display settings kept.",
+                        "utc":  "2026-12-03T11:50:05.0700230Z"
+                    },
+    "ownedHwnd":  "0xE5087E",
+    "focusAttempts":  [
+                          {
+                              "utc":  "2026-12-03T11:50:03.5854934Z",
+                              "playerPid":  14484,
+                              "playerSession":  6,
+                              "callerSession":  6,
+                              "callerDesktop":  "Default",
+                              "inputDesktop":  "Default",
+                              "foregroundPidBefore":  39192,
+                              "method":  "attached-foreground",
+                              "focused":  true
+                          },
+                          {
+                              "utc":  "2026-12-03T11:50:03.7244954Z",
+                              "playerPid":  14484,
+                              "playerSession":  6,
+                              "callerSession":  6,
+                              "callerDesktop":  "Default",
+                              "inputDesktop":  "Default",
+                              "foregroundPidBefore":  14484,
+                              "method":  "already-foreground",
+                              "focused":  true
+                          },
+                          {
+                              "utc":  "2026-12-03T11:50:04.4390366Z",
+                              "playerPid":  14484,
+                              "playerSession":  6,
+                              "callerSession":  6,
+                              "callerDesktop":  "Default",
+                              "inputDesktop":  "Default",
+                              "foregroundPidBefore":  14484,
+                              "method":  "already-foreground",
+                              "focused":  true
+                          },
+                          {
+                              "utc":  "2026-12-03T11:50:04.7558832Z",
+                              "playerPid":  14484,
+                              "playerSession":  6,
+                              "callerSession":  6,
+                              "callerDesktop":  "Default",
+                              "inputDesktop":  "Default",
+                              "foregroundPidBefore":  14484,
+                              "method":  "already-foreground",
+                              "focused":  true
+                          },
+                          {
+                              "utc":  "2026-12-03T11:50:05.1455840Z",
+                              "playerPid":  14484,
+                              "playerSession":  6,
+                              "callerSession":  6,
+                              "callerDesktop":  "Default",
+                              "inputDesktop":  "Default",
+                              "foregroundPidBefore":  14484,
+                              "method":  "already-foreground",
+                              "focused":  true
+                          }
+                      ],
+    "inputReadiness":  {
+                           "log":  "D:\\Unity\\Beyblade\\Beyblade\\docs\\display\\reports\\Native-Candidate6\\Fresh.log",
+                           "marker":  "DISPLAY_NATIVE_QA READY id=1aad21d8c9e344a3aed262a6b961fd92 frame=4 focused=True screen=Menu keyboard=1 layout=Keyboard enabled=True idle=True",
+                           "observedUtc":  "2026-12-03T11:50:03.6800845Z",
+                           "foregroundVerified":  true,
+                           "playerPid":  14484
+                       },
+    "f11Edges":  [
+                     {
+                         "name":  "02-f11-windowed-candidate",
+                         "log":  "D:\\Unity\\Beyblade\\Beyblade\\docs\\display\\reports\\Native-Candidate6\\Fresh.log",
+                         "marker":  "DISPLAY_NATIVE_QA F11_EDGE id=1aad21d8c9e344a3aed262a6b961fd92 frame=188 focused=True screen=Menu keyboard=1 current=True enabled=True held=True applying=False modal=False accepted=True",
+                         "utc":  "2026-12-03T11:50:04.0777910Z"
+                     }
+                 ],
+    "cleanup":  {
+                    "pid":  14484,
+                    "closeRequested":  true,
+                    "exited":  true,
+                    "exitCode":  0,
+                    "error":  null
+                }
+}

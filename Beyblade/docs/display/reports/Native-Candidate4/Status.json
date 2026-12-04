@@ -1,0 +1,19 @@
+﻿{
+    "status":  "Running",
+    "qaId":  "5842588c3d094644aecd21a5f95c4c6c",
+    "exe":  "D:\\Unity\\Beyblade\\Beyblade\\Builds\\WindowsDisplayCandidate4\\BeybladeCombatSimulator.exe",
+    "exeSha256":  "3D2B0639CCC2E3BF326257F74AFCF6832808836A9BDB66B01473FE4D4D093889",
+    "assemblySha256":  "C199E2B1DA9C7E4D3097812D9DFA1349ADBFBF475C3AF659E5ACD4FDFF65136B",
+    "startedUtc":  "2026-12-03T10:07:50.4795751Z",
+    "steps":  [
+                  {
+                      "name":  "Fresh isolated native borderless startup",
+                      "utc":  "2026-12-03T10:08:11.5223676Z",
+                      "passed":  true
+                  }
+              ],
+    "error":  null,
+    "finishedUtc":  null,
+    "productionFingerprintBefore":  "absent",
+    "isolatedFingerprintBefore":  "absent"
+}
