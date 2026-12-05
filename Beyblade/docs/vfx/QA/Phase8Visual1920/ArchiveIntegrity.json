@@ -1,0 +1,122 @@
+﻿{
+    "Status":  "PASS",
+    "Scope":  "Envelope, ledger, ownership, grant uniqueness, history, replay terminal/state and migration integrity only",
+    "Roots":  [
+                  {
+                      "Root":  "C:\\Users\\Prit\\AppData\\LocalLow\\DefaultCompany\\Beyblade\\VisualQA\\bc642d25972244c7a8a7ee04d1bb2f72",
+                      "Primary":  {
+                                      "Name":  "profile.json",
+                                      "SHA256":  "383968C0D06FE25140C30306385A28359F82F31ACA505510A7A2A49B2D616F69",
+                                      "Revision":  20,
+                                      "Balance":  960,
+                                      "Experience":  435,
+                                      "Transactions":  11,
+                                      "Processed":  3,
+                                      "Titles":  1,
+                                      "Achievements":  4,
+                                      "Owned":  9
+                                  },
+                      "Backup":  {
+                                     "Name":  "profile.json.bak",
+                                     "SHA256":  "94D62F33697423760BFEE810439BFA12774CB34D1936BF448B72ACD75DED1EFB",
+                                     "Revision":  19,
+                                     "Balance":  960,
+                                     "Experience":  435,
+                                     "Transactions":  11,
+                                     "Processed":  3,
+                                     "Titles":  1,
+                                     "Achievements":  4,
+                                     "Owned":  9
+                                 },
+                      "ReplayCount":  4,
+                      "ReplayFrames":  580,
+                      "Replays":  [
+                                      {
+                                          "Name":  "replay-138c7901f6344ba9a115d1ca005328e9.json",
+                                          "Frames":  227,
+                                          "Collisions":  8,
+                                          "SHA256":  "E0544272D0DAEEAB9AF8155A6CAFA41A635961809609B6ABB131C623092E9785"
+                                      },
+                                      {
+                                          "Name":  "replay-5bbf89ae2e2a43818f08af89eff83475.json",
+                                          "Frames":  32,
+                                          "Collisions":  4,
+                                          "SHA256":  "4F628B37D50C460BEF472F4FB16D21FBB0F4544EB5B7ACF3DC7FF303F9854B76"
+                                      },
+                                      {
+                                          "Name":  "replay-6fda9e54db9c4d9583338312dbaae9bd.json",
+                                          "Frames":  92,
+                                          "Collisions":  7,
+                                          "SHA256":  "4BE8ACB6BF0599DC934E6E969E88EF415AF1E06A8A387295ACED20E8AD3D4C68"
+                                      },
+                                      {
+                                          "Name":  "replay-dacf5244f3c6433493eff2dce1ec835a.json",
+                                          "Frames":  229,
+                                          "Collisions":  6,
+                                          "SHA256":  "D49DEE7405BE93D59867CFF4D0F52810092DCA85EAECBA26935EDADDC1A50764"
+                                      }
+                                  ],
+                      "MigrationFixtures":  [
+
+                                            ]
+                  },
+                  {
+                      "Root":  "C:\\Users\\Prit\\AppData\\LocalLow\\DefaultCompany\\Beyblade\\VisualQA\\a7159c30f29c452c9593adf0f0c350be",
+                      "Primary":  {
+                                      "Name":  "profile.json",
+                                      "SHA256":  "FF03F636B813418D7EC04296A3D1747E37F1A87733F5EE4468800DB689744C71",
+                                      "Revision":  20,
+                                      "Balance":  960,
+                                      "Experience":  435,
+                                      "Transactions":  11,
+                                      "Processed":  3,
+                                      "Titles":  1,
+                                      "Achievements":  4,
+                                      "Owned":  9
+                                  },
+                      "Backup":  {
+                                     "Name":  "profile.json.bak",
+                                     "SHA256":  "364B9945A81F481088E744116C1978E65A4ACE32FB5D516DF0195E81399FA834",
+                                     "Revision":  19,
+                                     "Balance":  960,
+                                     "Experience":  435,
+                                     "Transactions":  11,
+                                     "Processed":  3,
+                                     "Titles":  1,
+                                     "Achievements":  4,
+                                     "Owned":  9
+                                 },
+                      "ReplayCount":  4,
+                      "ReplayFrames":  580,
+                      "Replays":  [
+                                      {
+                                          "Name":  "replay-163e5885c0554b33a92ac063dea0a9ed.json",
+                                          "Frames":  92,
+                                          "Collisions":  7,
+                                          "SHA256":  "744F395A8C51165BBFD7B1BD981AD4FCA873A8191217B7FFC4C4AC6C8C40B942"
+                                      },
+                                      {
+                                          "Name":  "replay-3c34e827be3544efb9a1d84633e9e34c.json",
+                                          "Frames":  229,
+                                          "Collisions":  6,
+                                          "SHA256":  "C54676721CC3BD7EFE5CDFEEAA229E1C2EEE40A0801584932D194EF97DB85FEA"
+                                      },
+                                      {
+                                          "Name":  "replay-53f30ff0c275420f9d623f7a6c2233bf.json",
+                                          "Frames":  227,
+                                          "Collisions":  8,
+                                          "SHA256":  "A661F12D720928FA1C8DDD8782EC695496E9CFCB2ACF3162CF90CDE157958E35"
+                                      },
+                                      {
+                                          "Name":  "replay-b195c9e532f1461aa681cee83a3b4273.json",
+                                          "Frames":  32,
+                                          "Collisions":  4,
+                                          "SHA256":  "A779C0C26745AF2D6F8BE3CA2D153550E5EC339D90DFF5D77D5125A755CEEDEA"
+                                      }
+                                  ],
+                      "MigrationFixtures":  [
+
+                                            ]
+                  }
+              ]
+}

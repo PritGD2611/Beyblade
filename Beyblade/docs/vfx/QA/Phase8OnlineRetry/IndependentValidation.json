@@ -1,0 +1,155 @@
+﻿{
+    "Status":  "PASS",
+    "LogDir":  "D:\\Unity\\Beyblade\\Beyblade\\docs\\vfx\\QA\\Phase8OnlineRetry",
+    "GuestRole":  "guest",
+    "EighthPassChecks":  {
+                             "Status":  "PASS",
+                             "RoleReplayCounts":  {
+                                                      "third":  0,
+                                                      "replay":  2,
+                                                      "incompatible":  0,
+                                                      "host":  2,
+                                                      "guest":  0,
+                                                      "protocol":  0
+                                                  },
+                             "DistinctRoleRoots":  6,
+                             "HostArchives":  [
+                                                  {
+                                                      "Id":  "ad53ca8c15194758b14658c1694db2e5",
+                                                      "Frames":  403,
+                                                      "Winner":  0,
+                                                      "Reason":  "SpinOut",
+                                                      "Duration":  40.170833587646487,
+                                                      "RpmA":  364.6028747558594,
+                                                      "RpmB":  0.0,
+                                                      "SHA256":  "B6680F39FD315E73183148933785E6E260540FB7C0E91C8FF73F5CA70C74058C"
+                                                  },
+                                                  {
+                                                      "Id":  "6738c3214e9d4fafa1b1d9ab4f36451d",
+                                                      "Frames":  601,
+                                                      "Winner":  -1,
+                                                      "Reason":  "Draw",
+                                                      "Duration":  60.000003814697269,
+                                                      "RpmA":  688.739501953125,
+                                                      "RpmB":  706.9397583007813,
+                                                      "SHA256":  "DB7AA529E0C23BA339315ED410DE809898C4995C231D02117C1BB4C8053E2B5B"
+                                                  }
+                                              ],
+                             "NoRewardMarkers":  true,
+                             "GuestArchiveCount":  0
+                         },
+    "ReplicatedRounds":  [
+                             {
+                                 "Iteration":  1,
+                                 "Round":  4,
+                                 "Selection":  "a=blade_ember/ratchet_standard/tip_ball/Right b=blade_ember/ratchet_standard/tip_ball/Right stadium=standard",
+                                 "UnownedEqualAccessVerified":  false,
+                                 "Id":  "ad53ca8c15194758b14658c1694db2e5",
+                                 "Frames":  403,
+                                 "A":  {
+                                           "BladeId":  "blade_ember",
+                                           "RatchetId":  "ratchet_standard",
+                                           "TipId":  "tip_ball",
+                                           "CosmeticId":  "",
+                                           "Direction":  1
+                                       },
+                                 "B":  {
+                                           "BladeId":  "blade_ember",
+                                           "RatchetId":  "ratchet_standard",
+                                           "TipId":  "tip_ball",
+                                           "CosmeticId":  "",
+                                           "Direction":  1
+                                       },
+                                 "StadiumId":  "standard",
+                                 "Winner":  0,
+                                 "Reason":  "SpinOut",
+                                 "Duration":  40.170833587646487,
+                                 "RpmA":  364.6028747558594,
+                                 "RpmB":  0.0,
+                                 "SHA256":  "B6680F39FD315E73183148933785E6E260540FB7C0E91C8FF73F5CA70C74058C",
+                                 "PlayedCopyVerified":  true
+                             },
+                             {
+                                 "Iteration":  2,
+                                 "Round":  5,
+                                 "Selection":  "a=blade_solaris/ratchet_anchor/tip_needle/Right b=blade_frostbite/ratchet_feather/tip_ball/Left stadium=bank",
+                                 "UnownedEqualAccessVerified":  true,
+                                 "Id":  "6738c3214e9d4fafa1b1d9ab4f36451d",
+                                 "Frames":  601,
+                                 "A":  {
+                                           "BladeId":  "blade_solaris",
+                                           "RatchetId":  "ratchet_anchor",
+                                           "TipId":  "tip_needle",
+                                           "CosmeticId":  "",
+                                           "Direction":  1
+                                       },
+                                 "B":  {
+                                           "BladeId":  "blade_frostbite",
+                                           "RatchetId":  "ratchet_feather",
+                                           "TipId":  "tip_ball",
+                                           "CosmeticId":  "",
+                                           "Direction":  -1
+                                       },
+                                 "StadiumId":  "bank",
+                                 "Winner":  -1,
+                                 "Reason":  "Draw",
+                                 "Duration":  60.000003814697269,
+                                 "RpmA":  688.739501953125,
+                                 "RpmB":  706.9397583007813,
+                                 "SHA256":  "DB7AA529E0C23BA339315ED410DE809898C4995C231D02117C1BB4C8053E2B5B",
+                                 "PlayedCopyVerified":  true
+                             }
+                         ],
+    "RoleProfileEvidence":  [
+                                {
+                                    "Role":  "host",
+                                    "Root":  "C:\\Users\\Prit\\AppData\\LocalLow\\DefaultCompany\\Beyblade\\OnlineQA\\f6018a38b23b43f6821272fc5fac583b",
+                                    "ProfileFiles":  [
+
+                                                     ],
+                                    "Evidence":  "No profile file persisted; runtime no-reward marker present"
+                                },
+                                {
+                                    "Role":  "guest",
+                                    "Root":  "C:\\Users\\Prit\\AppData\\LocalLow\\DefaultCompany\\Beyblade\\OnlineQA\\39da1a741f2f4c1abefd89c201bf3c09",
+                                    "ProfileFiles":  [
+
+                                                     ],
+                                    "Evidence":  "No profile file persisted; runtime no-reward marker present"
+                                },
+                                {
+                                    "Role":  "incompatible",
+                                    "Root":  "C:\\Users\\Prit\\AppData\\LocalLow\\DefaultCompany\\Beyblade\\OnlineQA\\0a381518949a4765b08d856fcad16c2e",
+                                    "ProfileFiles":  [
+
+                                                     ],
+                                    "Evidence":  "No profile file persisted; runtime no-reward marker present"
+                                },
+                                {
+                                    "Role":  "protocol",
+                                    "Root":  "C:\\Users\\Prit\\AppData\\LocalLow\\DefaultCompany\\Beyblade\\OnlineQA\\843bfff5fd6c48a49d22109a4608638a",
+                                    "ProfileFiles":  [
+
+                                                     ],
+                                    "Evidence":  "No profile file persisted; runtime no-reward marker present"
+                                },
+                                {
+                                    "Role":  "third",
+                                    "Root":  "C:\\Users\\Prit\\AppData\\LocalLow\\DefaultCompany\\Beyblade\\OnlineQA\\d36700632c8e4f2d9ba4ca83b4345de8",
+                                    "ProfileFiles":  [
+
+                                                     ],
+                                    "Evidence":  "No profile file persisted; runtime no-reward marker present"
+                                },
+                                {
+                                    "Role":  "replay",
+                                    "Root":  "C:\\Users\\Prit\\AppData\\LocalLow\\DefaultCompany\\Beyblade\\OnlineQA\\7ebb226009f34eeb85921386f925a02d",
+                                    "ProfileFiles":  [
+
+                                                     ],
+                                    "Evidence":  "No profile file persisted; runtime no-reward marker present"
+                                }
+                            ],
+    "NoOfflineOwnershipGrants":  true,
+    "NoLocalRewards":  true
+}

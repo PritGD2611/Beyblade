@@ -1,0 +1,493 @@
+﻿{
+    "Status":  "PASS",
+    "Kind":  "OfflineQA",
+    "Root":  "C:\\Users\\Prit\\AppData\\LocalLow\\DefaultCompany\\Beyblade\\OfflineQA\\d218e8e1ed904b9d892b6154a965d986",
+    "Log":  {
+                "Path":  "D:\\Unity\\Beyblade\\Beyblade\\docs\\vfx\\QA\\Phase8Offline\\Player.log",
+                "Assertions":  3145,
+                "Matches":  30,
+                "SHA256":  "E13FE89C7E94C89612DF99B63D76E42450D1C39AA7D2FB2D1AEB58FA7D751CC8"
+            },
+    "Scope":  "Disk and completion log",
+    "ProfileSHA256":  "686CA59D2A4A22F24467997866FC8FFBF6DC00D30E4FB2C1E52968A9D680410D",
+    "Balance":  8635,
+    "Experience":  6383,
+    "Wins":  24,
+    "Losses":  2,
+    "CareerWins":  23,
+    "CareerLosses":  1,
+    "Transactions":  64,
+    "Purchases":  [
+                      {
+                          "Id":  "32f568a5264b42419a5388b6e7ae8110",
+                          "Type":  "Purchase",
+                          "Reason":  "ratchet_feather",
+                          "TimestampUtc":  "2026-12-02T21:21:46.7280681Z",
+                          "Amount":  -160,
+                          "PreviousBalance":  500,
+                          "NewBalance":  340
+                      },
+                      {
+                          "Id":  "ddcfd48ce52640e7b41f55e88e967831",
+                          "Type":  "Purchase",
+                          "Reason":  "cosmetic_ion",
+                          "TimestampUtc":  "2026-12-02T21:24:12.0927352Z",
+                          "Amount":  -120,
+                          "PreviousBalance":  613,
+                          "NewBalance":  493
+                      },
+                      {
+                          "Id":  "c18ef97cc81f48afb00849037e58f493",
+                          "Type":  "Purchase",
+                          "Reason":  "cosmetic_comet",
+                          "TimestampUtc":  "2026-12-02T21:25:04.0638987Z",
+                          "Amount":  -260,
+                          "PreviousBalance":  3093,
+                          "NewBalance":  2833
+                      },
+                      {
+                          "Id":  "7fa4e7f0a95e4ac68790fdb4224984e1",
+                          "Type":  "Purchase",
+                          "Reason":  "cosmetic_prism",
+                          "TimestampUtc":  "2026-12-02T21:25:04.1681100Z",
+                          "Amount":  -280,
+                          "PreviousBalance":  2833,
+                          "NewBalance":  2553
+                      },
+                      {
+                          "Id":  "7521400d21d7471ab3baa3a272cf59bf",
+                          "Type":  "Purchase",
+                          "Reason":  "cosmetic_aurora",
+                          "TimestampUtc":  "2026-12-02T21:25:04.2652186Z",
+                          "Amount":  -380,
+                          "PreviousBalance":  2553,
+                          "NewBalance":  2173
+                      }
+                  ],
+    "ProcessedMatches":  26,
+    "Claims":  17,
+    "Achievements":  5,
+    "Titles":  [
+                   {
+                       "RunId":  "3124d89f22294a159914dc15d2d564c0",
+                       "TournamentId":  "rookie_cup"
+                   },
+                   {
+                       "RunId":  "d031e7feb00347a2a1cf927ee5b6e484",
+                       "TournamentId":  "rift_cup"
+                   },
+                   {
+                       "RunId":  "24bf80e3f57a4d3585ac7d610a64d301",
+                       "TournamentId":  "elite_cup"
+                   },
+                   {
+                       "RunId":  "ef47b62b27ea4a96978e5e905b9a6fa2",
+                       "TournamentId":  "endurance_cup"
+                   },
+                   {
+                       "RunId":  "fac1973574d24f81a803367e04040be3",
+                       "TournamentId":  "masters_cup"
+                   },
+                   {
+                       "RunId":  "9c1c6bada5774ade90c5c85397680971",
+                       "TournamentId":  "rookie_cup"
+                   }
+               ],
+    "EncounterClears":  [
+                            {
+                                "EncounterId":  "circuit_guard",
+                                "MatchId":  "6f405ac90c044c95824d18874d863f4e"
+                            },
+                            {
+                                "EncounterId":  "rift_pursuit",
+                                "MatchId":  "eeab1af768cc4df6ab089c077b696d34"
+                            },
+                            {
+                                "EncounterId":  "vortex_reserve",
+                                "MatchId":  "e9f130dd03294e358324de305f8cf7cb"
+                            },
+                            {
+                                "EncounterId":  "prism_trial",
+                                "MatchId":  "2f9b6c02333c49d0a21b44fdced17232"
+                            }
+                        ],
+    "LabSlots":  3,
+    "Replays":  20,
+    "ReplayBytes":  4291422,
+    "Archives":  [
+                     {
+                         "Name":  "replay-0af36898a18e41f8a2ad0e195caf27fa.json",
+                         "Mode":  2,
+                         "Winner":  0,
+                         "Collisions":  8,
+                         "SHA256":  "71222E07B4FCF560574EDC999C6F5D07BB54AB0C1A9630A4CFF5465A4F8EE40A"
+                     },
+                     {
+                         "Name":  "replay-17bbc5fea717466287380ece9db7a0de.json",
+                         "Mode":  2,
+                         "Winner":  0,
+                         "Collisions":  25,
+                         "SHA256":  "61516DBB6E6583A75E4CCE4BDAFEB2E80C08F393DCB96B84462406A53527710C"
+                     },
+                     {
+                         "Name":  "replay-1a3a1f51862a499ba322b7be270f3742.json",
+                         "Mode":  2,
+                         "Winner":  0,
+                         "Collisions":  10,
+                         "SHA256":  "83ECBD05C3EA555BD067DA64CAD1899600D0528D3369A0E89BBBF8466D53B31A"
+                     },
+                     {
+                         "Name":  "replay-22e09198efd24aa89f1b5a951b4f497d.json",
+                         "Mode":  2,
+                         "Winner":  0,
+                         "Collisions":  5,
+                         "SHA256":  "D8BC5E04859653C389229B7E37A7F0CE8F779E8E615FDFCB57CE272964DE0C1E"
+                     },
+                     {
+                         "Name":  "replay-2f9b6c02333c49d0a21b44fdced17232.json",
+                         "Mode":  2,
+                         "Winner":  0,
+                         "Collisions":  7,
+                         "SHA256":  "F165D8418576E7C9C7FB00B12D0AA3AF366E3BA477326FAF9314A30C03976290"
+                     },
+                     {
+                         "Name":  "replay-3f873436e9314244ad2cb4535669fb9f.json",
+                         "Mode":  2,
+                         "Winner":  0,
+                         "Collisions":  6,
+                         "SHA256":  "2FB56A93C0E830F354D74E983757C89B36A42043B18287BBCCEC5C0DF12695EE"
+                     },
+                     {
+                         "Name":  "replay-4811f0d215654ac3935a8a5e8d3a06b9.json",
+                         "Mode":  2,
+                         "Winner":  0,
+                         "Collisions":  4,
+                         "SHA256":  "A6C94BF70D1700B03226AD737EEC859E69C448421415B2C27FE76EDAE412AF9A"
+                     },
+                     {
+                         "Name":  "replay-568d2f9549bd47ba9fa1106f3d3c8c7d.json",
+                         "Mode":  2,
+                         "Winner":  0,
+                         "Collisions":  6,
+                         "SHA256":  "DA3998F6BFAF0FE9756FB47AFC59AB227CF59A323823916F787E78F950F108F8"
+                     },
+                     {
+                         "Name":  "replay-5a4b61d836e843dead4dd759ee5ee073.json",
+                         "Mode":  2,
+                         "Winner":  0,
+                         "Collisions":  8,
+                         "SHA256":  "BCE196292A9614B57B2F28A9C3B97EB451A60FE567271240975F703C48CA8D4E"
+                     },
+                     {
+                         "Name":  "replay-6f405ac90c044c95824d18874d863f4e.json",
+                         "Mode":  2,
+                         "Winner":  0,
+                         "Collisions":  4,
+                         "SHA256":  "C8055112F3473005BE57FBAE4AF09227A8A97C50BB97F2011BF4522DE1B4EE78"
+                     },
+                     {
+                         "Name":  "replay-7f966e1b9ad54f70939d8f9e2d9f1c32.json",
+                         "Mode":  2,
+                         "Winner":  0,
+                         "Collisions":  6,
+                         "SHA256":  "03C647C288DA9178591CCA8A547BE3F99530DC53FEF994140BEC145BE1546AC9"
+                     },
+                     {
+                         "Name":  "replay-8034787fcb384bcea29d55eda9830095.json",
+                         "Mode":  2,
+                         "Winner":  0,
+                         "Collisions":  7,
+                         "SHA256":  "48220D4FAABA4B76F5420C13EFBBB862A93240F4968D3EB4D879AACF938011E1"
+                     },
+                     {
+                         "Name":  "replay-844b3027aeed4c758b8ccaa5a693da46.json",
+                         "Mode":  2,
+                         "Winner":  0,
+                         "Collisions":  6,
+                         "SHA256":  "07277634B51B9F4EF402CCA1725FABC043ABF17CC58406756417A40D1B6B699E"
+                     },
+                     {
+                         "Name":  "replay-a34ef3f3507a42558d91abeeced9467e.json",
+                         "Mode":  2,
+                         "Winner":  0,
+                         "Collisions":  6,
+                         "SHA256":  "B843FEEB24DF298131B90C2C5C6FE0C9A845E4DCB5EC76B74FDE8D4F194851FD"
+                     },
+                     {
+                         "Name":  "replay-ac604d9aed9f443b81ce1c1a1c7eb283.json",
+                         "Mode":  2,
+                         "Winner":  1,
+                         "Collisions":  5,
+                         "SHA256":  "2E7125EEF0595A9FFB77AE64955CB5A493ABD1A95016063C7B0DED54DC4EE61F"
+                     },
+                     {
+                         "Name":  "replay-c1e03fc57fe4454691f22788f9a66cb1.json",
+                         "Mode":  2,
+                         "Winner":  0,
+                         "Collisions":  4,
+                         "SHA256":  "0F592A8B2A4D2A3EEF80E21811FB5C39551BD89F16C46FD34FD9BD3BD02DB154"
+                     },
+                     {
+                         "Name":  "replay-e31c061c74ed4038835d8def5b22ec62.json",
+                         "Mode":  2,
+                         "Winner":  0,
+                         "Collisions":  5,
+                         "SHA256":  "42370A2F25398A7B0E347B8A7C79BE3FC5790D1EE124D4B970A960587B143790"
+                     },
+                     {
+                         "Name":  "replay-e9f130dd03294e358324de305f8cf7cb.json",
+                         "Mode":  2,
+                         "Winner":  0,
+                         "Collisions":  6,
+                         "SHA256":  "60BC1C0A82768295ECE3714BE1366ED6CE7FA128D52742EE1ED7FB5B9E00761D"
+                     },
+                     {
+                         "Name":  "replay-eca8d5edbc454a999b10a03e336cbb8e.json",
+                         "Mode":  2,
+                         "Winner":  0,
+                         "Collisions":  8,
+                         "SHA256":  "06AEC88002E3040879FA4A3B8E8B1E847F73696E3B9B03C0719816000CE3D9FE"
+                     },
+                     {
+                         "Name":  "replay-eeab1af768cc4df6ab089c077b696d34.json",
+                         "Mode":  2,
+                         "Winner":  0,
+                         "Collisions":  6,
+                         "SHA256":  "433E853DFE42BF43FB17E0D33F609E29C54C4DB3713ADD45F342E3F13FBDED0A"
+                     }
+                 ],
+    "EncounterReplays":  [
+                             {
+                                 "EncounterId":  "prism_trial",
+                                 "MatchId":  "2f9b6c02333c49d0a21b44fdced17232",
+                                 "Winner":  0,
+                                 "Reason":  1,
+                                 "Duration":  20.13333511352539,
+                                 "Quality":  0.9882358908653259
+                             },
+                             {
+                                 "EncounterId":  "circuit_guard",
+                                 "MatchId":  "6f405ac90c044c95824d18874d863f4e",
+                                 "Winner":  0,
+                                 "Reason":  1,
+                                 "Duration":  33.25833511352539,
+                                 "Quality":  0.9875760674476624
+                             },
+                             {
+                                 "EncounterId":  "rift_pursuit",
+                                 "MatchId":  "844b3027aeed4c758b8ccaa5a693da46",
+                                 "Winner":  0,
+                                 "Reason":  1,
+                                 "Duration":  12.029167175292969,
+                                 "Quality":  0.9876587390899658
+                             },
+                             {
+                                 "EncounterId":  "rift_pursuit",
+                                 "MatchId":  "ac604d9aed9f443b81ce1c1a1c7eb283",
+                                 "Winner":  1,
+                                 "Reason":  1,
+                                 "Duration":  24.604167938232423,
+                                 "Quality":  0.23880638182163239
+                             },
+                             {
+                                 "EncounterId":  "vortex_reserve",
+                                 "MatchId":  "e9f130dd03294e358324de305f8cf7cb",
+                                 "Winner":  0,
+                                 "Reason":  1,
+                                 "Duration":  12.325000762939454,
+                                 "Quality":  0.9882611632347107
+                             },
+                             {
+                                 "EncounterId":  "rift_pursuit",
+                                 "MatchId":  "eeab1af768cc4df6ab089c077b696d34",
+                                 "Winner":  0,
+                                 "Reason":  1,
+                                 "Duration":  12.029167175292969,
+                                 "Quality":  0.9885084629058838
+                             }
+                         ],
+    "MigratedFixtures":  [
+                             "v1",
+                             "v2",
+                             "v3"
+                         ],
+    "FutureFixtureVersion":  99,
+    "Screenshots":  25,
+    "Pngs":  [
+                 {
+                     "Name":  "01-launch.png",
+                     "Width":  1000,
+                     "Height":  600,
+                     "Bytes":  577509,
+                     "SHA256":  "93A5A757980668A742AF79A1A8AA4FF603AB879FFA3C7D0D56C84586F298CD95"
+                 },
+                 {
+                     "Name":  "02-battle.png",
+                     "Width":  1000,
+                     "Height":  600,
+                     "Bytes":  637974,
+                     "SHA256":  "E50157092EADF2B54208CBB238DE1002F373B738E073FBB4E43B681612CAA36B"
+                 },
+                 {
+                     "Name":  "03-results.png",
+                     "Width":  1000,
+                     "Height":  600,
+                     "Bytes":  338691,
+                     "SHA256":  "49EA03BF615D41D3E6ECD7A3B2A066DB54A39BC32104CAABD00CD9A79CFB085C"
+                 },
+                 {
+                     "Name":  "04-high-contrast-125.png",
+                     "Width":  1000,
+                     "Height":  600,
+                     "Bytes":  60161,
+                     "SHA256":  "9F9BB20348A0BA651196F6CF79BA267AF0C676A731B94A92BA89B42457FB844A"
+                 },
+                 {
+                     "Name":  "05-setup-high-contrast.png",
+                     "Width":  1000,
+                     "Height":  600,
+                     "Bytes":  133183,
+                     "SHA256":  "3FB7B806079547AB70E5BE2F6432F85B08B603CD6F2F0E68EB571AB2FB3A5FC2"
+                 },
+                 {
+                     "Name":  "06-lab-setup.png",
+                     "Width":  1000,
+                     "Height":  600,
+                     "Bytes":  179100,
+                     "SHA256":  "878819F2E68AAB7F643F31F4582314514E6530BC967AF16F9E0BB8308B1914C1"
+                 },
+                 {
+                     "Name":  "07-lab-inspect.png",
+                     "Width":  1000,
+                     "Height":  600,
+                     "Bytes":  582625,
+                     "SHA256":  "26A0F507995FD4FCB53F37F98DFBCE140D22CBD4C589AF3F0BBE0F9245AE695A"
+                 },
+                 {
+                     "Name":  "08-lab-setup-125.png",
+                     "Width":  1000,
+                     "Height":  600,
+                     "Bytes":  123550,
+                     "SHA256":  "36D300D47EB59ECF9405C23453AA53D35B0726EB4ACB03172BB4BCA7CE693A5C"
+                 },
+                 {
+                     "Name":  "09-lab-inspect-125.png",
+                     "Width":  1000,
+                     "Height":  600,
+                     "Bytes":  430697,
+                     "SHA256":  "79117E6A1E51595EDED354749001101EDFF115682BFA3DA2A75A82D354DBFD39"
+                 },
+                 {
+                     "Name":  "10-five-championships.png",
+                     "Width":  1000,
+                     "Height":  600,
+                     "Bytes":  138930,
+                     "SHA256":  "9E99C33BA8F1C89566AF9AD035E5F291B037E7C71D6B3967355170A5C2683F47"
+                 },
+                 {
+                     "Name":  "11-results-inspect-100.png",
+                     "Width":  1000,
+                     "Height":  600,
+                     "Bytes":  634843,
+                     "SHA256":  "844C6357DCEFE2FD551621987CF960CDD9B4795B825AA19C7DD8FB208AD57958"
+                 },
+                 {
+                     "Name":  "12-results-restored-100.png",
+                     "Width":  1000,
+                     "Height":  600,
+                     "Bytes":  291884,
+                     "SHA256":  "5D926519412F4E34B60331677756491218D67555B048615D1CD86DE75C698EF3"
+                 },
+                 {
+                     "Name":  "13-lab-launch-inputs-100.png",
+                     "Width":  1000,
+                     "Height":  600,
+                     "Bytes":  174031,
+                     "SHA256":  "FFEA98E04616AD601FCAFDFC0A5DAF86DE1CBC483ED1BB9910265F87385ABD16"
+                 },
+                 {
+                     "Name":  "14-lab-launch-inputs-125.png",
+                     "Width":  1000,
+                     "Height":  600,
+                     "Bytes":  118721,
+                     "SHA256":  "D069E8F44189C621117C3A262838B38B6D3AE30FC7F5E6FB81BEA8309D1C41F4"
+                 },
+                 {
+                     "Name":  "15-replay-inspection.png",
+                     "Width":  1000,
+                     "Height":  600,
+                     "Bytes":  595863,
+                     "SHA256":  "238D6563F232FFFC4B1D6F16EC13140C49809806CFEFF7C6D9CBF3F45A29C2CB"
+                 },
+                 {
+                     "Name":  "16-results-inspect-125.png",
+                     "Width":  1000,
+                     "Height":  600,
+                     "Bytes":  679323,
+                     "SHA256":  "D590363278157ECD3037D3AEC9A4EA459B97B23CB18F8A5E535AB04A94417C67"
+                 },
+                 {
+                     "Name":  "17-results-restored-125.png",
+                     "Width":  1000,
+                     "Height":  600,
+                     "Bytes":  80042,
+                     "SHA256":  "0F6B0CD45CA7C06767748B649B50DD952DBA5C89B91FF64F9D0162E1605979BC"
+                 },
+                 {
+                     "Name":  "18-lab-comparison-100.png",
+                     "Width":  1000,
+                     "Height":  600,
+                     "Bytes":  106524,
+                     "SHA256":  "32409BB35D93A58C47DE2B0CCBBFC7AEA19D8133479B1DB70A5AE36DE6CF712F"
+                 },
+                 {
+                     "Name":  "19-encounter-setup-100.png",
+                     "Width":  1000,
+                     "Height":  600,
+                     "Bytes":  142729,
+                     "SHA256":  "D979DBE263182A7B1E94656E4C526340D7088F36CA2E5BBC9582C31A92FF5752"
+                 },
+                 {
+                     "Name":  "20-encounter-clear-100.png",
+                     "Width":  1000,
+                     "Height":  600,
+                     "Bytes":  97175,
+                     "SHA256":  "DBA347EAFAED1C3529BB17E8DBE3EDB8AB34FFF5212F5E551F7BF27DAF18D747"
+                 },
+                 {
+                     "Name":  "21-lab-comparison-125.png",
+                     "Width":  1000,
+                     "Height":  600,
+                     "Bytes":  107733,
+                     "SHA256":  "2654C7C228AC0049E9666384B97AD1BCF8AF33D1B7922E031D2CB209CFD503D9"
+                 },
+                 {
+                     "Name":  "22-encounter-setup-125.png",
+                     "Width":  1000,
+                     "Height":  600,
+                     "Bytes":  130820,
+                     "SHA256":  "53541554F30233AC42886380748D06A9C5793709D5E821504498B7C958556459"
+                 },
+                 {
+                     "Name":  "23-encounter-objective-miss-125.png",
+                     "Width":  1000,
+                     "Height":  600,
+                     "Bytes":  88649,
+                     "SHA256":  "D474C3A59CAC7A9161E946630472C92963AF074CFF149011F0AB320B2CAACD6C"
+                 },
+                 {
+                     "Name":  "24-encounter-first-clear-125.png",
+                     "Width":  1000,
+                     "Height":  600,
+                     "Bytes":  94038,
+                     "SHA256":  "54F86A0A1B57D1C3FF4D0AD2EAD726683354663C3D4E7C89A08EBB8BD9499D44"
+                 },
+                 {
+                     "Name":  "25-encounter-repeat-clear-125.png",
+                     "Width":  1000,
+                     "Height":  600,
+                     "Bytes":  94280,
+                     "SHA256":  "7C8D156F0418BAB9C36D347E433827B0546BC9D84FC7227CF8F61211723AF40C"
+                 }
+             ]
+}
