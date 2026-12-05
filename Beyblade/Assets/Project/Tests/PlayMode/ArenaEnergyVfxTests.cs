@@ -34,6 +34,8 @@ namespace BeybladeCombat.Tests
             .Invoke(null,new object[]{slot});
         void Spin(int slot,Vector3 pos,float angle,float rpm,float stability=1,bool live=true)
             =>Call("RenderSpinEffects",slot,pos,Radius,angle,rpm,stability,Tint(slot),live);
+        void Motion(int slot,Vector3 pos,Vector3 surface,float angle,float rpm,Vector2 velocity,bool grounded=true,bool live=true)
+            =>Call("RenderSpinMotion",slot,pos,surface,Radius,angle,rpm,1f,velocity,grounded,Tint(slot),live);
         LineRenderer[] All()=>root.GetComponentsInChildren<LineRenderer>(true)
             .Where(l=>l.name.StartsWith("Energy ",StringComparison.Ordinal)).ToArray();
         LineRenderer[] Active()=>All().Where(l=>l.gameObject.activeSelf).ToArray();
@@ -55,7 +57,7 @@ namespace BeybladeCombat.Tests
             Call("Initialize",catalog);
             yield return null;
             Assert.That(Ready,Is.True,"Resources shader must be present and supported");
-            Assert.That(All().Length,Is.EqualTo(46));
+            Assert.That(All().Length,Is.EqualTo(52));
         }
         [UnityTearDown]
         public IEnumerator TearDown()
@@ -84,6 +86,15 @@ namespace BeybladeCombat.Tests
                     "Arcs must remain outside the blade");
             }
             var first=cool.GetPosition(0);float wide=cool.widthMultiplier;
+            var tuning=TypeOf("BattleTuning").GetProperty("Current").GetValue(null);
+            float reference=(float)tuning.GetType().GetField("ReferenceRpm").GetValue(tuning);
+            Spin(0,a,0,reference);
+            float fullWidth=cool.widthMultiplier;
+            Assert.Greater(fullWidth,wide,"Legacy explicit RPM remains visible below full intensity.");
+            Spin(0,a,0,reference*.5f);
+            Assert.That(cool.widthMultiplier,Is.GreaterThan(wide).And.LessThan(fullWidth));
+            Spin(0,a,0,reference*2f);
+            Assert.That(cool.widthMultiplier,Is.EqualTo(fullWidth).Within(.0001f));
             Spin(0,a,90,400);
             Assert.That(Vector3.Distance(cool.GetPosition(0),first),Is.GreaterThan(.1f));
             Assert.That(cool.widthMultiplier,Is.LessThan(wide));
@@ -113,6 +124,114 @@ namespace BeybladeCombat.Tests
             Assert.That(Active().Length,Is.Zero);
             Call("Clear");
             Assert.That(Active().Length,Is.Zero);
+            yield return null;
+            LogAssert.NoUnexpectedReceived();
+        }
+        [UnityTest]
+        public IEnumerator MotionHistory_TracksRealCurvesGroundHeightAndSignedAirSpirals()
+        {
+            var a=new Vector3(-.20f,.10f,0);
+            var b=new Vector3(0,.14f,.12f);
+            var c=new Vector3(.15f,.22f,.34f);
+            Vector3 Ground(Vector3 p)=>p-Vector3.up*.04f;
+            var fast=new Vector2(4,3);
+            Motion(0,a,Ground(a),0,1250,fast);
+            Motion(1,-a,Ground(-a),0,-1250,fast);
+            var air=Slot(0,4);var opposite=Slot(1,4);
+            Assert.That(air.gameObject.activeSelf,Is.True);
+            Assert.That(air.GetPosition(24).y,Is.GreaterThan(air.GetPosition(0).y));
+            Assert.That(air.GetPosition(4).z-a.z,Is.GreaterThan(0));
+            Assert.That(opposite.GetPosition(4).z+a.z,Is.LessThan(0));
+            Assert.That(Slot(0,2).gameObject.activeSelf,Is.False);
+            var airFirst=air.GetPosition(0);
+            AdvanceEnergy(.04f);
+            Motion(0,b,Ground(b),45,1250,fast);
+            AdvanceEnergy(.04f);
+            Motion(0,c,Ground(c),90,1250,fast);
+            Assert.That(Vector3.Distance(airFirst,air.GetPosition(0)),Is.GreaterThan(.1f));
+            var wake=Slot(0,2);var floor=Slot(0,3);
+            Assert.That(wake.positionCount,Is.EqualTo(3));
+            Assert.That(floor.positionCount,Is.EqualTo(3));
+            Assert.That(wake.GetPosition(0),Is.EqualTo(c+Vector3.up*.11f));
+            Assert.That(wake.GetPosition(1),Is.EqualTo(b+Vector3.up*.11f));
+            Assert.That(wake.GetPosition(2),Is.EqualTo(a+Vector3.up*.11f));
+            Assert.That(floor.GetPosition(0),Is.EqualTo(Ground(c)+Vector3.up*.025f));
+            Assert.That(floor.GetPosition(1),Is.EqualTo(Ground(b)+Vector3.up*.025f));
+            Assert.That(floor.GetPosition(2),Is.EqualTo(Ground(a)+Vector3.up*.025f));
+            float fastWidth=wake.widthMultiplier;
+            Motion(0,c,Ground(c),90,1250,Vector2.one*.2f);
+            Assert.That(wake.widthMultiplier,Is.LessThan(fastWidth));
+            Assert.That(wake.positionCount,Is.EqualTo(3),"Repeated samples cannot fill the history");
+            var airborne=c+new Vector3(.12f,.16f,.09f);
+            float floorAlpha=floor.startColor.a;
+            AdvanceEnergy(.06f);
+            Motion(0,airborne,Ground(c),130,1250,fast,false);
+            Assert.That(floor.positionCount,Is.EqualTo(3));
+            Assert.That(floor.GetPosition(0),Is.EqualTo(Ground(c)+Vector3.up*.025f),"Airborne motion must not paint floor");
+            Assert.That(floor.startColor.a,Is.LessThan(floorAlpha));
+            AdvanceEnergy(.60f);
+            Assert.That(floor.gameObject.activeSelf,Is.False);
+            Assert.That(wake.gameObject.activeSelf,Is.False);
+            Motion(0,c,Ground(c),170,1250,fast);
+            Assert.That(floor.gameObject.activeSelf,Is.False,"Landing starts a new ground history");
+            Motion(0,c+Vector3.right*.2f,Ground(c)+Vector3.right*.2f,200,1250,fast);
+            Assert.That(floor.gameObject.activeSelf,Is.True);
+            Motion(0,c+Vector3.right*4,Ground(c)+Vector3.right*4,220,1250,fast);
+            Assert.That(floor.gameObject.activeSelf,Is.False,"Seek cannot bridge unrelated poses");
+            Assert.That(wake.gameObject.activeSelf,Is.False);
+            Motion(0,c,Ground(c),0,1250,fast,live:false);
+            Assert.That(Enumerable.Range(0,6).All(i=>!Slot(0,i).gameObject.activeSelf),Is.True);
+            Call("SetReducedMotion",true);
+            Motion(1,c,Ground(c),0,1250,fast);
+            Assert.That(Active().Length,Is.Zero);
+            Assert.That(All().Length,Is.EqualTo(52));
+            yield return null;
+            LogAssert.NoUnexpectedReceived();
+        }
+        [UnityTest]
+        public IEnumerator ImpactTiers_UseOneCompactArcAndDirectionalStreaks()
+        {
+            var pos=new Vector3(1,.3f,.4f);
+            var inward=Vector3.left;
+            Call("Impact",pos,.00299f,inward,true,0);
+            Assert.That(Transient(),Is.Empty);
+            Call("Impact",pos,.003f,inward,true,0);
+            Assert.That(Transient().Length,Is.EqualTo(1));
+            float lightWidth=Transient().Single().widthMultiplier;
+            Call("Clear");
+            Call("Impact",pos,.02499f,inward,true,0);
+            Assert.That(Transient().Length,Is.EqualTo(1));
+            Call("Clear");
+            Call("Impact",pos,.025f,inward,true,0);
+            Assert.That(Transient().Length,Is.EqualTo(5));
+            Call("Clear");
+            Call("Impact",pos,.07499f,inward,true,0);
+            Assert.That(Transient().Length,Is.EqualTo(5));
+            Call("Clear");
+            Call("Impact",pos,.075f,inward,true,0);
+            var wall=Transient();
+            Assert.That(wall.Length,Is.EqualTo(9));
+            var wallArc=wall.Single(l=>Mathf.Abs(l.GetPosition(0).y-l.GetPosition(24).y)<.0001f);
+            Assert.That(wallArc.widthMultiplier,Is.GreaterThan(lightWidth));
+            Assert.That(wallArc.widthMultiplier,Is.LessThan(.04f));
+            foreach(var line in wall)
+                for(int i=0;i<line.positionCount;i++)
+                    Assert.That(Vector3.Dot(line.GetPosition(i)-pos,inward),Is.GreaterThanOrEqualTo(-.001f),"Wall accents stay inside the inward half-plane");
+            Call("Clear");
+            Call("Impact",pos,.075f,Vector3.forward,false,0);
+            var clash=Transient();
+            Assert.That(clash.Length,Is.EqualTo(11));
+            var clashArc=clash.Single(l=>Mathf.Abs(l.GetPosition(0).y-l.GetPosition(24).y)<.0001f);
+            var blend=Color.Lerp(Tint(0),Tint(1),.5f);
+            Assert.That(clashArc.endColor.r,Is.EqualTo(blend.r).Within(.005f));
+            Assert.That(clashArc.endColor.g,Is.EqualTo(blend.g).Within(.005f));
+            Assert.That(clashArc.endColor.b,Is.EqualTo(blend.b).Within(.005f));
+            Assert.That(clashArc.startColor.a,Is.LessThan(.5f));
+            AdvanceEnergy(.26f);
+            Assert.That(Transient(),Is.Empty);
+            Call("LaunchIgnition",pos,0,Radius);
+            Assert.That(Transient().Length,Is.EqualTo(10));
+            Call("Clear");
             yield return null;
             LogAssert.NoUnexpectedReceived();
         }
@@ -164,7 +283,7 @@ namespace BeybladeCombat.Tests
                 Call("VictoryCelebration",pos,i%2,Radius);
             }
             Assert.That(Transient().Length,Is.EqualTo(40),"Transient pool must reuse fixed capacity");
-            Assert.That(All().Length,Is.EqualTo(46));
+            Assert.That(All().Length,Is.EqualTo(52));
             Assert.That(root.transform.childCount,Is.EqualTo(children));
             yield return new WaitForSecondsRealtime(.85f);
             Assert.That(Transient().Length,Is.Zero);

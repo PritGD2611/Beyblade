@@ -134,7 +134,15 @@ namespace BeybladeCombat.Tests
                 foreach (var material in renderer.sharedMaterials)
                 {
                     Assert.That(material != null && material.shader != null, Is.True, "Missing material/shader");
-                    Assert.That(material.shader.name, Does.StartWith("Universal Render Pipeline/"));
+                    // Phase 2 introduces one explicit URP arena shader. Keep the original
+                    // stock-shader expectation for every other imported material.
+                    if (material.shader.name == "BeybladeCombat/Arena Alloy")
+                    {
+                        Assert.That(material.shader, Is.EqualTo(Resources.Load<Shader>("BCSArenaSurface")));
+                        Assert.That(material.GetTag("RenderPipeline", false), Is.EqualTo("UniversalPipeline"));
+                        Assert.That(material.shader.isSupported, Is.True);
+                    }
+                    else Assert.That(material.shader.name, Does.StartWith("Universal Render Pipeline/"));
                 }
             }
         }

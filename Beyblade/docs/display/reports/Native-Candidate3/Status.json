@@ -1,0 +1,39 @@
+﻿{
+    "status":  "Failed",
+    "qaId":  "9939c23284e14bb9ad89f4515137bcdf",
+    "exe":  "D:\\Unity\\Beyblade\\Beyblade\\Builds\\WindowsDisplayCandidate3\\BeybladeCombatSimulator.exe",
+    "exeSha256":  "3D2B0639CCC2E3BF326257F74AFCF6832808836A9BDB66B01473FE4D4D093889",
+    "assemblySha256":  "6C1D9EF6723066DD342A3D8484657F2B012DECEC43FA9731559E0F95D713E353",
+    "startedUtc":  "2026-12-03T10:02:12.9172629Z",
+    "steps":  [
+                  {
+                      "name":  "Fresh isolated native borderless startup",
+                      "utc":  "2026-12-03T10:02:34.4625112Z",
+                      "passed":  true
+                  }
+              ],
+    "error":  "Timed out waiting for new engine log marker: ^DISPLAY Keep these settings\\? Reverting in 15 s\\.",
+    "finishedUtc":  "2026-12-03T10:02:43.6334477Z",
+    "productionFingerprintBefore":  "absent",
+    "isolatedFingerprintBefore":  "absent",
+    "focusAttempts":  [
+                          {
+                              "utc":  "2026-12-03T10:02:34.5102304Z",
+                              "playerPid":  25736,
+                              "playerSession":  6,
+                              "callerSession":  6,
+                              "callerDesktop":  "Default",
+                              "inputDesktop":  "Default",
+                              "foregroundPidBefore":  24520,
+                              "method":  "attached-foreground",
+                              "focused":  true
+                          }
+                      ],
+    "cleanup":  {
+                    "pid":  25736,
+                    "closeRequested":  true,
+                    "exited":  true,
+                    "exitCode":  0,
+                    "error":  null
+                }
+}

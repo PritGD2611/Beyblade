@@ -1,0 +1,102 @@
+﻿{
+    "Scope":  "Interrupted host reboot partial evidence only",
+    "Files":  [
+                  {
+                      "Path":  "profile.json",
+                      "Bytes":  2670,
+                      "SHA256":  "8FAED52A84929E04D1F717035C5C6BBC2401DAF18AEADB5156A8CDB0E599D88E"
+                  },
+                  {
+                      "Path":  "profile.json.bak",
+                      "Bytes":  2619,
+                      "SHA256":  "8CA79E2D97E8BC3350837CAEE008BDC4EDE528E83BAD7E9FD2B8EA7E0DF1D0A0"
+                  },
+                  {
+                      "Path":  "MigrationFixtures\\future.json",
+                      "Bytes":  121,
+                      "SHA256":  "342837B28AE3741708E395E5BF1E84ABC4A3175A8426E2DB4B6BC4A6464F58A3"
+                  },
+                  {
+                      "Path":  "MigrationFixtures\\v1.json",
+                      "Bytes":  1884,
+                      "SHA256":  "58CCDB38C38B1EBCB56B67C3268097162960589491D287F6FA2994A5004CB335"
+                  },
+                  {
+                      "Path":  "MigrationFixtures\\v1.json.bak",
+                      "Bytes":  721,
+                      "SHA256":  "EFAD3425725C3CDB68792B0A24EBC3302D36DF0A0370354303ACC28888FEDAC4"
+                  },
+                  {
+                      "Path":  "MigrationFixtures\\v2.json",
+                      "Bytes":  1887,
+                      "SHA256":  "57766BE33096057605AA170012ED72C8ED70D860564931F26800E1959BBE034A"
+                  },
+                  {
+                      "Path":  "MigrationFixtures\\v2.json.bak",
+                      "Bytes":  1071,
+                      "SHA256":  "940986F3A25CDA81BF3244C2C6FA4409067F4E793B2786E7BCB41D5D12B28C3F"
+                  },
+                  {
+                      "Path":  "MigrationFixtures\\v3.json",
+                      "Bytes":  1887,
+                      "SHA256":  "57766BE33096057605AA170012ED72C8ED70D860564931F26800E1959BBE034A"
+                  },
+                  {
+                      "Path":  "MigrationFixtures\\v3.json.bak",
+                      "Bytes":  1162,
+                      "SHA256":  "D84D94FAD507BFCC95AB8EE1D6C5E043B62620C5206FE4435AF27E279B99DF7F"
+                  },
+                  {
+                      "Path":  "Replays\\replay-79c3763ffbc04ea898b661066f87bd9f.json",
+                      "Bytes":  754746,
+                      "SHA256":  "89FB42D7F188859566687BC3E7AECB360580F5367BD4C7677D06220EEE033A78"
+                  },
+                  {
+                      "Path":  "Screenshots\\01-launch.png",
+                      "Bytes":  1583444,
+                      "SHA256":  "9D54C34A081B14597619924A25B5F08B80365742CF3AFF025870321AC3E9A637"
+                  },
+                  {
+                      "Path":  "Screenshots\\02-battle.png",
+                      "Bytes":  1720211,
+                      "SHA256":  "E6FB9B16F26729AF30AA81A1C70C55B5E6FF777A9B33DF4D2AB1A3F423EF455D"
+                  },
+                  {
+                      "Path":  "Screenshots\\03-results.png",
+                      "Bytes":  889152,
+                      "SHA256":  "22E82C9DA547BEC6D9C97375168ADF2920CE39A95C91B73B4138425BACE68BB2"
+                  },
+                  {
+                      "Path":  "Screenshots\\06-lab-setup.png",
+                      "Bytes":  399971,
+                      "SHA256":  "FC789A2B5053CE4AF0656E53F52FE2E30FCFB9224611C2212E64B09D15AED3AD"
+                  },
+                  {
+                      "Path":  "Screenshots\\07-lab-inspect.png",
+                      "Bytes":  1523750,
+                      "SHA256":  "8616A021B67A5ADABEC2BDC9C6A76AED22DFB72870A83582B480BCB911DBB0C0"
+                  },
+                  {
+                      "Path":  "Screenshots\\11-results-inspect-100.png",
+                      "Bytes":  1722926,
+                      "SHA256":  "35B402378FBE9FE1C7F53385DD9B76AA664742933DA25495164E2425EE1D09B4"
+                  },
+                  {
+                      "Path":  "Screenshots\\12-results-restored-100.png",
+                      "Bytes":  874920,
+                      "SHA256":  "11693FE948E1CC4D5E4D97D4FE6A71EB5EB6D08E76A3B7C4E52DCD2C1AEA96F7"
+                  },
+                  {
+                      "Path":  "Screenshots\\13-lab-launch-inputs-100.png",
+                      "Bytes":  381156,
+                      "SHA256":  "7EA774BD4B3074A6D7F95B342C20D3FAE6AC90EFD6F17FDBA7636D49A9295031"
+                  },
+                  {
+                      "Path":  "Screenshots\\15-replay-inspection.png",
+                      "Bytes":  1578283,
+                      "SHA256":  "CF5002C19594C27576147968DBC5DEE85B45E14D77DD548C01961D7E33A439DC"
+                  }
+              ],
+    "FileCount":  19,
+    "Bytes":  11442581
+}

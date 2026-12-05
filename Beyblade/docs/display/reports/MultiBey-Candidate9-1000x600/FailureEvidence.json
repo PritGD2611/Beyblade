@@ -1,0 +1,218 @@
+﻿{
+    "Status":  "FAILED",
+    "Cause":  "Resolution drift observed; initiator undetermined",
+    "Terminal":  "MULTIBEY_QA FAILURE assertions=393 phase=indexed accessibility System.InvalidOperationException: display and quality unchanged",
+    "ExitCode":  1,
+    "Matches":  7,
+    "Assertions":  393,
+    "Requested":  "1000x600",
+    "PngGroups":  [
+                      {
+                          "Size":  "1000, 600",
+                          "Count":  18
+                      },
+                      {
+                          "Size":  "1252, 752",
+                          "Count":  12
+                      }
+                  ],
+    "LastExact":  {
+                      "Name":  "normal-8-spectating-40d8c21b54764f3bbec69c31cdea7d11.png",
+                      "Utc":  "2026-12-03T16:07:35.9518137Z",
+                      "Width":  1000,
+                      "Height":  600
+                  },
+    "FirstChanged":  {
+                         "Name":  "normal-8-result.png",
+                         "Utc":  "2026-12-03T16:09:21.9860282Z",
+                         "Width":  1252,
+                         "Height":  752
+                     },
+    "LogSHA256":  "98DCF72BB648FEEB7745FC06AF54A0CA45F39D8159127F57A01CFDF03CC326E6",
+    "ArchiveFiles":  46,
+    "ArchiveBytes":  31567305,
+    "ArchiveManifestSHA256":  "4EDB40F9F693BE73B8F3D568320E4FE00402E7202A6D3F97D6687119DBB939C2",
+    "Observation":  "No runtime display request beyond initial preserve-launch marker; focus transitions observed; System/Application returned no events for last exact to first changed interval, Dwm-Core/DisplaySwitch operational channels unavailable. No native resize timeline retained for failed run. Neither external resize nor production defect established.",
+    "Screenshots":  [
+                        {
+                            "Name":  "normal-2-live.png",
+                            "Utc":  "2026-12-03T15:56:33.3679524Z",
+                            "Width":  1000,
+                            "Height":  600
+                        },
+                        {
+                            "Name":  "normal-2-telemetry.png",
+                            "Utc":  "2026-12-03T15:56:33.4058941Z",
+                            "Width":  1000,
+                            "Height":  600
+                        },
+                        {
+                            "Name":  "normal-2-follow.png",
+                            "Utc":  "2026-12-03T15:56:33.4485934Z",
+                            "Width":  1000,
+                            "Height":  600
+                        },
+                        {
+                            "Name":  "normal-2-result.png",
+                            "Utc":  "2026-12-03T15:58:42.5588043Z",
+                            "Width":  1000,
+                            "Height":  600
+                        },
+                        {
+                            "Name":  "normal-2-replay.png",
+                            "Utc":  "2026-12-03T15:58:42.6124650Z",
+                            "Width":  1000,
+                            "Height":  600
+                        },
+                        {
+                            "Name":  "normal-4-live.png",
+                            "Utc":  "2026-12-03T15:58:53.7189430Z",
+                            "Width":  1000,
+                            "Height":  600
+                        },
+                        {
+                            "Name":  "normal-4-telemetry.png",
+                            "Utc":  "2026-12-03T15:58:53.7505269Z",
+                            "Width":  1000,
+                            "Height":  600
+                        },
+                        {
+                            "Name":  "normal-4-follow.png",
+                            "Utc":  "2026-12-03T15:58:53.7899671Z",
+                            "Width":  1000,
+                            "Height":  600
+                        },
+                        {
+                            "Name":  "normal-4-spectating-5356af4d75634f7f940fea7da0f74014.png",
+                            "Utc":  "2026-12-03T16:00:56.9060979Z",
+                            "Width":  1000,
+                            "Height":  600
+                        },
+                        {
+                            "Name":  "normal-4-result.png",
+                            "Utc":  "2026-12-03T16:01:18.4269415Z",
+                            "Width":  1000,
+                            "Height":  600
+                        },
+                        {
+                            "Name":  "normal-4-replay.png",
+                            "Utc":  "2026-12-03T16:01:18.4813881Z",
+                            "Width":  1000,
+                            "Height":  600
+                        },
+                        {
+                            "Name":  "normal-4-spectating-e9923ebe9ba54e0dbc576cc40212f054.png",
+                            "Utc":  "2026-12-03T16:03:50.5810361Z",
+                            "Width":  1000,
+                            "Height":  600
+                        },
+                        {
+                            "Name":  "normal-4-spectating-9d1e4376c4234b8494c7393fbca5db8d.png",
+                            "Utc":  "2026-12-03T16:06:44.7868888Z",
+                            "Width":  1000,
+                            "Height":  600
+                        },
+                        {
+                            "Name":  "normal-8-launch.png",
+                            "Utc":  "2026-12-03T16:07:05.0454269Z",
+                            "Width":  1000,
+                            "Height":  600
+                        },
+                        {
+                            "Name":  "normal-8-live.png",
+                            "Utc":  "2026-12-03T16:07:15.9452809Z",
+                            "Width":  1000,
+                            "Height":  600
+                        },
+                        {
+                            "Name":  "normal-8-telemetry.png",
+                            "Utc":  "2026-12-03T16:07:15.9775434Z",
+                            "Width":  1000,
+                            "Height":  600
+                        },
+                        {
+                            "Name":  "normal-8-follow.png",
+                            "Utc":  "2026-12-03T16:07:16.0162400Z",
+                            "Width":  1000,
+                            "Height":  600
+                        },
+                        {
+                            "Name":  "normal-8-spectating-40d8c21b54764f3bbec69c31cdea7d11.png",
+                            "Utc":  "2026-12-03T16:07:35.9518137Z",
+                            "Width":  1000,
+                            "Height":  600
+                        },
+                        {
+                            "Name":  "normal-8-result.png",
+                            "Utc":  "2026-12-03T16:09:21.9860282Z",
+                            "Width":  1252,
+                            "Height":  752
+                        },
+                        {
+                            "Name":  "normal-8-replay.png",
+                            "Utc":  "2026-12-03T16:09:22.0498071Z",
+                            "Width":  1252,
+                            "Height":  752
+                        },
+                        {
+                            "Name":  "career-live.png",
+                            "Utc":  "2026-12-03T16:09:23.6011684Z",
+                            "Width":  1252,
+                            "Height":  752
+                        },
+                        {
+                            "Name":  "career-spectating-79e37d6d79f340538d99ce0afa5dc8de.png",
+                            "Utc":  "2026-12-03T16:11:41.8247707Z",
+                            "Width":  1252,
+                            "Height":  752
+                        },
+                        {
+                            "Name":  "career-result.png",
+                            "Utc":  "2026-12-03T16:13:00.3828938Z",
+                            "Width":  1252,
+                            "Height":  752
+                        },
+                        {
+                            "Name":  "accessibility-125.png",
+                            "Utc":  "2026-12-03T16:13:00.5964627Z",
+                            "Width":  1252,
+                            "Height":  752
+                        },
+                        {
+                            "Name":  "normal-8-accessible-setup.png",
+                            "Utc":  "2026-12-03T16:13:00.6459939Z",
+                            "Width":  1252,
+                            "Height":  752
+                        },
+                        {
+                            "Name":  "normal-8-accessible-telemetry.png",
+                            "Utc":  "2026-12-03T16:13:11.6135617Z",
+                            "Width":  1252,
+                            "Height":  752
+                        },
+                        {
+                            "Name":  "normal-8-spectating-ab033b19e9904497b40574e7f00d0771.png",
+                            "Utc":  "2026-12-03T16:13:21.9577749Z",
+                            "Width":  1252,
+                            "Height":  752
+                        },
+                        {
+                            "Name":  "normal-8-accessible-result.png",
+                            "Utc":  "2026-12-03T16:15:21.6187361Z",
+                            "Width":  1252,
+                            "Height":  752
+                        },
+                        {
+                            "Name":  "normal-8-accessible-inspect.png",
+                            "Utc":  "2026-12-03T16:15:22.0207644Z",
+                            "Width":  1252,
+                            "Height":  752
+                        },
+                        {
+                            "Name":  "normal-8-accessible-restored.png",
+                            "Utc":  "2026-12-03T16:15:22.0409991Z",
+                            "Width":  1252,
+                            "Height":  752
+                        }
+                    ]
+}

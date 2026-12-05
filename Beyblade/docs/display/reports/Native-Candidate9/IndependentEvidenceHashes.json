@@ -1,0 +1,97 @@
+﻿[
+    {
+        "path":  "01-fresh-borderless.json",
+        "bytes":  3358,
+        "sha256":  "675C7C22931298AE486962371BF0B13D7725BD4EFFF930BEC3E21AD5B7845FB4"
+    },
+    {
+        "path":  "02-f11-windowed-candidate.json",
+        "bytes":  3356,
+        "sha256":  "043B1ABB12D57FCAE1B2401F73B9D3F2A493EFECF01843508634708CEB02719D"
+    },
+    {
+        "path":  "03-kept-windowed.json",
+        "bytes":  3356,
+        "sha256":  "D416071F9A9CE3A058FFB49495C510321D253CCB8B48CDDDA23EF499843C034A"
+    },
+    {
+        "path":  "04-drag-resized.json",
+        "bytes":  3356,
+        "sha256":  "0EBC8111CD8EA406EC8F9793A66B1E891E8F1951E5BCD9AC601C350B9478D28B"
+    },
+    {
+        "path":  "05-maximized.json",
+        "bytes":  3354,
+        "sha256":  "4978CB0AC2D06ED7B019FA0050B992CC31C1AFBEC622B17923FA9A2F13C41825"
+    },
+    {
+        "path":  "06-restored.json",
+        "bytes":  3356,
+        "sha256":  "1320AC5681FC7FC483AE73E194D87D5FB738C28294ABC81CE7712EF42320ADFE"
+    },
+    {
+        "path":  "07-alt-enter-borderless.json",
+        "bytes":  3358,
+        "sha256":  "EFAF88B20C4EFFFCEA90455A77F0737209C3645B304DA5FCA19555ACF0F07EA3"
+    },
+    {
+        "path":  "08-escape-reverted.json",
+        "bytes":  3356,
+        "sha256":  "7B4B4B983B1D318BE464594C95382B4197C8D30989439854C7EE382BDD04E3A5"
+    },
+    {
+        "path":  "09-timeout-candidate.json",
+        "bytes":  3358,
+        "sha256":  "98A3719B771234AC1316DE785412DA2B50A636447A48D8C6119680C1A5785C29"
+    },
+    {
+        "path":  "10-timeout-reverted.json",
+        "bytes":  3356,
+        "sha256":  "1C45943DE594F04172D4AD7E012FC41F54BFF30BA753A30FF01E7AD6F285164C"
+    },
+    {
+        "path":  "11-alt-enter-borderless.json",
+        "bytes":  3358,
+        "sha256":  "D75132F47E2A8C072527CD74979F5DA0899CD910677ADDBBDB07C15BB70F501F"
+    },
+    {
+        "path":  "12-kept-borderless.json",
+        "bytes":  3358,
+        "sha256":  "8DC962470E095EB9532ACB2BFF53DAE573632922FF00CA943BF9019F3BE9C5BB"
+    },
+    {
+        "path":  "13-f11-window-restored.json",
+        "bytes":  3356,
+        "sha256":  "09412F7EC32C101C866B9C69D36930CB1E3A45358A1E69BC5606BC521C08E86F"
+    },
+    {
+        "path":  "14-focus-restored.json",
+        "bytes":  3356,
+        "sha256":  "0DCC138F30223584D16EEC6C3FE7DE55E471961DE068C39D40B24E64EFC5A2BB"
+    },
+    {
+        "path":  "15-restart-windowed.json",
+        "bytes":  3354,
+        "sha256":  "CCC88D87A2AC687138F6480367CCCAEF972B5FFE4BAAF1A228BFB74A3E89E374"
+    },
+    {
+        "path":  "Fresh.log",
+        "bytes":  6790,
+        "sha256":  "C96381D25B2EE8E3C8D44AF0B36E0C2DE8A57B57F8AF157A07BA9EFA3300FDB9"
+    },
+    {
+        "path":  "LogWaitTrace.log",
+        "bytes":  107976,
+        "sha256":  "F00EFFE615F436D799B25EAFD0F79E7EC3D141D32EC8D526116F0361FF5075A8"
+    },
+    {
+        "path":  "Restart.log",
+        "bytes":  2660,
+        "sha256":  "2FEFD31BC593118242A06C3B574F4D92D3CEF02C262A343B1F83E068DB6741F9"
+    },
+    {
+        "path":  "Status.json",
+        "bytes":  55152,
+        "sha256":  "75C29CFD02B75619A0684963CBAB1B147077B25BCFE382C8016AF197E26E94B9"
+    }
+]

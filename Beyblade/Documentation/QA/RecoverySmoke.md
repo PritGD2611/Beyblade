@@ -1,5 +1,18 @@
 # Recovery smoke — QA handoff
 
+## Protocol 5 / multi-competitor smoke (current source)
+
+The historical protocol-4 evidence below is preserved. For a freshly built protocol-5 player, use a new output directory for each invocation:
+
+```powershell
+powershell -NoProfile -ExecutionPolicy Bypass -File Documentation/QA/Invoke-OnlineRecoverySmoke.ps1 -PlayerExe Builds/WindowsMultiBey/BeybladeCombatSimulator.exe -OutputDir Temp/QAOnline/Protocol5-Recovery -RequirePrestige
+powershell -NoProfile -ExecutionPolicy Bypass -File Documentation/QA/Invoke-IndexedOnlineSmoke.ps1 -PlayerExe Builds/WindowsMultiBey/BeybladeCombatSimulator.exe -OutputDir Temp/QAOnline/Protocol5-Indexed -IncludeDeparture
+```
+
+Replace the example executable with the actual verified build. The recovery test selects a two-player room using the capacity UI, explicitly starts after readiness, checks the original rejection and timeout cases, and expects a launch departure to reset to a waiting lobby followed by a fresh join (two round increments). A live guest disconnect now produces the host's legitimate authoritative win with reason Disconnect. It must create a third host-only archive, independently played alongside the first two, before the surviving guest is allowed to reconnect. A host departure still abandons that live round because host migration is unsupported.
+
+The indexed matrix launches independent Photon clients for complete 2-, 4-, and 8-player rooms, then optionally a separate four-player match with a gated mid-battle guest departure. It checks unique dense slots, explicit host start, each peer's actual steering input, authoritative final state equality for every slot, placements, host-only replay reload, rematch reset, isolated storage and clean exit. The departure case requires continued simulation with the departed slot eliminated and retained in the terminal roster. Use `-Counts 2`, `-Counts 4` or `-Counts 8` to execute a narrower matrix. The script writes role logs and a summary JSON under the specified output directory, and only terminates processes it starts. No live run is claimed until the fresh standalone player executes these checks.
+
 ## Run against a fresh Windows release or development player
 
 From project root, after the lead builds the current source:

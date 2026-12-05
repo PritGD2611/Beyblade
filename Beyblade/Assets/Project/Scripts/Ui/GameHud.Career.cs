@@ -147,7 +147,7 @@ namespace BeybladeCombat
             ClearPreview();
             if (actionsPinned) SetActionsPinned(false);
             menuShell.gameObject.SetActive(false);
-            careerDashboard = Region(menu, "Career dashboard", Vector2.zero, Vector2.one);
+            careerDashboard = Region(menuSafe, "Career dashboard", Vector2.zero, Vector2.one);
             var backdrop = Region(careerDashboard, "Career holographic backdrop", Vector2.zero, Vector2.one);
             backdrop.gameObject.AddComponent<CanvasRenderer>();
             backdrop.gameObject.AddComponent<HudChromeGraphic>().Configure(false, highContrast, true);
@@ -273,10 +273,36 @@ namespace BeybladeCombat
 
         private void FinishCareerDashboard()
         {
+            LayoutCareerDashboard();
             ConfigureCareerNavigation();
             if (EventSystem.current != null)
                 EventSystem.current.SetSelectedGameObject(FindEnabled(0, buttons.Count, 1)?.gameObject);
             lastSelection = null;
+        }
+
+        private void LayoutCareerDashboard()
+        {
+            if (!careerDashboard) return;
+            bool tall = centralSafeArea.width < centralSafeArea.height * 1.05f;
+            var stage = careerDashboard.Find("Career featured event") as RectTransform;
+            var modes = careerDashboard.Find("Career action center") as RectTransform;
+            if (stage && modes)
+            {
+                SetRegionAnchors(stage, new Vector2(.02f, tall ? .43f : .13f),
+                    new Vector2(tall ? .98f : .49f, .67f));
+                SetRegionAnchors(modes, new Vector2(tall ? .02f : .50f, .13f),
+                    new Vector2(.98f, tall ? .42f : .67f));
+            }
+            var directory = careerDashboard.Find("Tournament cup directory") as RectTransform;
+            if (directory && careerBracket)
+            {
+                // The bracket has the longer descriptions; give it the full
+                // width on portrait windows while retaining all cup controls.
+                SetRegionAnchors(directory, new Vector2(.02f, tall ? .54f : .13f),
+                    new Vector2(tall ? .98f : .45f, .86f));
+                SetRegionAnchors(careerBracket, new Vector2(tall ? .02f : .46f, .13f),
+                    new Vector2(.98f, tall ? .53f : .86f));
+            }
         }
 
         private void ConfigureCareerNavigation()

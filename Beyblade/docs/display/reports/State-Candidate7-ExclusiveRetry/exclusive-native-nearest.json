@@ -1,0 +1,58 @@
+﻿{
+    "utc":  "2026-12-03T12:20:25.9875832Z",
+    "pid":  18100,
+    "process":  "BeybladeCombatSimulator",
+    "hwnd":  "0xA12AE",
+    "expected":  "Observe",
+    "window":  {
+                   "left":  0,
+                   "top":  0,
+                   "right":  1920,
+                   "bottom":  1080,
+                   "width":  1920,
+                   "height":  1080
+               },
+    "client":  {
+                   "left":  0,
+                   "top":  0,
+                   "right":  1920,
+                   "bottom":  1080,
+                   "width":  1920,
+                   "height":  1080
+               },
+    "monitor":  {
+                    "left":  0,
+                    "top":  0,
+                    "right":  1920,
+                    "bottom":  1080,
+                    "width":  1920,
+                    "height":  1080
+                },
+    "workArea":  {
+                     "left":  0,
+                     "top":  0,
+                     "right":  1920,
+                     "bottom":  1032,
+                     "width":  1920,
+                     "height":  1032
+                 },
+    "primaryMonitor":  true,
+    "style":  "0x14000000",
+    "caption":  false,
+    "resizable":  false,
+    "maximizeBox":  false,
+    "maximized":  false,
+    "minimized":  false,
+    "visible":  true,
+    "clientCoversMonitor":  true,
+    "clientWithinWorkArea":  false,
+    "windowDpi":  96,
+    "windowDpiScale":  1,
+    "monitorScalePercent":  100,
+    "monitorScaleHResult":  0,
+    "windowDpiAwareness":  2,
+    "assertionsPassed":  true,
+    "errors":  [
+
+               ]
+}

@@ -1,0 +1,69 @@
+{
+    "Scenario": "endurance_cup/0",
+    "Target": "win",
+    "Roster": "legacy duel",
+    "Count": 2,
+    "Attempts": 32,
+    "Simulations": 32,
+    "Wins": 0,
+    "Losses": 32,
+    "Draws": 0,
+    "Budget": 32,
+    "Found": false,
+    "Confirmed": false,
+    "Baseline": {
+        "Input": {
+            "Blade": "blade_zephyr",
+            "Ratchet": "ratchet_anchor",
+            "Tip": "tip_needle",
+            "Direction": -1,
+            "Aim": 0.0,
+            "Tilt": 8.0,
+            "Quality": 0.949999988079071,
+            "Charge": 0.7599999904632568,
+            "Steer": {
+                "x": 0.0,
+                "y": 1.0
+            },
+            "SteerSeconds": 0.5
+        },
+        "Winner": 1,
+        "Placement": 2,
+        "Knockouts": 0,
+        "Contacts": 15,
+        "Reason": 1,
+        "Duration": 241.433349609375,
+        "FinalRpm": 0.0,
+        "ControlEnergy": 0.005560130346566439,
+        "AverageStability": 0.9930256605148315,
+        "ObjectiveMet": false
+    },
+    "SelectedSamples": [],
+    "RepeatedSample": {
+        "Input": {
+            "Blade": "",
+            "Ratchet": "",
+            "Tip": "",
+            "Direction": 0,
+            "Aim": 0.0,
+            "Tilt": 0.0,
+            "Quality": 0.0,
+            "Charge": 0.0,
+            "Steer": {
+                "x": 0.0,
+                "y": 0.0
+            },
+            "SteerSeconds": 0.0
+        },
+        "Winner": 0,
+        "Placement": 0,
+        "Knockouts": 0,
+        "Contacts": 0,
+        "Reason": 0,
+        "Duration": 0.0,
+        "FinalRpm": 0.0,
+        "ControlEnergy": 0.0,
+        "AverageStability": 0.0,
+        "ObjectiveMet": false
+    }
+}

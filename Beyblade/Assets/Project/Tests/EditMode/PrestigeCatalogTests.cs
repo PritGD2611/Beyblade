@@ -1,6 +1,7 @@
 using System;
 using System.IO;
 using System.Linq;
+using System.Reflection;
 using NUnit.Framework;
 using UnityEditor;
 using UnityEngine;
@@ -69,14 +70,21 @@ namespace BeybladeCombat.Tests
             Assert.That(parts.Count(p=>GameApi.Get(p,"Kind").ToString()=="Ratchet"), Is.EqualTo(3));
             Assert.That(parts.Count(p=>GameApi.Get(p,"Kind").ToString()=="Tip"), Is.EqualTo(3));
             Assert.That(parts.Select(p=>GameApi.Get<int>(p,"Price")), Is.EqualTo(Prices));
-            Assert.That((int)GameApi.Type("OnlineCompatibility").GetField("ProtocolVersion").GetRawConstantValue(), Is.EqualTo(4));
+            // The current protocol changes with the simulation; the legacy
+            // discriminator must retain the historical physical catalog digest.
+            var compatibility = GameApi.Type("OnlineCompatibility");
+            var protocol4Digest = compatibility.GetMethod("ComputeDigestForProtocol",
+                BindingFlags.Static | BindingFlags.Public | BindingFlags.NonPublic);
+            Assert.That(protocol4Digest, Is.Not.Null);
             // Clone only the container. Never edit an actual serialized part or catalog.
             var legacy=Object.Instantiate(catalog);
             try {
                 var array=Array.CreateInstance(GameApi.Type("TopPart"),10);
                 for(int i=0;i<10;i++)array.SetValue(parts[i],i);
                 GameApi.Type("CombatCatalog").GetField("Parts").SetValue(legacy,array);
-                Assert.That(Fingerprint(legacy), Is.EqualTo(OldDigest), "Legacy physical specs/order and stadium specs");
+                var digest = (byte[])protocol4Digest.Invoke(null, new object[] { legacy, 4 });
+                string legacyFingerprint = BitConverter.ToString(digest).Replace("-", "").ToLowerInvariant();
+                Assert.That(legacyFingerprint, Is.EqualTo(OldDigest), "Protocol 4 legacy physical specs/order and stadium specs");
                 var expanded=Fingerprint(catalog);
                 Assert.That(expanded, Does.Match("^[0-9a-f]{64}$"));
                 Assert.That(expanded, Is.Not.EqualTo(OldDigest));

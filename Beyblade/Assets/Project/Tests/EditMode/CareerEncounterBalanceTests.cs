@@ -103,7 +103,7 @@ namespace BeybladeCombat.Tests
             var a=Assemble(blade,ratchet,tip,direction);
             var b=Assemble(S(round,"OpponentId"),S(round,"OpponentRatchetId"),S(round,"OpponentTipId"),GameApi.Get(round,"RivalDirection"));
             var difficulty=GameApi.Get(round,"Difficulty");
-            var launch=GameApi.Make("LaunchSignature",("Rpm",Mathf.Lerp(650,1250,quality)),("Angle",8f),
+            var launch=GameApi.Make("LaunchSignature",("Rpm",GameApi.Call(GameApi.Type("BattleTuning"),"LaunchRpm",a,quality)),("Angle",8f),
                 ("Aim",0f),("Quality",quality),("Direction",direction));
             var ai=GameApi.Type("OpponentAI");
             var match=GameApi.New("BattleMatch",a,b,stadium,launch,GameApi.Call(ai,"ChooseLaunch",b,a,stadium,difficulty));
@@ -113,10 +113,10 @@ namespace BeybladeCombat.Tests
             GameApi.Call(sim,"SetControl",0,steer);
             GameApi.Step(match,.5f);
             GameApi.Call(sim,"SetControl",0,Vector2.zero);
-            GameApi.Step(match,60f);
+            GameApi.Step(match,GameApi.Get<float>(match,"TimeoutSeconds"));
             Assert.That(B(match,"Finished"),Is.True);
             var report=GameApi.Get(match,"Report");
-            Assert.That(F(report,"Duration"),Is.GreaterThan(0f).And.LessThanOrEqualTo(60.001f));
+            Assert.That(F(report,"Duration"),Is.GreaterThan(0f).And.LessThanOrEqualTo(GameApi.Get<float>(match,"TimeoutSeconds")+.001f));
             var local=GameApi.Get(report,"A");
             Assert.That(I(local,"TopContacts")+I(local,"WallContacts"),Is.EqualTo(I(local,"CollisionCount")));
             if(steer==Vector2.zero) Assert.That(F(local,"ControlEnergySpent"),Is.Zero);
@@ -190,7 +190,7 @@ namespace BeybladeCombat.Tests
         }
 
         [TestCase("circuit_guard","blade_ember","tip_flat","Right")]
-        [TestCase("rift_pursuit","blade_zephyr","tip_needle","Left")]
+        [TestCase("rift_pursuit","blade_ember","tip_flat","Right")]
         [TestCase("vortex_reserve","blade_ember","tip_flat","Right")]
         [TestCase("prism_trial","blade_ember","tip_flat","Right")]
         public void PoorLaunch_CanGenuinelyLoseAndNeverQualify(string id,string blade,string tip,string spin)
@@ -207,9 +207,12 @@ namespace BeybladeCombat.Tests
         public void RiftPursuit_ActualLowQualityWinDoesNotMeetBonusObjective()
         {
             object definition=Encounter("rift_pursuit"), p=Open();
-            var direction=GameApi.Enum("SpinDirection","Right");
-            Assert.That(GameApi.Call(p,"Equip","blade_ember","ratchet_standard","tip_flat",direction),Is.True);
-            var report=Play(definition,"blade_ember","ratchet_standard","tip_flat",direction,.25f,Vector2.zero);
+            // Native calibration after the contact/AI migration: the original
+            // poor-launch loss build now wins without qualifying; the former
+            // low-quality win build genuinely loses. Keep the two outcomes distinct.
+            var direction=GameApi.Enum("SpinDirection","Left");
+            Assert.That(GameApi.Call(p,"Equip","blade_zephyr","ratchet_standard","tip_needle",direction),Is.True);
+            var report=Play(definition,"blade_zephyr","ratchet_standard","tip_needle",direction,.25f,Vector2.zero);
             Assert.That(I(report,"Winner"),Is.Zero);
             Assert.That(F(report,"Duration"),Is.GreaterThanOrEqualTo(8f));
             Assert.That(Qualifies(definition,report,.25f),Is.False);

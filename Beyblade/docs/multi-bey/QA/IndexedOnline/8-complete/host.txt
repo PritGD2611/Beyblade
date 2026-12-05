@@ -1,0 +1,67 @@
+Mono path[0] = 'D:/Unity/Beyblade/Beyblade/Builds/WindowsMultiBeyCandidate/BeybladeCombatSimulator_Data/Managed'
+Mono config path = 'D:/Unity/Beyblade/Beyblade/Builds/WindowsMultiBeyCandidate/MonoBleedingEdge/etc'
+Input System module state changed to: Initialized.
+[Physics::Module] Initialized fallback backend.
+[Physics::Module] Id: 0xdecafbad
+Initialize engine version: 6000.3.8f1 (1c7db571dde0)
+[Subsystems] Discovering subsystems at path D:/Unity/Beyblade/Beyblade/Builds/WindowsMultiBeyCandidate/BeybladeCombatSimulator_Data/UnitySubsystems
+Forcing GfxDevice: Null
+GfxDevice: creating device client; kGfxThreadingModeNonThreaded
+NullGfxDevice:
+    Version:  NULL 1.0 [1.0]
+    Renderer: Null Device
+    Vendor:   Unity Technologies
+Begin MonoManager ReloadAssembly
+- Loaded All Assemblies, in  0.106 seconds
+- Finished resetting the current domain, in  0.002 seconds
+[Physics::Module] Selected backend.
+[Physics::Module] Name: PhysX
+[Physics::Module] Id: 0xf2b8ea05
+[Physics::Module] SDK Version: 4.1.2
+[Physics::Module] Integration Version: 1.0.0
+[Physics::Module] Threading Mode: Multi-Threaded
+Microsoft Media Foundation video decoding to texture disabled: graphics device is Null, only Direct3D 11 and Direct3D 12 (only on desktop) are supported for hardware-accelerated video decoding.
+UnloadTime: 0.699800 ms
+BCS_SMOKE ISOLATED root=C:/Users/Prit/AppData/LocalLow/DefaultCompany/Beyblade\OnlineQA\f1689dfa0aa34833a59e08c2835e3b73
+BCS_SMOKE UI CLICK Multiplayer
+<color=#144078>[Fusion]</color> [Host] [StartGame] SDK: 2.1.4, CloudConnectionLostMode=MoveSessionToNewRoom, [StartGameArgs: GameMode=Host, SessionName=BCS-N8-cd337c5a9a2e, IsVisible=False, IsOpen=True, Address=, CustomPublicAddress=, SessionProperties=bcs_protocol=[SessionProperty: 5, Type=System.Int32], bcs_catalog=[SessionProperty: d3e627f18d20ea0160f549b89a202e2354f1019bcb5ff9f5fae9d094217ce6cf, Type=System.String], , CustomSTUNServer=, AuthValues=, CustomPhotonAppSettings=, SessionNameGenerator=, ObjectProvider=Beyblade Online Runner (Fusion.NetworkObjectProviderDefault), SceneManager=Beyblade Online Runner (Fusion.NetworkSceneManagerDefault), PlayerCount=8, Scene=, DisableNATPunchthrough=False, DisableRelayFallback=False, DisableServerOffCloudShutdown=False, CustomCallbackInterfaces=, ConnectionToken=Length: 32, CustomLobbyName=, EnableClientSessionCreation=False, HostMigrationToken=, StartGameCancellationToken=System.Threading.CancellationToken, UseCachedRegions=, MatchmakingMode=]
+<color=#144078>[Fusion]</color> [Host] [Session] Joined Session=BCS-N8-cd337c5a9a2e at 2026-12-02T23:13:35.3992851Z: Region=asia, Actor=1, PlayerCount=1, Protocol=Udp, CloudDisconnectTimeout=5000ms
+<color=#144078>[Fusion]</color> NetworkRunner started with no scene in StartGameArgs.Scene. No network scene will be loaded and no scene NetworkObjects will be spawned.
+<color=#144078>[Fusion]</color> adding player [Player:1]
+BCS_SMOKE SHARE CODE code=asia@BCS-N8-cd337c5a9a2e room=BCS-N8-cd337c5a9a2e
+<color=#144078>[Fusion]</color> RegisterUniqueIdPlayerMapping actorid:2 id:12262962904827778474, player:[Player:2]
+<color=#144078>[Fusion]</color> RegisterUniqueIdPlayerMapping actorid:3 id:9058183668612366560, player:[Player:3]
+<color=#144078>[Fusion]</color> RegisterUniqueIdPlayerMapping actorid:4 id:5419622557601662251, player:[Player:4]
+<color=#144078>[Fusion]</color> RegisterUniqueIdPlayerMapping actorid:5 id:7127067992366229601, player:[Player:5]
+<color=#144078>[Fusion]</color> RegisterUniqueIdPlayerMapping actorid:6 id:433133846629354749, player:[Player:6]
+<color=#144078>[Fusion]</color> RegisterUniqueIdPlayerMapping actorid:7 id:17304318557880841150, player:[Player:7]
+<color=#144078>[Fusion]</color> RegisterUniqueIdPlayerMapping actorid:8 id:16996802472981595725, player:[Player:8]
+<color=#144078>[Fusion]</color> adding player [Player:3]
+<color=#144078>[Fusion]</color> [Host] [Connect] Player [Player:3] connected: Direct, Port=51445
+<color=#144078>[Fusion]</color> adding player [Player:2]
+<color=#144078>[Fusion]</color> [Host] [Connect] Player [Player:2] connected: Direct, Port=51443
+<color=#144078>[Fusion]</color> adding player [Player:4]
+<color=#144078>[Fusion]</color> [Host] [Connect] Player [Player:4] connected: Direct, Port=51447
+<color=#144078>[Fusion]</color> adding player [Player:5]
+<color=#144078>[Fusion]</color> [Host] [Connect] Player [Player:5] connected: Direct, Port=51449
+<color=#144078>[Fusion]</color> adding player [Player:6]
+<color=#144078>[Fusion]</color> [Host] [Connect] Player [Player:6] connected: Direct, Port=51450
+<color=#144078>[Fusion]</color> adding player [Player:7]
+<color=#144078>[Fusion]</color> [Host] [Connect] Player [Player:7] connected: Direct, Port=51453
+<color=#144078>[Fusion]</color> adding player [Player:8]
+<color=#144078>[Fusion]</color> [Host] [Connect] Player [Player:8] connected: Direct, Port=51455
+BCS_SMOKE INDEXED READY count=8 slot=0 round=7
+BCS_SMOKE INDEXED CONTROL count=8 slot=0 round=7 sequence=6
+BCS_SMOKE INDEXED RUNNING count=8 slot=0 round=7 elapsed=0.546
+BCS_SMOKE INDEXED RESULT count=8 slot=0 round=7 winner=4 reason=SpinOut elapsed=107.450
+BCS_SMOKE INDEXED TERMINAL 0:2:0:SpinOut:0.00:0.03894:-0.01116:0.00000:0.00000:0.0000:0.0000:False:False;1:6:0:SpinOut:0.00:0.00334:0.06875:0.00000:0.00000:0.0000:0.0000:False:False;2:4:0:SpinOut:0.00:0.05849:-0.05034:0.00000:0.00000:0.0000:0.0000:False:False;3:8:0:SpinOut:0.00:0.01302:0.00810:0.00000:0.00000:0.0000:0.0000:False:False;4:1:0:None:311.37:-0.02235:0.03034:-0.01836:-0.05775:0.9872:0.0000:False:False;5:7:0:SpinOut:0.00:-0.00348:-0.02953:0.00000:0.00000:0.0000:0.0000:False:False;6:3:0:SpinOut:0.00:-0.02312:-0.04424:0.00000:0.00000:0.0000:0.0000:False:False;7:5:0:SpinOut:0.00:-0.05513:0.00816:0.00000:0.00000:0.0000:0.0000:False:False
+BCS_SMOKE INDEXED HOST REPLAY VERIFIED count=8 round=7 id=09a4601f11bb4975adbf8bbe1168ef62 frames=368
+BCS_SMOKE NO LOCAL REWARDS
+BCS_SMOKE INDEXED REMATCH count=8 slot=0 round=8
+<color=#144078>[Fusion]</color> [Host] [Shutdown] Runner shut down at 2026-12-02T23:15:29.5970176Z: OnShutdown ShutdownReason=Ok, CloudGivenUp=False, [DisconnectInfo: Player=[Player:Invalid(-10)], ShutdownReason=Ok, NetDisconnectReason=null, Token=null, PluginDisconnectReason=null, CloudDisconnectCause=null, Message=null]
+BCS_SMOKE INDEXED PASSED count=8 slot=0
+[Physics::Module] Cleanup current backend.
+[Physics::Module] Id: 0xf2b8ea05
+Input System module state changed to: ShutdownInProgress.
+Input System polling thread exited.
+Input System module state changed to: Shutdown.

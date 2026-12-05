@@ -1,0 +1,716 @@
+<?xml version="1.0" encoding="utf-8"?>
+<test-run id="2" testcasecount="83" result="Passed" total="83" passed="83" failed="0" inconclusive="0" skipped="0" asserts="0" engine-version="3.5.0.0" clr-version="4.0.30319.42000" start-time="2026-12-03 09:23:41Z" end-time="2026-12-03 09:24:48Z" duration="67.4661458">
+  <test-suite type="TestSuite" id="1125" name="Beyblade" fullname="Beyblade" runstate="Runnable" testcasecount="86" result="Passed" start-time="2026-12-03 09:23:41Z" end-time="2026-12-03 09:24:48Z" duration="67.466146" total="83" passed="83" failed="0" inconclusive="0" skipped="0" asserts="0">
+    <properties>
+      <property name="platform" value="PlayMode" />
+    </properties>
+    <test-suite type="Assembly" id="1119" name="BeybladeCombat.PlayModeTests.dll" fullname="D:/Unity/Beyblade/Beyblade/Library/ScriptAssemblies/BeybladeCombat.PlayModeTests.dll" runstate="Runnable" testcasecount="86" result="Passed" start-time="2026-12-03 09:23:41Z" end-time="2026-12-03 09:24:48Z" duration="67.441817" total="83" passed="83" failed="0" inconclusive="0" skipped="0" asserts="0">
+      <properties>
+        <property name="_PID" value="5448" />
+        <property name="_APPDOMAIN" value="Unity Child Domain" />
+        <property name="platform" value="PlayMode" />
+        <property name="EditorOnly" value="False" />
+      </properties>
+      <test-suite type="TestSuite" id="1120" name="BeybladeCombat" fullname="BeybladeCombat" runstate="Runnable" testcasecount="86" result="Passed" start-time="2026-12-03 09:23:41Z" end-time="2026-12-03 09:24:48Z" duration="67.436245" total="83" passed="83" failed="0" inconclusive="0" skipped="0" asserts="0">
+        <properties />
+        <test-suite type="TestSuite" id="1121" name="Tests" fullname="BeybladeCombat.Tests" runstate="Runnable" testcasecount="86" result="Passed" start-time="2026-12-03 09:23:41Z" end-time="2026-12-03 09:24:48Z" duration="67.430494" total="83" passed="83" failed="0" inconclusive="0" skipped="0" asserts="0">
+          <properties />
+          <test-suite type="TestFixture" id="1001" name="ArenaEnergyVfxTests" fullname="BeybladeCombat.Tests.ArenaEnergyVfxTests" classname="BeybladeCombat.Tests.ArenaEnergyVfxTests" runstate="Runnable" testcasecount="4" result="Passed" start-time="2026-12-03 09:23:41Z" end-time="2026-12-03 09:23:42Z" duration="1.283132" total="4" passed="4" failed="0" inconclusive="0" skipped="0" asserts="0">
+            <properties />
+            <test-case id="1004" name="ImpactTiers_UseOneCompactArcAndDirectionalStreaks" fullname="BeybladeCombat.Tests.ArenaEnergyVfxTests.ImpactTiers_UseOneCompactArcAndDirectionalStreaks" methodname="ImpactTiers_UseOneCompactArcAndDirectionalStreaks" classname="BeybladeCombat.Tests.ArenaEnergyVfxTests" runstate="Runnable" seed="1494778739" result="Passed" start-time="2026-12-03 09:23:41Z" end-time="2026-12-03 09:23:41Z" duration="0.299852" asserts="0">
+              <properties>
+                <property name="_JOINTYPE" value="UnityCombinatorial" />
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+            </test-case>
+            <test-case id="1003" name="MotionHistory_TracksRealCurvesGroundHeightAndSignedAirSpirals" fullname="BeybladeCombat.Tests.ArenaEnergyVfxTests.MotionHistory_TracksRealCurvesGroundHeightAndSignedAirSpirals" methodname="MotionHistory_TracksRealCurvesGroundHeightAndSignedAirSpirals" classname="BeybladeCombat.Tests.ArenaEnergyVfxTests" runstate="Runnable" seed="2026663543" result="Passed" start-time="2026-12-03 09:23:41Z" end-time="2026-12-03 09:23:41Z" duration="0.033227" asserts="0">
+              <properties>
+                <property name="_JOINTYPE" value="UnityCombinatorial" />
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+            </test-case>
+            <test-case id="1002" name="SlotArcs_UseAuthoritativePoseRpmStabilityAndMotion_AndClearHistory" fullname="BeybladeCombat.Tests.ArenaEnergyVfxTests.SlotArcs_UseAuthoritativePoseRpmStabilityAndMotion_AndClearHistory" methodname="SlotArcs_UseAuthoritativePoseRpmStabilityAndMotion_AndClearHistory" classname="BeybladeCombat.Tests.ArenaEnergyVfxTests" runstate="Runnable" seed="523409514" result="Passed" start-time="2026-12-03 09:23:41Z" end-time="2026-12-03 09:23:41Z" duration="0.028989" asserts="0">
+              <properties>
+                <property name="_JOINTYPE" value="UnityCombinatorial" />
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+            </test-case>
+            <test-case id="1005" name="Transients_AreStrengthScaledBoundedAndExpire_WithReducedMotionSuppression" fullname="BeybladeCombat.Tests.ArenaEnergyVfxTests.Transients_AreStrengthScaledBoundedAndExpire_WithReducedMotionSuppression" methodname="Transients_AreStrengthScaledBoundedAndExpire_WithReducedMotionSuppression" classname="BeybladeCombat.Tests.ArenaEnergyVfxTests" runstate="Runnable" seed="503368855" result="Passed" start-time="2026-12-03 09:23:41Z" end-time="2026-12-03 09:23:42Z" duration="0.894476" asserts="0">
+              <properties>
+                <property name="_JOINTYPE" value="UnityCombinatorial" />
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+            </test-case>
+          </test-suite>
+          <test-suite type="TestFixture" id="1006" name="ArenaRuntimeSmokeTests" fullname="BeybladeCombat.Tests.ArenaRuntimeSmokeTests" classname="BeybladeCombat.Tests.ArenaRuntimeSmokeTests" runstate="Runnable" testcasecount="5" result="Passed" start-time="2026-12-03 09:23:42Z" end-time="2026-12-03 09:23:46Z" duration="3.450933" total="5" passed="5" failed="0" inconclusive="0" skipped="0" asserts="0">
+            <properties />
+            <test-case id="1011" name="Cinematics_BurstPartsRestoreAndReducedMotionStopsCameraAndEffects" fullname="BeybladeCombat.Tests.ArenaRuntimeSmokeTests.Cinematics_BurstPartsRestoreAndReducedMotionStopsCameraAndEffects" methodname="Cinematics_BurstPartsRestoreAndReducedMotionStopsCameraAndEffects" classname="BeybladeCombat.Tests.ArenaRuntimeSmokeTests" runstate="Runnable" seed="994584373" result="Passed" start-time="2026-12-03 09:23:42Z" end-time="2026-12-03 09:23:44Z" duration="1.972348" asserts="0">
+              <properties>
+                <property name="_JOINTYPE" value="UnityCombinatorial" />
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+            </test-case>
+            <test-case id="1009" name="ClusteredIndexedLabelsStaySeparatedAndUseBoundedPixelSize" fullname="BeybladeCombat.Tests.ArenaRuntimeSmokeTests.ClusteredIndexedLabelsStaySeparatedAndUseBoundedPixelSize" methodname="ClusteredIndexedLabelsStaySeparatedAndUseBoundedPixelSize" classname="BeybladeCombat.Tests.ArenaRuntimeSmokeTests" runstate="Runnable" seed="1400465049" result="Passed" start-time="2026-12-03 09:23:44Z" end-time="2026-12-03 09:23:44Z" duration="0.104184" asserts="0">
+              <properties>
+                <property name="_JOINTYPE" value="UnityCombinatorial" />
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+            </test-case>
+            <test-case id="1008" name="EightCompetitorsFitCameraAndRetainActualSurvivors" fullname="BeybladeCombat.Tests.ArenaRuntimeSmokeTests.EightCompetitorsFitCameraAndRetainActualSurvivors" methodname="EightCompetitorsFitCameraAndRetainActualSurvivors" classname="BeybladeCombat.Tests.ArenaRuntimeSmokeTests" runstate="Runnable" seed="846003397" result="Passed" start-time="2026-12-03 09:23:44Z" end-time="2026-12-03 09:23:44Z" duration="0.136886" asserts="0">
+              <properties>
+                <property name="_JOINTYPE" value="UnityCombinatorial" />
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+            </test-case>
+            <test-case id="1010" name="PracticePresentation_RealBattleContactsResultsAndReplayReset" fullname="BeybladeCombat.Tests.ArenaRuntimeSmokeTests.PracticePresentation_RealBattleContactsResultsAndReplayReset" methodname="PracticePresentation_RealBattleContactsResultsAndReplayReset" classname="BeybladeCombat.Tests.ArenaRuntimeSmokeTests" runstate="Runnable" seed="858051838" result="Passed" start-time="2026-12-03 09:23:44Z" end-time="2026-12-03 09:23:46Z" duration="1.114604" asserts="0">
+              <properties>
+                <property name="_JOINTYPE" value="UnityCombinatorial" />
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+            </test-case>
+            <test-case id="1007" name="SceneAndCatalog_OriginalModelsBuildInEveryArena" fullname="BeybladeCombat.Tests.ArenaRuntimeSmokeTests.SceneAndCatalog_OriginalModelsBuildInEveryArena" methodname="SceneAndCatalog_OriginalModelsBuildInEveryArena" classname="BeybladeCombat.Tests.ArenaRuntimeSmokeTests" runstate="Runnable" seed="328152246" result="Passed" start-time="2026-12-03 09:23:46Z" end-time="2026-12-03 09:23:46Z" duration="0.117580" asserts="0">
+              <properties>
+                <property name="_JOINTYPE" value="UnityCombinatorial" />
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+            </test-case>
+          </test-suite>
+          <test-suite type="TestFixture" id="1012" name="BattleHudPolishRuntimeTests" fullname="BeybladeCombat.Tests.BattleHudPolishRuntimeTests" classname="BeybladeCombat.Tests.BattleHudPolishRuntimeTests" runstate="Runnable" testcasecount="3" result="Passed" start-time="2026-12-03 09:23:46Z" end-time="2026-12-03 09:23:46Z" duration="0.297782" total="3" passed="3" failed="0" inconclusive="0" skipped="0" asserts="0">
+            <properties />
+            <test-case id="1013" name="DuelTelemetryRetainsContactsBeforeRosterAndBetweenF3Toggles" fullname="BeybladeCombat.Tests.BattleHudPolishRuntimeTests.DuelTelemetryRetainsContactsBeforeRosterAndBetweenF3Toggles" methodname="DuelTelemetryRetainsContactsBeforeRosterAndBetweenF3Toggles" classname="BeybladeCombat.Tests.BattleHudPolishRuntimeTests" runstate="Runnable" seed="1993122491" result="Passed" start-time="2026-12-03 09:23:46Z" end-time="2026-12-03 09:23:46Z" duration="0.139674" asserts="0">
+              <properties>
+                <property name="_JOINTYPE" value="UnityCombinatorial" />
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+            </test-case>
+            <test-case id="1014" name="EightSlotRosterShowsSpectatingAndRestoresLegacyCards" fullname="BeybladeCombat.Tests.BattleHudPolishRuntimeTests.EightSlotRosterShowsSpectatingAndRestoresLegacyCards" methodname="EightSlotRosterShowsSpectatingAndRestoresLegacyCards" classname="BeybladeCombat.Tests.BattleHudPolishRuntimeTests" runstate="Runnable" seed="191326331" result="Passed" start-time="2026-12-03 09:23:46Z" end-time="2026-12-03 09:23:46Z" duration="0.098360" asserts="0">
+              <properties>
+                <property name="_JOINTYPE" value="UnityCombinatorial" />
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+            </test-case>
+            <test-case id="1015" name="ExactTelemetryAndStaticModesPreserveLiveActionContract" fullname="BeybladeCombat.Tests.BattleHudPolishRuntimeTests.ExactTelemetryAndStaticModesPreserveLiveActionContract" methodname="ExactTelemetryAndStaticModesPreserveLiveActionContract" classname="BeybladeCombat.Tests.BattleHudPolishRuntimeTests" runstate="Runnable" seed="2005661018" result="Passed" start-time="2026-12-03 09:23:46Z" end-time="2026-12-03 09:23:46Z" duration="0.053909" asserts="0">
+              <properties>
+                <property name="_JOINTYPE" value="UnityCombinatorial" />
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+            </test-case>
+          </test-suite>
+          <test-suite type="TestFixture" id="1064" name="CameraModeSettingsTests" fullname="BeybladeCombat.Tests.CameraModeSettingsTests" classname="BeybladeCombat.Tests.CameraModeSettingsTests" runstate="Runnable" testcasecount="1" result="Passed" start-time="2026-12-03 09:23:46Z" end-time="2026-12-03 09:23:47Z" duration="0.714192" total="1" passed="1" failed="0" inconclusive="0" skipped="0" asserts="0">
+            <properties />
+            <test-case id="1065" name="CameraModeToggleUsesRealDispatchAndRetainsFocusWithoutSaving" fullname="BeybladeCombat.Tests.CameraModeSettingsTests.CameraModeToggleUsesRealDispatchAndRetainsFocusWithoutSaving" methodname="CameraModeToggleUsesRealDispatchAndRetainsFocusWithoutSaving" classname="BeybladeCombat.Tests.CameraModeSettingsTests" runstate="Runnable" seed="1297045821" result="Passed" start-time="2026-12-03 09:23:46Z" end-time="2026-12-03 09:23:47Z" duration="0.709614" asserts="0">
+              <properties>
+                <property name="_JOINTYPE" value="UnityCombinatorial" />
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+            </test-case>
+          </test-suite>
+          <test-suite type="TestFixture" id="1016" name="DisplayBoundPreviewTests" fullname="BeybladeCombat.Tests.DisplayBoundPreviewTests" classname="BeybladeCombat.Tests.DisplayBoundPreviewTests" runstate="Runnable" testcasecount="1" result="Passed" start-time="2026-12-03 09:23:47Z" end-time="2026-12-03 09:23:47Z" duration="0.081689" total="1" passed="1" failed="0" inconclusive="0" skipped="0" asserts="0">
+            <properties />
+            <test-case id="1017" name="RealPreviewResizesWithPhysicalUiRectAndKeepsTextureAndGeometry" fullname="BeybladeCombat.Tests.DisplayBoundPreviewTests.RealPreviewResizesWithPhysicalUiRectAndKeepsTextureAndGeometry" methodname="RealPreviewResizesWithPhysicalUiRectAndKeepsTextureAndGeometry" classname="BeybladeCombat.Tests.DisplayBoundPreviewTests" runstate="Runnable" seed="1775025474" result="Passed" start-time="2026-12-03 09:23:47Z" end-time="2026-12-03 09:23:47Z" duration="0.077784" asserts="0">
+              <properties>
+                <property name="_JOINTYPE" value="UnityCombinatorial" />
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+            </test-case>
+          </test-suite>
+          <test-suite type="TestFixture" id="1022" name="EighthPassHudNavigationTests" fullname="BeybladeCombat.Tests.EighthPassHudNavigationTests" classname="BeybladeCombat.Tests.EighthPassHudNavigationTests" runstate="Runnable" testcasecount="2" result="Passed" start-time="2026-12-03 09:23:47Z" end-time="2026-12-03 09:23:47Z" duration="0.462144" total="2" passed="2" failed="0" inconclusive="0" skipped="0" asserts="0">
+            <properties />
+            <test-case id="1024" name="EncounterDisabledActionsDoNotStrandFocusAndRemainReachableForReading" fullname="BeybladeCombat.Tests.EighthPassHudNavigationTests.EncounterDisabledActionsDoNotStrandFocusAndRemainReachableForReading" methodname="EncounterDisabledActionsDoNotStrandFocusAndRemainReachableForReading" classname="BeybladeCombat.Tests.EighthPassHudNavigationTests" runstate="Runnable" seed="505143872" result="Passed" start-time="2026-12-03 09:23:47Z" end-time="2026-12-03 09:23:47Z" duration="0.153707" asserts="0">
+              <properties>
+                <property name="_JOINTYPE" value="UnityCombinatorial" />
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+            </test-case>
+            <test-case id="1023" name="LongResultAndComparisonTextCanBePagedWithPinnedActionsAndInspectionRestoresScroll" fullname="BeybladeCombat.Tests.EighthPassHudNavigationTests.LongResultAndComparisonTextCanBePagedWithPinnedActionsAndInspectionRestoresScroll" methodname="LongResultAndComparisonTextCanBePagedWithPinnedActionsAndInspectionRestoresScroll" classname="BeybladeCombat.Tests.EighthPassHudNavigationTests" runstate="Runnable" seed="77552258" result="Passed" start-time="2026-12-03 09:23:47Z" end-time="2026-12-03 09:23:47Z" duration="0.304987" asserts="0">
+              <properties>
+                <property name="_JOINTYPE" value="UnityCombinatorial" />
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+            </test-case>
+          </test-suite>
+          <test-suite type="TestFixture" id="1025" name="EighthPassLabAudioTests" fullname="BeybladeCombat.Tests.EighthPassLabAudioTests" classname="BeybladeCombat.Tests.EighthPassLabAudioTests" runstate="Runnable" testcasecount="2" result="Passed" start-time="2026-12-03 09:23:47Z" end-time="2026-12-03 09:23:48Z" duration="0.714980" total="2" passed="2" failed="0" inconclusive="0" skipped="0" asserts="0">
+            <properties />
+            <test-case id="1026" name="LabPause_CutsPriorCombatTails_AndSingleStepsObserveOnlyNewLanding" fullname="BeybladeCombat.Tests.EighthPassLabAudioTests.LabPause_CutsPriorCombatTails_AndSingleStepsObserveOnlyNewLanding" methodname="LabPause_CutsPriorCombatTails_AndSingleStepsObserveOnlyNewLanding" classname="BeybladeCombat.Tests.EighthPassLabAudioTests" runstate="Runnable" seed="639445910" result="Passed" start-time="2026-12-03 09:23:47Z" end-time="2026-12-03 09:23:48Z" duration="0.398755" asserts="0">
+              <properties>
+                <property name="_JOINTYPE" value="UnityCombinatorial" />
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+            </test-case>
+            <test-case id="1027" name="LabResume_PreservesFirstActualPostResumeLanding_AndAbandonmentResetsMode" fullname="BeybladeCombat.Tests.EighthPassLabAudioTests.LabResume_PreservesFirstActualPostResumeLanding_AndAbandonmentResetsMode" methodname="LabResume_PreservesFirstActualPostResumeLanding_AndAbandonmentResetsMode" classname="BeybladeCombat.Tests.EighthPassLabAudioTests" runstate="Runnable" seed="1876013713" result="Passed" start-time="2026-12-03 09:23:48Z" end-time="2026-12-03 09:23:48Z" duration="0.311216" asserts="0">
+              <properties>
+                <property name="_JOINTYPE" value="UnityCombinatorial" />
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+            </test-case>
+          </test-suite>
+          <test-suite type="TestFixture" id="1028" name="FifthPassArenaArtTests" fullname="BeybladeCombat.Tests.FifthPassArenaArtTests" classname="BeybladeCombat.Tests.FifthPassArenaArtTests" runstate="Runnable" testcasecount="3" result="Passed" start-time="2026-12-03 09:23:48Z" end-time="2026-12-03 09:23:49Z" duration="1.068590" total="3" passed="3" failed="0" inconclusive="0" skipped="0" asserts="0">
+            <properties />
+            <test-case id="1031" name="AuthoritativeHeight_RendersAboveBowlAndReturnsToGround_IncludingReplay" fullname="BeybladeCombat.Tests.FifthPassArenaArtTests.AuthoritativeHeight_RendersAboveBowlAndReturnsToGround_IncludingReplay" methodname="AuthoritativeHeight_RendersAboveBowlAndReturnsToGround_IncludingReplay" classname="BeybladeCombat.Tests.FifthPassArenaArtTests" runstate="Runnable" seed="98352501" result="Passed" start-time="2026-12-03 09:23:48Z" end-time="2026-12-03 09:23:48Z" duration="0.066282" asserts="0">
+              <properties>
+                <property name="_JOINTYPE" value="UnityCombinatorial" />
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+            </test-case>
+            <test-case id="1030" name="CosmeticDefinitions_RouteToDistinctPools_AndRespectReducedMotion" fullname="BeybladeCombat.Tests.FifthPassArenaArtTests.CosmeticDefinitions_RouteToDistinctPools_AndRespectReducedMotion" methodname="CosmeticDefinitions_RouteToDistinctPools_AndRespectReducedMotion" classname="BeybladeCombat.Tests.FifthPassArenaArtTests" runstate="Runnable" seed="1959268741" result="Passed" start-time="2026-12-03 09:23:48Z" end-time="2026-12-03 09:23:49Z" duration="0.895969" asserts="0">
+              <properties>
+                <property name="_JOINTYPE" value="UnityCombinatorial" />
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+            </test-case>
+            <test-case id="1029" name="ImportedStadiumIdentity_OneCorrectPropAtAuthoredScaleAndPivot" fullname="BeybladeCombat.Tests.FifthPassArenaArtTests.ImportedStadiumIdentity_OneCorrectPropAtAuthoredScaleAndPivot" methodname="ImportedStadiumIdentity_OneCorrectPropAtAuthoredScaleAndPivot" classname="BeybladeCombat.Tests.FifthPassArenaArtTests" runstate="Runnable" seed="1017653553" result="Passed" start-time="2026-12-03 09:23:49Z" end-time="2026-12-03 09:23:49Z" duration="0.102438" asserts="0">
+              <properties>
+                <property name="_JOINTYPE" value="UnityCombinatorial" />
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+            </test-case>
+          </test-suite>
+          <test-suite type="TestFixture" id="1032" name="HudAccessibilityRuntimeTests" fullname="BeybladeCombat.Tests.HudAccessibilityRuntimeTests" classname="BeybladeCombat.Tests.HudAccessibilityRuntimeTests" runstate="Runnable" testcasecount="6" result="Passed" start-time="2026-12-03 09:23:49Z" end-time="2026-12-03 09:23:50Z" duration="1.142296" total="6" passed="6" failed="0" inconclusive="0" skipped="0" asserts="0">
+            <properties />
+            <test-case id="1036" name="FocusIsVisibleIndependentOfEventSystemAndDispatchesCurrentPooledLabel" fullname="BeybladeCombat.Tests.HudAccessibilityRuntimeTests.FocusIsVisibleIndependentOfEventSystemAndDispatchesCurrentPooledLabel" methodname="FocusIsVisibleIndependentOfEventSystemAndDispatchesCurrentPooledLabel" classname="BeybladeCombat.Tests.HudAccessibilityRuntimeTests" runstate="Runnable" seed="1917011141" result="Passed" start-time="2026-12-03 09:23:49Z" end-time="2026-12-03 09:23:49Z" duration="0.052598" asserts="0">
+              <properties>
+                <property name="_JOINTYPE" value="UnityCombinatorial" />
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+            </test-case>
+            <test-case id="1035" name="RebuiltSetupRetainsSelectorFocusAndPointerReachAtBothScales" fullname="BeybladeCombat.Tests.HudAccessibilityRuntimeTests.RebuiltSetupRetainsSelectorFocusAndPointerReachAtBothScales" methodname="RebuiltSetupRetainsSelectorFocusAndPointerReachAtBothScales" classname="BeybladeCombat.Tests.HudAccessibilityRuntimeTests" runstate="Runnable" seed="2069318467" result="Passed" start-time="2026-12-03 09:23:49Z" end-time="2026-12-03 09:23:50Z" duration="0.650579" asserts="0">
+              <properties>
+                <property name="_JOINTYPE" value="UnityCombinatorial" />
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+            </test-case>
+            <test-case id="1038" name="ReservedKeyboardChordNeverUsesGameplaySubmitOrMovementKeys" fullname="BeybladeCombat.Tests.HudAccessibilityRuntimeTests.ReservedKeyboardChordNeverUsesGameplaySubmitOrMovementKeys" methodname="ReservedKeyboardChordNeverUsesGameplaySubmitOrMovementKeys" classname="BeybladeCombat.Tests.HudAccessibilityRuntimeTests" runstate="Runnable" seed="557626647" result="Passed" start-time="2026-12-03 09:23:50Z" end-time="2026-12-03 09:23:50Z" duration="0.065819" asserts="0">
+              <properties>
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+            </test-case>
+            <test-case id="1037" name="ScaledHighContrastAndTacticalFeedbackRemainReadableAndDoNotLeakIntoReplay" fullname="BeybladeCombat.Tests.HudAccessibilityRuntimeTests.ScaledHighContrastAndTacticalFeedbackRemainReadableAndDoNotLeakIntoReplay" methodname="ScaledHighContrastAndTacticalFeedbackRemainReadableAndDoNotLeakIntoReplay" classname="BeybladeCombat.Tests.HudAccessibilityRuntimeTests" runstate="Runnable" seed="1833158981" result="Passed" start-time="2026-12-03 09:23:50Z" end-time="2026-12-03 09:23:50Z" duration="0.049149" asserts="0">
+              <properties>
+                <property name="_JOINTYPE" value="UnityCombinatorial" />
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+            </test-case>
+            <test-case id="1034" name="SetupDirectionalNavigationScrollsEveryActionIntoPointerReachAtBothScales" fullname="BeybladeCombat.Tests.HudAccessibilityRuntimeTests.SetupDirectionalNavigationScrollsEveryActionIntoPointerReachAtBothScales" methodname="SetupDirectionalNavigationScrollsEveryActionIntoPointerReachAtBothScales" classname="BeybladeCombat.Tests.HudAccessibilityRuntimeTests" runstate="Runnable" seed="67209526" result="Passed" start-time="2026-12-03 09:23:50Z" end-time="2026-12-03 09:23:50Z" duration="0.247210" asserts="0">
+              <properties>
+                <property name="_JOINTYPE" value="UnityCombinatorial" />
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+            </test-case>
+            <test-case id="1033" name="SetupPrimaryActionsStayOutsideScrollAtHighContrastAndResetOnMenu" fullname="BeybladeCombat.Tests.HudAccessibilityRuntimeTests.SetupPrimaryActionsStayOutsideScrollAtHighContrastAndResetOnMenu" methodname="SetupPrimaryActionsStayOutsideScrollAtHighContrastAndResetOnMenu" classname="BeybladeCombat.Tests.HudAccessibilityRuntimeTests" runstate="Runnable" seed="1579023219" result="Passed" start-time="2026-12-03 09:23:50Z" end-time="2026-12-03 09:23:50Z" duration="0.069686" asserts="0">
+              <properties>
+                <property name="_JOINTYPE" value="UnityCombinatorial" />
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+            </test-case>
+          </test-suite>
+          <test-suite type="TestFixture" id="1039" name="HudArenaContextRuntimeTests" fullname="BeybladeCombat.Tests.HudArenaContextRuntimeTests" classname="BeybladeCombat.Tests.HudArenaContextRuntimeTests" runstate="Runnable" testcasecount="3" result="Passed" start-time="2026-12-03 09:23:50Z" end-time="2026-12-03 09:23:51Z" duration="0.912343" total="3" passed="3" failed="0" inconclusive="0" skipped="0" asserts="0">
+            <properties />
+            <test-case id="1040" name="ArenaInspectionRemovesDimmerAndPanelAndRestoresResultsWithoutDispatch" fullname="BeybladeCombat.Tests.HudArenaContextRuntimeTests.ArenaInspectionRemovesDimmerAndPanelAndRestoresResultsWithoutDispatch" methodname="ArenaInspectionRemovesDimmerAndPanelAndRestoresResultsWithoutDispatch" classname="BeybladeCombat.Tests.HudArenaContextRuntimeTests" runstate="Runnable" seed="2035325308" result="Passed" start-time="2026-12-03 09:23:50Z" end-time="2026-12-03 09:23:50Z" duration="0.140953" asserts="0">
+              <properties>
+                <property name="_JOINTYPE" value="UnityCombinatorial" />
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+            </test-case>
+            <test-case id="1042" name="EightReplayButtonsStayReachableInTwoRowsAtBothScales" fullname="BeybladeCombat.Tests.HudArenaContextRuntimeTests.EightReplayButtonsStayReachableInTwoRowsAtBothScales" methodname="EightReplayButtonsStayReachableInTwoRowsAtBothScales" classname="BeybladeCombat.Tests.HudArenaContextRuntimeTests" runstate="Runnable" seed="426217825" result="Passed" start-time="2026-12-03 09:23:50Z" end-time="2026-12-03 09:23:50Z" duration="0.081739" asserts="0">
+              <properties>
+                <property name="_JOINTYPE" value="UnityCombinatorial" />
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+            </test-case>
+            <test-case id="1041" name="LabGroupShortcutsExposeControlsAndKeepDisabledReasonsAcrossRebuilds" fullname="BeybladeCombat.Tests.HudArenaContextRuntimeTests.LabGroupShortcutsExposeControlsAndKeepDisabledReasonsAcrossRebuilds" methodname="LabGroupShortcutsExposeControlsAndKeepDisabledReasonsAcrossRebuilds" classname="BeybladeCombat.Tests.HudArenaContextRuntimeTests" runstate="Runnable" seed="1611292013" result="Passed" start-time="2026-12-03 09:23:50Z" end-time="2026-12-03 09:23:51Z" duration="0.683930" asserts="0">
+              <properties>
+                <property name="_JOINTYPE" value="UnityCombinatorial" />
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+            </test-case>
+          </test-suite>
+          <test-suite type="TestFixture" id="1043" name="HudAvailabilityRuntimeTests" fullname="BeybladeCombat.Tests.HudAvailabilityRuntimeTests" classname="BeybladeCombat.Tests.HudAvailabilityRuntimeTests" runstate="Runnable" testcasecount="2" result="Passed" start-time="2026-12-03 09:23:51Z" end-time="2026-12-03 09:23:51Z" duration="0.198040" total="2" passed="2" failed="0" inconclusive="0" skipped="0" asserts="0">
+            <properties />
+            <test-case id="1044" name="DisabledMenuActionsRetainLabelReasonSkipFocusAndRejectDispatchAtBothScales" fullname="BeybladeCombat.Tests.HudAvailabilityRuntimeTests.DisabledMenuActionsRetainLabelReasonSkipFocusAndRejectDispatchAtBothScales" methodname="DisabledMenuActionsRetainLabelReasonSkipFocusAndRejectDispatchAtBothScales" classname="BeybladeCombat.Tests.HudAvailabilityRuntimeTests" runstate="Runnable" seed="924136911" result="Passed" start-time="2026-12-03 09:23:51Z" end-time="2026-12-03 09:23:51Z" duration="0.149083" asserts="0">
+              <properties>
+                <property name="_JOINTYPE" value="UnityCombinatorial" />
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+            </test-case>
+            <test-case id="1045" name="SixLiveControlsAndFourLineLabMeasurementsHaveSeparateBoundsAtBothScales" fullname="BeybladeCombat.Tests.HudAvailabilityRuntimeTests.SixLiveControlsAndFourLineLabMeasurementsHaveSeparateBoundsAtBothScales" methodname="SixLiveControlsAndFourLineLabMeasurementsHaveSeparateBoundsAtBothScales" classname="BeybladeCombat.Tests.HudAvailabilityRuntimeTests" runstate="Runnable" seed="1340277215" result="Passed" start-time="2026-12-03 09:23:51Z" end-time="2026-12-03 09:23:51Z" duration="0.044214" asserts="0">
+              <properties>
+                <property name="_JOINTYPE" value="UnityCombinatorial" />
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+            </test-case>
+          </test-suite>
+          <test-suite type="TestFixture" id="1046" name="ImpactHudFeedbackTests" fullname="BeybladeCombat.Tests.ImpactHudFeedbackTests" classname="BeybladeCombat.Tests.ImpactHudFeedbackTests" runstate="Runnable" testcasecount="2" result="Passed" start-time="2026-12-03 09:23:51Z" end-time="2026-12-03 09:23:51Z" duration="0.051416" total="2" passed="2" failed="0" inconclusive="0" skipped="0" asserts="0">
+            <properties />
+            <test-case id="1047" name="ActualContactTiers_UseBoundedSingleTagAndEdgePulse" fullname="BeybladeCombat.Tests.ImpactHudFeedbackTests.ActualContactTiers_UseBoundedSingleTagAndEdgePulse" methodname="ActualContactTiers_UseBoundedSingleTagAndEdgePulse" classname="BeybladeCombat.Tests.ImpactHudFeedbackTests" runstate="Runnable" seed="1608919638" result="Passed" start-time="2026-12-03 09:23:51Z" end-time="2026-12-03 09:23:51Z" duration="0.029315" asserts="0">
+              <properties>
+                <property name="_JOINTYPE" value="UnityCombinatorial" />
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+            </test-case>
+            <test-case id="1048" name="SettingsAndLifecycle_ClearAndReuseNoninteractiveSafeRegions" fullname="BeybladeCombat.Tests.ImpactHudFeedbackTests.SettingsAndLifecycle_ClearAndReuseNoninteractiveSafeRegions" methodname="SettingsAndLifecycle_ClearAndReuseNoninteractiveSafeRegions" classname="BeybladeCombat.Tests.ImpactHudFeedbackTests" runstate="Runnable" seed="1204568781" result="Passed" start-time="2026-12-03 09:23:51Z" end-time="2026-12-03 09:23:51Z" duration="0.018182" asserts="0">
+              <properties>
+                <property name="_JOINTYPE" value="UnityCombinatorial" />
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+            </test-case>
+          </test-suite>
+          <test-suite type="TestFixture" id="1054" name="ImpactParticlesTests" fullname="BeybladeCombat.Tests.ImpactParticlesTests" classname="BeybladeCombat.Tests.ImpactParticlesTests" runstate="Runnable" testcasecount="2" result="Passed" start-time="2026-12-03 09:23:51Z" end-time="2026-12-03 09:23:51Z" duration="0.045007" total="2" passed="2" failed="0" inconclusive="0" skipped="0" asserts="0">
+            <properties />
+            <test-case id="1055" name="ImpulseTiersPoolBoundsAndLifecycle" fullname="BeybladeCombat.Tests.ImpactParticlesTests.ImpulseTiersPoolBoundsAndLifecycle" methodname="ImpulseTiersPoolBoundsAndLifecycle" classname="BeybladeCombat.Tests.ImpactParticlesTests" runstate="Runnable" seed="7108993" result="Passed" start-time="2026-12-03 09:23:51Z" end-time="2026-12-03 09:23:51Z" duration="0.019131" asserts="0">
+              <properties>
+                <property name="_JOINTYPE" value="UnityCombinatorial" />
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+            </test-case>
+            <test-case id="1056" name="WallScatterAndActualRadialSurfaceBounce" fullname="BeybladeCombat.Tests.ImpactParticlesTests.WallScatterAndActualRadialSurfaceBounce" methodname="WallScatterAndActualRadialSurfaceBounce" classname="BeybladeCombat.Tests.ImpactParticlesTests" runstate="Runnable" seed="266021688" result="Passed" start-time="2026-12-03 09:23:51Z" end-time="2026-12-03 09:23:51Z" duration="0.022577" asserts="0">
+              <properties>
+                <property name="_JOINTYPE" value="UnityCombinatorial" />
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+            </test-case>
+          </test-suite>
+          <test-suite type="TestFixture" id="1057" name="IndexedContactPresentationTests" fullname="BeybladeCombat.Tests.IndexedContactPresentationTests" classname="BeybladeCombat.Tests.IndexedContactPresentationTests" runstate="Runnable" testcasecount="2" result="Passed" start-time="2026-12-03 09:23:51Z" end-time="2026-12-03 09:23:52Z" duration="0.750867" total="2" passed="2" failed="0" inconclusive="0" skipped="0" asserts="0">
+            <properties />
+            <test-case id="1059" name="HeavyContactPreemptsLightWithoutAddingAudioVoices" fullname="BeybladeCombat.Tests.IndexedContactPresentationTests.HeavyContactPreemptsLightWithoutAddingAudioVoices" methodname="HeavyContactPreemptsLightWithoutAddingAudioVoices" classname="BeybladeCombat.Tests.IndexedContactPresentationTests" runstate="Runnable" seed="1250607035" result="Passed" start-time="2026-12-03 09:23:51Z" end-time="2026-12-03 09:23:52Z" duration="0.324380" asserts="0">
+              <properties>
+                <property name="_JOINTYPE" value="UnityCombinatorial" />
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+            </test-case>
+            <test-case id="1058" name="RealEightTopImpactShowsContactPoseThenHoldsWhileSimulationContinues" fullname="BeybladeCombat.Tests.IndexedContactPresentationTests.RealEightTopImpactShowsContactPoseThenHoldsWhileSimulationContinues" methodname="RealEightTopImpactShowsContactPoseThenHoldsWhileSimulationContinues" classname="BeybladeCombat.Tests.IndexedContactPresentationTests" runstate="Runnable" seed="978897738" result="Passed" start-time="2026-12-03 09:23:52Z" end-time="2026-12-03 09:23:52Z" duration="0.423837" asserts="0">
+              <properties>
+                <property name="_JOINTYPE" value="UnityCombinatorial" />
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+            </test-case>
+          </test-suite>
+          <test-suite type="TestFixture" id="1060" name="MatchCinematicBannerTests" fullname="BeybladeCombat.Tests.MatchCinematicBannerTests" classname="BeybladeCombat.Tests.MatchCinematicBannerTests" runstate="Runnable" testcasecount="3" result="Passed" start-time="2026-12-03 09:23:52Z" end-time="2026-12-03 09:23:52Z" duration="0.065185" total="3" passed="3" failed="0" inconclusive="0" skipped="0" asserts="0">
+            <properties />
+            <test-case id="1063" name="NoninteractiveOverlay_ReusesGraphics_AndReducedMotionIsStatic" fullname="BeybladeCombat.Tests.MatchCinematicBannerTests.NoninteractiveOverlay_ReusesGraphics_AndReducedMotionIsStatic" methodname="NoninteractiveOverlay_ReusesGraphics_AndReducedMotionIsStatic" classname="BeybladeCombat.Tests.MatchCinematicBannerTests" runstate="Runnable" seed="1898572871" result="Passed" start-time="2026-12-03 09:23:52Z" end-time="2026-12-03 09:23:52Z" duration="0.023946" asserts="0">
+              <properties>
+                <property name="_JOINTYPE" value="UnityCombinatorial" />
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+            </test-case>
+            <test-case id="1062" name="RealPhases_ExpireWithoutInventedCountdown_AndRepeatIsIdempotent" fullname="BeybladeCombat.Tests.MatchCinematicBannerTests.RealPhases_ExpireWithoutInventedCountdown_AndRepeatIsIdempotent" methodname="RealPhases_ExpireWithoutInventedCountdown_AndRepeatIsIdempotent" classname="BeybladeCombat.Tests.MatchCinematicBannerTests" runstate="Runnable" seed="1279043304" result="Passed" start-time="2026-12-03 09:23:52Z" end-time="2026-12-03 09:23:52Z" duration="0.018204" asserts="0">
+              <properties>
+                <property name="_JOINTYPE" value="UnityCombinatorial" />
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+            </test-case>
+            <test-case id="1061" name="TerminalPoolDisablesAndReleasesRuntimeChildren" fullname="BeybladeCombat.Tests.MatchCinematicBannerTests.TerminalPoolDisablesAndReleasesRuntimeChildren" methodname="TerminalPoolDisablesAndReleasesRuntimeChildren" classname="BeybladeCombat.Tests.MatchCinematicBannerTests" runstate="Runnable" seed="1092516780" result="Passed" start-time="2026-12-03 09:23:52Z" end-time="2026-12-03 09:23:52Z" duration="0.020294" asserts="0">
+              <properties>
+                <property name="_JOINTYPE" value="UnityCombinatorial" />
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+            </test-case>
+          </test-suite>
+          <test-suite type="TestFixture" id="1049" name="MenuVisualThemeTests" fullname="BeybladeCombat.Tests.MenuVisualThemeTests" classname="BeybladeCombat.Tests.MenuVisualThemeTests" runstate="Runnable" testcasecount="2" result="Passed" start-time="2026-12-03 09:23:52Z" end-time="2026-12-03 09:23:52Z" duration="0.094082" total="2" passed="2" failed="0" inconclusive="0" skipped="0" asserts="0">
+            <properties />
+            <test-case id="1050" name="DecorationKeepsActionsAndNativeFocusWhileAnimatingOnlyAccent" fullname="BeybladeCombat.Tests.MenuVisualThemeTests.DecorationKeepsActionsAndNativeFocusWhileAnimatingOnlyAccent" methodname="DecorationKeepsActionsAndNativeFocusWhileAnimatingOnlyAccent" classname="BeybladeCombat.Tests.MenuVisualThemeTests" runstate="Runnable" seed="1128648315" result="Passed" start-time="2026-12-03 09:23:52Z" end-time="2026-12-03 09:23:52Z" duration="0.048016" asserts="0">
+              <properties>
+                <property name="_JOINTYPE" value="UnityCombinatorial" />
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+            </test-case>
+            <test-case id="1051" name="ReducedMotionContrastAndArenaExposurePreserveTheBackdropContract" fullname="BeybladeCombat.Tests.MenuVisualThemeTests.ReducedMotionContrastAndArenaExposurePreserveTheBackdropContract" methodname="ReducedMotionContrastAndArenaExposurePreserveTheBackdropContract" classname="BeybladeCombat.Tests.MenuVisualThemeTests" runstate="Runnable" seed="1276397164" result="Passed" start-time="2026-12-03 09:23:52Z" end-time="2026-12-03 09:23:52Z" duration="0.041734" asserts="0">
+              <properties>
+                <property name="_JOINTYPE" value="UnityCombinatorial" />
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+            </test-case>
+          </test-suite>
+          <test-suite type="TestFixture" id="1066" name="MultiBeyFlowRuntimeTests" fullname="BeybladeCombat.Tests.MultiBeyFlowRuntimeTests" classname="BeybladeCombat.Tests.MultiBeyFlowRuntimeTests" runstate="Runnable" testcasecount="1" result="Passed" start-time="2026-12-03 09:23:52Z" end-time="2026-12-03 09:24:40Z" duration="47.302546" total="1" passed="1" failed="0" inconclusive="0" skipped="0" asserts="0">
+            <properties />
+            <test-case id="1067" name="ActualRematchAndNextArenaCompleteAcrossEveryCount" fullname="BeybladeCombat.Tests.MultiBeyFlowRuntimeTests.ActualRematchAndNextArenaCompleteAcrossEveryCount" methodname="ActualRematchAndNextArenaCompleteAcrossEveryCount" classname="BeybladeCombat.Tests.MultiBeyFlowRuntimeTests" runstate="Runnable" seed="691727089" result="Passed" start-time="2026-12-03 09:23:52Z" end-time="2026-12-03 09:24:40Z" duration="47.299239" asserts="0">
+              <properties>
+                <property name="_JOINTYPE" value="UnityCombinatorial" />
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+              <output><![CDATA[MULTIBEY_FLOW count=2 arena=standard seconds=138.0792 winner=1 id=8553d21bef684df5acab81fe2788bbfc
+MULTIBEY_FLOW count=2 arena=standard seconds=138.0792 winner=1 id=a11a6d8dfe0a4a5d92b490480e64ac69
+MULTIBEY_FLOW count=2 arena=attack seconds=155.0875 winner=1 id=8bdfff2517184aae90b2758075dc43ce
+MULTIBEY_FLOW count=3 arena=attack seconds=141.0833 winner=1 id=9d01b1160f294e34937e0d5c30ac7fa4
+MULTIBEY_FLOW count=3 arena=attack seconds=141.0833 winner=1 id=d14510730f494411b298b74ba759dcf6
+MULTIBEY_FLOW count=3 arena=standard seconds=112.5375 winner=1 id=2b0936a2fca44c35b9b85c790310d0ad
+MULTIBEY_FLOW count=4 arena=standard seconds=156.1292 winner=1 id=9f985c130c584b8fb09d13736ca27cda
+MULTIBEY_FLOW count=4 arena=standard seconds=156.1292 winner=1 id=59ca9eabc76c4b9db3aee5226e8e606d
+MULTIBEY_FLOW count=4 arena=attack seconds=176.75 winner=1 id=dc0f915181e04a32ba952369e7e823eb
+MULTIBEY_FLOW count=5 arena=attack seconds=167.2417 winner=1 id=0d90f81a3f0245ef9826ee8d59efc961
+MULTIBEY_FLOW count=5 arena=attack seconds=167.2417 winner=1 id=bfe56a6bd313475897f58a2b99ee748f
+MULTIBEY_FLOW count=5 arena=standard seconds=135.1833 winner=1 id=2bcff594e0bb4d4db83a9cfd8b2c9d11
+MULTIBEY_FLOW count=6 arena=standard seconds=144.4292 winner=1 id=6bc79887fe464c1b992b858d7515abe5
+MULTIBEY_FLOW count=6 arena=standard seconds=144.4292 winner=1 id=b3753f34cf1f44e0b374c56bfd84a404
+MULTIBEY_FLOW count=6 arena=attack seconds=182.3292 winner=1 id=628e33400ae44320a126f6fa2add82b0
+MULTIBEY_FLOW count=7 arena=attack seconds=233.1167 winner=6 id=d5bf47e688e24ba08d427099c52d32cc
+MULTIBEY_FLOW count=7 arena=attack seconds=233.1167 winner=6 id=3d3b34f904da4a0eb461e60b3a03689a
+MULTIBEY_FLOW count=7 arena=standard seconds=183.6333 winner=1 id=70e1a2cc46d0488aaeec87a1e35844d3
+MULTIBEY_FLOW count=8 arena=standard seconds=131.1375 winner=1 id=ca1f0dc7acf54abdbe2cc293a57354f5
+MULTIBEY_FLOW count=8 arena=standard seconds=131.1375 winner=1 id=4fef9395bb3e4269823b8d069a372c05
+MULTIBEY_FLOW count=8 arena=attack seconds=222.6292 winner=6 id=f178efd5ac5b40088d7a11fbc23320ef
+]]></output>
+            </test-case>
+          </test-suite>
+          <test-suite type="TestFixture" id="1068" name="MultiBeyImpactRuntimeTests" fullname="BeybladeCombat.Tests.MultiBeyImpactRuntimeTests" classname="BeybladeCombat.Tests.MultiBeyImpactRuntimeTests" runstate="Runnable" testcasecount="1" result="Passed" start-time="2026-12-03 09:24:40Z" end-time="2026-12-03 09:24:40Z" duration="0.018370" total="1" passed="1" failed="0" inconclusive="0" skipped="0" asserts="0">
+            <properties />
+            <test-case id="1069" name="AttackKnocksStaminaFartherThanReverseAndLosesLessRpmOnCleanHit" fullname="BeybladeCombat.Tests.MultiBeyImpactRuntimeTests.AttackKnocksStaminaFartherThanReverseAndLosesLessRpmOnCleanHit" methodname="AttackKnocksStaminaFartherThanReverseAndLosesLessRpmOnCleanHit" classname="BeybladeCombat.Tests.MultiBeyImpactRuntimeTests" runstate="Runnable" seed="398878733" result="Passed" start-time="2026-12-03 09:24:40Z" end-time="2026-12-03 09:24:40Z" duration="0.014185" asserts="0">
+              <properties>
+                <property name="_JOINTYPE" value="UnityCombinatorial" />
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+              <output><![CDATA[MULTIBEY_IMPACT attackDisplacement=0.6215 reverseDisplacement=0.2758 attackLoss=291.7 victimLoss=628.5 impulse=0.190546
+]]></output>
+            </test-case>
+          </test-suite>
+          <test-suite type="TestFixture" id="1070" name="NinthPassCinematicAudioTests" fullname="BeybladeCombat.Tests.NinthPassCinematicAudioTests" classname="BeybladeCombat.Tests.NinthPassCinematicAudioTests" runstate="Runnable" testcasecount="2" result="Passed" start-time="2026-12-03 09:24:40Z" end-time="2026-12-03 09:24:41Z" duration="0.914503" total="2" passed="2" failed="0" inconclusive="0" skipped="0" asserts="0">
+            <properties />
+            <test-case id="1071" name="GeneratedCues_HaveDistinctPartialStructureAndHeadroom" fullname="BeybladeCombat.Tests.NinthPassCinematicAudioTests.GeneratedCues_HaveDistinctPartialStructureAndHeadroom" methodname="GeneratedCues_HaveDistinctPartialStructureAndHeadroom" classname="BeybladeCombat.Tests.NinthPassCinematicAudioTests" runstate="Runnable" seed="256016948" result="Passed" start-time="2026-12-03 09:24:40Z" end-time="2026-12-03 09:24:40Z" duration="0.611256" asserts="0">
+              <properties>
+                <property name="_JOINTYPE" value="UnityCombinatorial" />
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+            </test-case>
+            <test-case id="1072" name="WhooshRespondsToMotionWithinGainBudget_AndRespectsExistingLifecycle" fullname="BeybladeCombat.Tests.NinthPassCinematicAudioTests.WhooshRespondsToMotionWithinGainBudget_AndRespectsExistingLifecycle" methodname="WhooshRespondsToMotionWithinGainBudget_AndRespectsExistingLifecycle" classname="BeybladeCombat.Tests.NinthPassCinematicAudioTests" runstate="Runnable" seed="769789965" result="Passed" start-time="2026-12-03 09:24:40Z" end-time="2026-12-03 09:24:41Z" duration="0.299531" asserts="0">
+              <properties>
+                <property name="_JOINTYPE" value="UnityCombinatorial" />
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+            </test-case>
+          </test-suite>
+          <test-suite type="TestFixture" id="1073" name="NinthPassHomeHudTests" fullname="BeybladeCombat.Tests.NinthPassHomeHudTests" classname="BeybladeCombat.Tests.NinthPassHomeHudTests" runstate="Runnable" testcasecount="2" result="Passed" start-time="2026-12-03 09:24:41Z" end-time="2026-12-03 09:24:41Z" duration="0.267851" total="2" passed="2" failed="0" inconclusive="0" skipped="0" asserts="0">
+            <properties />
+            <test-case id="1074" name="LiveHomePreservesExactActionsAndNavigableRaycastableControlsAtBothScales" fullname="BeybladeCombat.Tests.NinthPassHomeHudTests.LiveHomePreservesExactActionsAndNavigableRaycastableControlsAtBothScales" methodname="LiveHomePreservesExactActionsAndNavigableRaycastableControlsAtBothScales" classname="BeybladeCombat.Tests.NinthPassHomeHudTests" runstate="Runnable" seed="659536044" result="Passed" start-time="2026-12-03 09:24:41Z" end-time="2026-12-03 09:24:41Z" duration="0.139294" asserts="0">
+              <properties>
+                <property name="_JOINTYPE" value="UnityCombinatorial" />
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+            </test-case>
+            <test-case id="1075" name="ShopPricesAndFirstInspectionAreVisibleWithPinnedReturnAtBothScales" fullname="BeybladeCombat.Tests.NinthPassHomeHudTests.ShopPricesAndFirstInspectionAreVisibleWithPinnedReturnAtBothScales" methodname="ShopPricesAndFirstInspectionAreVisibleWithPinnedReturnAtBothScales" classname="BeybladeCombat.Tests.NinthPassHomeHudTests" runstate="Runnable" seed="2004404962" result="Passed" start-time="2026-12-03 09:24:41Z" end-time="2026-12-03 09:24:41Z" duration="0.124742" asserts="0">
+              <properties>
+                <property name="_JOINTYPE" value="UnityCombinatorial" />
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+            </test-case>
+          </test-suite>
+          <test-suite type="TestFixture" id="1076" name="NinthPassVenueTests" fullname="BeybladeCombat.Tests.NinthPassVenueTests" classname="BeybladeCombat.Tests.NinthPassVenueTests" runstate="Runnable" testcasecount="8" result="Passed" start-time="2026-12-03 09:24:41Z" end-time="2026-12-03 09:24:42Z" duration="1.445492" total="8" passed="8" failed="0" inconclusive="0" skipped="0" asserts="0">
+            <properties />
+            <test-case id="1081" name="AllArenaThemesBindRealMeshesAndBoundSurfaceEffects" fullname="BeybladeCombat.Tests.NinthPassVenueTests.AllArenaThemesBindRealMeshesAndBoundSurfaceEffects" methodname="AllArenaThemesBindRealMeshesAndBoundSurfaceEffects" classname="BeybladeCombat.Tests.NinthPassVenueTests" runstate="Runnable" seed="481004221" result="Passed" start-time="2026-12-03 09:24:41Z" end-time="2026-12-03 09:24:41Z" duration="0.265824" asserts="0">
+              <properties>
+                <property name="_JOINTYPE" value="UnityCombinatorial" />
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+            </test-case>
+            <test-case id="1079" name="ImpactPresentationIsBoundedAndClearsAtLifecycleBoundaries" fullname="BeybladeCombat.Tests.NinthPassVenueTests.ImpactPresentationIsBoundedAndClearsAtLifecycleBoundaries" methodname="ImpactPresentationIsBoundedAndClearsAtLifecycleBoundaries" classname="BeybladeCombat.Tests.NinthPassVenueTests" runstate="Runnable" seed="343961634" result="Passed" start-time="2026-12-03 09:24:41Z" end-time="2026-12-03 09:24:41Z" duration="0.387096" asserts="0">
+              <properties>
+                <property name="_JOINTYPE" value="UnityCombinatorial" />
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+            </test-case>
+            <test-case id="1084" name="NaturalLabTerminalBurstAnimatesOnceButExplicitPauseClearsIt" fullname="BeybladeCombat.Tests.NinthPassVenueTests.NaturalLabTerminalBurstAnimatesOnceButExplicitPauseClearsIt" methodname="NaturalLabTerminalBurstAnimatesOnceButExplicitPauseClearsIt" classname="BeybladeCombat.Tests.NinthPassVenueTests" runstate="Runnable" seed="641579753" result="Passed" start-time="2026-12-03 09:24:41Z" end-time="2026-12-03 09:24:42Z" duration="0.125758" asserts="0">
+              <properties>
+                <property name="_JOINTYPE" value="UnityCombinatorial" />
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+            </test-case>
+            <test-case id="1078" name="PowerSurgeRendersOriginalVariantsAndRestoresWithoutSimulationChanges" fullname="BeybladeCombat.Tests.NinthPassVenueTests.PowerSurgeRendersOriginalVariantsAndRestoresWithoutSimulationChanges" methodname="PowerSurgeRendersOriginalVariantsAndRestoresWithoutSimulationChanges" classname="BeybladeCombat.Tests.NinthPassVenueTests" runstate="Runnable" seed="711775106" result="Passed" start-time="2026-12-03 09:24:42Z" end-time="2026-12-03 09:24:42Z" duration="0.212563" asserts="0">
+              <properties>
+                <property name="_JOINTYPE" value="UnityCombinatorial" />
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+            </test-case>
+            <test-case id="1077" name="ResultViewportShowsActualWinnerAndRestoresCameraOnEveryExit" fullname="BeybladeCombat.Tests.NinthPassVenueTests.ResultViewportShowsActualWinnerAndRestoresCameraOnEveryExit" methodname="ResultViewportShowsActualWinnerAndRestoresCameraOnEveryExit" classname="BeybladeCombat.Tests.NinthPassVenueTests" runstate="Runnable" seed="655622787" result="Passed" start-time="2026-12-03 09:24:42Z" end-time="2026-12-03 09:24:42Z" duration="0.078873" asserts="0">
+              <properties>
+                <property name="_JOINTYPE" value="UnityCombinatorial" />
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+            </test-case>
+            <test-case id="1080" name="TopPresentationKeepsImportedGeometryAndRespectsBattleLifecycle" fullname="BeybladeCombat.Tests.NinthPassVenueTests.TopPresentationKeepsImportedGeometryAndRespectsBattleLifecycle" methodname="TopPresentationKeepsImportedGeometryAndRespectsBattleLifecycle" classname="BeybladeCombat.Tests.NinthPassVenueTests" runstate="Runnable" seed="2079577044" result="Passed" start-time="2026-12-03 09:24:42Z" end-time="2026-12-03 09:24:42Z" duration="0.213987" asserts="0">
+              <properties>
+                <property name="_JOINTYPE" value="UnityCombinatorial" />
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+            </test-case>
+            <test-case id="1083" name="VenueDoesNotMoveRecordedTopsOrResultInspection" fullname="BeybladeCombat.Tests.NinthPassVenueTests.VenueDoesNotMoveRecordedTopsOrResultInspection" methodname="VenueDoesNotMoveRecordedTopsOrResultInspection" classname="BeybladeCombat.Tests.NinthPassVenueTests" runstate="Runnable" seed="86667202" result="Passed" start-time="2026-12-03 09:24:42Z" end-time="2026-12-03 09:24:42Z" duration="0.059145" asserts="0">
+              <properties>
+                <property name="_JOINTYPE" value="UnityCombinatorial" />
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+            </test-case>
+            <test-case id="1082" name="VenueIsStaticBatchedOutsidePlayfieldAndScopedToStage" fullname="BeybladeCombat.Tests.NinthPassVenueTests.VenueIsStaticBatchedOutsidePlayfieldAndScopedToStage" methodname="VenueIsStaticBatchedOutsidePlayfieldAndScopedToStage" classname="BeybladeCombat.Tests.NinthPassVenueTests" runstate="Runnable" seed="1376967845" result="Passed" start-time="2026-12-03 09:24:42Z" end-time="2026-12-03 09:24:42Z" duration="0.097109" asserts="0">
+              <properties>
+                <property name="_JOINTYPE" value="UnityCombinatorial" />
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+            </test-case>
+          </test-suite>
+          <test-suite type="TestFixture" id="1085" name="PrestigePreviewTests" fullname="BeybladeCombat.Tests.PrestigePreviewTests" classname="BeybladeCombat.Tests.PrestigePreviewTests" runstate="Runnable" testcasecount="3" result="Passed" start-time="2026-12-03 09:24:42Z" end-time="2026-12-03 09:24:42Z" duration="0.188129" total="3" passed="3" failed="0" inconclusive="0" skipped="0" asserts="0">
+            <properties />
+            <test-case id="1086" name="AssemblyShowcaseKeepsRealMeshHierarchyAndFramesDifferentAspects" fullname="BeybladeCombat.Tests.PrestigePreviewTests.AssemblyShowcaseKeepsRealMeshHierarchyAndFramesDifferentAspects" methodname="AssemblyShowcaseKeepsRealMeshHierarchyAndFramesDifferentAspects" classname="BeybladeCombat.Tests.PrestigePreviewTests" runstate="Runnable" seed="924979996" result="Passed" start-time="2026-12-03 09:24:42Z" end-time="2026-12-03 09:24:42Z" duration="0.091618" asserts="0">
+              <properties>
+                <property name="_JOINTYPE" value="UnityCombinatorial" />
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+            </test-case>
+            <test-case id="1087" name="OrdinaryPreviewAndFallbackDoNotLeakSceneComponentsOrCameraSettings" fullname="BeybladeCombat.Tests.PrestigePreviewTests.OrdinaryPreviewAndFallbackDoNotLeakSceneComponentsOrCameraSettings" methodname="OrdinaryPreviewAndFallbackDoNotLeakSceneComponentsOrCameraSettings" classname="BeybladeCombat.Tests.PrestigePreviewTests" runstate="Runnable" seed="2028601866" result="Passed" start-time="2026-12-03 09:24:42Z" end-time="2026-12-03 09:24:42Z" duration="0.067265" asserts="0">
+              <properties>
+                <property name="_JOINTYPE" value="UnityCombinatorial" />
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+            </test-case>
+            <test-case id="1088" name="QualityChangesReduceRealStudioWorkWithoutReplacingTheAssembly" fullname="BeybladeCombat.Tests.PrestigePreviewTests.QualityChangesReduceRealStudioWorkWithoutReplacingTheAssembly" methodname="QualityChangesReduceRealStudioWorkWithoutReplacingTheAssembly" classname="BeybladeCombat.Tests.PrestigePreviewTests" runstate="Runnable" seed="389686581" result="Passed" start-time="2026-12-03 09:24:42Z" end-time="2026-12-03 09:24:42Z" duration="0.025292" asserts="0">
+              <properties>
+                <property name="_JOINTYPE" value="UnityCombinatorial" />
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+            </test-case>
+          </test-suite>
+          <test-suite type="TestFixture" id="1052" name="PreviewStudioSwapTests" fullname="BeybladeCombat.Tests.PreviewStudioSwapTests" classname="BeybladeCombat.Tests.PreviewStudioSwapTests" runstate="Runnable" testcasecount="1" result="Passed" start-time="2026-12-03 09:24:42Z" end-time="2026-12-03 09:24:42Z" duration="0.034127" total="1" passed="1" failed="0" inconclusive="0" skipped="0" asserts="0">
+            <properties />
+            <test-case id="1053" name="RealEquipmentChangesReuseStudioAssetsAndRespectAccessibility" fullname="BeybladeCombat.Tests.PreviewStudioSwapTests.RealEquipmentChangesReuseStudioAssetsAndRespectAccessibility" methodname="RealEquipmentChangesReuseStudioAssetsAndRespectAccessibility" classname="BeybladeCombat.Tests.PreviewStudioSwapTests" runstate="Runnable" seed="1646355202" result="Passed" start-time="2026-12-03 09:24:42Z" end-time="2026-12-03 09:24:42Z" duration="0.029611" asserts="0">
+              <properties>
+                <property name="_JOINTYPE" value="UnityCombinatorial" />
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+            </test-case>
+          </test-suite>
+          <test-suite type="TestFixture" id="1089" name="SeventhPassInspectionTests" fullname="BeybladeCombat.Tests.SeventhPassInspectionTests" classname="BeybladeCombat.Tests.SeventhPassInspectionTests" runstate="Runnable" testcasecount="3" result="Passed" start-time="2026-12-03 09:24:42Z" end-time="2026-12-03 09:24:44Z" duration="1.325058" total="3" passed="3" failed="0" inconclusive="0" skipped="0" asserts="0">
+            <properties />
+            <test-case id="1090" name="FinalInspection_FramesActualBurstAndRingOutGeometry_AndResets" fullname="BeybladeCombat.Tests.SeventhPassInspectionTests.FinalInspection_FramesActualBurstAndRingOutGeometry_AndResets" methodname="FinalInspection_FramesActualBurstAndRingOutGeometry_AndResets" classname="BeybladeCombat.Tests.SeventhPassInspectionTests" runstate="Runnable" seed="907459987" result="Passed" start-time="2026-12-03 09:24:42Z" end-time="2026-12-03 09:24:43Z" duration="0.510431" asserts="0">
+              <properties>
+                <property name="_JOINTYPE" value="UnityCombinatorial" />
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+            </test-case>
+            <test-case id="1091" name="ReplayAndReducedMotion_AreIndependentOfSeekHistoryAndWallClock" fullname="BeybladeCombat.Tests.SeventhPassInspectionTests.ReplayAndReducedMotion_AreIndependentOfSeekHistoryAndWallClock" methodname="ReplayAndReducedMotion_AreIndependentOfSeekHistoryAndWallClock" classname="BeybladeCombat.Tests.SeventhPassInspectionTests" runstate="Runnable" seed="1589783411" result="Passed" start-time="2026-12-03 09:24:43Z" end-time="2026-12-03 09:24:43Z" duration="0.505787" asserts="0">
+              <properties>
+                <property name="_JOINTYPE" value="UnityCombinatorial" />
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+            </test-case>
+            <test-case id="1092" name="ReplayAudio_ClearsLiveTails_PausesCollisionOnly_AndRestartsLive" fullname="BeybladeCombat.Tests.SeventhPassInspectionTests.ReplayAudio_ClearsLiveTails_PausesCollisionOnly_AndRestartsLive" methodname="ReplayAudio_ClearsLiveTails_PausesCollisionOnly_AndRestartsLive" classname="BeybladeCombat.Tests.SeventhPassInspectionTests" runstate="Runnable" seed="1875328682" result="Passed" start-time="2026-12-03 09:24:43Z" end-time="2026-12-03 09:24:44Z" duration="0.304455" asserts="0">
+              <properties>
+                <property name="_JOINTYPE" value="UnityCombinatorial" />
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+            </test-case>
+          </test-suite>
+          <test-suite type="TestFixture" id="1093" name="SixthPassPresentationAudioTests" fullname="BeybladeCombat.Tests.SixthPassPresentationAudioTests" classname="BeybladeCombat.Tests.SixthPassPresentationAudioTests" runstate="Runnable" testcasecount="3" result="Passed" start-time="2026-12-03 09:24:44Z" end-time="2026-12-03 09:24:47Z" duration="3.129165" total="3" passed="3" failed="0" inconclusive="0" skipped="0" asserts="0">
+            <properties />
+            <test-case id="1095" name="BaselineCues_LaunchLandingAndResults_AreBoundedAndReplaySafe" fullname="BeybladeCombat.Tests.SixthPassPresentationAudioTests.BaselineCues_LaunchLandingAndResults_AreBoundedAndReplaySafe" methodname="BaselineCues_LaunchLandingAndResults_AreBoundedAndReplaySafe" classname="BeybladeCombat.Tests.SixthPassPresentationAudioTests" runstate="Runnable" seed="975458532" result="Passed" start-time="2026-12-03 09:24:44Z" end-time="2026-12-03 09:24:46Z" duration="2.355212" asserts="0">
+              <properties>
+                <property name="_JOINTYPE" value="UnityCombinatorial" />
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+            </test-case>
+            <test-case id="1096" name="ProceduralClips_RealPcmAndMixerRouting_AndBoundedAudioEvents" fullname="BeybladeCombat.Tests.SixthPassPresentationAudioTests.ProceduralClips_RealPcmAndMixerRouting_AndBoundedAudioEvents" methodname="ProceduralClips_RealPcmAndMixerRouting_AndBoundedAudioEvents" classname="BeybladeCombat.Tests.SixthPassPresentationAudioTests" runstate="Runnable" seed="557371614" result="Passed" start-time="2026-12-03 09:24:46Z" end-time="2026-12-03 09:24:47Z" duration="0.453279" asserts="0">
+              <properties>
+                <property name="_JOINTYPE" value="UnityCombinatorial" />
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+            </test-case>
+            <test-case id="1094" name="SlotMarkers_ConformToBank_AndDistinguishSlotsWithoutColor" fullname="BeybladeCombat.Tests.SixthPassPresentationAudioTests.SlotMarkers_ConformToBank_AndDistinguishSlotsWithoutColor" methodname="SlotMarkers_ConformToBank_AndDistinguishSlotsWithoutColor" classname="BeybladeCombat.Tests.SixthPassPresentationAudioTests" runstate="Runnable" seed="1952625837" result="Passed" start-time="2026-12-03 09:24:47Z" end-time="2026-12-03 09:24:47Z" duration="0.317286" asserts="0">
+              <properties>
+                <property name="_JOINTYPE" value="UnityCombinatorial" />
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+            </test-case>
+          </test-suite>
+          <test-suite type="TestFixture" id="1097" name="TenthPassCareerHudTests" fullname="BeybladeCombat.Tests.TenthPassCareerHudTests" classname="BeybladeCombat.Tests.TenthPassCareerHudTests" runstate="Runnable" testcasecount="3" result="Passed" start-time="2026-12-03 09:24:47Z" end-time="2026-12-03 09:24:47Z" duration="0.566238" total="3" passed="3" failed="0" inconclusive="0" skipped="0" asserts="0">
+            <properties />
+            <test-case id="1098" name="CareerDashboardUsesCommittedValuesAndPreservesActionsAtBothScales" fullname="BeybladeCombat.Tests.TenthPassCareerHudTests.CareerDashboardUsesCommittedValuesAndPreservesActionsAtBothScales" methodname="CareerDashboardUsesCommittedValuesAndPreservesActionsAtBothScales" classname="BeybladeCombat.Tests.TenthPassCareerHudTests" runstate="Runnable" seed="2103935812" result="Passed" start-time="2026-12-03 09:24:47Z" end-time="2026-12-03 09:24:47Z" duration="0.128455" asserts="0">
+              <properties>
+                <property name="_JOINTYPE" value="UnityCombinatorial" />
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+            </test-case>
+            <test-case id="1099" name="CupScoutingLockedEntriesAndActiveRunReflectActualDefinitions" fullname="BeybladeCombat.Tests.TenthPassCareerHudTests.CupScoutingLockedEntriesAndActiveRunReflectActualDefinitions" methodname="CupScoutingLockedEntriesAndActiveRunReflectActualDefinitions" classname="BeybladeCombat.Tests.TenthPassCareerHudTests" runstate="Runnable" seed="829316477" result="Passed" start-time="2026-12-03 09:24:47Z" end-time="2026-12-03 09:24:47Z" duration="0.298155" asserts="0">
+              <properties>
+                <property name="_JOINTYPE" value="UnityCombinatorial" />
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+            </test-case>
+            <test-case id="1100" name="RivalAndChampionshipRevealRespectCommittedOutcomeAndClearOnNavigation" fullname="BeybladeCombat.Tests.TenthPassCareerHudTests.RivalAndChampionshipRevealRespectCommittedOutcomeAndClearOnNavigation" methodname="RivalAndChampionshipRevealRespectCommittedOutcomeAndClearOnNavigation" classname="BeybladeCombat.Tests.TenthPassCareerHudTests" runstate="Runnable" seed="235187000" result="Passed" start-time="2026-12-03 09:24:47Z" end-time="2026-12-03 09:24:47Z" duration="0.134872" asserts="0">
+              <properties>
+                <property name="_JOINTYPE" value="UnityCombinatorial" />
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+            </test-case>
+          </test-suite>
+          <test-suite type="TestFixture" id="1101" name="TenthPassInputIsolationTests" fullname="BeybladeCombat.Tests.TenthPassInputIsolationTests" classname="BeybladeCombat.Tests.TenthPassInputIsolationTests" runstate="Runnable" testcasecount="4" result="Passed" start-time="2026-12-03 09:24:47Z" end-time="2026-12-03 09:24:48Z" duration="0.262746" total="4" passed="4" failed="0" inconclusive="0" skipped="0" asserts="0">
+            <properties />
+            <test-case id="1104" name="ExceptionalSetupRestoresDisabledDeviceAndUnsubscribes" fullname="BeybladeCombat.Tests.TenthPassInputIsolationTests.ExceptionalSetupRestoresDisabledDeviceAndUnsubscribes" methodname="ExceptionalSetupRestoresDisabledDeviceAndUnsubscribes" classname="BeybladeCombat.Tests.TenthPassInputIsolationTests" runstate="Runnable" seed="1023854480" result="Passed" start-time="2026-12-03 09:24:48Z" end-time="2026-12-03 09:24:48Z" duration="0.074034" asserts="0">
+              <properties>
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+            </test-case>
+            <test-case id="1105" name="ExternalEscapeCanBecomeCurrentWithoutIsolationButNotWithIt" fullname="BeybladeCombat.Tests.TenthPassInputIsolationTests.ExternalEscapeCanBecomeCurrentWithoutIsolationButNotWithIt" methodname="ExternalEscapeCanBecomeCurrentWithoutIsolationButNotWithIt" classname="BeybladeCombat.Tests.TenthPassInputIsolationTests" runstate="Runnable" seed="479964815" result="Passed" start-time="2026-12-03 09:24:48Z" end-time="2026-12-03 09:24:48Z" duration="0.068360" asserts="0">
+              <properties>
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+            </test-case>
+            <test-case id="1103" name="HotPlugAndReenableRemainIsolatedUntilCleanup" fullname="BeybladeCombat.Tests.TenthPassInputIsolationTests.HotPlugAndReenableRemainIsolatedUntilCleanup" methodname="HotPlugAndReenableRemainIsolatedUntilCleanup" classname="BeybladeCombat.Tests.TenthPassInputIsolationTests" runstate="Runnable" seed="1462925214" result="Passed" start-time="2026-12-03 09:24:48Z" end-time="2026-12-03 09:24:48Z" duration="0.054732" asserts="0">
+              <properties>
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+            </test-case>
+            <test-case id="1102" name="IsolatesEligibleDevicesAndRestoresOnlyThoseItDisabled" fullname="BeybladeCombat.Tests.TenthPassInputIsolationTests.IsolatesEligibleDevicesAndRestoresOnlyThoseItDisabled" methodname="IsolatesEligibleDevicesAndRestoresOnlyThoseItDisabled" classname="BeybladeCombat.Tests.TenthPassInputIsolationTests" runstate="Runnable" seed="90203655" result="Passed" start-time="2026-12-03 09:24:48Z" end-time="2026-12-03 09:24:48Z" duration="0.060821" asserts="0">
+              <properties>
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+            </test-case>
+          </test-suite>
+          <test-suite type="TestFixture" id="1106" name="TopContactSparksTests" fullname="BeybladeCombat.Tests.TopContactSparksTests" classname="BeybladeCombat.Tests.TopContactSparksTests" runstate="Runnable" testcasecount="2" result="Passed" start-time="2026-12-03 09:24:48Z" end-time="2026-12-03 09:24:48Z" duration="0.389351" total="2" passed="2" failed="0" inconclusive="0" skipped="0" asserts="0">
+            <properties />
+            <test-case id="1107" name="ObservedContactIsGroundedBoundedAndIdempotent" fullname="BeybladeCombat.Tests.TopContactSparksTests.ObservedContactIsGroundedBoundedAndIdempotent" methodname="ObservedContactIsGroundedBoundedAndIdempotent" classname="BeybladeCombat.Tests.TopContactSparksTests" runstate="Runnable" seed="1431909575" result="Passed" start-time="2026-12-03 09:24:48Z" end-time="2026-12-03 09:24:48Z" duration="0.372240" asserts="0">
+              <properties>
+                <property name="_JOINTYPE" value="UnityCombinatorial" />
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+            </test-case>
+            <test-case id="1108" name="PauseReducedMotionTerminalAndClearRemoveContactHistory" fullname="BeybladeCombat.Tests.TopContactSparksTests.PauseReducedMotionTerminalAndClearRemoveContactHistory" methodname="PauseReducedMotionTerminalAndClearRemoveContactHistory" classname="BeybladeCombat.Tests.TopContactSparksTests" runstate="Runnable" seed="1212453263" result="Passed" start-time="2026-12-03 09:24:48Z" end-time="2026-12-03 09:24:48Z" duration="0.013562" asserts="0">
+              <properties>
+                <property name="_JOINTYPE" value="UnityCombinatorial" />
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+            </test-case>
+          </test-suite>
+          <test-suite type="TestFixture" id="1109" name="VfxEffectBudgetTests" fullname="BeybladeCombat.Tests.VfxEffectBudgetTests" classname="BeybladeCombat.Tests.VfxEffectBudgetTests" runstate="Runnable" testcasecount="2" result="Passed" start-time="2026-12-03 09:24:48Z" end-time="2026-12-03 09:24:48Z" duration="0.048849" total="2" passed="2" failed="0" inconclusive="0" skipped="0" asserts="0">
+            <properties />
+            <test-case id="1110" name="ContactAndFinishBudgets_TrimActiveEffectsWithoutRebuilding" fullname="BeybladeCombat.Tests.VfxEffectBudgetTests.ContactAndFinishBudgets_TrimActiveEffectsWithoutRebuilding" methodname="ContactAndFinishBudgets_TrimActiveEffectsWithoutRebuilding" classname="BeybladeCombat.Tests.VfxEffectBudgetTests" runstate="Runnable" seed="2109780582" result="Passed" start-time="2026-12-03 09:24:48Z" end-time="2026-12-03 09:24:48Z" duration="0.023928" asserts="0">
+              <properties>
+                <property name="_JOINTYPE" value="UnityCombinatorial" />
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+            </test-case>
+            <test-case id="1111" name="SurgeBudget_ReusesPrewarmedRenderTargetAndDisablesPrivatePostFx" fullname="BeybladeCombat.Tests.VfxEffectBudgetTests.SurgeBudget_ReusesPrewarmedRenderTargetAndDisablesPrivatePostFx" methodname="SurgeBudget_ReusesPrewarmedRenderTargetAndDisablesPrivatePostFx" classname="BeybladeCombat.Tests.VfxEffectBudgetTests" runstate="Runnable" seed="327441001" result="Passed" start-time="2026-12-03 09:24:48Z" end-time="2026-12-03 09:24:48Z" duration="0.022253" asserts="0">
+              <properties>
+                <property name="_JOINTYPE" value="UnityCombinatorial" />
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+            </test-case>
+          </test-suite>
+          <test-suite type="TestFixture" id="1112" name="VfxRenderFoundationTests" fullname="BeybladeCombat.Tests.VfxRenderFoundationTests" classname="BeybladeCombat.Tests.VfxRenderFoundationTests" runstate="Runnable" testcasecount="3" result="Passed" start-time="2026-12-03 09:24:48Z" end-time="2026-12-03 09:24:48Z" duration="0.122193" total="3" passed="3" failed="0" inconclusive="0" skipped="0" asserts="0">
+            <properties />
+            <test-case id="1115" name="AtmosphereIsBoundedAndRespectsStaticPresentation" fullname="BeybladeCombat.Tests.VfxRenderFoundationTests.AtmosphereIsBoundedAndRespectsStaticPresentation" methodname="AtmosphereIsBoundedAndRespectsStaticPresentation" classname="BeybladeCombat.Tests.VfxRenderFoundationTests" runstate="Runnable" seed="189419943" result="Passed" start-time="2026-12-03 09:24:48Z" end-time="2026-12-03 09:24:48Z" duration="0.011017" asserts="0">
+              <properties>
+                <property name="_JOINTYPE" value="UnityCombinatorial" />
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+            </test-case>
+            <test-case id="1113" name="QualitySwitchDisablesOwnedPostAndRestoresExternalCameraState" fullname="BeybladeCombat.Tests.VfxRenderFoundationTests.QualitySwitchDisablesOwnedPostAndRestoresExternalCameraState" methodname="QualitySwitchDisablesOwnedPostAndRestoresExternalCameraState" classname="BeybladeCombat.Tests.VfxRenderFoundationTests" runstate="Runnable" seed="2145288339" result="Passed" start-time="2026-12-03 09:24:48Z" end-time="2026-12-03 09:24:48Z" duration="0.016859" asserts="0">
+              <properties>
+                <property name="_JOINTYPE" value="UnityCombinatorial" />
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+            </test-case>
+            <test-case id="1114" name="VolumeBlendIsCameraLocalAndRestoresPriorState" fullname="BeybladeCombat.Tests.VfxRenderFoundationTests.VolumeBlendIsCameraLocalAndRestoresPriorState" methodname="VolumeBlendIsCameraLocalAndRestoresPriorState" classname="BeybladeCombat.Tests.VfxRenderFoundationTests" runstate="Runnable" seed="1569100577" result="Passed" start-time="2026-12-03 09:24:48Z" end-time="2026-12-03 09:24:48Z" duration="0.091516" asserts="0">
+              <properties>
+                <property name="_JOINTYPE" value="UnityCombinatorial" />
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+            </test-case>
+          </test-suite>
+          <test-suite type="TestFixture" id="1116" name="VfxTestbedMenuTests" fullname="BeybladeCombat.Tests.VfxTestbedMenuTests" classname="BeybladeCombat.Tests.VfxTestbedMenuTests" runstate="Runnable" testcasecount="2" result="Passed" start-time="2026-12-03 09:24:48Z" end-time="2026-12-03 09:24:48Z" duration="0.071453" total="2" passed="2" failed="0" inconclusive="0" skipped="0" asserts="0">
+            <properties />
+            <test-case id="1118" name="RealHudSplitRetainsEveryActionAndRestoresGenericLayout" fullname="BeybladeCombat.Tests.VfxTestbedMenuTests.RealHudSplitRetainsEveryActionAndRestoresGenericLayout" methodname="RealHudSplitRetainsEveryActionAndRestoresGenericLayout" classname="BeybladeCombat.Tests.VfxTestbedMenuTests" runstate="Runnable" seed="418337354" result="Passed" start-time="2026-12-03 09:24:48Z" end-time="2026-12-03 09:24:48Z" duration="0.064061" asserts="0">
+              <properties>
+                <property name="_JOINTYPE" value="UnityCombinatorial" />
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+            </test-case>
+            <test-case id="1117" name="ReleaseAccessRequiresExactOptInAndActionsAreComplete" fullname="BeybladeCombat.Tests.VfxTestbedMenuTests.ReleaseAccessRequiresExactOptInAndActionsAreComplete" methodname="ReleaseAccessRequiresExactOptInAndActionsAreComplete" classname="BeybladeCombat.Tests.VfxTestbedMenuTests" runstate="Runnable" seed="429052796" result="Passed" start-time="2026-12-03 09:24:48Z" end-time="2026-12-03 09:24:48Z" duration="0.004616" asserts="0">
+              <properties>
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+              <output><![CDATA[Saving results to: C:/Users/Prit/AppData/LocalLow/DefaultCompany/Beyblade\TestResults.xml
+]]></output>
+            </test-case>
+          </test-suite>
+        </test-suite>
+      </test-suite>
+    </test-suite>
+  </test-suite>
+</test-run>

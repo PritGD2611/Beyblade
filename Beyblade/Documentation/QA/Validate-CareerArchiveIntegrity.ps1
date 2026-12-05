@@ -44,18 +44,31 @@ $results=@(foreach($root in $Roots){
     for($i=0;$i -lt $b.Transactions;$i++){Require ($b.Data.Transactions[$i].Id -ceq $p.Data.Transactions[$i].Id) "Backup is not prior ledger prefix: $root"}
     $replays=@(foreach($f in Get-ChildItem -LiteralPath (Join-Path $root 'Replays') -File -Filter 'replay-*.json'){
         $e=Envelope $f.FullName; $r=$e.Payload; $m=$r.Metadata; $frames=@($r.Frames); $last=$frames[-1]
-        Require ($e.Version -eq 3 -and $f.Name -ceq ('replay-'+$m.Id+'.json') -and $m.FrameCount -eq $frames.Count -and $frames.Count -gt 0 -and $m.CollisionCount -eq @($r.Collisions).Count -and $m.HasMeasuredReport -and $m.HasVerticalState -and $m.HasLaunchInputs -and !$m.HostAuthoritative) "Replay provenance: $($f.Name)"
+        $count=2+@($m.ExtraCompetitors|Where-Object {$null -ne $_}).Count
+        Require ($count -ge 2 -and $count -le 8 -and (($e.Version -eq 3 -and $count -eq 2) -or ($e.Version -eq 4 -and $count -gt 2)) -and $f.Name -ceq ('replay-'+$m.Id+'.json') -and $m.FrameCount -eq $frames.Count -and $frames.Count -gt 0 -and $m.CollisionCount -eq @($r.Collisions).Count -and $m.HasMeasuredReport -and $m.HasVerticalState -and $m.HasLaunchInputs -and !$m.HostAuthoritative) "Replay provenance: $($f.Name)"
         Require ($m.Winner -eq $last.Winner -and $m.Reason -eq $last.Reason -and $m.Duration -eq $last.Time -and $r.MeasuredReport.Winner -eq $m.Winner -and $r.MeasuredReport.Reason -eq $m.Reason -and $r.MeasuredReport.Duration -eq $m.Duration) "Replay terminal mismatch: $($f.Name)"
+        Require ($m.Winner -ge -1 -and $m.Winner -lt $count) "Replay winner outside roster: $($f.Name)"
+        Require (@($m.ExtraLaunchInputs|Where-Object {$null -ne $_}).Count -eq ($count-2) -and @($r.MeasuredReport.ExtraAnalytics|Where-Object {$null -ne $_}).Count -eq ($count-2)) "Indexed launch/report roster: $($f.Name)"
+        $placements=@($r.MeasuredReport.Placements|Where-Object {$null -ne $_}); $knockouts=@($r.MeasuredReport.Knockouts|Where-Object {$null -ne $_})
+        if($count -gt 2 -or $placements.Count -gt 0){
+            Require ($placements.Count -eq $count -and $knockouts.Count -eq $count -and @($r.MeasuredReport.EliminationReasons).Count -eq $count -and @($placements|Where-Object {$_ -lt 1 -or $_ -gt $count}).Count -eq 0 -and @($knockouts|Where-Object {$_ -lt 0 -or $_ -ge $count}).Count -eq 0) "Indexed placement/KO evidence: $($f.Name)"
+            if($m.Winner -ge 0){Require ($placements[$m.Winner] -eq 1 -and @($placements|Where-Object {$_ -eq 1}).Count -eq 1) "Winner rank mismatch: $($f.Name)"}
+        }
         $time=-1.0
         foreach($frame in $frames){
-            Require ($frame.Time -ge $time -and $frame.Time -ge 0 -and $frame.Time -le $m.Duration -and $frame.A.Rpm -ge 0 -and $frame.B.Rpm -ge 0 -and $frame.A.Energy -ge 0 -and $frame.B.Energy -ge 0) "Invalid replay state: $($f.Name)"
+            $states=@($frame.A,$frame.B)+@($frame.ExtraStates|Where-Object {$null -ne $_})
+            Require ($frame.Time -ge $time -and $frame.Time -ge 0 -and $frame.Time -le $m.Duration -and $states.Count -eq $count -and @($states|Where-Object {$_.Rpm -lt 0 -or $_.Energy -lt 0 -or [double]::IsNaN($_.Rpm) -or [double]::IsInfinity($_.Rpm) -or [double]::IsNaN($_.Energy) -or [double]::IsInfinity($_.Energy)}).Count -eq 0) "Invalid replay state: $($f.Name)"
             $time=$frame.Time
         }
         $time=-1.0
-        foreach($c in $r.Collisions){Require ($c.Time -ge $time -and $c.Time -ge 0 -and $c.Time -le $m.Duration -and $c.Impulse -ge 0) "Invalid collision track: $($f.Name)"; $time=$c.Time}
-        if($m.Mode -in 1,2 -and $m.Winner -in 0,1){Require (@($p.Data.History|Where-Object {$_.MatchId -ceq $m.Id -and $_.Mode -eq $m.Mode -and $_.Win -eq ($m.Winner -eq 0)}).Count -eq 1) "Replay reward history: $($f.Name)"}
+        foreach($c in $r.Collisions){Require ($c.Time -ge $time -and $c.Time -ge 0 -and $c.Time -le $m.Duration -and $c.Impulse -ge 0 -and $c.A -ge 0 -and $c.A -lt $count -and ($c.B -eq -1 -or ($c.B -ge 0 -and $c.B -lt $count -and $c.B -ne $c.A))) "Invalid collision track: $($f.Name)"; $time=$c.Time}
+        if($m.Mode -in 1,2 -and $m.Winner -ge 0){
+            $history=@($p.Data.History|Where-Object {$_.MatchId -ceq $m.Id -and $_.Mode -eq $m.Mode -and $_.Win -eq ($m.Winner -eq 0)})
+            Require ($history.Count -eq 1) "Replay reward history: $($f.Name)"
+            if($placements.Count -eq $count){Require ($history[0].CompetitorCount -eq $count -and $history[0].Placement -eq $placements[0] -and $history[0].Knockouts -eq $knockouts[0]) "Indexed reward evidence: $($f.Name)"}
+        }
         if($m.Mode -eq 0 -or $m.Winner -eq -1){Require ($m.Id -cnotin $p.Data.ProcessedMatches) "Practice/draw rewarded: $($f.Name)"}
-        [pscustomobject]@{Name=$f.Name;Frames=$frames.Count;Collisions=$m.CollisionCount;SHA256=$e.SHA256}
+        [pscustomobject]@{Name=$f.Name;Competitors=$count;Winner=$m.Winner;Duration=$m.Duration;Placements=$placements;Knockouts=$knockouts;Frames=$frames.Count;Collisions=$m.CollisionCount;SHA256=$e.SHA256}
     })
     $migrationDir=Join-Path $root 'MigrationFixtures'
     $migrations=@(if(Test-Path -LiteralPath $migrationDir){foreach($f in Get-ChildItem -LiteralPath $migrationDir -File){

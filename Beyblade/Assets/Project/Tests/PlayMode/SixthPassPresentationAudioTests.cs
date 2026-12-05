@@ -249,8 +249,8 @@ namespace BeybladeCombat.Tests
             Assert.That(music.outputAudioMixerGroup!=null,Is.True);
             Assert.That(music.outputAudioMixerGroup.name,Is.EqualTo("Music"));
             Assert.That(spin.loop&&music.loop,Is.True);
-            var live=State(Vector2.zero,rpm:900);var air=State(Vector2.zero,rpm:900,height:.01f,grounded:false);
-            var dead=State(Vector2.zero,rpm:1200,isOut:true);
+            var live=State(Vector2.zero,rpm:5250);var air=State(Vector2.zero,rpm:5250,height:.01f,grounded:false);
+            var dead=State(Vector2.zero,rpm:7000,isOut:true);
             Call(audio,"Launch");
             Assert.That(cue.clip,Is.EqualTo(Clip("_launch")));
             Assert.That(music.clip,Is.EqualTo(Clip("_battleMusic")));

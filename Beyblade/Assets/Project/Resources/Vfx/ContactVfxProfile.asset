@@ -1,0 +1,45 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 8341ff4ea8de44bc93574f90bef28d6c, type: 3}
+  m_Name: ContactVfxProfile
+  m_EditorClassIdentifier:
+  StaleSeconds: 0.15
+  FadeSeconds: 0.2
+  GrindCapacity: 6
+  BurstCapacity: 8
+  SpeedForFullGrind: 1.5
+  MinimumSparkRate: 15
+  MaximumSparkRate: 65
+  SparkSize: 0.055
+  SparkLifetime: 0.24
+  SparkSpeed: 2.4
+  SparkGravity: 0.65
+  SparkGain: 4
+  SeamLength: 0.28
+  SeamWidth: 0.075
+  SeamGain: 4.5
+  ScorchRadius: 0.19
+  ScorchGain: 0.65
+  LightRange: 0.9
+  LightIntensity: 1.6
+  StartImpulse: 0.008
+  StartImpulseMax: 0.027
+  StartRadius: 0.49
+  StartLifetime: 0.23
+  StartGain: 3.8
+  HeavyImpulse: 0.075
+  HeavyRadius: 0.48
+  CriticalRadius: 0.68
+  HeavyLifetime: 0.13
+  HeavyGain: 7
+  CriticalGain: 9
+  WallFlareLength: 0.56

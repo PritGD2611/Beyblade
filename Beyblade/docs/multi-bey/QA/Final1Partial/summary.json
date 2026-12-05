@@ -1,0 +1,15 @@
+﻿{
+    "Scenario":  "8-capacity-2-present",
+    "Capacity":  8,
+    "Room":  "in@BCS-N2-540cb84b4bba",
+    "Round":  2,
+    "Slots":  [
+                  0,
+                  1
+              ],
+    "Result":  "winner=1 reason=SpinOut elapsed=141.513",
+    "Terminal":  "0:2:0:SpinOut:0.00:0.03550:0.00752:0.00000:0.00000:0.0000:0.0000:False:False;1:1:0:None:198.93:-0.03787:-0.00221:-0.00242:0.02186:0.6603:0.0000:False:False",
+    "Logs":  "D:\\Unity\\Beyblade\\Beyblade\\docs\\multi-bey\\QA\\Final1Partial\\8-capacity-2-present",
+    "Exit":  0,
+    "CompetitorCount":  2
+}

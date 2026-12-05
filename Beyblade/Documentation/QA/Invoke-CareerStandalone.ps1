@@ -1,7 +1,7 @@
 param(
     [Parameter(Mandatory=$true)][string]$PlayerExe,
     [Parameter(Mandatory=$true)][string]$OutputDir,
-    [ValidateSet('offline','visual','career-outcome')][string]$Mode = 'offline',
+    [ValidateSet('offline','visual','career-outcome','multi-bey')][string]$Mode = 'offline',
     [ValidateSet('1000x600','1920x1080')][string]$Resolution = '1000x600'
 )
 $ErrorActionPreference='Stop'
@@ -17,15 +17,17 @@ Write-State
 try {
     if (Get-Process BeybladeCombatSimulator -ErrorAction SilentlyContinue) { throw 'Another player is active; refusing competing graphical QA.' }
     $width,$height=$Resolution.Split('x')
-    $p=Start-Process -FilePath $PlayerExe -WorkingDirectory (Split-Path $PlayerExe) -ArgumentList @("-$Mode-qa",'-screen-width',$width,'-screen-height',$height,'-screen-fullscreen','0','-logFile',('"'+$log+'"')) -PassThru
+    $playerArgs=@("-$Mode-qa",'-screen-width',$width,'-screen-height',$height,'-screen-fullscreen','0','-logFile',('"'+$log+'"'))
+    if($Mode -eq 'visual'){$playerArgs+='-vfxTestbed'}
+    $p=Start-Process -FilePath $PlayerExe -WorkingDirectory (Split-Path $PlayerExe) -ArgumentList $playerArgs -PassThru
     $state.playerPid=$p.Id; $state.status='Running'; Write-State
     $p.WaitForExit(); $p.Refresh()
     $state.exitCode=$p.ExitCode
     Set-Content -LiteralPath (Join-Path $OutputDir 'Exit.txt') -Value $p.ExitCode -Encoding Ascii
     $lines=@(Get-Content -LiteralPath $log -Encoding UTF8)
-    $terminal=@($lines | Where-Object {$_ -match '^(OFFLINE|VISUAL|CAREER_OUTCOME)_QA (SUCCESS|FAILURE) assertions='})
+    $terminal=@($lines | Where-Object {$_ -match '^(OFFLINE|VISUAL|CAREER_OUTCOME|MULTIBEY)_QA (SUCCESS|FAILURE) assertions='})
     if($terminal.Count -eq 1){$state.terminalMarker=[string]$terminal[0]}
-    $begin=@($lines | Where-Object {$_ -match '^(OFFLINE|VISUAL|CAREER_OUTCOME)_QA BEGIN root='})
+    $begin=@($lines | Where-Object {$_ -match '^(OFFLINE|VISUAL|CAREER_OUTCOME|MULTIBEY)_QA BEGIN root='})
     if($begin.Count -eq 1){$state.root=$begin[0] -replace '^.* BEGIN root=',''}
     $state.status=if($p.ExitCode -eq 0 -and $terminal.Count -eq 1 -and $terminal[0] -match '_QA SUCCESS assertions='){ 'Passed' }else{'FailedOrIncomplete'}
 } catch { $state.status='FailedOrIncomplete'; $state.error=$_.ToString() }

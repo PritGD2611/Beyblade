@@ -1,0 +1,1423 @@
+<?xml version="1.0" encoding="utf-8"?>
+<test-run id="2" testcasecount="3" result="Passed" total="3" passed="3" failed="0" inconclusive="0" skipped="0" asserts="0" engine-version="3.5.0.0" clr-version="4.0.30319.42000" start-time="2026-12-03 12:07:18Z" end-time="2026-12-03 12:08:19Z" duration="61.3694681">
+  <test-suite type="TestSuite" id="1134" name="Beyblade" fullname="Beyblade" runstate="Runnable" testcasecount="93" result="Passed" start-time="2026-12-03 12:07:18Z" end-time="2026-12-03 12:08:19Z" duration="61.369468" total="3" passed="3" failed="0" inconclusive="0" skipped="0" asserts="0">
+    <properties>
+      <property name="platform" value="PlayMode" />
+    </properties>
+    <test-suite type="Assembly" id="1128" name="BeybladeCombat.PlayModeTests.dll" fullname="D:/Unity/Beyblade/Beyblade/Library/ScriptAssemblies/BeybladeCombat.PlayModeTests.dll" runstate="Runnable" testcasecount="93" result="Passed" start-time="2026-12-03 12:07:18Z" end-time="2026-12-03 12:08:19Z" duration="61.350561" total="3" passed="3" failed="0" inconclusive="0" skipped="0" asserts="0">
+      <properties>
+        <property name="_PID" value="5448" />
+        <property name="_APPDOMAIN" value="Unity Child Domain" />
+        <property name="platform" value="PlayMode" />
+        <property name="EditorOnly" value="False" />
+      </properties>
+      <test-suite type="TestSuite" id="1129" name="BeybladeCombat" fullname="BeybladeCombat" runstate="Runnable" testcasecount="93" result="Passed" start-time="2026-12-03 12:07:18Z" end-time="2026-12-03 12:08:19Z" duration="61.346024" total="3" passed="3" failed="0" inconclusive="0" skipped="0" asserts="0">
+        <properties />
+        <test-suite type="TestSuite" id="1130" name="Tests" fullname="BeybladeCombat.Tests" runstate="Runnable" testcasecount="93" result="Passed" start-time="2026-12-03 12:07:18Z" end-time="2026-12-03 12:08:19Z" duration="61.341830" total="3" passed="3" failed="0" inconclusive="0" skipped="0" asserts="0">
+          <properties />
+          <test-suite type="TestFixture" id="1024" name="DisplayVirtualLayoutTests" fullname="BeybladeCombat.Tests.DisplayVirtualLayoutTests" classname="BeybladeCombat.Tests.DisplayVirtualLayoutTests" runstate="Runnable" testcasecount="3" result="Passed" start-time="2026-12-03 12:07:18Z" end-time="2026-12-03 12:08:19Z" duration="61.335223" total="3" passed="3" failed="0" inconclusive="0" skipped="0" asserts="0">
+            <properties />
+            <test-case id="1025" name="Layout2560x1440" fullname="BeybladeCombat.Tests.DisplayVirtualLayoutTests.Layout2560x1440" methodname="Layout2560x1440" classname="BeybladeCombat.Tests.DisplayVirtualLayoutTests" runstate="Explicit" seed="839957456" result="Passed" start-time="2026-12-03 12:07:18Z" end-time="2026-12-03 12:07:38Z" duration="20.397180" asserts="0">
+              <properties>
+                <property name="_JOINTYPE" value="UnityCombinatorial" />
+                <property name="_SKIPREASON" value="Requires graphical Editor GameView; native display state is not tested" />
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+              <output><![CDATA[DISPLAY Launch display preserved; display changes are session only.
+DISPLAY_LAYOUT_QA BEGIN root=C:/Users/Prit/AppData/LocalLow/DefaultCompany/Beyblade\DisplayVirtualLayoutQA\871330a48b44453ab9a3d71b6a35e869
+DISPLAY_LAYOUT_QA FOCUS focused=False frame=15 phase=startup
+DISPLAY_LAYOUT_QA PASS isolated profile path
+DISPLAY_LAYOUT_QA PASS isolated replay path
+DISPLAY_LAYOUT_QA PASS isolated input preference key
+DISPLAY_LAYOUT_QA HARDWARE screen=2560x1440 displayMode=Windowed desktop=1920x1200 refreshHz=165.00 quality=PC targetFps=-1 vsync=0 cpu=Intel(R) Core(TM) i7-14650HX logicalCores=24 ramMB=15986 gpu=NVIDIA GeForce RTX 5060 Laptop GPU vramMB=7899 graphicsApi=Direct3D12 os=Windows 11  (10.0.26200) unity=6000.3.8f1
+DISPLAY_LAYOUT_QA PASS fresh isolated state
+DISPLAY_LAYOUT_QA PASS starter inventory and balance
+DISPLAY_LAYOUT_QA INPUT isolated device=2 layout=Mouse
+DISPLAY_LAYOUT_QA PASS external input devices isolated for unattended QA
+DISPLAY_LAYOUT_QA PASS QA keyboard layout supports background delivery
+DISPLAY_LAYOUT_QA INPUT configuration focus=False updateMode=ProcessEventsInDynamicUpdate backgroundBehavior=ResetAndDisableNonBackgroundDevices virtualDevice=52 enabled=True
+DISPLAY_LAYOUT_QA LAYOUT INFO startup display  requested=2560x1440 actual=2560x1440 mode=Windowed safe=(x:0.00, y:0.00, width:2560.00, height:1440.00) source=Editor GameView (virtual, not native mode proof)
+DISPLAY_LAYOUT_QA PASS home actual coordinator screen Menu
+DISPLAY_LAYOUT_QA PASS actual dimensions retained at home
+DISPLAY_LAYOUT_QA PASS home contains active controls
+DISPLAY_LAYOUT_QA PASS home actual screenshot size
+DISPLAY_LAYOUT_QA LAYOUT INFO home text-metrics Combat Simulator[0]/Beyblade HUD[87]/Menu screen[1]/Menu safe area[0]/Home showcase[3]/Home header[1]/Brand[1] local=(641.43, 61.56) configured=43 bestFit=True range=17..43 cachedFit=57 regeneratedFit=57 pixelFit=True ppu=1.333333 screenPerLocal=1.333335 verts=32 visible=8 lines=1 rasterExtents=(x:0.00, y:0.00, width:855.25, height:82.08) glyphBounds=(x:-425.00, y:-21.00, width:309.00, height:43.00) physicalFont=57.00005 preferredLocal=234.75x48
+DISPLAY_LAYOUT_QA LAYOUT INFO home screen-complete  controls=12 texts=39 issues=0 safe=(x:0.00, y:0.00, width:2560.00, height:1440.00)
+DISPLAY_LAYOUT_QA PASS UI action available: Settings
+DISPLAY_LAYOUT_QA PASS settings actual coordinator screen Settings
+DISPLAY_LAYOUT_QA PASS actual dimensions retained at settings
+DISPLAY_LAYOUT_QA PASS settings contains active controls
+DISPLAY_LAYOUT_QA PASS settings actual screenshot size
+DISPLAY_LAYOUT_QA LAYOUT INFO settings text-metrics Combat Simulator[0]/Beyblade HUD[87]/Menu screen[1]/Menu safe area[0]/Menu panel[0]/Title[3] local=(1712.00, 68.00) configured=44 bestFit=True range=26..44 cachedFit=58 regeneratedFit=58 pixelFit=True ppu=1.333333 screenPerLocal=1.333335 verts=32 visible=8 lines=1 rasterExtents=(x:0.00, y:0.00, width:2282.67, height:90.67) glyphBounds=(x:-1140.00, y:-35.00, width:225.00, height:58.00) physicalFont=58.00005 preferredLocal=170.25x48.75
+DISPLAY_LAYOUT_QA LAYOUT INFO settings screen-complete  controls=15 texts=41 issues=0 safe=(x:0.00, y:0.00, width:2560.00, height:1440.00)
+DISPLAY_LAYOUT_QA PASS UI action available: Display settings
+DISPLAY_LAYOUT_QA PASS display-settings actual coordinator screen Settings
+DISPLAY_LAYOUT_QA PASS actual dimensions retained at display-settings
+DISPLAY_LAYOUT_QA PASS display-settings contains active controls
+DISPLAY_LAYOUT_QA PASS display-settings actual screenshot size
+DISPLAY_LAYOUT_QA LAYOUT INFO display-settings text-metrics Combat Simulator[0]/Beyblade HUD[87]/Menu screen[1]/Menu safe area[0]/Menu panel[0]/Title[3] local=(1371.20, 68.00) configured=44 bestFit=True range=26..44 cachedFit=58 regeneratedFit=58 pixelFit=True ppu=1.333333 screenPerLocal=1.333335 verts=60 visible=16 lines=1 rasterExtents=(x:0.00, y:0.00, width:1828.27, height:90.67) glyphBounds=(x:-911.00, y:-35.00, width:437.00, height:57.00) physicalFont=58.00005 preferredLocal=330.75x48.75
+DISPLAY_LAYOUT_QA LAYOUT INFO display-settings screen-complete  controls=17 texts=31 issues=0 safe=(x:0.00, y:0.00, width:2560.00, height:1440.00)
+DISPLAY_LAYOUT_QA PASS UI action available: Back to settings
+DISPLAY_LAYOUT_QA PASS UI action available: Keyboard controls
+DISPLAY_LAYOUT_QA PASS keyboard-controls actual coordinator screen InputSettings
+DISPLAY_LAYOUT_QA PASS actual dimensions retained at keyboard-controls
+DISPLAY_LAYOUT_QA PASS keyboard-controls contains active controls
+DISPLAY_LAYOUT_QA PASS keyboard-controls actual screenshot size
+DISPLAY_LAYOUT_QA LAYOUT INFO keyboard-controls text-metrics Combat Simulator[0]/Beyblade HUD[87]/Menu screen[1]/Menu safe area[0]/Menu panel[0]/Title[3] local=(1371.20, 68.00) configured=44 bestFit=True range=26..44 cachedFit=58 regeneratedFit=58 pixelFit=True ppu=1.333333 screenPerLocal=1.333335 verts=64 visible=17 lines=1 rasterExtents=(x:0.00, y:0.00, width:1828.27, height:90.67) glyphBounds=(x:-911.00, y:-35.00, width:505.00, height:57.00) physicalFont=58.00005 preferredLocal=381.75x48.75
+DISPLAY_LAYOUT_QA LAYOUT INFO keyboard-controls screen-complete  controls=17 texts=38 issues=0 safe=(x:0.00, y:0.00, width:2560.00, height:1440.00)
+DISPLAY_LAYOUT_QA PASS UI action available: Settings
+DISPLAY_LAYOUT_QA PASS UI action available: VFX quality
+DISPLAY_LAYOUT_QA PASS vfx-settings actual coordinator screen Settings
+DISPLAY_LAYOUT_QA PASS actual dimensions retained at vfx-settings
+DISPLAY_LAYOUT_QA PASS vfx-settings contains active controls
+DISPLAY_LAYOUT_QA PASS vfx-settings actual screenshot size
+DISPLAY_LAYOUT_QA LAYOUT INFO vfx-settings text-metrics Combat Simulator[0]/Beyblade HUD[87]/Menu screen[1]/Menu safe area[0]/Menu panel[0]/Title[3] local=(1371.20, 68.00) configured=44 bestFit=True range=26..44 cachedFit=58 regeneratedFit=58 pixelFit=True ppu=1.333333 screenPerLocal=1.333335 verts=40 visible=11 lines=1 rasterExtents=(x:0.00, y:0.00, width:1828.27, height:90.67) glyphBounds=(x:-916.00, y:-35.00, width:317.00, height:57.00) physicalFont=58.00005 preferredLocal=235.5x48.75
+DISPLAY_LAYOUT_QA LAYOUT INFO vfx-settings screen-complete  controls=8 texts=20 issues=0 safe=(x:0.00, y:0.00, width:2560.00, height:1440.00)
+DISPLAY_LAYOUT_QA PASS UI action available: Settings
+DISPLAY_LAYOUT_QA PASS UI action available: Accessibility
+DISPLAY_LAYOUT_QA PASS accessibility actual coordinator screen Settings
+DISPLAY_LAYOUT_QA PASS actual dimensions retained at accessibility
+DISPLAY_LAYOUT_QA PASS accessibility contains active controls
+DISPLAY_LAYOUT_QA PASS accessibility actual screenshot size
+DISPLAY_LAYOUT_QA LAYOUT INFO accessibility text-metrics Combat Simulator[0]/Beyblade HUD[87]/Menu screen[1]/Menu safe area[0]/Menu panel[0]/Title[3] local=(1371.20, 68.00) configured=44 bestFit=True range=26..44 cachedFit=58 regeneratedFit=58 pixelFit=True ppu=1.333333 screenPerLocal=1.333335 verts=52 visible=13 lines=1 rasterExtents=(x:0.00, y:0.00, width:1828.27, height:90.67) glyphBounds=(x:-915.00, y:-35.00, width:354.00, height:57.00) physicalFont=58.00005 preferredLocal=264x48.75
+DISPLAY_LAYOUT_QA LAYOUT INFO accessibility screen-complete  controls=7 texts=19 issues=0 safe=(x:0.00, y:0.00, width:2560.00, height:1440.00)
+DISPLAY_LAYOUT_QA PASS UI action available: Main menu
+DISPLAY_LAYOUT_QA PASS UI action available: Shop
+DISPLAY_LAYOUT_QA PASS shop actual coordinator screen Shop
+DISPLAY_LAYOUT_QA PASS actual dimensions retained at shop
+DISPLAY_LAYOUT_QA PASS shop contains active controls
+DISPLAY_LAYOUT_QA PASS shop actual screenshot size
+DISPLAY_LAYOUT_QA LAYOUT INFO shop text-metrics Combat Simulator[0]/Beyblade HUD[87]/Menu screen[1]/Menu safe area[0]/Menu panel[0]/Title[3] local=(1412.00, 68.00) configured=44 bestFit=True range=26..44 cachedFit=58 regeneratedFit=58 pixelFit=True ppu=1.333333 screenPerLocal=1.333335 verts=48 visible=13 lines=1 rasterExtents=(x:0.00, y:0.00, width:1882.67, height:90.67) glyphBounds=(x:-940.00, y:-35.00, width:416.00, height:58.00) physicalFont=58.00005 preferredLocal=312.75x48.75
+DISPLAY_LAYOUT_QA LAYOUT INFO shop screen-complete  controls=18 texts=57 issues=0 safe=(x:0.00, y:0.00, width:2560.00, height:1440.00)
+DISPLAY_LAYOUT_QA PASS UI action available: Main menu
+DISPLAY_LAYOUT_QA PASS UI action available: Inventory
+DISPLAY_LAYOUT_QA PASS inventory actual coordinator screen Inventory
+DISPLAY_LAYOUT_QA PASS actual dimensions retained at inventory
+DISPLAY_LAYOUT_QA PASS inventory contains active controls
+DISPLAY_LAYOUT_QA PASS inventory actual screenshot size
+DISPLAY_LAYOUT_QA LAYOUT INFO inventory text-metrics Combat Simulator[0]/Beyblade HUD[87]/Menu screen[1]/Menu safe area[0]/Menu panel[0]/Title[3] local=(1371.20, 68.00) configured=44 bestFit=True range=26..44 cachedFit=58 regeneratedFit=58 pixelFit=True ppu=1.333333 screenPerLocal=1.333335 verts=36 visible=9 lines=1 rasterExtents=(x:0.00, y:0.00, width:1828.27, height:90.67) glyphBounds=(x:-912.00, y:-35.00, width:258.00, height:57.00) physicalFont=58.00005 preferredLocal=194.25x48.75
+DISPLAY_LAYOUT_QA LAYOUT INFO inventory screen-complete  controls=4 texts=12 issues=0 safe=(x:0.00, y:0.00, width:2560.00, height:1440.00)
+DISPLAY_LAYOUT_QA PASS UI action available: Main menu
+DISPLAY_LAYOUT_QA PASS UI action available: Career
+DISPLAY_LAYOUT_QA PASS career actual coordinator screen Career
+DISPLAY_LAYOUT_QA PASS actual dimensions retained at career
+DISPLAY_LAYOUT_QA PASS career contains active controls
+DISPLAY_LAYOUT_QA PASS career actual screenshot size
+DISPLAY_LAYOUT_QA LAYOUT INFO career text-metrics Combat Simulator[0]/Beyblade HUD[87]/Menu screen[1]/Menu safe area[0]/Career dashboard[3]/Career dashboard header[1]/Career dashboard section[1] local=(1170.43, 47.52) configured=22 bestFit=True range=17..22 cachedFit=29 regeneratedFit=29 pixelFit=True ppu=1.333333 screenPerLocal=1.333336 verts=100 visible=32 lines=1 rasterExtents=(x:0.00, y:0.00, width:1560.58, height:63.36) glyphBounds=(x:-780.00, y:-12.00, width:507.00, height:25.00) physicalFont=29.00005 preferredLocal=381x24
+DISPLAY_LAYOUT_QA LAYOUT INFO career screen-complete  controls=7 texts=33 issues=0 safe=(x:0.00, y:0.00, width:2560.00, height:1440.00)
+DISPLAY_LAYOUT_QA PASS UI action available: Tournaments
+DISPLAY_LAYOUT_QA PASS tournaments actual coordinator screen Career
+DISPLAY_LAYOUT_QA PASS actual dimensions retained at tournaments
+DISPLAY_LAYOUT_QA PASS tournaments contains active controls
+DISPLAY_LAYOUT_QA PASS tournaments actual screenshot size
+DISPLAY_LAYOUT_QA LAYOUT INFO tournaments text-metrics Combat Simulator[0]/Beyblade HUD[87]/Menu screen[1]/Menu safe area[0]/Career dashboard[3]/Career dashboard header[1]/Career dashboard section[1] local=(1170.43, 47.52) configured=22 bestFit=True range=17..22 cachedFit=29 regeneratedFit=29 pixelFit=True ppu=1.333333 screenPerLocal=1.333336 verts=84 visible=28 lines=1 rasterExtents=(x:0.00, y:0.00, width:1560.58, height:63.36) glyphBounds=(x:-780.00, y:-12.00, width:426.00, height:25.00) physicalFont=29.00005 preferredLocal=319.5x24
+DISPLAY_LAYOUT_QA LAYOUT INFO tournaments screen-complete  controls=4 texts=35 issues=0 safe=(x:0.00, y:0.00, width:2560.00, height:1440.00)
+DISPLAY_LAYOUT_QA PASS UI action available: Main menu
+DISPLAY_LAYOUT_QA PASS UI action available: Statistics
+DISPLAY_LAYOUT_QA PASS statistics actual coordinator screen Statistics
+DISPLAY_LAYOUT_QA PASS actual dimensions retained at statistics
+DISPLAY_LAYOUT_QA PASS statistics contains active controls
+DISPLAY_LAYOUT_QA PASS statistics actual screenshot size
+DISPLAY_LAYOUT_QA LAYOUT INFO statistics text-metrics Combat Simulator[0]/Beyblade HUD[87]/Menu screen[1]/Menu safe area[0]/Menu panel[0]/Title[3] local=(1371.20, 68.00) configured=44 bestFit=True range=26..44 cachedFit=58 regeneratedFit=58 pixelFit=True ppu=1.333333 screenPerLocal=1.333335 verts=48 visible=13 lines=1 rasterExtents=(x:0.00, y:0.00, width:1828.27, height:90.67) glyphBounds=(x:-913.00, y:-23.00, width:408.00, height:46.00) physicalFont=58.00005 preferredLocal=308.25x48.75
+DISPLAY_LAYOUT_QA LAYOUT INFO statistics screen-complete  controls=3 texts=10 issues=0 safe=(x:0.00, y:0.00, width:2560.00, height:1440.00)
+DISPLAY_LAYOUT_QA PASS UI action available: Main menu
+DISPLAY_LAYOUT_QA PASS UI action available: Simulation lab
+DISPLAY_LAYOUT_QA PASS lab-setup actual coordinator screen LabSetup
+DISPLAY_LAYOUT_QA PASS actual dimensions retained at lab-setup
+DISPLAY_LAYOUT_QA PASS lab-setup contains active controls
+DISPLAY_LAYOUT_QA PASS lab-setup actual screenshot size
+DISPLAY_LAYOUT_QA LAYOUT INFO lab-setup text-metrics Combat Simulator[0]/Beyblade HUD[87]/Menu screen[1]/Menu safe area[0]/Menu panel[0]/Title[3] local=(1025.60, 68.00) configured=44 bestFit=True range=26..44 cachedFit=58 regeneratedFit=58 pixelFit=True ppu=1.333333 screenPerLocal=1.333335 verts=80 visible=21 lines=1 rasterExtents=(x:0.00, y:0.00, width:1367.47, height:90.67) glyphBounds=(x:-683.00, y:-35.00, width:593.00, height:58.00) physicalFont=58.00005 preferredLocal=444.75x48.75
+DISPLAY_LAYOUT_QA LAYOUT INFO lab-setup screen-complete  controls=35 texts=74 issues=0 safe=(x:0.00, y:0.00, width:2560.00, height:1440.00)
+DISPLAY_LAYOUT_QA PASS UI action available: Main menu
+DISPLAY_LAYOUT_QA PASS UI action available: Multiplayer
+DISPLAY_LAYOUT_QA PASS UI action available: Room capacity: 4
+DISPLAY_LAYOUT_QA PASS UI action available: Room capacity: 5
+DISPLAY_LAYOUT_QA PASS UI action available: Room capacity: 6
+DISPLAY_LAYOUT_QA PASS UI action available: Room capacity: 7
+DISPLAY_LAYOUT_QA PASS eight-slot room capacity selected through real lobby UI
+DISPLAY_LAYOUT_QA PASS online-capacity-8 actual coordinator screen Online
+DISPLAY_LAYOUT_QA PASS actual dimensions retained at online-capacity-8
+DISPLAY_LAYOUT_QA PASS online-capacity-8 contains active controls
+DISPLAY_LAYOUT_QA PASS online-capacity-8 actual screenshot size
+DISPLAY_LAYOUT_QA LAYOUT INFO online-capacity-8 text-metrics Combat Simulator[0]/Beyblade HUD[87]/Menu screen[1]/Menu safe area[0]/Menu panel[0]/Title[3] local=(1371.20, 68.00) configured=44 bestFit=True range=26..44 cachedFit=58 regeneratedFit=58 pixelFit=True ppu=1.333333 screenPerLocal=1.333335 verts=52 visible=17 lines=1 rasterExtents=(x:0.00, y:0.00, width:1828.27, height:90.67) glyphBounds=(x:-913.00, y:-23.00, width:514.00, height:46.00) physicalFont=58.00005 preferredLocal=388.5x48.75
+DISPLAY_LAYOUT_QA LAYOUT INFO online-capacity-8 screen-complete  controls=8 texts=20 issues=0 safe=(x:0.00, y:0.00, width:2560.00, height:1440.00)
+DISPLAY_LAYOUT_QA LAYOUT UNVERIFIED online-capacity-8 connected-roster  Disconnected lobby only; actual connected roster requires independent Photon clients.
+DISPLAY_LAYOUT_QA PASS UI action available: Main menu
+DISPLAY_LAYOUT_QA PASS UI action available: Play
+DISPLAY_LAYOUT_QA PASS UI action available: Competitors: 4
+DISPLAY_LAYOUT_QA PASS UI action available: Competitors: 5
+DISPLAY_LAYOUT_QA PASS UI action available: Competitors: 6
+DISPLAY_LAYOUT_QA PASS UI action available: Competitors: 7
+DISPLAY_LAYOUT_QA PASS UI action available: Competitors: 8
+DISPLAY_LAYOUT_QA PASS real setup count 2
+DISPLAY_LAYOUT_QA PASS setup-2 actual coordinator screen Configuration
+DISPLAY_LAYOUT_QA PASS actual dimensions retained at setup-2
+DISPLAY_LAYOUT_QA PASS setup-2 contains active controls
+DISPLAY_LAYOUT_QA PASS setup-2 actual screenshot size
+DISPLAY_LAYOUT_QA LAYOUT INFO setup-2 text-metrics Combat Simulator[0]/Beyblade HUD[87]/Menu screen[1]/Menu safe area[0]/Menu panel[0]/Title[3] local=(1025.60, 68.00) configured=44 bestFit=True range=26..44 cachedFit=58 regeneratedFit=58 pixelFit=True ppu=1.333333 screenPerLocal=1.333335 verts=72 visible=19 lines=1 rasterExtents=(x:0.00, y:0.00, width:1367.47, height:90.67) glyphBounds=(x:-683.00, y:-35.00, width:530.00, height:58.00) physicalFont=58.00005 preferredLocal=398.25x48.75
+DISPLAY_LAYOUT_QA LAYOUT INFO setup-2 screen-complete  controls=10 texts=26 issues=0 safe=(x:0.00, y:0.00, width:2560.00, height:1440.00)
+DISPLAY_LAYOUT_QA PASS UI action available: Select stadium
+DISPLAY_LAYOUT_QA PASS stadium actual coordinator screen Stadium
+DISPLAY_LAYOUT_QA PASS actual dimensions retained at stadium
+DISPLAY_LAYOUT_QA PASS stadium contains active controls
+DISPLAY_LAYOUT_QA PASS stadium actual screenshot size
+DISPLAY_LAYOUT_QA LAYOUT INFO stadium text-metrics Combat Simulator[0]/Beyblade HUD[87]/Menu screen[1]/Menu safe area[0]/Menu panel[0]/Title[3] local=(1025.60, 68.00) configured=44 bestFit=True range=26..44 cachedFit=58 regeneratedFit=58 pixelFit=True ppu=1.333333 screenPerLocal=1.333335 verts=68 visible=19 lines=1 rasterExtents=(x:0.00, y:0.00, width:1367.47, height:90.67) glyphBounds=(x:-683.00, y:-35.00, width:544.00, height:58.00) physicalFont=58.00005 preferredLocal=411x48.75
+DISPLAY_LAYOUT_QA LAYOUT INFO stadium screen-complete  controls=6 texts=17 issues=0 safe=(x:0.00, y:0.00, width:2560.00, height:1440.00)
+DISPLAY_LAYOUT_QA PASS UI action available: Confirm arena
+DISPLAY_LAYOUT_QA PASS intro actual coordinator screen Intro
+DISPLAY_LAYOUT_QA PASS actual dimensions retained at intro
+DISPLAY_LAYOUT_QA PASS intro contains active controls
+DISPLAY_LAYOUT_QA PASS intro actual screenshot size
+DISPLAY_LAYOUT_QA LAYOUT INFO intro text-metrics Combat Simulator[0]/Beyblade HUD[87]/Menu screen[1]/Menu safe area[0]/Menu panel[0]/Title[3] local=(1371.20, 68.00) configured=44 bestFit=True range=26..44 cachedFit=58 regeneratedFit=58 pixelFit=True ppu=1.333333 screenPerLocal=1.333335 verts=80 visible=24 lines=1 rasterExtents=(x:0.00, y:0.00, width:1828.27, height:90.67) glyphBounds=(x:-913.00, y:-35.00, width:663.00, height:58.00) physicalFont=58.00005 preferredLocal=496.5x48.75
+DISPLAY_LAYOUT_QA LAYOUT INFO intro screen-complete  controls=3 texts=12 issues=0 safe=(x:0.00, y:0.00, width:2560.00, height:1440.00)
+DISPLAY_LAYOUT_QA PASS UI action available: Prepare launch
+DISPLAY_LAYOUT_QA PASS launch actual coordinator screen Launch
+DISPLAY_LAYOUT_QA PASS actual dimensions retained at launch
+DISPLAY_LAYOUT_QA PASS launch contains active controls
+DISPLAY_LAYOUT_QA PASS launch actual screenshot size
+DISPLAY_LAYOUT_QA LAYOUT INFO launch text-metrics Combat Simulator[0]/Beyblade HUD[87]/Launch screen[3]/Launch console[0]/Title[2] local=(1484.00, 42.00) configured=30 bestFit=True range=20..30 cachedFit=40 regeneratedFit=40 pixelFit=True ppu=1.333333 screenPerLocal=1.333333 verts=72 visible=21 lines=1 rasterExtents=(x:0.00, y:0.00, width:1978.67, height:56.00) glyphBounds=(x:-987.00, y:-16.00, width:525.00, height:33.00) physicalFont=40 preferredLocal=394.5x33
+DISPLAY_LAYOUT_QA LAYOUT INFO launch screen-complete  controls=1 texts=9 issues=0 safe=(x:0.00, y:0.00, width:2560.00, height:1440.00)
+DISPLAY_LAYOUT_QA PASS UI action available: LAUNCH
+DISPLAY_LAYOUT_QA PASS actual live battle entered
+DISPLAY_LAYOUT_QA PASS actual battle roster 2
+DISPLAY_LAYOUT_QA PASS battle-2 actual coordinator screen Battle
+DISPLAY_LAYOUT_QA PASS actual dimensions retained at battle-2
+DISPLAY_LAYOUT_QA PASS battle-2 contains active controls
+DISPLAY_LAYOUT_QA PASS battle-2 actual screenshot size
+DISPLAY_LAYOUT_QA LAYOUT INFO battle-2 text-metrics Combat Simulator[0]/Beyblade HUD[87]/Battle screen[2]/PLAYER 01[0]/Identity[2] local=(360.86, 37.00) configured=22 bestFit=True range=15..22 cachedFit=29 regeneratedFit=29 pixelFit=True ppu=1.333333 screenPerLocal=1.333331 verts=32 visible=9 lines=1 rasterExtents=(x:0.00, y:0.00, width:481.15, height:49.33) glyphBounds=(x:-240.00, y:-12.00, width:153.00, height:24.00) physicalFont=28.99995 preferredLocal=117.75x24
+DISPLAY_LAYOUT_QA LAYOUT INFO battle-2 screen-complete  controls=3 texts=26 issues=0 safe=(x:0.00, y:0.00, width:2560.00, height:1440.00)
+DISPLAY_LAYOUT_QA PASS UI action available: Toggle telemetry
+QA HUD action=Toggle telemetry screen=Battle frame=167 focus=False keyboard=52
+DISPLAY_LAYOUT_QA PASS telemetry-2 actual coordinator screen Battle
+DISPLAY_LAYOUT_QA PASS actual dimensions retained at telemetry-2
+DISPLAY_LAYOUT_QA PASS telemetry-2 contains active controls
+DISPLAY_LAYOUT_QA PASS telemetry-2 actual screenshot size
+DISPLAY_LAYOUT_QA LAYOUT INFO telemetry-2 text-metrics Combat Simulator[0]/Beyblade HUD[87]/Battle screen[2]/Match clock[2]/Time[1] local=(299.20, 46.20) configured=34 bestFit=True range=20..34 cachedFit=45 regeneratedFit=45 pixelFit=True ppu=1.333333 screenPerLocal=1.333335 verts=20 visible=5 lines=1 rasterExtents=(x:0.00, y:0.00, width:398.93, height:61.60) glyphBounds=(x:-58.00, y:-18.00, width:114.00, height:36.00) physicalFont=45.00007 preferredLocal=86.25x38.25
+DISPLAY_LAYOUT_QA LAYOUT INFO telemetry-2 screen-complete  controls=3 texts=22 issues=0 safe=(x:0.00, y:0.00, width:2560.00, height:1440.00)
+DISPLAY_LAYOUT_QA PASS UI action available: Toggle telemetry
+QA HUD action=Toggle telemetry screen=Battle frame=170 focus=False keyboard=52
+DISPLAY_LAYOUT_QA PASS SinglePlayer simulation completed
+DISPLAY_LAYOUT_QA PASS SinglePlayer frame samples available
+DISPLAY_LAYOUT_QA PASS SinglePlayer measured simulation timing available
+DISPLAY_LAYOUT_QA MATCH mode=SinglePlayer difficulty=Normal winner=1 reason=SpinOut simulationSeconds=143.64 frames=151 meanFps=95.98 meanFrameMs=10.419 p95FrameMs=11.714 substeps=34473 meanSubstepUs=3.495 peakCallMs=11.869 competitors=2
+DISPLAY_LAYOUT_QA PASS result-2 actual coordinator screen Results
+DISPLAY_LAYOUT_QA PASS actual dimensions retained at result-2
+DISPLAY_LAYOUT_QA PASS result-2 contains active controls
+DISPLAY_LAYOUT_QA PASS result-2 actual screenshot size
+DISPLAY_LAYOUT_QA LAYOUT INFO result-2 text-metrics Combat Simulator[0]/Beyblade HUD[87]/Menu screen[1]/Menu safe area[0]/Terminal arena showcase[0]/Terminal shot caption[2]/Arena showcase eyebrow[1] local=(635.90, 43.09) configured=20 bestFit=True range=15..20 cachedFit=26 regeneratedFit=26 pixelFit=True ppu=1.333333 screenPerLocal=1.333334 verts=60 visible=20 lines=1 rasterExtents=(x:0.00, y:0.00, width:847.87, height:57.46) glyphBounds=(x:-425.00, y:-11.00, width:285.00, height:22.00) physicalFont=26.00002 preferredLocal=212.25x22.5
+DISPLAY_LAYOUT_QA LAYOUT INFO result-2 screen-complete  controls=7 texts=36 issues=0 safe=(x:0.00, y:0.00, width:2560.00, height:1440.00)
+DISPLAY_LAYOUT_QA PASS UI action available: Match analytics
+DISPLAY_LAYOUT_QA PASS analytics-2 actual coordinator screen Results
+DISPLAY_LAYOUT_QA PASS actual dimensions retained at analytics-2
+DISPLAY_LAYOUT_QA PASS analytics-2 contains active controls
+DISPLAY_LAYOUT_QA PASS analytics-2 actual screenshot size
+DISPLAY_LAYOUT_QA LAYOUT INFO analytics-2 text-metrics Combat Simulator[0]/Beyblade HUD[87]/Menu screen[1]/Menu safe area[0]/Menu panel[1]/Title[3] local=(1371.20, 68.00) configured=44 bestFit=True range=26..44 cachedFit=58 regeneratedFit=58 pixelFit=True ppu=1.333333 screenPerLocal=1.333335 verts=56 visible=15 lines=1 rasterExtents=(x:0.00, y:0.00, width:1828.27, height:90.67) glyphBounds=(x:-911.00, y:-35.00, width:424.00, height:57.00) physicalFont=58.00005 preferredLocal=321x48.75
+DISPLAY_LAYOUT_QA LAYOUT INFO analytics-2 screen-complete  controls=3 texts=12 issues=0 safe=(x:0.00, y:0.00, width:2560.00, height:1440.00)
+DISPLAY_LAYOUT_QA PASS UI action available: Results overview
+DISPLAY_LAYOUT_QA PASS UI action available: Replay
+DISPLAY_LAYOUT_QA PASS UI action available: Replay pause
+DISPLAY_LAYOUT_QA PASS replay-paused-2 actual coordinator screen Replay
+DISPLAY_LAYOUT_QA PASS actual dimensions retained at replay-paused-2
+DISPLAY_LAYOUT_QA PASS replay-paused-2 contains active controls
+DISPLAY_LAYOUT_QA PASS replay-paused-2 actual screenshot size
+DISPLAY_LAYOUT_QA LAYOUT INFO replay-paused-2 text-metrics Combat Simulator[0]/Beyblade HUD[87]/Battle screen[2]/PLAYER 01[0]/Identity[2] local=(360.86, 37.00) configured=22 bestFit=True range=15..22 cachedFit=29 regeneratedFit=29 pixelFit=True ppu=1.333333 screenPerLocal=1.333331 verts=32 visible=9 lines=1 rasterExtents=(x:0.00, y:0.00, width:481.15, height:49.33) glyphBounds=(x:-240.00, y:-12.00, width:153.00, height:24.00) physicalFont=28.99995 preferredLocal=117.75x24
+DISPLAY_LAYOUT_QA LAYOUT INFO replay-paused-2 screen-complete  controls=8 texts=26 issues=0 safe=(x:0.00, y:0.00, width:2560.00, height:1440.00)
+DISPLAY_LAYOUT_QA PASS UI action available: Return to results
+DISPLAY_LAYOUT_QA PASS UI action available: Main menu
+DISPLAY_LAYOUT_QA PASS UI action available: Play
+DISPLAY_LAYOUT_QA PASS UI action available: Competitors: 2
+DISPLAY_LAYOUT_QA PASS UI action available: Competitors: 3
+DISPLAY_LAYOUT_QA PASS real setup count 4
+DISPLAY_LAYOUT_QA PASS setup-4 actual coordinator screen Configuration
+DISPLAY_LAYOUT_QA PASS actual dimensions retained at setup-4
+DISPLAY_LAYOUT_QA PASS setup-4 contains active controls
+DISPLAY_LAYOUT_QA PASS setup-4 actual screenshot size
+DISPLAY_LAYOUT_QA LAYOUT INFO setup-4 text-metrics Combat Simulator[0]/Beyblade HUD[87]/Menu screen[1]/Menu safe area[0]/Menu panel[1]/Title[3] local=(1025.60, 68.00) configured=44 bestFit=True range=26..44 cachedFit=58 regeneratedFit=58 pixelFit=True ppu=1.333333 screenPerLocal=1.333335 verts=72 visible=19 lines=1 rasterExtents=(x:0.00, y:0.00, width:1367.47, height:90.67) glyphBounds=(x:-683.00, y:-35.00, width:530.00, height:58.00) physicalFont=58.00005 preferredLocal=398.25x48.75
+DISPLAY_LAYOUT_QA LAYOUT INFO setup-4 screen-complete  controls=10 texts=26 issues=0 safe=(x:0.00, y:0.00, width:2560.00, height:1440.00)
+DISPLAY_LAYOUT_QA PASS UI action available: Select stadium
+DISPLAY_LAYOUT_QA PASS UI action available: Confirm arena
+DISPLAY_LAYOUT_QA PASS UI action available: Prepare launch
+DISPLAY_LAYOUT_QA PASS UI action available: LAUNCH
+DISPLAY_LAYOUT_QA PASS actual live battle entered
+DISPLAY_LAYOUT_QA PASS actual battle roster 4
+DISPLAY_LAYOUT_QA PASS battle-4 actual coordinator screen Battle
+DISPLAY_LAYOUT_QA PASS actual dimensions retained at battle-4
+DISPLAY_LAYOUT_QA PASS battle-4 contains active controls
+DISPLAY_LAYOUT_QA PASS battle-4 actual screenshot size
+DISPLAY_LAYOUT_QA LAYOUT INFO battle-4 text-metrics Combat Simulator[0]/Beyblade HUD[87]/Battle screen[2]/Match clock[2]/Time[1] local=(299.20, 46.20) configured=34 bestFit=True range=20..34 cachedFit=45 regeneratedFit=45 pixelFit=True ppu=1.333333 screenPerLocal=1.333335 verts=20 visible=5 lines=1 rasterExtents=(x:0.00, y:0.00, width:398.93, height:61.60) glyphBounds=(x:-58.00, y:-18.00, width:114.00, height:36.00) physicalFont=45.00007 preferredLocal=86.25x38.25
+DISPLAY_LAYOUT_QA LAYOUT INFO battle-4 screen-complete  controls=3 texts=25 issues=0 safe=(x:0.00, y:0.00, width:2560.00, height:1440.00)
+DISPLAY_LAYOUT_QA PASS UI action available: Toggle telemetry
+QA HUD action=Toggle telemetry screen=Battle frame=516 focus=False keyboard=52
+DISPLAY_LAYOUT_QA PASS telemetry-4 actual coordinator screen Battle
+DISPLAY_LAYOUT_QA PASS actual dimensions retained at telemetry-4
+DISPLAY_LAYOUT_QA PASS telemetry-4 contains active controls
+DISPLAY_LAYOUT_QA PASS telemetry-4 actual screenshot size
+DISPLAY_LAYOUT_QA LAYOUT INFO telemetry-4 text-metrics Combat Simulator[0]/Beyblade HUD[87]/Battle screen[2]/Match clock[2]/Time[1] local=(299.20, 46.20) configured=34 bestFit=True range=20..34 cachedFit=45 regeneratedFit=45 pixelFit=True ppu=1.333333 screenPerLocal=1.333335 verts=20 visible=5 lines=1 rasterExtents=(x:0.00, y:0.00, width:398.93, height:61.60) glyphBounds=(x:-58.00, y:-18.00, width:114.00, height:36.00) physicalFont=45.00007 preferredLocal=86.25x38.25
+DISPLAY_LAYOUT_QA LAYOUT INFO telemetry-4 screen-complete  controls=3 texts=29 issues=0 safe=(x:0.00, y:0.00, width:2560.00, height:1440.00)
+DISPLAY_LAYOUT_QA PASS UI action available: Toggle telemetry
+QA HUD action=Toggle telemetry screen=Battle frame=519 focus=False keyboard=52
+DISPLAY_LAYOUT_QA PASS SinglePlayer simulation completed
+DISPLAY_LAYOUT_QA PASS SinglePlayer frame samples available
+DISPLAY_LAYOUT_QA PASS SinglePlayer measured simulation timing available
+DISPLAY_LAYOUT_QA MATCH mode=SinglePlayer difficulty=Normal winner=1 reason=SpinOut simulationSeconds=161.21 frames=168 meanFps=120.46 meanFrameMs=8.301 p95FrameMs=7.056 substeps=38690 meanSubstepUs=4.623 peakCallMs=0.853 competitors=4
+DISPLAY_LAYOUT_QA PASS result-4 actual coordinator screen Results
+DISPLAY_LAYOUT_QA PASS actual dimensions retained at result-4
+DISPLAY_LAYOUT_QA PASS result-4 contains active controls
+DISPLAY_LAYOUT_QA PASS result-4 actual screenshot size
+DISPLAY_LAYOUT_QA LAYOUT INFO result-4 text-metrics Combat Simulator[0]/Beyblade HUD[87]/Menu screen[1]/Menu safe area[0]/Terminal arena showcase[0]/Terminal shot caption[2]/Arena showcase eyebrow[1] local=(635.90, 43.09) configured=20 bestFit=True range=15..20 cachedFit=26 regeneratedFit=26 pixelFit=True ppu=1.333333 screenPerLocal=1.333334 verts=60 visible=20 lines=1 rasterExtents=(x:0.00, y:0.00, width:847.87, height:57.46) glyphBounds=(x:-425.00, y:-11.00, width:285.00, height:22.00) physicalFont=26.00002 preferredLocal=212.25x22.5
+DISPLAY_LAYOUT_QA LAYOUT INFO result-4 screen-complete  controls=7 texts=38 issues=0 safe=(x:0.00, y:0.00, width:2560.00, height:1440.00)
+DISPLAY_LAYOUT_QA PASS UI action available: Match analytics
+DISPLAY_LAYOUT_QA PASS analytics-4 actual coordinator screen Results
+DISPLAY_LAYOUT_QA PASS actual dimensions retained at analytics-4
+DISPLAY_LAYOUT_QA PASS analytics-4 contains active controls
+DISPLAY_LAYOUT_QA PASS analytics-4 actual screenshot size
+DISPLAY_LAYOUT_QA LAYOUT INFO analytics-4 text-metrics Combat Simulator[0]/Beyblade HUD[87]/Menu screen[1]/Menu safe area[0]/Menu panel[1]/Title[3] local=(1371.20, 68.00) configured=44 bestFit=True range=26..44 cachedFit=58 regeneratedFit=58 pixelFit=True ppu=1.333333 screenPerLocal=1.333335 verts=56 visible=15 lines=1 rasterExtents=(x:0.00, y:0.00, width:1828.27, height:90.67) glyphBounds=(x:-911.00, y:-35.00, width:424.00, height:57.00) physicalFont=58.00005 preferredLocal=321x48.75
+DISPLAY_LAYOUT_QA LAYOUT INFO analytics-4 screen-complete  controls=3 texts=12 issues=0 safe=(x:0.00, y:0.00, width:2560.00, height:1440.00)
+DISPLAY_LAYOUT_QA PASS UI action available: Results overview
+DISPLAY_LAYOUT_QA PASS UI action available: Replay
+DISPLAY_LAYOUT_QA PASS UI action available: Replay pause
+DISPLAY_LAYOUT_QA PASS replay-paused-4 actual coordinator screen Replay
+DISPLAY_LAYOUT_QA PASS actual dimensions retained at replay-paused-4
+DISPLAY_LAYOUT_QA PASS replay-paused-4 contains active controls
+DISPLAY_LAYOUT_QA PASS replay-paused-4 actual screenshot size
+DISPLAY_LAYOUT_QA LAYOUT INFO replay-paused-4 text-metrics Combat Simulator[0]/Beyblade HUD[87]/Battle screen[2]/Match clock[2]/Time[1] local=(299.20, 46.20) configured=34 bestFit=True range=20..34 cachedFit=45 regeneratedFit=45 pixelFit=True ppu=1.333333 screenPerLocal=1.333335 verts=20 visible=5 lines=1 rasterExtents=(x:0.00, y:0.00, width:398.93, height:61.60) glyphBounds=(x:-58.00, y:-18.00, width:114.00, height:36.00) physicalFont=45.00007 preferredLocal=86.25x38.25
+DISPLAY_LAYOUT_QA LAYOUT INFO replay-paused-4 screen-complete  controls=8 texts=25 issues=0 safe=(x:0.00, y:0.00, width:2560.00, height:1440.00)
+DISPLAY_LAYOUT_QA PASS UI action available: Return to results
+DISPLAY_LAYOUT_QA PASS UI action available: Main menu
+DISPLAY_LAYOUT_QA PASS UI action available: Play
+DISPLAY_LAYOUT_QA PASS UI action available: Competitors: 4
+DISPLAY_LAYOUT_QA PASS UI action available: Competitors: 5
+DISPLAY_LAYOUT_QA PASS UI action available: Competitors: 6
+DISPLAY_LAYOUT_QA PASS UI action available: Competitors: 7
+DISPLAY_LAYOUT_QA PASS real setup count 8
+DISPLAY_LAYOUT_QA PASS setup-8 actual coordinator screen Configuration
+DISPLAY_LAYOUT_QA PASS actual dimensions retained at setup-8
+DISPLAY_LAYOUT_QA PASS setup-8 contains active controls
+DISPLAY_LAYOUT_QA PASS setup-8 actual screenshot size
+DISPLAY_LAYOUT_QA LAYOUT INFO setup-8 text-metrics Combat Simulator[0]/Beyblade HUD[87]/Menu screen[1]/Menu safe area[0]/Menu panel[1]/Title[3] local=(1025.60, 68.00) configured=44 bestFit=True range=26..44 cachedFit=58 regeneratedFit=58 pixelFit=True ppu=1.333333 screenPerLocal=1.333335 verts=72 visible=19 lines=1 rasterExtents=(x:0.00, y:0.00, width:1367.47, height:90.67) glyphBounds=(x:-683.00, y:-35.00, width:530.00, height:58.00) physicalFont=58.00005 preferredLocal=398.25x48.75
+DISPLAY_LAYOUT_QA LAYOUT INFO setup-8 screen-complete  controls=10 texts=26 issues=0 safe=(x:0.00, y:0.00, width:2560.00, height:1440.00)
+DISPLAY_LAYOUT_QA PASS UI action available: Select stadium
+DISPLAY_LAYOUT_QA PASS UI action available: Confirm arena
+DISPLAY_LAYOUT_QA PASS UI action available: Prepare launch
+DISPLAY_LAYOUT_QA INPUT isolated device=1 layout=Keyboard
+DISPLAY_LAYOUT_QA FOCUS focused=True frame=883 phase=layout setup-8
+DISPLAY_LAYOUT_QA PASS UI action available: LAUNCH
+DISPLAY_LAYOUT_QA PASS actual live battle entered
+DISPLAY_LAYOUT_QA PASS actual battle roster 8
+DISPLAY_LAYOUT_QA PASS battle-8 actual coordinator screen Battle
+DISPLAY_LAYOUT_QA PASS actual dimensions retained at battle-8
+DISPLAY_LAYOUT_QA PASS battle-8 contains active controls
+DISPLAY_LAYOUT_QA PASS battle-8 actual screenshot size
+DISPLAY_LAYOUT_QA LAYOUT INFO battle-8 text-metrics Combat Simulator[0]/Beyblade HUD[87]/Battle screen[2]/Match clock[2]/Time[1] local=(299.20, 46.20) configured=34 bestFit=True range=20..34 cachedFit=45 regeneratedFit=45 pixelFit=True ppu=1.333333 screenPerLocal=1.333335 verts=20 visible=5 lines=1 rasterExtents=(x:0.00, y:0.00, width:398.93, height:61.60) glyphBounds=(x:-58.00, y:-18.00, width:114.00, height:36.00) physicalFont=45.00007 preferredLocal=86.25x38.25
+DISPLAY_LAYOUT_QA LAYOUT INFO battle-8 screen-complete  controls=3 texts=37 issues=0 safe=(x:0.00, y:0.00, width:2560.00, height:1440.00)
+DISPLAY_LAYOUT_QA PASS UI action available: Toggle telemetry
+QA HUD action=Toggle telemetry screen=Battle frame=927 focus=True keyboard=52
+DISPLAY_LAYOUT_QA PASS telemetry-8 actual coordinator screen Battle
+DISPLAY_LAYOUT_QA PASS actual dimensions retained at telemetry-8
+DISPLAY_LAYOUT_QA PASS telemetry-8 contains active controls
+DISPLAY_LAYOUT_QA PASS telemetry-8 actual screenshot size
+DISPLAY_LAYOUT_QA LAYOUT INFO telemetry-8 text-metrics Combat Simulator[0]/Beyblade HUD[87]/Battle screen[2]/Match clock[2]/Time[1] local=(299.20, 46.20) configured=34 bestFit=True range=20..34 cachedFit=45 regeneratedFit=45 pixelFit=True ppu=1.333333 screenPerLocal=1.333335 verts=20 visible=5 lines=1 rasterExtents=(x:0.00, y:0.00, width:398.93, height:61.60) glyphBounds=(x:-58.00, y:-18.00, width:114.00, height:36.00) physicalFont=45.00007 preferredLocal=86.25x38.25
+DISPLAY_LAYOUT_QA LAYOUT INFO telemetry-8 screen-complete  controls=3 texts=46 issues=0 safe=(x:0.00, y:0.00, width:2560.00, height:1440.00)
+DISPLAY_LAYOUT_QA PASS UI action available: Toggle telemetry
+QA HUD action=Toggle telemetry screen=Battle frame=930 focus=True keyboard=52
+DISPLAY_LAYOUT_QA PASS SinglePlayer simulation completed
+DISPLAY_LAYOUT_QA PASS SinglePlayer frame samples available
+DISPLAY_LAYOUT_QA PASS SinglePlayer measured simulation timing available
+DISPLAY_LAYOUT_QA MATCH mode=SinglePlayer difficulty=Normal winner=1 reason=SpinOut simulationSeconds=139.18 frames=146 meanFps=96.25 meanFrameMs=10.389 p95FrameMs=9.484 substeps=33402 meanSubstepUs=9.784 peakCallMs=0.426 competitors=8
+DISPLAY_LAYOUT_QA PASS result-8 actual coordinator screen Results
+DISPLAY_LAYOUT_QA PASS actual dimensions retained at result-8
+DISPLAY_LAYOUT_QA PASS result-8 contains active controls
+DISPLAY_LAYOUT_QA PASS result-8 actual screenshot size
+DISPLAY_LAYOUT_QA LAYOUT INFO result-8 text-metrics Combat Simulator[0]/Beyblade HUD[87]/Menu screen[1]/Menu safe area[0]/Terminal arena showcase[0]/Terminal shot caption[2]/Arena showcase eyebrow[1] local=(635.90, 43.09) configured=20 bestFit=True range=15..20 cachedFit=26 regeneratedFit=26 pixelFit=True ppu=1.333333 screenPerLocal=1.333334 verts=60 visible=20 lines=1 rasterExtents=(x:0.00, y:0.00, width:847.87, height:57.46) glyphBounds=(x:-425.00, y:-11.00, width:285.00, height:22.00) physicalFont=26.00002 preferredLocal=212.25x22.5
+DISPLAY_LAYOUT_QA LAYOUT INFO result-8 screen-complete  controls=7 texts=42 issues=0 safe=(x:0.00, y:0.00, width:2560.00, height:1440.00)
+DISPLAY_LAYOUT_QA PASS UI action available: Match analytics
+DISPLAY_LAYOUT_QA PASS analytics-8 actual coordinator screen Results
+DISPLAY_LAYOUT_QA PASS actual dimensions retained at analytics-8
+DISPLAY_LAYOUT_QA PASS analytics-8 contains active controls
+DISPLAY_LAYOUT_QA PASS analytics-8 actual screenshot size
+DISPLAY_LAYOUT_QA LAYOUT INFO analytics-8 text-metrics Combat Simulator[0]/Beyblade HUD[87]/Menu screen[1]/Menu safe area[0]/Menu panel[1]/Title[3] local=(1371.20, 68.00) configured=44 bestFit=True range=26..44 cachedFit=58 regeneratedFit=58 pixelFit=True ppu=1.333333 screenPerLocal=1.333335 verts=56 visible=15 lines=1 rasterExtents=(x:0.00, y:0.00, width:1828.27, height:90.67) glyphBounds=(x:-911.00, y:-35.00, width:424.00, height:57.00) physicalFont=58.00005 preferredLocal=321x48.75
+DISPLAY_LAYOUT_QA LAYOUT INFO analytics-8 screen-complete  controls=3 texts=12 issues=0 safe=(x:0.00, y:0.00, width:2560.00, height:1440.00)
+DISPLAY_LAYOUT_QA PASS UI action available: Results overview
+DISPLAY_LAYOUT_QA PASS UI action available: Replay
+DISPLAY_LAYOUT_QA PASS UI action available: Replay pause
+DISPLAY_LAYOUT_QA PASS replay-paused-8 actual coordinator screen Replay
+DISPLAY_LAYOUT_QA PASS actual dimensions retained at replay-paused-8
+DISPLAY_LAYOUT_QA PASS replay-paused-8 contains active controls
+DISPLAY_LAYOUT_QA PASS replay-paused-8 actual screenshot size
+DISPLAY_LAYOUT_QA LAYOUT INFO replay-paused-8 text-metrics Combat Simulator[0]/Beyblade HUD[87]/Battle screen[2]/Match clock[2]/Time[1] local=(299.20, 46.20) configured=34 bestFit=True range=20..34 cachedFit=45 regeneratedFit=45 pixelFit=True ppu=1.333333 screenPerLocal=1.333335 verts=20 visible=5 lines=1 rasterExtents=(x:0.00, y:0.00, width:398.93, height:61.60) glyphBounds=(x:-58.00, y:-18.00, width:114.00, height:36.00) physicalFont=45.00007 preferredLocal=86.25x38.25
+DISPLAY_LAYOUT_QA LAYOUT INFO replay-paused-8 screen-complete  controls=8 texts=37 issues=0 safe=(x:0.00, y:0.00, width:2560.00, height:1440.00)
+DISPLAY_LAYOUT_QA PASS UI action available: Return to results
+DISPLAY_LAYOUT_QA PASS UI action available: Main menu
+DISPLAY_LAYOUT_QA PASS UI action available: Replays
+DISPLAY_LAYOUT_QA PASS replay-library actual coordinator screen ReplayLibrary
+DISPLAY_LAYOUT_QA PASS actual dimensions retained at replay-library
+DISPLAY_LAYOUT_QA PASS replay-library contains active controls
+DISPLAY_LAYOUT_QA PASS replay-library actual screenshot size
+DISPLAY_LAYOUT_QA LAYOUT INFO replay-library text-metrics Combat Simulator[0]/Beyblade HUD[87]/Menu screen[1]/Menu safe area[0]/Menu panel[1]/Title[3] local=(1371.20, 68.00) configured=44 bestFit=True range=26..44 cachedFit=58 regeneratedFit=58 pixelFit=True ppu=1.333333 screenPerLocal=1.333335 verts=52 visible=14 lines=1 rasterExtents=(x:0.00, y:0.00, width:1828.27, height:90.67) glyphBounds=(x:-911.00, y:-35.00, width:404.00, height:57.00) physicalFont=58.00005 preferredLocal=305.25x48.75
+DISPLAY_LAYOUT_QA LAYOUT INFO replay-library screen-complete  controls=4 texts=12 issues=0 safe=(x:0.00, y:0.00, width:2560.00, height:1440.00)
+DISPLAY_LAYOUT_QA PASS UI action available: Saved replay: 1. SinglePlayer • Defeat • 139.2s
+DISPLAY_LAYOUT_QA PASS saved-replay-details actual coordinator screen ReplayLibrary
+DISPLAY_LAYOUT_QA PASS actual dimensions retained at saved-replay-details
+DISPLAY_LAYOUT_QA PASS saved-replay-details contains active controls
+DISPLAY_LAYOUT_QA PASS saved-replay-details actual screenshot size
+DISPLAY_LAYOUT_QA LAYOUT INFO saved-replay-details text-metrics Combat Simulator[0]/Beyblade HUD[87]/Menu screen[1]/Menu safe area[0]/Menu panel[1]/Title[3] local=(1371.20, 68.00) configured=44 bestFit=True range=26..44 cachedFit=58 regeneratedFit=58 pixelFit=True ppu=1.333333 screenPerLocal=1.333335 verts=40 visible=11 lines=1 rasterExtents=(x:0.00, y:0.00, width:1828.27, height:90.67) glyphBounds=(x:-913.00, y:-23.00, width:353.00, height:46.00) physicalFont=58.00005 preferredLocal=267x48.75
+DISPLAY_LAYOUT_QA LAYOUT INFO saved-replay-details screen-complete  controls=4 texts=32 issues=0 safe=(x:0.00, y:0.00, width:2560.00, height:1440.00)
+DISPLAY_LAYOUT_QA PASS UI action available: Main menu
+DISPLAY_LAYOUT_QA PASS HUD scale changed only through normal settings menu
+DISPLAY_LAYOUT_QA PASS UI action available: Settings
+DISPLAY_LAYOUT_QA PASS UI action available: Accessibility
+DISPLAY_LAYOUT_QA PASS UI action available: HUD scale +
+DISPLAY_LAYOUT_QA PASS UI action available: HUD scale +
+DISPLAY_LAYOUT_QA PASS UI action available: HUD scale +
+DISPLAY_LAYOUT_QA PASS UI action available: HUD scale +
+DISPLAY_LAYOUT_QA PASS UI action available: HUD scale +
+DISPLAY_LAYOUT_QA PASS eighth-pass HUD scale applied
+DISPLAY_LAYOUT_QA PASS UI action available: Main menu
+DISPLAY_LAYOUT_QA PASS UI action available: Settings
+DISPLAY_LAYOUT_QA PASS UI action available: Accessibility
+DISPLAY_LAYOUT_QA PASS UI action available: Toggle high contrast
+DISPLAY_LAYOUT_QA PASS accessibility-125 actual coordinator screen Settings
+DISPLAY_LAYOUT_QA PASS actual dimensions retained at accessibility-125
+DISPLAY_LAYOUT_QA PASS accessibility-125 contains active controls
+DISPLAY_LAYOUT_QA PASS accessibility-125 actual screenshot size
+DISPLAY_LAYOUT_QA LAYOUT INFO accessibility-125 text-metrics Combat Simulator[0]/Beyblade HUD[87]/Menu screen[1]/Menu safe area[0]/Menu panel[1]/Title[3] local=(1079.36, 68.00) configured=44 bestFit=True range=26..44 cachedFit=73 regeneratedFit=73 pixelFit=True ppu=1.666666 screenPerLocal=1.666665 verts=52 visible=13 lines=1 rasterExtents=(x:0.00, y:0.00, width:1798.93, height:113.33) glyphBounds=(x:-900.00, y:-43.00, width:449.00, height:71.00) physicalFont=72.99995 preferredLocal=268.8x48.60001
+DISPLAY_LAYOUT_QA LAYOUT INFO accessibility-125 screen-complete  controls=7 texts=19 issues=0 safe=(x:0.00, y:0.00, width:2560.00, height:1440.00)
+DISPLAY_LAYOUT_QA PASS UI action available: Settings
+DISPLAY_LAYOUT_QA PASS settings-125 actual coordinator screen Settings
+DISPLAY_LAYOUT_QA PASS actual dimensions retained at settings-125
+DISPLAY_LAYOUT_QA PASS settings-125 contains active controls
+DISPLAY_LAYOUT_QA PASS settings-125 actual screenshot size
+DISPLAY_LAYOUT_QA LAYOUT INFO settings-125 text-metrics Combat Simulator[0]/Beyblade HUD[87]/Menu screen[1]/Menu safe area[0]/Menu panel[1]/Title[3] local=(1371.20, 68.00) configured=44 bestFit=True range=26..44 cachedFit=73 regeneratedFit=73 pixelFit=True ppu=1.666666 screenPerLocal=1.666665 verts=32 visible=8 lines=1 rasterExtents=(x:0.00, y:0.00, width:2285.33, height:113.33) glyphBounds=(x:-1142.00, y:-43.00, width:286.00, height:72.00) physicalFont=72.99995 preferredLocal=173.4x48.60001
+DISPLAY_LAYOUT_QA LAYOUT INFO settings-125 screen-complete  controls=15 texts=41 issues=0 safe=(x:0.00, y:0.00, width:2560.00, height:1440.00)
+DISPLAY_LAYOUT_QA PASS UI action available: Display settings
+DISPLAY_LAYOUT_QA PASS display-settings-125 actual coordinator screen Settings
+DISPLAY_LAYOUT_QA PASS actual dimensions retained at display-settings-125
+DISPLAY_LAYOUT_QA PASS display-settings-125 contains active controls
+DISPLAY_LAYOUT_QA PASS display-settings-125 actual screenshot size
+DISPLAY_LAYOUT_QA LAYOUT INFO display-settings-125 text-metrics Combat Simulator[0]/Beyblade HUD[87]/Menu screen[1]/Menu safe area[0]/Menu panel[1]/Title[3] local=(1079.36, 68.00) configured=44 bestFit=True range=26..44 cachedFit=73 regeneratedFit=73 pixelFit=True ppu=1.666666 screenPerLocal=1.666665 verts=60 visible=16 lines=1 rasterExtents=(x:0.00, y:0.00, width:1798.93, height:113.33) glyphBounds=(x:-895.00, y:-43.00, width:556.00, height:71.00) physicalFont=72.99995 preferredLocal=337.2x48.60001
+DISPLAY_LAYOUT_QA LAYOUT INFO display-settings-125 screen-complete  controls=17 texts=31 issues=0 safe=(x:0.00, y:0.00, width:2560.00, height:1440.00)
+DISPLAY_LAYOUT_QA PASS UI action available: Back to settings
+DISPLAY_LAYOUT_QA PASS UI action available: Main menu
+DISPLAY_LAYOUT_QA PASS home-125 actual coordinator screen Menu
+DISPLAY_LAYOUT_QA PASS actual dimensions retained at home-125
+DISPLAY_LAYOUT_QA PASS home-125 contains active controls
+DISPLAY_LAYOUT_QA PASS home-125 actual screenshot size
+DISPLAY_LAYOUT_QA LAYOUT INFO home-125 text-metrics Combat Simulator[0]/Beyblade HUD[87]/Menu screen[1]/Menu safe area[0]/Home showcase[4]/Home header[1]/Brand[1] local=(513.15, 69.64) configured=43 bestFit=True range=17..43 cachedFit=71 regeneratedFit=71 pixelFit=True ppu=1.666666 screenPerLocal=1.666666 verts=32 visible=8 lines=1 rasterExtents=(x:0.00, y:0.00, width:855.25, height:116.06) glyphBounds=(x:-424.00, y:-26.00, width:382.00, height:53.00) physicalFont=70.99999 preferredLocal=232.8x47.40001
+DISPLAY_LAYOUT_QA LAYOUT INFO home-125 screen-complete  controls=12 texts=39 issues=0 safe=(x:0.00, y:0.00, width:2560.00, height:1440.00)
+DISPLAY_LAYOUT_QA PASS UI action available: Play
+DISPLAY_LAYOUT_QA PASS setup-125 actual coordinator screen Configuration
+DISPLAY_LAYOUT_QA PASS actual dimensions retained at setup-125
+DISPLAY_LAYOUT_QA PASS setup-125 contains active controls
+DISPLAY_LAYOUT_QA PASS setup-125 actual screenshot size
+DISPLAY_LAYOUT_QA LAYOUT INFO setup-125 text-metrics Combat Simulator[0]/Beyblade HUD[87]/Menu screen[1]/Menu safe area[0]/Menu panel[1]/Title[3] local=(802.88, 68.00) configured=44 bestFit=True range=26..44 cachedFit=73 regeneratedFit=73 pixelFit=True ppu=1.666666 screenPerLocal=1.666665 verts=72 visible=19 lines=1 rasterExtents=(x:0.00, y:0.00, width:1338.13, height:113.33) glyphBounds=(x:-668.00, y:-43.00, width:673.00, height:72.00) physicalFont=72.99995 preferredLocal=405.6001x48.60001
+DISPLAY_LAYOUT_QA LAYOUT INFO setup-125 screen-complete  controls=10 texts=26 issues=0 safe=(x:0.00, y:0.00, width:2560.00, height:1440.00)
+DISPLAY_LAYOUT_QA PASS UI action available: Main menu
+DISPLAY_LAYOUT_QA PASS HUD scale changed only through normal settings menu
+DISPLAY_LAYOUT_QA PASS UI action available: Settings
+DISPLAY_LAYOUT_QA PASS UI action available: Accessibility
+DISPLAY_LAYOUT_QA PASS UI action available: HUD scale -
+DISPLAY_LAYOUT_QA PASS UI action available: HUD scale -
+DISPLAY_LAYOUT_QA PASS UI action available: HUD scale -
+DISPLAY_LAYOUT_QA PASS UI action available: HUD scale -
+DISPLAY_LAYOUT_QA PASS UI action available: HUD scale -
+DISPLAY_LAYOUT_QA PASS eighth-pass HUD scale applied
+DISPLAY_LAYOUT_QA PASS UI action available: Main menu
+DISPLAY_LAYOUT_QA PASS UI action available: Settings
+DISPLAY_LAYOUT_QA PASS UI action available: Accessibility
+DISPLAY_LAYOUT_QA PASS UI action available: Toggle high contrast
+DISPLAY_LAYOUT_QA PASS UI action available: Settings
+DISPLAY_LAYOUT_QA PASS UI action available: VFX quality
+DISPLAY_LAYOUT_QA PASS layout matrix includes the opt-in VFX testbed
+DISPLAY_LAYOUT_QA PASS UI action available: VFX High
+DISPLAY_LAYOUT_QA PASS UI action available: VFX testbed
+DISPLAY_LAYOUT_QA PASS actual testbed viewport active
+DISPLAY_LAYOUT_QA PASS extra-vfx-testbed actual coordinator screen VfxTestbed
+DISPLAY_LAYOUT_QA PASS actual dimensions retained at extra-vfx-testbed
+DISPLAY_LAYOUT_QA PASS extra-vfx-testbed contains active controls
+DISPLAY_LAYOUT_QA PASS extra-vfx-testbed actual screenshot size
+DISPLAY_LAYOUT_QA LAYOUT INFO extra-vfx-testbed text-metrics Combat Simulator[0]/Beyblade HUD[87]/Menu screen[1]/Menu safe area[0]/Menu panel[1]/Title[3] local=(622.40, 68.00) configured=44 bestFit=True range=26..44 cachedFit=58 regeneratedFit=58 pixelFit=True ppu=1.333333 screenPerLocal=1.333335 verts=40 visible=11 lines=1 rasterExtents=(x:0.00, y:0.00, width:829.87, height:90.67) glyphBounds=(x:-417.00, y:-23.00, width:333.00, height:45.00) physicalFont=58.00005 preferredLocal=249.75x48.75
+DISPLAY_LAYOUT_QA LAYOUT INFO extra-vfx-testbed screen-complete  controls=15 texts=34 issues=0 safe=(x:0.00, y:0.00, width:2560.00, height:1440.00)
+DISPLAY_LAYOUT_QA PASS UI action available: Special Move: Astral Wings
+DISPLAY_LAYOUT_QA PASS actual testbed Surge Astral Wings
+DISPLAY_LAYOUT_QA PASS extra-surge-astral-wings actual coordinator screen VfxTestbed
+DISPLAY_LAYOUT_QA PASS actual dimensions retained at extra-surge-astral-wings
+DISPLAY_LAYOUT_QA PASS actual Surge overlay and render texture visible
+DISPLAY_LAYOUT_QA PASS Surge overlay noninteractive
+DISPLAY_LAYOUT_QA PASS Surge frame exists
+DISPLAY_LAYOUT_QA PASS extra-surge-astral-wings contains active controls
+DISPLAY_LAYOUT_QA PASS extra-surge-astral-wings actual screenshot size
+DISPLAY_LAYOUT_QA LAYOUT INFO extra-surge-astral-wings text-metrics Combat Simulator[0]/Beyblade HUD[87]/Menu screen[1]/Menu safe area[0]/Menu panel[1]/Title[3] local=(622.40, 68.00) configured=44 bestFit=True range=26..44 cachedFit=58 regeneratedFit=58 pixelFit=True ppu=1.333333 screenPerLocal=1.333335 verts=40 visible=11 lines=1 rasterExtents=(x:0.00, y:0.00, width:829.87, height:90.67) glyphBounds=(x:-417.00, y:-23.00, width:333.00, height:45.00) physicalFont=58.00005 preferredLocal=249.75x48.75
+DISPLAY_LAYOUT_QA LAYOUT INFO extra-surge-astral-wings screen-complete  controls=15 texts=38 issues=0 safe=(x:0.00, y:0.00, width:2560.00, height:1440.00)
+DISPLAY_LAYOUT_QA PASS Surge stayed active through capture: Astral Wings
+DISPLAY_LAYOUT_QA PASS UI action available: Special Move: Fire Phoenix
+DISPLAY_LAYOUT_QA PASS actual testbed Surge Fire Phoenix
+DISPLAY_LAYOUT_QA PASS extra-surge-fire-phoenix actual coordinator screen VfxTestbed
+DISPLAY_LAYOUT_QA PASS actual dimensions retained at extra-surge-fire-phoenix
+DISPLAY_LAYOUT_QA PASS actual Surge overlay and render texture visible
+DISPLAY_LAYOUT_QA PASS Surge overlay noninteractive
+DISPLAY_LAYOUT_QA PASS Surge frame exists
+DISPLAY_LAYOUT_QA PASS extra-surge-fire-phoenix contains active controls
+DISPLAY_LAYOUT_QA PASS extra-surge-fire-phoenix actual screenshot size
+DISPLAY_LAYOUT_QA LAYOUT INFO extra-surge-fire-phoenix text-metrics Combat Simulator[0]/Beyblade HUD[87]/Menu screen[1]/Menu safe area[0]/Menu panel[1]/Title[3] local=(622.40, 68.00) configured=44 bestFit=True range=26..44 cachedFit=58 regeneratedFit=58 pixelFit=True ppu=1.333333 screenPerLocal=1.333335 verts=40 visible=11 lines=1 rasterExtents=(x:0.00, y:0.00, width:829.87, height:90.67) glyphBounds=(x:-417.00, y:-23.00, width:333.00, height:45.00) physicalFont=58.00005 preferredLocal=249.75x48.75
+DISPLAY_LAYOUT_QA LAYOUT INFO extra-surge-fire-phoenix screen-complete  controls=15 texts=38 issues=0 safe=(x:0.00, y:0.00, width:2560.00, height:1440.00)
+DISPLAY_LAYOUT_QA PASS Surge stayed active through capture: Fire Phoenix
+DISPLAY_LAYOUT_QA PASS UI action available: Special Move: Storm Dragon
+DISPLAY_LAYOUT_QA PASS actual testbed Surge Storm Dragon
+DISPLAY_LAYOUT_QA PASS extra-surge-storm-dragon actual coordinator screen VfxTestbed
+DISPLAY_LAYOUT_QA PASS actual dimensions retained at extra-surge-storm-dragon
+DISPLAY_LAYOUT_QA PASS actual Surge overlay and render texture visible
+DISPLAY_LAYOUT_QA PASS Surge overlay noninteractive
+DISPLAY_LAYOUT_QA PASS Surge frame exists
+DISPLAY_LAYOUT_QA PASS extra-surge-storm-dragon contains active controls
+DISPLAY_LAYOUT_QA PASS extra-surge-storm-dragon actual screenshot size
+DISPLAY_LAYOUT_QA LAYOUT INFO extra-surge-storm-dragon text-metrics Combat Simulator[0]/Beyblade HUD[87]/Menu screen[1]/Menu safe area[0]/Menu panel[1]/Title[3] local=(622.40, 68.00) configured=44 bestFit=True range=26..44 cachedFit=58 regeneratedFit=58 pixelFit=True ppu=1.333333 screenPerLocal=1.333335 verts=40 visible=11 lines=1 rasterExtents=(x:0.00, y:0.00, width:829.87, height:90.67) glyphBounds=(x:-417.00, y:-23.00, width:333.00, height:45.00) physicalFont=58.00005 preferredLocal=249.75x48.75
+DISPLAY_LAYOUT_QA LAYOUT INFO extra-surge-storm-dragon screen-complete  controls=15 texts=38 issues=0 safe=(x:0.00, y:0.00, width:2560.00, height:1440.00)
+DISPLAY_LAYOUT_QA PASS Surge stayed active through capture: Storm Dragon
+DISPLAY_LAYOUT_QA PASS UI action available: Return to VFX quality
+DISPLAY_LAYOUT_QA PASS testbed exit restores arena viewport and ends cinematic
+DISPLAY_LAYOUT_QA PASS UI action available: Main menu
+DISPLAY_LAYOUT_QA LAYOUT UNVERIFIED extra-lock-aspect editor-native-apply  Native display manager rejects Apply in Editor; lock setting requires standalone evidence.
+DISPLAY_LAYOUT_QA LAYOUT UNVERIFIED pause screen-absent  No independent live Pause screen in coordinator; replay pause captured instead.
+DISPLAY_LAYOUT_QA LAYOUT_COMPLETE screens=45 issues=0 report=C:/Users/Prit/AppData/LocalLow/DefaultCompany/Beyblade\DisplayVirtualLayoutQA\871330a48b44453ab9a3d71b6a35e869\layout.tsv
+DISPLAY_LAYOUT_QA PASS layout matrix cell has zero findings (see layout.tsv)
+DISPLAY_LAYOUT_QA SUCCESS assertions=345 phase=layout extra-surge-storm-dragon All assertions passed
+]]></output>
+            </test-case>
+            <test-case id="1026" name="Layout3440x1440" fullname="BeybladeCombat.Tests.DisplayVirtualLayoutTests.Layout3440x1440" methodname="Layout3440x1440" classname="BeybladeCombat.Tests.DisplayVirtualLayoutTests" runstate="Explicit" seed="1346471371" result="Passed" start-time="2026-12-03 12:07:38Z" end-time="2026-12-03 12:07:57Z" duration="18.817940" asserts="0">
+              <properties>
+                <property name="_JOINTYPE" value="UnityCombinatorial" />
+                <property name="_SKIPREASON" value="Requires graphical Editor GameView; native display state is not tested" />
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+              <output><![CDATA[DISPLAY Launch display preserved; display changes are session only.
+DISPLAY_LAYOUT_QA BEGIN root=C:/Users/Prit/AppData/LocalLow/DefaultCompany/Beyblade\DisplayVirtualLayoutQA\f7ab48c31645486fbb2621934dc17ca0
+DISPLAY_LAYOUT_QA PASS isolated profile path
+DISPLAY_LAYOUT_QA PASS isolated replay path
+DISPLAY_LAYOUT_QA PASS isolated input preference key
+DISPLAY_LAYOUT_QA HARDWARE screen=3440x1440 displayMode=Windowed desktop=1920x1080 refreshHz=180.00 quality=PC targetFps=-1 vsync=0 cpu=Intel(R) Core(TM) i7-14650HX logicalCores=24 ramMB=15986 gpu=NVIDIA GeForce RTX 5060 Laptop GPU vramMB=7899 graphicsApi=Direct3D12 os=Windows 11  (10.0.26200) unity=6000.3.8f1
+DISPLAY_LAYOUT_QA PASS fresh isolated state
+DISPLAY_LAYOUT_QA PASS starter inventory and balance
+DISPLAY_LAYOUT_QA INPUT isolated device=1 layout=Keyboard
+DISPLAY_LAYOUT_QA INPUT isolated device=2 layout=Mouse
+DISPLAY_LAYOUT_QA PASS external input devices isolated for unattended QA
+DISPLAY_LAYOUT_QA PASS QA keyboard layout supports background delivery
+DISPLAY_LAYOUT_QA INPUT configuration focus=True updateMode=ProcessEventsInDynamicUpdate backgroundBehavior=ResetAndDisableNonBackgroundDevices virtualDevice=53 enabled=True
+DISPLAY_LAYOUT_QA LAYOUT INFO startup display  requested=3440x1440 actual=3440x1440 mode=Windowed safe=(x:0.00, y:0.00, width:3440.00, height:1440.00) source=Editor GameView (virtual, not native mode proof)
+DISPLAY_LAYOUT_QA PASS home actual coordinator screen Menu
+DISPLAY_LAYOUT_QA PASS actual dimensions retained at home
+DISPLAY_LAYOUT_QA PASS home contains active controls
+DISPLAY_LAYOUT_QA PASS home actual screenshot size
+DISPLAY_LAYOUT_QA LAYOUT INFO home text-metrics Combat Simulator[0]/Beyblade HUD[87]/Menu screen[1]/Menu safe area[0]/Home showcase[3]/Home header[1]/Brand[1] local=(680.34, 58.04) configured=43 bestFit=True range=17..43 cachedFit=60 regeneratedFit=60 pixelFit=True ppu=1.414214 screenPerLocal=1.414215 verts=32 visible=8 lines=1 rasterExtents=(x:0.00, y:0.00, width:962.15, height:82.08) glyphBounds=(x:-478.00, y:-22.00, width:325.00, height:45.00) physicalFont=60.00006 preferredLocal=232.6381x47.37616
+DISPLAY_LAYOUT_QA LAYOUT INFO home screen-complete  controls=12 texts=39 issues=0 safe=(x:0.00, y:0.00, width:3440.00, height:1440.00)
+DISPLAY_LAYOUT_QA PASS UI action available: Settings
+DISPLAY_LAYOUT_QA PASS settings actual coordinator screen Settings
+DISPLAY_LAYOUT_QA PASS actual dimensions retained at settings
+DISPLAY_LAYOUT_QA PASS settings contains active controls
+DISPLAY_LAYOUT_QA PASS settings actual screenshot size
+DISPLAY_LAYOUT_QA LAYOUT INFO settings text-metrics Combat Simulator[0]/Beyblade HUD[87]/Menu screen[1]/Menu safe area[0]/Menu panel[0]/Title[3] local=(1712.00, 68.00) configured=44 bestFit=True range=26..44 cachedFit=62 regeneratedFit=62 pixelFit=True ppu=1.414214 screenPerLocal=1.414213 verts=32 visible=8 lines=1 rasterExtents=(x:0.00, y:0.00, width:2421.13, height:96.17) glyphBounds=(x:-1210.00, y:-37.00, width:242.00, height:62.00) physicalFont=61.99999 preferredLocal=172.5341x48.79037
+DISPLAY_LAYOUT_QA LAYOUT INFO settings screen-complete  controls=15 texts=41 issues=0 safe=(x:0.00, y:0.00, width:3440.00, height:1440.00)
+DISPLAY_LAYOUT_QA PASS UI action available: Display settings
+DISPLAY_LAYOUT_QA PASS display-settings actual coordinator screen Settings
+DISPLAY_LAYOUT_QA PASS actual dimensions retained at display-settings
+DISPLAY_LAYOUT_QA PASS display-settings contains active controls
+DISPLAY_LAYOUT_QA PASS display-settings actual screenshot size
+DISPLAY_LAYOUT_QA LAYOUT INFO display-settings text-metrics Combat Simulator[0]/Beyblade HUD[87]/Menu screen[1]/Menu safe area[0]/Menu panel[0]/Title[3] local=(1412.00, 68.00) configured=44 bestFit=True range=26..44 cachedFit=62 regeneratedFit=62 pixelFit=True ppu=1.414214 screenPerLocal=1.414213 verts=60 visible=16 lines=1 rasterExtents=(x:0.00, y:0.00, width:1996.87, height:96.17) glyphBounds=(x:-995.00, y:-37.00, width:469.00, height:61.00) physicalFont=61.99999 preferredLocal=334.4615x48.79037
+DISPLAY_LAYOUT_QA LAYOUT INFO display-settings screen-complete  controls=17 texts=31 issues=0 safe=(x:0.00, y:0.00, width:3440.00, height:1440.00)
+DISPLAY_LAYOUT_QA PASS UI action available: Back to settings
+DISPLAY_LAYOUT_QA PASS UI action available: Keyboard controls
+DISPLAY_LAYOUT_QA PASS keyboard-controls actual coordinator screen InputSettings
+DISPLAY_LAYOUT_QA PASS actual dimensions retained at keyboard-controls
+DISPLAY_LAYOUT_QA PASS keyboard-controls contains active controls
+DISPLAY_LAYOUT_QA PASS keyboard-controls actual screenshot size
+DISPLAY_LAYOUT_QA LAYOUT INFO keyboard-controls text-metrics Combat Simulator[0]/Beyblade HUD[87]/Menu screen[1]/Menu safe area[0]/Menu panel[0]/Title[3] local=(1412.00, 68.00) configured=44 bestFit=True range=26..44 cachedFit=62 regeneratedFit=62 pixelFit=True ppu=1.414214 screenPerLocal=1.414213 verts=64 visible=17 lines=1 rasterExtents=(x:0.00, y:0.00, width:1996.87, height:96.17) glyphBounds=(x:-995.00, y:-37.00, width:542.00, height:61.00) physicalFont=61.99999 preferredLocal=386.0803x48.79037
+DISPLAY_LAYOUT_QA LAYOUT INFO keyboard-controls screen-complete  controls=17 texts=38 issues=0 safe=(x:0.00, y:0.00, width:3440.00, height:1440.00)
+DISPLAY_LAYOUT_QA PASS UI action available: Settings
+DISPLAY_LAYOUT_QA PASS UI action available: VFX quality
+DISPLAY_LAYOUT_QA PASS vfx-settings actual coordinator screen Settings
+DISPLAY_LAYOUT_QA PASS actual dimensions retained at vfx-settings
+DISPLAY_LAYOUT_QA PASS vfx-settings contains active controls
+DISPLAY_LAYOUT_QA PASS vfx-settings actual screenshot size
+DISPLAY_LAYOUT_QA LAYOUT INFO vfx-settings text-metrics Combat Simulator[0]/Beyblade HUD[87]/Menu screen[1]/Menu safe area[0]/Menu panel[0]/Title[3] local=(1412.00, 68.00) configured=44 bestFit=True range=26..44 cachedFit=62 regeneratedFit=62 pixelFit=True ppu=1.414214 screenPerLocal=1.414213 verts=40 visible=11 lines=1 rasterExtents=(x:0.00, y:0.00, width:1996.87, height:96.17) glyphBounds=(x:-1000.00, y:-37.00, width:339.00, height:61.00) physicalFont=61.99999 preferredLocal=237.5879x48.79037
+DISPLAY_LAYOUT_QA LAYOUT INFO vfx-settings screen-complete  controls=8 texts=20 issues=0 safe=(x:0.00, y:0.00, width:3440.00, height:1440.00)
+DISPLAY_LAYOUT_QA PASS UI action available: Settings
+DISPLAY_LAYOUT_QA PASS UI action available: Accessibility
+DISPLAY_LAYOUT_QA PASS accessibility actual coordinator screen Settings
+DISPLAY_LAYOUT_QA PASS actual dimensions retained at accessibility
+DISPLAY_LAYOUT_QA PASS accessibility contains active controls
+DISPLAY_LAYOUT_QA PASS accessibility actual screenshot size
+DISPLAY_LAYOUT_QA LAYOUT INFO accessibility text-metrics Combat Simulator[0]/Beyblade HUD[87]/Menu screen[1]/Menu safe area[0]/Menu panel[0]/Title[3] local=(1412.00, 68.00) configured=44 bestFit=True range=26..44 cachedFit=62 regeneratedFit=62 pixelFit=True ppu=1.414214 screenPerLocal=1.414213 verts=52 visible=13 lines=1 rasterExtents=(x:0.00, y:0.00, width:1996.87, height:96.17) glyphBounds=(x:-999.00, y:-37.00, width:378.00, height:61.00) physicalFont=61.99999 preferredLocal=265.8722x48.79037
+DISPLAY_LAYOUT_QA LAYOUT INFO accessibility screen-complete  controls=7 texts=19 issues=0 safe=(x:0.00, y:0.00, width:3440.00, height:1440.00)
+DISPLAY_LAYOUT_QA PASS UI action available: Main menu
+DISPLAY_LAYOUT_QA PASS UI action available: Shop
+DISPLAY_LAYOUT_QA PASS shop actual coordinator screen Shop
+DISPLAY_LAYOUT_QA PASS actual dimensions retained at shop
+DISPLAY_LAYOUT_QA PASS shop contains active controls
+DISPLAY_LAYOUT_QA PASS shop actual screenshot size
+DISPLAY_LAYOUT_QA LAYOUT INFO shop text-metrics Combat Simulator[0]/Beyblade HUD[87]/Menu screen[1]/Menu safe area[0]/Menu panel[0]/Title[3] local=(1412.00, 68.00) configured=44 bestFit=True range=26..44 cachedFit=62 regeneratedFit=62 pixelFit=True ppu=1.414214 screenPerLocal=1.414213 verts=48 visible=13 lines=1 rasterExtents=(x:0.00, y:0.00, width:1996.87, height:96.17) glyphBounds=(x:-997.00, y:-37.00, width:444.00, height:62.00) physicalFont=61.99999 preferredLocal=314.6625x48.79037
+DISPLAY_LAYOUT_QA LAYOUT INFO shop screen-complete  controls=18 texts=57 issues=0 safe=(x:0.00, y:0.00, width:3440.00, height:1440.00)
+DISPLAY_LAYOUT_QA PASS UI action available: Main menu
+DISPLAY_LAYOUT_QA PASS UI action available: Inventory
+DISPLAY_LAYOUT_QA PASS inventory actual coordinator screen Inventory
+DISPLAY_LAYOUT_QA PASS actual dimensions retained at inventory
+DISPLAY_LAYOUT_QA PASS inventory contains active controls
+DISPLAY_LAYOUT_QA PASS inventory actual screenshot size
+DISPLAY_LAYOUT_QA LAYOUT INFO inventory text-metrics Combat Simulator[0]/Beyblade HUD[87]/Menu screen[1]/Menu safe area[0]/Menu panel[0]/Title[3] local=(1412.00, 68.00) configured=44 bestFit=True range=26..44 cachedFit=62 regeneratedFit=62 pixelFit=True ppu=1.414214 screenPerLocal=1.414213 verts=36 visible=9 lines=1 rasterExtents=(x:0.00, y:0.00, width:1996.87, height:96.17) glyphBounds=(x:-995.00, y:-37.00, width:276.00, height:61.00) physicalFont=61.99999 preferredLocal=196.5757x48.79037
+DISPLAY_LAYOUT_QA LAYOUT INFO inventory screen-complete  controls=4 texts=12 issues=0 safe=(x:0.00, y:0.00, width:3440.00, height:1440.00)
+DISPLAY_LAYOUT_QA PASS UI action available: Main menu
+DISPLAY_LAYOUT_QA PASS UI action available: Career
+DISPLAY_LAYOUT_QA PASS career actual coordinator screen Career
+DISPLAY_LAYOUT_QA PASS actual dimensions retained at career
+DISPLAY_LAYOUT_QA PASS career contains active controls
+DISPLAY_LAYOUT_QA PASS career actual screenshot size
+DISPLAY_LAYOUT_QA LAYOUT INFO career text-metrics Combat Simulator[0]/Beyblade HUD[87]/Menu screen[1]/Menu safe area[0]/Career dashboard[3]/Career dashboard header[1]/Career dashboard section[1] local=(1241.43, 44.80) configured=22 bestFit=True range=17..22 cachedFit=31 regeneratedFit=31 pixelFit=True ppu=1.414214 screenPerLocal=1.414216 verts=100 visible=32 lines=1 rasterExtents=(x:0.00, y:0.00, width:1755.65, height:63.36) glyphBounds=(x:-878.00, y:-13.00, width:548.00, height:26.00) physicalFont=31.00006 preferredLocal=388.2016x24.74874
+DISPLAY_LAYOUT_QA LAYOUT INFO career screen-complete  controls=7 texts=33 issues=0 safe=(x:0.00, y:0.00, width:3440.00, height:1440.00)
+DISPLAY_LAYOUT_QA PASS UI action available: Tournaments
+DISPLAY_LAYOUT_QA PASS tournaments actual coordinator screen Career
+DISPLAY_LAYOUT_QA PASS actual dimensions retained at tournaments
+DISPLAY_LAYOUT_QA PASS tournaments contains active controls
+DISPLAY_LAYOUT_QA PASS tournaments actual screenshot size
+DISPLAY_LAYOUT_QA LAYOUT INFO tournaments text-metrics Combat Simulator[0]/Beyblade HUD[87]/Menu screen[1]/Menu safe area[0]/Career dashboard[3]/Career dashboard header[1]/Career dashboard section[1] local=(1241.43, 44.80) configured=22 bestFit=True range=17..22 cachedFit=31 regeneratedFit=31 pixelFit=True ppu=1.414214 screenPerLocal=1.414216 verts=84 visible=28 lines=1 rasterExtents=(x:0.00, y:0.00, width:1755.65, height:63.36) glyphBounds=(x:-878.00, y:-13.00, width:462.00, height:26.00) physicalFont=31.00006 preferredLocal=326.6833x24.74874
+DISPLAY_LAYOUT_QA LAYOUT INFO tournaments screen-complete  controls=4 texts=35 issues=0 safe=(x:0.00, y:0.00, width:3440.00, height:1440.00)
+DISPLAY_LAYOUT_QA PASS UI action available: Main menu
+DISPLAY_LAYOUT_QA PASS UI action available: Statistics
+DISPLAY_LAYOUT_QA PASS statistics actual coordinator screen Statistics
+DISPLAY_LAYOUT_QA PASS actual dimensions retained at statistics
+DISPLAY_LAYOUT_QA PASS statistics contains active controls
+DISPLAY_LAYOUT_QA PASS statistics actual screenshot size
+DISPLAY_LAYOUT_QA LAYOUT INFO statistics text-metrics Combat Simulator[0]/Beyblade HUD[87]/Menu screen[1]/Menu safe area[0]/Menu panel[0]/Title[3] local=(1412.00, 68.00) configured=44 bestFit=True range=26..44 cachedFit=62 regeneratedFit=62 pixelFit=True ppu=1.414214 screenPerLocal=1.414213 verts=48 visible=13 lines=1 rasterExtents=(x:0.00, y:0.00, width:1996.87, height:96.17) glyphBounds=(x:-997.00, y:-24.00, width:436.00, height:49.00) physicalFont=61.99999 preferredLocal=311.127x48.79037
+DISPLAY_LAYOUT_QA LAYOUT INFO statistics screen-complete  controls=3 texts=10 issues=0 safe=(x:0.00, y:0.00, width:3440.00, height:1440.00)
+DISPLAY_LAYOUT_QA PASS UI action available: Main menu
+DISPLAY_LAYOUT_QA PASS UI action available: Simulation lab
+DISPLAY_LAYOUT_QA PASS lab-setup actual coordinator screen LabSetup
+DISPLAY_LAYOUT_QA PASS actual dimensions retained at lab-setup
+DISPLAY_LAYOUT_QA PASS lab-setup contains active controls
+DISPLAY_LAYOUT_QA PASS lab-setup actual screenshot size
+DISPLAY_LAYOUT_QA LAYOUT INFO lab-setup text-metrics Combat Simulator[0]/Beyblade HUD[87]/Menu screen[1]/Menu safe area[0]/Menu panel[0]/Title[3] local=(1093.15, 68.00) configured=44 bestFit=True range=26..44 cachedFit=62 regeneratedFit=62 pixelFit=True ppu=1.414214 screenPerLocal=1.414213 verts=80 visible=21 lines=1 rasterExtents=(x:0.00, y:0.00, width:1545.95, height:96.17) glyphBounds=(x:-772.00, y:-37.00, width:635.00, height:62.00) physicalFont=61.99999 preferredLocal=449.0128x48.79037
+DISPLAY_LAYOUT_QA LAYOUT INFO lab-setup screen-complete  controls=35 texts=74 issues=0 safe=(x:0.00, y:0.00, width:3440.00, height:1440.00)
+DISPLAY_LAYOUT_QA PASS UI action available: Main menu
+DISPLAY_LAYOUT_QA PASS UI action available: Multiplayer
+DISPLAY_LAYOUT_QA PASS UI action available: Room capacity: 4
+DISPLAY_LAYOUT_QA PASS UI action available: Room capacity: 5
+DISPLAY_LAYOUT_QA PASS UI action available: Room capacity: 6
+DISPLAY_LAYOUT_QA PASS UI action available: Room capacity: 7
+DISPLAY_LAYOUT_QA PASS eight-slot room capacity selected through real lobby UI
+DISPLAY_LAYOUT_QA PASS online-capacity-8 actual coordinator screen Online
+DISPLAY_LAYOUT_QA PASS actual dimensions retained at online-capacity-8
+DISPLAY_LAYOUT_QA PASS online-capacity-8 contains active controls
+DISPLAY_LAYOUT_QA PASS online-capacity-8 actual screenshot size
+DISPLAY_LAYOUT_QA LAYOUT INFO online-capacity-8 text-metrics Combat Simulator[0]/Beyblade HUD[87]/Menu screen[1]/Menu safe area[0]/Menu panel[0]/Title[3] local=(1412.00, 68.00) configured=44 bestFit=True range=26..44 cachedFit=62 regeneratedFit=62 pixelFit=True ppu=1.414214 screenPerLocal=1.414213 verts=52 visible=17 lines=1 rasterExtents=(x:0.00, y:0.00, width:1996.87, height:96.17) glyphBounds=(x:-997.00, y:-24.00, width:548.00, height:49.00) physicalFont=61.99999 preferredLocal=391.0301x48.79037
+DISPLAY_LAYOUT_QA LAYOUT INFO online-capacity-8 screen-complete  controls=8 texts=20 issues=0 safe=(x:0.00, y:0.00, width:3440.00, height:1440.00)
+DISPLAY_LAYOUT_QA LAYOUT UNVERIFIED online-capacity-8 connected-roster  Disconnected lobby only; actual connected roster requires independent Photon clients.
+DISPLAY_LAYOUT_QA PASS UI action available: Main menu
+DISPLAY_LAYOUT_QA PASS UI action available: Play
+DISPLAY_LAYOUT_QA PASS UI action available: Competitors: 4
+DISPLAY_LAYOUT_QA PASS UI action available: Competitors: 5
+DISPLAY_LAYOUT_QA PASS UI action available: Competitors: 6
+DISPLAY_LAYOUT_QA PASS UI action available: Competitors: 7
+DISPLAY_LAYOUT_QA PASS UI action available: Competitors: 8
+DISPLAY_LAYOUT_QA PASS real setup count 2
+DISPLAY_LAYOUT_QA PASS setup-2 actual coordinator screen Configuration
+DISPLAY_LAYOUT_QA PASS actual dimensions retained at setup-2
+DISPLAY_LAYOUT_QA PASS setup-2 contains active controls
+DISPLAY_LAYOUT_QA PASS setup-2 actual screenshot size
+DISPLAY_LAYOUT_QA LAYOUT INFO setup-2 text-metrics Combat Simulator[0]/Beyblade HUD[87]/Menu screen[1]/Menu safe area[0]/Menu panel[0]/Title[3] local=(1093.15, 68.00) configured=44 bestFit=True range=26..44 cachedFit=62 regeneratedFit=62 pixelFit=True ppu=1.414214 screenPerLocal=1.414213 verts=72 visible=19 lines=1 rasterExtents=(x:0.00, y:0.00, width:1545.95, height:96.17) glyphBounds=(x:-772.00, y:-37.00, width:567.00, height:62.00) physicalFont=61.99999 preferredLocal=402.3438x48.79037
+DISPLAY_LAYOUT_QA LAYOUT INFO setup-2 screen-complete  controls=10 texts=26 issues=0 safe=(x:0.00, y:0.00, width:3440.00, height:1440.00)
+DISPLAY_LAYOUT_QA PASS UI action available: Select stadium
+DISPLAY_LAYOUT_QA PASS stadium actual coordinator screen Stadium
+DISPLAY_LAYOUT_QA PASS actual dimensions retained at stadium
+DISPLAY_LAYOUT_QA PASS stadium contains active controls
+DISPLAY_LAYOUT_QA PASS stadium actual screenshot size
+DISPLAY_LAYOUT_QA LAYOUT INFO stadium text-metrics Combat Simulator[0]/Beyblade HUD[87]/Menu screen[1]/Menu safe area[0]/Menu panel[0]/Title[3] local=(1093.15, 68.00) configured=44 bestFit=True range=26..44 cachedFit=62 regeneratedFit=62 pixelFit=True ppu=1.414214 screenPerLocal=1.414213 verts=68 visible=19 lines=1 rasterExtents=(x:0.00, y:0.00, width:1545.95, height:96.17) glyphBounds=(x:-772.00, y:-37.00, width:583.00, height:62.00) physicalFont=61.99999 preferredLocal=414.3646x48.79037
+DISPLAY_LAYOUT_QA LAYOUT INFO stadium screen-complete  controls=6 texts=17 issues=0 safe=(x:0.00, y:0.00, width:3440.00, height:1440.00)
+DISPLAY_LAYOUT_QA PASS UI action available: Confirm arena
+DISPLAY_LAYOUT_QA PASS intro actual coordinator screen Intro
+DISPLAY_LAYOUT_QA PASS actual dimensions retained at intro
+DISPLAY_LAYOUT_QA PASS intro contains active controls
+DISPLAY_LAYOUT_QA PASS intro actual screenshot size
+DISPLAY_LAYOUT_QA LAYOUT INFO intro text-metrics Combat Simulator[0]/Beyblade HUD[87]/Menu screen[1]/Menu safe area[0]/Menu panel[0]/Title[3] local=(1412.00, 68.00) configured=44 bestFit=True range=26..44 cachedFit=62 regeneratedFit=62 pixelFit=True ppu=1.414214 screenPerLocal=1.414213 verts=80 visible=24 lines=1 rasterExtents=(x:0.00, y:0.00, width:1996.87, height:96.17) glyphBounds=(x:-997.00, y:-37.00, width:707.00, height:62.00) physicalFont=61.99999 preferredLocal=499.2174x48.79037
+DISPLAY_LAYOUT_QA LAYOUT INFO intro screen-complete  controls=3 texts=12 issues=0 safe=(x:0.00, y:0.00, width:3440.00, height:1440.00)
+DISPLAY_LAYOUT_QA PASS UI action available: Prepare launch
+DISPLAY_LAYOUT_QA PASS launch actual coordinator screen Launch
+DISPLAY_LAYOUT_QA PASS actual dimensions retained at launch
+DISPLAY_LAYOUT_QA PASS launch contains active controls
+DISPLAY_LAYOUT_QA PASS launch actual screenshot size
+DISPLAY_LAYOUT_QA LAYOUT INFO launch text-metrics Combat Simulator[0]/Beyblade HUD[87]/Launch screen[3]/Launch console[0]/Title[2] local=(1577.17, 42.00) configured=30 bestFit=True range=20..30 cachedFit=42 regeneratedFit=42 pixelFit=True ppu=1.414214 screenPerLocal=1.414214 verts=72 visible=21 lines=1 rasterExtents=(x:0.00, y:0.00, width:2230.46, height:59.40) glyphBounds=(x:-1113.00, y:-17.00, width:552.00, height:34.00) physicalFont=42 preferredLocal=391.7372x33.23402
+DISPLAY_LAYOUT_QA LAYOUT INFO launch screen-complete  controls=1 texts=9 issues=0 safe=(x:0.00, y:0.00, width:3440.00, height:1440.00)
+DISPLAY_LAYOUT_QA PASS UI action available: LAUNCH
+DISPLAY_LAYOUT_QA PASS actual live battle entered
+DISPLAY_LAYOUT_QA PASS actual battle roster 2
+DISPLAY_LAYOUT_QA PASS battle-2 actual coordinator screen Battle
+DISPLAY_LAYOUT_QA PASS actual dimensions retained at battle-2
+DISPLAY_LAYOUT_QA PASS battle-2 contains active controls
+DISPLAY_LAYOUT_QA PASS battle-2 actual screenshot size
+DISPLAY_LAYOUT_QA LAYOUT INFO battle-2 text-metrics Combat Simulator[0]/Beyblade HUD[87]/Battle screen[2]/PLAYER 01[0]/Identity[2] local=(385.00, 37.00) configured=22 bestFit=True range=15..22 cachedFit=31 regeneratedFit=31 pixelFit=True ppu=1.414214 screenPerLocal=1.414214 verts=32 visible=9 lines=1 rasterExtents=(x:0.00, y:0.00, width:544.47, height:52.33) glyphBounds=(x:-271.00, y:-13.00, width:165.00, height:26.00) physicalFont=31.00002 preferredLocal=119.501x24.74874
+DISPLAY_LAYOUT_QA LAYOUT INFO battle-2 screen-complete  controls=3 texts=26 issues=0 safe=(x:0.00, y:0.00, width:3440.00, height:1440.00)
+DISPLAY_LAYOUT_QA PASS UI action available: Toggle telemetry
+QA HUD action=Toggle telemetry screen=Battle frame=1345 focus=True keyboard=53
+DISPLAY_LAYOUT_QA PASS telemetry-2 actual coordinator screen Battle
+DISPLAY_LAYOUT_QA PASS actual dimensions retained at telemetry-2
+DISPLAY_LAYOUT_QA PASS telemetry-2 contains active controls
+DISPLAY_LAYOUT_QA PASS telemetry-2 actual screenshot size
+DISPLAY_LAYOUT_QA LAYOUT INFO telemetry-2 text-metrics Combat Simulator[0]/Beyblade HUD[87]/Battle screen[2]/Match clock[2]/Time[1] local=(317.83, 46.20) configured=34 bestFit=True range=20..34 cachedFit=48 regeneratedFit=48 pixelFit=True ppu=1.414214 screenPerLocal=1.414214 verts=20 visible=5 lines=1 rasterExtents=(x:0.00, y:0.00, width:449.49, height:65.34) glyphBounds=(x:-61.00, y:-19.00, width:122.00, height:38.00) physicalFont=48.00001 preferredLocal=87.68124x37.47666
+DISPLAY_LAYOUT_QA LAYOUT INFO telemetry-2 screen-complete  controls=3 texts=21 issues=0 safe=(x:0.00, y:0.00, width:3440.00, height:1440.00)
+DISPLAY_LAYOUT_QA PASS UI action available: Toggle telemetry
+QA HUD action=Toggle telemetry screen=Battle frame=1348 focus=True keyboard=53
+DISPLAY_LAYOUT_QA PASS SinglePlayer simulation completed
+DISPLAY_LAYOUT_QA PASS SinglePlayer frame samples available
+DISPLAY_LAYOUT_QA PASS SinglePlayer measured simulation timing available
+DISPLAY_LAYOUT_QA MATCH mode=SinglePlayer difficulty=Normal winner=1 reason=SpinOut simulationSeconds=143.52 frames=151 meanFps=126.61 meanFrameMs=7.898 p95FrameMs=6.221 substeps=34445 meanSubstepUs=2.100 peakCallMs=0.330 competitors=2
+DISPLAY_LAYOUT_QA PASS result-2 actual coordinator screen Results
+DISPLAY_LAYOUT_QA PASS actual dimensions retained at result-2
+DISPLAY_LAYOUT_QA PASS result-2 contains active controls
+DISPLAY_LAYOUT_QA PASS result-2 actual screenshot size
+DISPLAY_LAYOUT_QA LAYOUT INFO result-2 text-metrics Combat Simulator[0]/Beyblade HUD[87]/Menu screen[1]/Menu safe area[0]/Menu panel[1]/Title[3] local=(1412.00, 68.00) configured=44 bestFit=True range=26..44 cachedFit=62 regeneratedFit=62 pixelFit=True ppu=1.414214 screenPerLocal=1.414213 verts=24 visible=6 lines=1 rasterExtents=(x:0.00, y:0.00, width:1996.87, height:96.17) glyphBounds=(x:-995.00, y:-23.00, width:245.00, height:47.00) physicalFont=61.99999 preferredLocal=175.3625x48.79037
+DISPLAY_LAYOUT_QA LAYOUT INFO result-2 screen-complete  controls=7 texts=33 issues=0 safe=(x:0.00, y:0.00, width:3440.00, height:1440.00)
+DISPLAY_LAYOUT_QA PASS UI action available: Match analytics
+DISPLAY_LAYOUT_QA PASS analytics-2 actual coordinator screen Results
+DISPLAY_LAYOUT_QA PASS actual dimensions retained at analytics-2
+DISPLAY_LAYOUT_QA PASS analytics-2 contains active controls
+DISPLAY_LAYOUT_QA PASS analytics-2 actual screenshot size
+DISPLAY_LAYOUT_QA LAYOUT INFO analytics-2 text-metrics Combat Simulator[0]/Beyblade HUD[87]/Menu screen[1]/Menu safe area[0]/Menu panel[1]/Title[3] local=(1412.00, 68.00) configured=44 bestFit=True range=26..44 cachedFit=62 regeneratedFit=62 pixelFit=True ppu=1.414214 screenPerLocal=1.414213 verts=56 visible=15 lines=1 rasterExtents=(x:0.00, y:0.00, width:1996.87, height:96.17) glyphBounds=(x:-995.00, y:-37.00, width:455.00, height:61.00) physicalFont=61.99999 preferredLocal=324.562x48.79037
+DISPLAY_LAYOUT_QA LAYOUT INFO analytics-2 screen-complete  controls=3 texts=12 issues=0 safe=(x:0.00, y:0.00, width:3440.00, height:1440.00)
+DISPLAY_LAYOUT_QA PASS UI action available: Results overview
+DISPLAY_LAYOUT_QA PASS UI action available: Replay
+DISPLAY_LAYOUT_QA PASS UI action available: Replay pause
+DISPLAY_LAYOUT_QA PASS replay-paused-2 actual coordinator screen Replay
+DISPLAY_LAYOUT_QA PASS actual dimensions retained at replay-paused-2
+DISPLAY_LAYOUT_QA PASS replay-paused-2 contains active controls
+DISPLAY_LAYOUT_QA PASS replay-paused-2 actual screenshot size
+DISPLAY_LAYOUT_QA LAYOUT INFO replay-paused-2 text-metrics Combat Simulator[0]/Beyblade HUD[87]/Battle screen[2]/PLAYER 01[0]/Identity[2] local=(385.00, 37.00) configured=22 bestFit=True range=15..22 cachedFit=31 regeneratedFit=31 pixelFit=True ppu=1.414214 screenPerLocal=1.414214 verts=32 visible=9 lines=1 rasterExtents=(x:0.00, y:0.00, width:544.47, height:52.33) glyphBounds=(x:-271.00, y:-13.00, width:165.00, height:26.00) physicalFont=31.00002 preferredLocal=119.501x24.74874
+DISPLAY_LAYOUT_QA LAYOUT INFO replay-paused-2 screen-complete  controls=8 texts=26 issues=0 safe=(x:0.00, y:0.00, width:3440.00, height:1440.00)
+DISPLAY_LAYOUT_QA PASS UI action available: Return to results
+DISPLAY_LAYOUT_QA PASS UI action available: Main menu
+DISPLAY_LAYOUT_QA PASS UI action available: Play
+DISPLAY_LAYOUT_QA PASS UI action available: Competitors: 2
+DISPLAY_LAYOUT_QA PASS UI action available: Competitors: 3
+DISPLAY_LAYOUT_QA PASS real setup count 4
+DISPLAY_LAYOUT_QA PASS setup-4 actual coordinator screen Configuration
+DISPLAY_LAYOUT_QA PASS actual dimensions retained at setup-4
+DISPLAY_LAYOUT_QA PASS setup-4 contains active controls
+DISPLAY_LAYOUT_QA PASS setup-4 actual screenshot size
+DISPLAY_LAYOUT_QA LAYOUT INFO setup-4 text-metrics Combat Simulator[0]/Beyblade HUD[87]/Menu screen[1]/Menu safe area[0]/Menu panel[1]/Title[3] local=(1093.15, 68.00) configured=44 bestFit=True range=26..44 cachedFit=62 regeneratedFit=62 pixelFit=True ppu=1.414214 screenPerLocal=1.414213 verts=72 visible=19 lines=1 rasterExtents=(x:0.00, y:0.00, width:1545.95, height:96.17) glyphBounds=(x:-772.00, y:-37.00, width:567.00, height:62.00) physicalFont=61.99999 preferredLocal=402.3438x48.79037
+DISPLAY_LAYOUT_QA LAYOUT INFO setup-4 screen-complete  controls=10 texts=26 issues=0 safe=(x:0.00, y:0.00, width:3440.00, height:1440.00)
+DISPLAY_LAYOUT_QA PASS UI action available: Select stadium
+DISPLAY_LAYOUT_QA PASS UI action available: Confirm arena
+DISPLAY_LAYOUT_QA PASS UI action available: Prepare launch
+DISPLAY_LAYOUT_QA PASS UI action available: LAUNCH
+DISPLAY_LAYOUT_QA PASS actual live battle entered
+DISPLAY_LAYOUT_QA PASS actual battle roster 4
+DISPLAY_LAYOUT_QA PASS battle-4 actual coordinator screen Battle
+DISPLAY_LAYOUT_QA PASS actual dimensions retained at battle-4
+DISPLAY_LAYOUT_QA PASS battle-4 contains active controls
+DISPLAY_LAYOUT_QA PASS battle-4 actual screenshot size
+DISPLAY_LAYOUT_QA LAYOUT INFO battle-4 text-metrics Combat Simulator[0]/Beyblade HUD[87]/Battle screen[2]/Match clock[2]/Time[1] local=(317.83, 46.20) configured=34 bestFit=True range=20..34 cachedFit=48 regeneratedFit=48 pixelFit=True ppu=1.414214 screenPerLocal=1.414214 verts=20 visible=5 lines=1 rasterExtents=(x:0.00, y:0.00, width:449.49, height:65.34) glyphBounds=(x:-61.00, y:-19.00, width:122.00, height:38.00) physicalFont=48.00001 preferredLocal=87.68124x37.47666
+DISPLAY_LAYOUT_QA LAYOUT INFO battle-4 screen-complete  controls=3 texts=25 issues=0 safe=(x:0.00, y:0.00, width:3440.00, height:1440.00)
+DISPLAY_LAYOUT_QA PASS UI action available: Toggle telemetry
+QA HUD action=Toggle telemetry screen=Battle frame=1756 focus=True keyboard=53
+DISPLAY_LAYOUT_QA PASS telemetry-4 actual coordinator screen Battle
+DISPLAY_LAYOUT_QA PASS actual dimensions retained at telemetry-4
+DISPLAY_LAYOUT_QA PASS telemetry-4 contains active controls
+DISPLAY_LAYOUT_QA PASS telemetry-4 actual screenshot size
+DISPLAY_LAYOUT_QA LAYOUT INFO telemetry-4 text-metrics Combat Simulator[0]/Beyblade HUD[87]/Battle screen[2]/Match clock[2]/Time[1] local=(317.83, 46.20) configured=34 bestFit=True range=20..34 cachedFit=48 regeneratedFit=48 pixelFit=True ppu=1.414214 screenPerLocal=1.414214 verts=20 visible=5 lines=1 rasterExtents=(x:0.00, y:0.00, width:449.49, height:65.34) glyphBounds=(x:-61.00, y:-19.00, width:122.00, height:38.00) physicalFont=48.00001 preferredLocal=87.68124x37.47666
+DISPLAY_LAYOUT_QA LAYOUT INFO telemetry-4 screen-complete  controls=3 texts=29 issues=0 safe=(x:0.00, y:0.00, width:3440.00, height:1440.00)
+DISPLAY_LAYOUT_QA PASS UI action available: Toggle telemetry
+QA HUD action=Toggle telemetry screen=Battle frame=1759 focus=True keyboard=53
+DISPLAY_LAYOUT_QA PASS SinglePlayer simulation completed
+DISPLAY_LAYOUT_QA PASS SinglePlayer frame samples available
+DISPLAY_LAYOUT_QA PASS SinglePlayer measured simulation timing available
+DISPLAY_LAYOUT_QA MATCH mode=SinglePlayer difficulty=Normal winner=1 reason=SpinOut simulationSeconds=158.01 frames=165 meanFps=110.80 meanFrameMs=9.025 p95FrameMs=8.686 substeps=37922 meanSubstepUs=4.675 peakCallMs=0.371 competitors=4
+DISPLAY_LAYOUT_QA PASS result-4 actual coordinator screen Results
+DISPLAY_LAYOUT_QA PASS actual dimensions retained at result-4
+DISPLAY_LAYOUT_QA PASS result-4 contains active controls
+DISPLAY_LAYOUT_QA PASS result-4 actual screenshot size
+DISPLAY_LAYOUT_QA LAYOUT INFO result-4 text-metrics Combat Simulator[0]/Beyblade HUD[87]/Menu screen[1]/Menu safe area[0]/Menu panel[1]/Title[3] local=(1412.00, 68.00) configured=44 bestFit=True range=26..44 cachedFit=62 regeneratedFit=62 pixelFit=True ppu=1.414214 screenPerLocal=1.414213 verts=24 visible=6 lines=1 rasterExtents=(x:0.00, y:0.00, width:1996.87, height:96.17) glyphBounds=(x:-995.00, y:-23.00, width:245.00, height:47.00) physicalFont=61.99999 preferredLocal=175.3625x48.79037
+DISPLAY_LAYOUT_QA LAYOUT INFO result-4 screen-complete  controls=7 texts=35 issues=0 safe=(x:0.00, y:0.00, width:3440.00, height:1440.00)
+DISPLAY_LAYOUT_QA PASS UI action available: Match analytics
+DISPLAY_LAYOUT_QA PASS analytics-4 actual coordinator screen Results
+DISPLAY_LAYOUT_QA PASS actual dimensions retained at analytics-4
+DISPLAY_LAYOUT_QA PASS analytics-4 contains active controls
+DISPLAY_LAYOUT_QA PASS analytics-4 actual screenshot size
+DISPLAY_LAYOUT_QA LAYOUT INFO analytics-4 text-metrics Combat Simulator[0]/Beyblade HUD[87]/Menu screen[1]/Menu safe area[0]/Menu panel[1]/Title[3] local=(1412.00, 68.00) configured=44 bestFit=True range=26..44 cachedFit=62 regeneratedFit=62 pixelFit=True ppu=1.414214 screenPerLocal=1.414213 verts=56 visible=15 lines=1 rasterExtents=(x:0.00, y:0.00, width:1996.87, height:96.17) glyphBounds=(x:-995.00, y:-37.00, width:455.00, height:61.00) physicalFont=61.99999 preferredLocal=324.562x48.79037
+DISPLAY_LAYOUT_QA LAYOUT INFO analytics-4 screen-complete  controls=3 texts=12 issues=0 safe=(x:0.00, y:0.00, width:3440.00, height:1440.00)
+DISPLAY_LAYOUT_QA PASS UI action available: Results overview
+DISPLAY_LAYOUT_QA PASS UI action available: Replay
+DISPLAY_LAYOUT_QA PASS UI action available: Replay pause
+DISPLAY_LAYOUT_QA PASS replay-paused-4 actual coordinator screen Replay
+DISPLAY_LAYOUT_QA PASS actual dimensions retained at replay-paused-4
+DISPLAY_LAYOUT_QA PASS replay-paused-4 contains active controls
+DISPLAY_LAYOUT_QA PASS replay-paused-4 actual screenshot size
+DISPLAY_LAYOUT_QA LAYOUT INFO replay-paused-4 text-metrics Combat Simulator[0]/Beyblade HUD[87]/Battle screen[2]/Match clock[2]/Time[1] local=(317.83, 46.20) configured=34 bestFit=True range=20..34 cachedFit=48 regeneratedFit=48 pixelFit=True ppu=1.414214 screenPerLocal=1.414214 verts=20 visible=5 lines=1 rasterExtents=(x:0.00, y:0.00, width:449.49, height:65.34) glyphBounds=(x:-61.00, y:-19.00, width:122.00, height:38.00) physicalFont=48.00001 preferredLocal=87.68124x37.47666
+DISPLAY_LAYOUT_QA LAYOUT INFO replay-paused-4 screen-complete  controls=8 texts=25 issues=0 safe=(x:0.00, y:0.00, width:3440.00, height:1440.00)
+DISPLAY_LAYOUT_QA PASS UI action available: Return to results
+DISPLAY_LAYOUT_QA PASS UI action available: Main menu
+DISPLAY_LAYOUT_QA PASS UI action available: Play
+DISPLAY_LAYOUT_QA PASS UI action available: Competitors: 4
+DISPLAY_LAYOUT_QA PASS UI action available: Competitors: 5
+DISPLAY_LAYOUT_QA PASS UI action available: Competitors: 6
+DISPLAY_LAYOUT_QA PASS UI action available: Competitors: 7
+DISPLAY_LAYOUT_QA PASS real setup count 8
+DISPLAY_LAYOUT_QA PASS setup-8 actual coordinator screen Configuration
+DISPLAY_LAYOUT_QA PASS actual dimensions retained at setup-8
+DISPLAY_LAYOUT_QA PASS setup-8 contains active controls
+DISPLAY_LAYOUT_QA PASS setup-8 actual screenshot size
+DISPLAY_LAYOUT_QA LAYOUT INFO setup-8 text-metrics Combat Simulator[0]/Beyblade HUD[87]/Menu screen[1]/Menu safe area[0]/Menu panel[1]/Title[3] local=(1093.15, 68.00) configured=44 bestFit=True range=26..44 cachedFit=62 regeneratedFit=62 pixelFit=True ppu=1.414214 screenPerLocal=1.414213 verts=72 visible=19 lines=1 rasterExtents=(x:0.00, y:0.00, width:1545.95, height:96.17) glyphBounds=(x:-772.00, y:-37.00, width:567.00, height:62.00) physicalFont=61.99999 preferredLocal=402.3438x48.79037
+DISPLAY_LAYOUT_QA LAYOUT INFO setup-8 screen-complete  controls=10 texts=26 issues=0 safe=(x:0.00, y:0.00, width:3440.00, height:1440.00)
+DISPLAY_LAYOUT_QA PASS UI action available: Select stadium
+DISPLAY_LAYOUT_QA PASS UI action available: Confirm arena
+DISPLAY_LAYOUT_QA PASS UI action available: Prepare launch
+DISPLAY_LAYOUT_QA PASS UI action available: LAUNCH
+DISPLAY_LAYOUT_QA PASS actual live battle entered
+DISPLAY_LAYOUT_QA PASS actual battle roster 8
+DISPLAY_LAYOUT_QA PASS battle-8 actual coordinator screen Battle
+DISPLAY_LAYOUT_QA PASS actual dimensions retained at battle-8
+DISPLAY_LAYOUT_QA PASS battle-8 contains active controls
+DISPLAY_LAYOUT_QA PASS battle-8 actual screenshot size
+DISPLAY_LAYOUT_QA LAYOUT INFO battle-8 text-metrics Combat Simulator[0]/Beyblade HUD[87]/Battle screen[2]/Match clock[2]/Time[1] local=(317.83, 46.20) configured=34 bestFit=True range=20..34 cachedFit=48 regeneratedFit=48 pixelFit=True ppu=1.414214 screenPerLocal=1.414214 verts=20 visible=5 lines=1 rasterExtents=(x:0.00, y:0.00, width:449.49, height:65.34) glyphBounds=(x:-61.00, y:-19.00, width:122.00, height:38.00) physicalFont=48.00001 preferredLocal=87.68124x37.47666
+DISPLAY_LAYOUT_QA LAYOUT INFO battle-8 screen-complete  controls=3 texts=37 issues=0 safe=(x:0.00, y:0.00, width:3440.00, height:1440.00)
+DISPLAY_LAYOUT_QA PASS UI action available: Toggle telemetry
+QA HUD action=Toggle telemetry screen=Battle frame=2141 focus=True keyboard=53
+DISPLAY_LAYOUT_QA PASS telemetry-8 actual coordinator screen Battle
+DISPLAY_LAYOUT_QA PASS actual dimensions retained at telemetry-8
+DISPLAY_LAYOUT_QA PASS telemetry-8 contains active controls
+DISPLAY_LAYOUT_QA PASS telemetry-8 actual screenshot size
+DISPLAY_LAYOUT_QA LAYOUT INFO telemetry-8 text-metrics Combat Simulator[0]/Beyblade HUD[87]/Battle screen[2]/Match clock[2]/Time[1] local=(317.83, 46.20) configured=34 bestFit=True range=20..34 cachedFit=48 regeneratedFit=48 pixelFit=True ppu=1.414214 screenPerLocal=1.414214 verts=20 visible=5 lines=1 rasterExtents=(x:0.00, y:0.00, width:449.49, height:65.34) glyphBounds=(x:-61.00, y:-19.00, width:122.00, height:38.00) physicalFont=48.00001 preferredLocal=87.68124x37.47666
+DISPLAY_LAYOUT_QA LAYOUT INFO telemetry-8 screen-complete  controls=3 texts=46 issues=0 safe=(x:0.00, y:0.00, width:3440.00, height:1440.00)
+DISPLAY_LAYOUT_QA PASS UI action available: Toggle telemetry
+QA HUD action=Toggle telemetry screen=Battle frame=2144 focus=True keyboard=53
+DISPLAY_LAYOUT_QA PASS SinglePlayer simulation completed
+DISPLAY_LAYOUT_QA PASS SinglePlayer frame samples available
+DISPLAY_LAYOUT_QA PASS SinglePlayer measured simulation timing available
+DISPLAY_LAYOUT_QA MATCH mode=SinglePlayer difficulty=Normal winner=1 reason=SpinOut simulationSeconds=144.31 frames=151 meanFps=92.93 meanFrameMs=10.761 p95FrameMs=8.802 substeps=34635 meanSubstepUs=9.451 peakCallMs=0.486 competitors=8
+DISPLAY_LAYOUT_QA PASS result-8 actual coordinator screen Results
+DISPLAY_LAYOUT_QA PASS actual dimensions retained at result-8
+DISPLAY_LAYOUT_QA PASS result-8 contains active controls
+DISPLAY_LAYOUT_QA PASS result-8 actual screenshot size
+DISPLAY_LAYOUT_QA LAYOUT INFO result-8 text-metrics Combat Simulator[0]/Beyblade HUD[87]/Menu screen[1]/Menu safe area[0]/Menu panel[1]/Title[3] local=(1412.00, 68.00) configured=44 bestFit=True range=26..44 cachedFit=62 regeneratedFit=62 pixelFit=True ppu=1.414214 screenPerLocal=1.414213 verts=24 visible=6 lines=1 rasterExtents=(x:0.00, y:0.00, width:1996.87, height:96.17) glyphBounds=(x:-995.00, y:-23.00, width:245.00, height:47.00) physicalFont=61.99999 preferredLocal=175.3625x48.79037
+DISPLAY_LAYOUT_QA LAYOUT INFO result-8 screen-complete  controls=7 texts=39 issues=0 safe=(x:0.00, y:0.00, width:3440.00, height:1440.00)
+DISPLAY_LAYOUT_QA PASS UI action available: Match analytics
+DISPLAY_LAYOUT_QA PASS analytics-8 actual coordinator screen Results
+DISPLAY_LAYOUT_QA PASS actual dimensions retained at analytics-8
+DISPLAY_LAYOUT_QA PASS analytics-8 contains active controls
+DISPLAY_LAYOUT_QA PASS analytics-8 actual screenshot size
+DISPLAY_LAYOUT_QA LAYOUT INFO analytics-8 text-metrics Combat Simulator[0]/Beyblade HUD[87]/Menu screen[1]/Menu safe area[0]/Menu panel[1]/Title[3] local=(1412.00, 68.00) configured=44 bestFit=True range=26..44 cachedFit=62 regeneratedFit=62 pixelFit=True ppu=1.414214 screenPerLocal=1.414213 verts=56 visible=15 lines=1 rasterExtents=(x:0.00, y:0.00, width:1996.87, height:96.17) glyphBounds=(x:-995.00, y:-37.00, width:455.00, height:61.00) physicalFont=61.99999 preferredLocal=324.562x48.79037
+DISPLAY_LAYOUT_QA LAYOUT INFO analytics-8 screen-complete  controls=3 texts=12 issues=0 safe=(x:0.00, y:0.00, width:3440.00, height:1440.00)
+DISPLAY_LAYOUT_QA PASS UI action available: Results overview
+DISPLAY_LAYOUT_QA PASS UI action available: Replay
+DISPLAY_LAYOUT_QA PASS UI action available: Replay pause
+DISPLAY_LAYOUT_QA PASS replay-paused-8 actual coordinator screen Replay
+DISPLAY_LAYOUT_QA PASS actual dimensions retained at replay-paused-8
+DISPLAY_LAYOUT_QA PASS replay-paused-8 contains active controls
+DISPLAY_LAYOUT_QA PASS replay-paused-8 actual screenshot size
+DISPLAY_LAYOUT_QA LAYOUT INFO replay-paused-8 text-metrics Combat Simulator[0]/Beyblade HUD[87]/Battle screen[2]/Match clock[2]/Time[1] local=(317.83, 46.20) configured=34 bestFit=True range=20..34 cachedFit=48 regeneratedFit=48 pixelFit=True ppu=1.414214 screenPerLocal=1.414214 verts=20 visible=5 lines=1 rasterExtents=(x:0.00, y:0.00, width:449.49, height:65.34) glyphBounds=(x:-61.00, y:-19.00, width:122.00, height:38.00) physicalFont=48.00001 preferredLocal=87.68124x37.47666
+DISPLAY_LAYOUT_QA LAYOUT INFO replay-paused-8 screen-complete  controls=8 texts=37 issues=0 safe=(x:0.00, y:0.00, width:3440.00, height:1440.00)
+DISPLAY_LAYOUT_QA PASS UI action available: Return to results
+DISPLAY_LAYOUT_QA PASS UI action available: Main menu
+DISPLAY_LAYOUT_QA PASS UI action available: Replays
+DISPLAY_LAYOUT_QA PASS replay-library actual coordinator screen ReplayLibrary
+DISPLAY_LAYOUT_QA PASS actual dimensions retained at replay-library
+DISPLAY_LAYOUT_QA PASS replay-library contains active controls
+DISPLAY_LAYOUT_QA PASS replay-library actual screenshot size
+DISPLAY_LAYOUT_QA LAYOUT INFO replay-library text-metrics Combat Simulator[0]/Beyblade HUD[87]/Menu screen[1]/Menu safe area[0]/Menu panel[1]/Title[3] local=(1412.00, 68.00) configured=44 bestFit=True range=26..44 cachedFit=62 regeneratedFit=62 pixelFit=True ppu=1.414214 screenPerLocal=1.414213 verts=52 visible=14 lines=1 rasterExtents=(x:0.00, y:0.00, width:1996.87, height:96.17) glyphBounds=(x:-995.00, y:-37.00, width:431.00, height:61.00) physicalFont=61.99999 preferredLocal=306.8843x48.79037
+DISPLAY_LAYOUT_QA LAYOUT INFO replay-library screen-complete  controls=4 texts=12 issues=0 safe=(x:0.00, y:0.00, width:3440.00, height:1440.00)
+DISPLAY_LAYOUT_QA PASS UI action available: Saved replay: 1. SinglePlayer • Defeat • 144.3s
+DISPLAY_LAYOUT_QA PASS saved-replay-details actual coordinator screen ReplayLibrary
+DISPLAY_LAYOUT_QA PASS actual dimensions retained at saved-replay-details
+DISPLAY_LAYOUT_QA PASS saved-replay-details contains active controls
+DISPLAY_LAYOUT_QA PASS saved-replay-details actual screenshot size
+DISPLAY_LAYOUT_QA LAYOUT INFO saved-replay-details text-metrics Combat Simulator[0]/Beyblade HUD[87]/Menu screen[1]/Menu safe area[0]/Menu panel[1]/Title[3] local=(1412.00, 68.00) configured=44 bestFit=True range=26..44 cachedFit=62 regeneratedFit=62 pixelFit=True ppu=1.414214 screenPerLocal=1.414213 verts=40 visible=11 lines=1 rasterExtents=(x:0.00, y:0.00, width:1996.87, height:96.17) glyphBounds=(x:-997.00, y:-24.00, width:376.00, height:49.00) physicalFont=61.99999 preferredLocal=268.7006x48.79037
+DISPLAY_LAYOUT_QA LAYOUT INFO saved-replay-details screen-complete  controls=4 texts=32 issues=0 safe=(x:0.00, y:0.00, width:3440.00, height:1440.00)
+DISPLAY_LAYOUT_QA PASS UI action available: Main menu
+DISPLAY_LAYOUT_QA PASS HUD scale changed only through normal settings menu
+DISPLAY_LAYOUT_QA PASS UI action available: Settings
+DISPLAY_LAYOUT_QA PASS UI action available: Accessibility
+DISPLAY_LAYOUT_QA PASS UI action available: HUD scale +
+DISPLAY_LAYOUT_QA PASS UI action available: HUD scale +
+DISPLAY_LAYOUT_QA PASS UI action available: HUD scale +
+DISPLAY_LAYOUT_QA PASS UI action available: HUD scale +
+DISPLAY_LAYOUT_QA PASS UI action available: HUD scale +
+DISPLAY_LAYOUT_QA PASS eighth-pass HUD scale applied
+DISPLAY_LAYOUT_QA PASS UI action available: Main menu
+DISPLAY_LAYOUT_QA PASS UI action available: Settings
+DISPLAY_LAYOUT_QA PASS UI action available: Accessibility
+DISPLAY_LAYOUT_QA PASS UI action available: Toggle high contrast
+DISPLAY_LAYOUT_QA PASS accessibility-125 actual coordinator screen Settings
+DISPLAY_LAYOUT_QA PASS actual dimensions retained at accessibility-125
+DISPLAY_LAYOUT_QA PASS accessibility-125 contains active controls
+DISPLAY_LAYOUT_QA PASS accessibility-125 actual screenshot size
+DISPLAY_LAYOUT_QA LAYOUT INFO accessibility-125 text-metrics Combat Simulator[0]/Beyblade HUD[87]/Menu screen[1]/Menu safe area[0]/Menu panel[1]/Title[3] local=(1150.17, 68.00) configured=44 bestFit=True range=26..44 cachedFit=77 regeneratedFit=77 pixelFit=True ppu=1.767767 screenPerLocal=1.767765 verts=52 visible=13 lines=1 rasterExtents=(x:0.00, y:0.00, width:2033.24, height:120.21) glyphBounds=(x:-1018.00, y:-45.00, width:472.00, height:75.00) physicalFont=76.99992 preferredLocal=266.4379x48.64896
+DISPLAY_LAYOUT_QA LAYOUT INFO accessibility-125 screen-complete  controls=7 texts=19 issues=0 safe=(x:0.00, y:0.00, width:3440.00, height:1440.00)
+DISPLAY_LAYOUT_QA PASS UI action available: Settings
+DISPLAY_LAYOUT_QA PASS settings-125 actual coordinator screen Settings
+DISPLAY_LAYOUT_QA PASS actual dimensions retained at settings-125
+DISPLAY_LAYOUT_QA PASS settings-125 contains active controls
+DISPLAY_LAYOUT_QA PASS settings-125 actual screenshot size
+DISPLAY_LAYOUT_QA LAYOUT INFO settings-125 text-metrics Combat Simulator[0]/Beyblade HUD[87]/Menu screen[1]/Menu safe area[0]/Menu panel[1]/Title[3] local=(1459.72, 68.00) configured=44 bestFit=True range=26..44 cachedFit=77 regeneratedFit=77 pixelFit=True ppu=1.767767 screenPerLocal=1.767765 verts=32 visible=8 lines=1 rasterExtents=(x:0.00, y:0.00, width:2580.44, height:120.21) glyphBounds=(x:-1289.00, y:-45.00, width:301.00, height:76.00) physicalFont=76.99992 preferredLocal=171.9684x48.64896
+DISPLAY_LAYOUT_QA LAYOUT INFO settings-125 screen-complete  controls=15 texts=41 issues=0 safe=(x:0.00, y:0.00, width:3440.00, height:1440.00)
+DISPLAY_LAYOUT_QA PASS UI action available: Display settings
+DISPLAY_LAYOUT_QA PASS display-settings-125 actual coordinator screen Settings
+DISPLAY_LAYOUT_QA PASS actual dimensions retained at display-settings-125
+DISPLAY_LAYOUT_QA PASS display-settings-125 contains active controls
+DISPLAY_LAYOUT_QA PASS display-settings-125 actual screenshot size
+DISPLAY_LAYOUT_QA LAYOUT INFO display-settings-125 text-metrics Combat Simulator[0]/Beyblade HUD[87]/Menu screen[1]/Menu safe area[0]/Menu panel[1]/Title[3] local=(1150.17, 68.00) configured=44 bestFit=True range=26..44 cachedFit=77 regeneratedFit=77 pixelFit=True ppu=1.767767 screenPerLocal=1.767765 verts=60 visible=16 lines=1 rasterExtents=(x:0.00, y:0.00, width:2033.24, height:120.21) glyphBounds=(x:-1013.00, y:-45.00, width:585.00, height:75.00) physicalFont=76.99992 preferredLocal=334.3202x48.64896
+DISPLAY_LAYOUT_QA LAYOUT INFO display-settings-125 screen-complete  controls=17 texts=31 issues=0 safe=(x:0.00, y:0.00, width:3440.00, height:1440.00)
+DISPLAY_LAYOUT_QA PASS UI action available: Back to settings
+DISPLAY_LAYOUT_QA PASS UI action available: Main menu
+DISPLAY_LAYOUT_QA PASS home-125 actual coordinator screen Menu
+DISPLAY_LAYOUT_QA PASS actual dimensions retained at home-125
+DISPLAY_LAYOUT_QA PASS home-125 contains active controls
+DISPLAY_LAYOUT_QA PASS home-125 actual screenshot size
+DISPLAY_LAYOUT_QA LAYOUT INFO home-125 text-metrics Combat Simulator[0]/Beyblade HUD[87]/Menu screen[1]/Menu safe area[0]/Home showcase[4]/Home header[1]/Brand[1] local=(544.27, 65.66) configured=43 bestFit=True range=17..43 cachedFit=76 regeneratedFit=76 pixelFit=True ppu=1.767767 screenPerLocal=1.767767 verts=32 visible=8 lines=1 rasterExtents=(x:0.00, y:0.00, width:962.15, height:116.06) glyphBounds=(x:-477.00, y:-28.00, width:412.00, height:57.00) physicalFont=76 preferredLocal=237.0222x48.08327
+DISPLAY_LAYOUT_QA LAYOUT INFO home-125 screen-complete  controls=12 texts=39 issues=0 safe=(x:0.00, y:0.00, width:3440.00, height:1440.00)
+DISPLAY_LAYOUT_QA PASS UI action available: Play
+DISPLAY_LAYOUT_QA PASS setup-125 actual coordinator screen Configuration
+DISPLAY_LAYOUT_QA PASS actual dimensions retained at setup-125
+DISPLAY_LAYOUT_QA PASS setup-125 contains active controls
+DISPLAY_LAYOUT_QA PASS setup-125 actual screenshot size
+DISPLAY_LAYOUT_QA LAYOUT INFO setup-125 text-metrics Combat Simulator[0]/Beyblade HUD[87]/Menu screen[1]/Menu safe area[0]/Menu panel[1]/Title[3] local=(856.92, 68.00) configured=44 bestFit=True range=26..44 cachedFit=77 regeneratedFit=77 pixelFit=True ppu=1.767767 screenPerLocal=1.767765 verts=72 visible=19 lines=1 rasterExtents=(x:0.00, y:0.00, width:1514.84, height:120.21) glyphBounds=(x:-756.00, y:-45.00, width:708.00, height:76.00) physicalFont=76.99992 preferredLocal=401.6367x48.64896
+DISPLAY_LAYOUT_QA LAYOUT INFO setup-125 screen-complete  controls=10 texts=26 issues=0 safe=(x:0.00, y:0.00, width:3440.00, height:1440.00)
+DISPLAY_LAYOUT_QA PASS UI action available: Main menu
+DISPLAY_LAYOUT_QA PASS HUD scale changed only through normal settings menu
+DISPLAY_LAYOUT_QA PASS UI action available: Settings
+DISPLAY_LAYOUT_QA PASS UI action available: Accessibility
+DISPLAY_LAYOUT_QA PASS UI action available: HUD scale -
+DISPLAY_LAYOUT_QA PASS UI action available: HUD scale -
+DISPLAY_LAYOUT_QA PASS UI action available: HUD scale -
+DISPLAY_LAYOUT_QA PASS UI action available: HUD scale -
+DISPLAY_LAYOUT_QA PASS UI action available: HUD scale -
+DISPLAY_LAYOUT_QA PASS eighth-pass HUD scale applied
+DISPLAY_LAYOUT_QA PASS UI action available: Main menu
+DISPLAY_LAYOUT_QA PASS UI action available: Settings
+DISPLAY_LAYOUT_QA PASS UI action available: Accessibility
+DISPLAY_LAYOUT_QA PASS UI action available: Toggle high contrast
+DISPLAY_LAYOUT_QA PASS UI action available: Settings
+DISPLAY_LAYOUT_QA PASS UI action available: VFX quality
+DISPLAY_LAYOUT_QA PASS layout matrix includes the opt-in VFX testbed
+DISPLAY_LAYOUT_QA PASS UI action available: VFX High
+DISPLAY_LAYOUT_QA PASS UI action available: VFX testbed
+DISPLAY_LAYOUT_QA PASS actual testbed viewport active
+DISPLAY_LAYOUT_QA PASS extra-vfx-testbed actual coordinator screen VfxTestbed
+DISPLAY_LAYOUT_QA PASS actual dimensions retained at extra-vfx-testbed
+DISPLAY_LAYOUT_QA PASS extra-vfx-testbed contains active controls
+DISPLAY_LAYOUT_QA PASS extra-vfx-testbed actual screenshot size
+DISPLAY_LAYOUT_QA LAYOUT INFO extra-vfx-testbed text-metrics Combat Simulator[0]/Beyblade HUD[87]/Menu screen[1]/Menu safe area[0]/Menu panel[1]/Title[3] local=(665.49, 68.00) configured=44 bestFit=True range=26..44 cachedFit=62 regeneratedFit=62 pixelFit=True ppu=1.414214 screenPerLocal=1.414213 verts=40 visible=11 lines=1 rasterExtents=(x:0.00, y:0.00, width:941.15, height:96.17) glyphBounds=(x:-473.00, y:-24.00, width:356.00, height:48.00) physicalFont=61.99999 preferredLocal=252.4371x48.79037
+DISPLAY_LAYOUT_QA LAYOUT INFO extra-vfx-testbed screen-complete  controls=15 texts=34 issues=0 safe=(x:0.00, y:0.00, width:3440.00, height:1440.00)
+DISPLAY_LAYOUT_QA PASS UI action available: Special Move: Astral Wings
+DISPLAY_LAYOUT_QA PASS actual testbed Surge Astral Wings
+DISPLAY_LAYOUT_QA PASS extra-surge-astral-wings actual coordinator screen VfxTestbed
+DISPLAY_LAYOUT_QA PASS actual dimensions retained at extra-surge-astral-wings
+DISPLAY_LAYOUT_QA PASS actual Surge overlay and render texture visible
+DISPLAY_LAYOUT_QA PASS Surge overlay noninteractive
+DISPLAY_LAYOUT_QA PASS Surge frame exists
+DISPLAY_LAYOUT_QA PASS extra-surge-astral-wings contains active controls
+DISPLAY_LAYOUT_QA PASS extra-surge-astral-wings actual screenshot size
+DISPLAY_LAYOUT_QA LAYOUT INFO extra-surge-astral-wings text-metrics Combat Simulator[0]/Beyblade HUD[87]/Menu screen[1]/Menu safe area[0]/Menu panel[1]/Title[3] local=(665.49, 68.00) configured=44 bestFit=True range=26..44 cachedFit=62 regeneratedFit=62 pixelFit=True ppu=1.414214 screenPerLocal=1.414213 verts=40 visible=11 lines=1 rasterExtents=(x:0.00, y:0.00, width:941.15, height:96.17) glyphBounds=(x:-473.00, y:-24.00, width:356.00, height:48.00) physicalFont=61.99999 preferredLocal=252.4371x48.79037
+DISPLAY_LAYOUT_QA LAYOUT INFO extra-surge-astral-wings screen-complete  controls=15 texts=38 issues=0 safe=(x:0.00, y:0.00, width:3440.00, height:1440.00)
+DISPLAY_LAYOUT_QA PASS Surge stayed active through capture: Astral Wings
+DISPLAY_LAYOUT_QA PASS UI action available: Special Move: Fire Phoenix
+DISPLAY_LAYOUT_QA PASS actual testbed Surge Fire Phoenix
+DISPLAY_LAYOUT_QA PASS extra-surge-fire-phoenix actual coordinator screen VfxTestbed
+DISPLAY_LAYOUT_QA PASS actual dimensions retained at extra-surge-fire-phoenix
+DISPLAY_LAYOUT_QA PASS actual Surge overlay and render texture visible
+DISPLAY_LAYOUT_QA PASS Surge overlay noninteractive
+DISPLAY_LAYOUT_QA PASS Surge frame exists
+DISPLAY_LAYOUT_QA PASS extra-surge-fire-phoenix contains active controls
+DISPLAY_LAYOUT_QA PASS extra-surge-fire-phoenix actual screenshot size
+DISPLAY_LAYOUT_QA LAYOUT INFO extra-surge-fire-phoenix text-metrics Combat Simulator[0]/Beyblade HUD[87]/Menu screen[1]/Menu safe area[0]/Menu panel[1]/Title[3] local=(665.49, 68.00) configured=44 bestFit=True range=26..44 cachedFit=62 regeneratedFit=62 pixelFit=True ppu=1.414214 screenPerLocal=1.414213 verts=40 visible=11 lines=1 rasterExtents=(x:0.00, y:0.00, width:941.15, height:96.17) glyphBounds=(x:-473.00, y:-24.00, width:356.00, height:48.00) physicalFont=61.99999 preferredLocal=252.4371x48.79037
+DISPLAY_LAYOUT_QA LAYOUT INFO extra-surge-fire-phoenix screen-complete  controls=15 texts=38 issues=0 safe=(x:0.00, y:0.00, width:3440.00, height:1440.00)
+DISPLAY_LAYOUT_QA PASS Surge stayed active through capture: Fire Phoenix
+DISPLAY_LAYOUT_QA PASS UI action available: Special Move: Storm Dragon
+DISPLAY_LAYOUT_QA PASS actual testbed Surge Storm Dragon
+DISPLAY_LAYOUT_QA PASS extra-surge-storm-dragon actual coordinator screen VfxTestbed
+DISPLAY_LAYOUT_QA PASS actual dimensions retained at extra-surge-storm-dragon
+DISPLAY_LAYOUT_QA PASS actual Surge overlay and render texture visible
+DISPLAY_LAYOUT_QA PASS Surge overlay noninteractive
+DISPLAY_LAYOUT_QA PASS Surge frame exists
+DISPLAY_LAYOUT_QA PASS extra-surge-storm-dragon contains active controls
+DISPLAY_LAYOUT_QA PASS extra-surge-storm-dragon actual screenshot size
+DISPLAY_LAYOUT_QA LAYOUT INFO extra-surge-storm-dragon text-metrics Combat Simulator[0]/Beyblade HUD[87]/Menu screen[1]/Menu safe area[0]/Menu panel[1]/Title[3] local=(665.49, 68.00) configured=44 bestFit=True range=26..44 cachedFit=62 regeneratedFit=62 pixelFit=True ppu=1.414214 screenPerLocal=1.414213 verts=40 visible=11 lines=1 rasterExtents=(x:0.00, y:0.00, width:941.15, height:96.17) glyphBounds=(x:-473.00, y:-24.00, width:356.00, height:48.00) physicalFont=61.99999 preferredLocal=252.4371x48.79037
+DISPLAY_LAYOUT_QA LAYOUT INFO extra-surge-storm-dragon screen-complete  controls=15 texts=38 issues=0 safe=(x:0.00, y:0.00, width:3440.00, height:1440.00)
+DISPLAY_LAYOUT_QA PASS Surge stayed active through capture: Storm Dragon
+DISPLAY_LAYOUT_QA PASS UI action available: Return to VFX quality
+DISPLAY_LAYOUT_QA PASS testbed exit restores arena viewport and ends cinematic
+DISPLAY_LAYOUT_QA PASS UI action available: Main menu
+DISPLAY_LAYOUT_QA LAYOUT UNVERIFIED extra-lock-aspect editor-native-apply  Native display manager rejects Apply in Editor; lock setting requires standalone evidence.
+DISPLAY_LAYOUT_QA LAYOUT UNVERIFIED pause screen-absent  No independent live Pause screen in coordinator; replay pause captured instead.
+DISPLAY_LAYOUT_QA LAYOUT_COMPLETE screens=45 issues=0 report=C:/Users/Prit/AppData/LocalLow/DefaultCompany/Beyblade\DisplayVirtualLayoutQA\f7ab48c31645486fbb2621934dc17ca0\layout.tsv
+DISPLAY_LAYOUT_QA PASS layout matrix cell has zero findings (see layout.tsv)
+DISPLAY_LAYOUT_QA SUCCESS assertions=345 phase=layout extra-surge-storm-dragon All assertions passed
+]]></output>
+            </test-case>
+            <test-case id="1027" name="Layout3840x2160" fullname="BeybladeCombat.Tests.DisplayVirtualLayoutTests.Layout3840x2160" methodname="Layout3840x2160" classname="BeybladeCombat.Tests.DisplayVirtualLayoutTests" runstate="Explicit" seed="1283165390" result="Passed" start-time="2026-12-03 12:07:57Z" end-time="2026-12-03 12:08:19Z" duration="22.085309" asserts="0">
+              <properties>
+                <property name="_JOINTYPE" value="UnityCombinatorial" />
+                <property name="_SKIPREASON" value="Requires graphical Editor GameView; native display state is not tested" />
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+              <output><![CDATA[DISPLAY Launch display preserved; display changes are session only.
+DISPLAY_LAYOUT_QA BEGIN root=C:/Users/Prit/AppData/LocalLow/DefaultCompany/Beyblade\DisplayVirtualLayoutQA\4902c8ba7cc04486a5fd0534d7b6a3cc
+DISPLAY_LAYOUT_QA PASS isolated profile path
+DISPLAY_LAYOUT_QA PASS isolated replay path
+DISPLAY_LAYOUT_QA PASS isolated input preference key
+DISPLAY_LAYOUT_QA HARDWARE screen=3840x2160 displayMode=Windowed desktop=1920x1080 refreshHz=180.00 quality=PC targetFps=-1 vsync=0 cpu=Intel(R) Core(TM) i7-14650HX logicalCores=24 ramMB=15986 gpu=NVIDIA GeForce RTX 5060 Laptop GPU vramMB=7899 graphicsApi=Direct3D12 os=Windows 11  (10.0.26200) unity=6000.3.8f1
+DISPLAY_LAYOUT_QA PASS fresh isolated state
+DISPLAY_LAYOUT_QA PASS starter inventory and balance
+DISPLAY_LAYOUT_QA INPUT isolated device=1 layout=Keyboard
+DISPLAY_LAYOUT_QA INPUT isolated device=2 layout=Mouse
+DISPLAY_LAYOUT_QA PASS external input devices isolated for unattended QA
+DISPLAY_LAYOUT_QA PASS QA keyboard layout supports background delivery
+DISPLAY_LAYOUT_QA INPUT configuration focus=True updateMode=ProcessEventsInDynamicUpdate backgroundBehavior=ResetAndDisableNonBackgroundDevices virtualDevice=54 enabled=True
+DISPLAY_LAYOUT_QA LAYOUT INFO startup display  requested=3840x2160 actual=3840x2160 mode=Windowed safe=(x:0.00, y:0.00, width:3840.00, height:2160.00) source=Editor GameView (virtual, not native mode proof)
+DISPLAY_LAYOUT_QA PASS home actual coordinator screen Menu
+DISPLAY_LAYOUT_QA PASS actual dimensions retained at home
+DISPLAY_LAYOUT_QA PASS home contains active controls
+DISPLAY_LAYOUT_QA PASS home actual screenshot size
+DISPLAY_LAYOUT_QA LAYOUT INFO home text-metrics Combat Simulator[0]/Beyblade HUD[87]/Menu screen[1]/Menu safe area[0]/Home showcase[3]/Home header[1]/Brand[1] local=(641.43, 61.56) configured=43 bestFit=True range=17..43 cachedFit=86 regeneratedFit=86 pixelFit=True ppu=2 screenPerLocal=2.000002 verts=32 visible=8 lines=1 rasterExtents=(x:0.00, y:0.00, width:1282.87, height:123.12) glyphBounds=(x:-636.00, y:-31.00, width:465.00, height:64.00) physicalFont=86.00008 preferredLocal=236x48
+DISPLAY_LAYOUT_QA LAYOUT INFO home screen-complete  controls=12 texts=39 issues=0 safe=(x:0.00, y:0.00, width:3840.00, height:2160.00)
+DISPLAY_LAYOUT_QA PASS UI action available: Settings
+DISPLAY_LAYOUT_QA PASS settings actual coordinator screen Settings
+DISPLAY_LAYOUT_QA PASS actual dimensions retained at settings
+DISPLAY_LAYOUT_QA PASS settings contains active controls
+DISPLAY_LAYOUT_QA PASS settings actual screenshot size
+DISPLAY_LAYOUT_QA LAYOUT INFO settings text-metrics Combat Simulator[0]/Beyblade HUD[87]/Menu screen[1]/Menu safe area[0]/Menu panel[0]/Title[3] local=(1712.00, 68.00) configured=44 bestFit=True range=26..44 cachedFit=88 regeneratedFit=88 pixelFit=True ppu=2 screenPerLocal=2 verts=32 visible=8 lines=1 rasterExtents=(x:0.00, y:0.00, width:3424.00, height:136.00) glyphBounds=(x:-1710.00, y:-51.00, width:342.00, height:86.00) physicalFont=88 preferredLocal=173.5x49.5
+DISPLAY_LAYOUT_QA LAYOUT INFO settings screen-complete  controls=15 texts=41 issues=0 safe=(x:0.00, y:0.00, width:3840.00, height:2160.00)
+DISPLAY_LAYOUT_QA PASS UI action available: Display settings
+DISPLAY_LAYOUT_QA PASS display-settings actual coordinator screen Settings
+DISPLAY_LAYOUT_QA PASS actual dimensions retained at display-settings
+DISPLAY_LAYOUT_QA PASS display-settings contains active controls
+DISPLAY_LAYOUT_QA PASS display-settings actual screenshot size
+DISPLAY_LAYOUT_QA LAYOUT INFO display-settings text-metrics Combat Simulator[0]/Beyblade HUD[87]/Menu screen[1]/Menu safe area[0]/Menu panel[0]/Title[3] local=(1371.20, 68.00) configured=44 bestFit=True range=26..44 cachedFit=88 regeneratedFit=88 pixelFit=True ppu=2 screenPerLocal=2 verts=60 visible=16 lines=1 rasterExtents=(x:0.00, y:0.00, width:2742.40, height:136.00) glyphBounds=(x:-1366.00, y:-51.00, width:666.00, height:84.00) physicalFont=88 preferredLocal=337x49.5
+DISPLAY_LAYOUT_QA LAYOUT INFO display-settings screen-complete  controls=17 texts=31 issues=0 safe=(x:0.00, y:0.00, width:3840.00, height:2160.00)
+DISPLAY_LAYOUT_QA PASS UI action available: Back to settings
+DISPLAY_LAYOUT_QA PASS UI action available: Keyboard controls
+DISPLAY_LAYOUT_QA PASS keyboard-controls actual coordinator screen InputSettings
+DISPLAY_LAYOUT_QA PASS actual dimensions retained at keyboard-controls
+DISPLAY_LAYOUT_QA PASS keyboard-controls contains active controls
+DISPLAY_LAYOUT_QA PASS keyboard-controls actual screenshot size
+DISPLAY_LAYOUT_QA LAYOUT INFO keyboard-controls text-metrics Combat Simulator[0]/Beyblade HUD[87]/Menu screen[1]/Menu safe area[0]/Menu panel[0]/Title[3] local=(1371.20, 68.00) configured=44 bestFit=True range=26..44 cachedFit=88 regeneratedFit=88 pixelFit=True ppu=2 screenPerLocal=2 verts=64 visible=17 lines=1 rasterExtents=(x:0.00, y:0.00, width:2742.40, height:136.00) glyphBounds=(x:-1366.00, y:-51.00, width:770.00, height:84.00) physicalFont=88 preferredLocal=389x49.5
+DISPLAY_LAYOUT_QA LAYOUT INFO keyboard-controls screen-complete  controls=17 texts=38 issues=0 safe=(x:0.00, y:0.00, width:3840.00, height:2160.00)
+DISPLAY_LAYOUT_QA PASS UI action available: Settings
+DISPLAY_LAYOUT_QA PASS UI action available: VFX quality
+DISPLAY_LAYOUT_QA PASS vfx-settings actual coordinator screen Settings
+DISPLAY_LAYOUT_QA PASS actual dimensions retained at vfx-settings
+DISPLAY_LAYOUT_QA PASS vfx-settings contains active controls
+DISPLAY_LAYOUT_QA PASS vfx-settings actual screenshot size
+DISPLAY_LAYOUT_QA LAYOUT INFO vfx-settings text-metrics Combat Simulator[0]/Beyblade HUD[87]/Menu screen[1]/Menu safe area[0]/Menu panel[0]/Title[3] local=(1371.20, 68.00) configured=44 bestFit=True range=26..44 cachedFit=88 regeneratedFit=88 pixelFit=True ppu=2 screenPerLocal=2 verts=40 visible=11 lines=1 rasterExtents=(x:0.00, y:0.00, width:2742.40, height:136.00) glyphBounds=(x:-1373.00, y:-51.00, width:481.00, height:84.00) physicalFont=88 preferredLocal=239.5x49.5
+DISPLAY_LAYOUT_QA LAYOUT INFO vfx-settings screen-complete  controls=8 texts=20 issues=0 safe=(x:0.00, y:0.00, width:3840.00, height:2160.00)
+DISPLAY_LAYOUT_QA PASS UI action available: Settings
+DISPLAY_LAYOUT_QA PASS UI action available: Accessibility
+DISPLAY_LAYOUT_QA PASS accessibility actual coordinator screen Settings
+DISPLAY_LAYOUT_QA PASS actual dimensions retained at accessibility
+DISPLAY_LAYOUT_QA PASS accessibility contains active controls
+DISPLAY_LAYOUT_QA PASS accessibility actual screenshot size
+DISPLAY_LAYOUT_QA LAYOUT INFO accessibility text-metrics Combat Simulator[0]/Beyblade HUD[87]/Menu screen[1]/Menu safe area[0]/Menu panel[0]/Title[3] local=(1371.20, 68.00) configured=44 bestFit=True range=26..44 cachedFit=88 regeneratedFit=88 pixelFit=True ppu=2 screenPerLocal=2 verts=52 visible=13 lines=1 rasterExtents=(x:0.00, y:0.00, width:2742.40, height:136.00) glyphBounds=(x:-1372.00, y:-51.00, width:538.00, height:84.00) physicalFont=88 preferredLocal=268.5x49.5
+DISPLAY_LAYOUT_QA LAYOUT INFO accessibility screen-complete  controls=7 texts=19 issues=0 safe=(x:0.00, y:0.00, width:3840.00, height:2160.00)
+DISPLAY_LAYOUT_QA PASS UI action available: Main menu
+DISPLAY_LAYOUT_QA PASS UI action available: Shop
+DISPLAY_LAYOUT_QA PASS shop actual coordinator screen Shop
+DISPLAY_LAYOUT_QA PASS actual dimensions retained at shop
+DISPLAY_LAYOUT_QA PASS shop contains active controls
+DISPLAY_LAYOUT_QA PASS shop actual screenshot size
+DISPLAY_LAYOUT_QA LAYOUT INFO shop text-metrics Combat Simulator[0]/Beyblade HUD[87]/Menu screen[1]/Menu safe area[0]/Menu panel[0]/Title[3] local=(1412.00, 68.00) configured=44 bestFit=True range=26..44 cachedFit=88 regeneratedFit=88 pixelFit=True ppu=2 screenPerLocal=2 verts=48 visible=13 lines=1 rasterExtents=(x:0.00, y:0.00, width:2824.00, height:136.00) glyphBounds=(x:-1410.00, y:-51.00, width:633.00, height:86.00) physicalFont=88 preferredLocal=318.5x49.5
+DISPLAY_LAYOUT_QA LAYOUT INFO shop screen-complete  controls=18 texts=57 issues=0 safe=(x:0.00, y:0.00, width:3840.00, height:2160.00)
+DISPLAY_LAYOUT_QA PASS UI action available: Main menu
+DISPLAY_LAYOUT_QA PASS UI action available: Inventory
+DISPLAY_LAYOUT_QA PASS inventory actual coordinator screen Inventory
+DISPLAY_LAYOUT_QA PASS actual dimensions retained at inventory
+DISPLAY_LAYOUT_QA PASS inventory contains active controls
+DISPLAY_LAYOUT_QA PASS inventory actual screenshot size
+DISPLAY_LAYOUT_QA LAYOUT INFO inventory text-metrics Combat Simulator[0]/Beyblade HUD[87]/Menu screen[1]/Menu safe area[0]/Menu panel[0]/Title[3] local=(1371.20, 68.00) configured=44 bestFit=True range=26..44 cachedFit=88 regeneratedFit=88 pixelFit=True ppu=2 screenPerLocal=2 verts=36 visible=9 lines=1 rasterExtents=(x:0.00, y:0.00, width:2742.40, height:136.00) glyphBounds=(x:-1366.00, y:-51.00, width:391.00, height:84.00) physicalFont=88 preferredLocal=198x49.5
+DISPLAY_LAYOUT_QA LAYOUT INFO inventory screen-complete  controls=4 texts=12 issues=0 safe=(x:0.00, y:0.00, width:3840.00, height:2160.00)
+DISPLAY_LAYOUT_QA PASS UI action available: Main menu
+DISPLAY_LAYOUT_QA PASS UI action available: Career
+DISPLAY_LAYOUT_QA PASS career actual coordinator screen Career
+DISPLAY_LAYOUT_QA PASS actual dimensions retained at career
+DISPLAY_LAYOUT_QA PASS career contains active controls
+DISPLAY_LAYOUT_QA PASS career actual screenshot size
+DISPLAY_LAYOUT_QA LAYOUT INFO career text-metrics Combat Simulator[0]/Beyblade HUD[87]/Menu screen[1]/Menu safe area[0]/Career dashboard[3]/Career dashboard header[1]/Career dashboard section[1] local=(1170.43, 47.52) configured=22 bestFit=True range=17..22 cachedFit=44 regeneratedFit=44 pixelFit=True ppu=2 screenPerLocal=2.000001 verts=100 visible=32 lines=1 rasterExtents=(x:0.00, y:0.00, width:2340.86, height:95.04) glyphBounds=(x:-1170.00, y:-18.00, width:765.00, height:36.00) physicalFont=44.00002 preferredLocal=383.5x24.5
+DISPLAY_LAYOUT_QA LAYOUT INFO career screen-complete  controls=7 texts=33 issues=0 safe=(x:0.00, y:0.00, width:3840.00, height:2160.00)
+DISPLAY_LAYOUT_QA PASS UI action available: Tournaments
+DISPLAY_LAYOUT_QA PASS tournaments actual coordinator screen Career
+DISPLAY_LAYOUT_QA PASS actual dimensions retained at tournaments
+DISPLAY_LAYOUT_QA PASS tournaments contains active controls
+DISPLAY_LAYOUT_QA PASS tournaments actual screenshot size
+DISPLAY_LAYOUT_QA LAYOUT INFO tournaments text-metrics Combat Simulator[0]/Beyblade HUD[87]/Menu screen[1]/Menu safe area[0]/Career dashboard[3]/Career dashboard header[1]/Career dashboard section[1] local=(1170.43, 47.52) configured=22 bestFit=True range=17..22 cachedFit=44 regeneratedFit=44 pixelFit=True ppu=2 screenPerLocal=2.000001 verts=84 visible=28 lines=1 rasterExtents=(x:0.00, y:0.00, width:2340.86, height:95.04) glyphBounds=(x:-1170.00, y:-18.00, width:646.00, height:36.00) physicalFont=44.00002 preferredLocal=323x24.5
+DISPLAY_LAYOUT_QA LAYOUT INFO tournaments screen-complete  controls=4 texts=35 issues=0 safe=(x:0.00, y:0.00, width:3840.00, height:2160.00)
+DISPLAY_LAYOUT_QA PASS UI action available: Main menu
+DISPLAY_LAYOUT_QA PASS UI action available: Statistics
+DISPLAY_LAYOUT_QA PASS statistics actual coordinator screen Statistics
+DISPLAY_LAYOUT_QA PASS actual dimensions retained at statistics
+DISPLAY_LAYOUT_QA PASS statistics contains active controls
+DISPLAY_LAYOUT_QA PASS statistics actual screenshot size
+DISPLAY_LAYOUT_QA LAYOUT INFO statistics text-metrics Combat Simulator[0]/Beyblade HUD[87]/Menu screen[1]/Menu safe area[0]/Menu panel[0]/Title[3] local=(1371.20, 68.00) configured=44 bestFit=True range=26..44 cachedFit=88 regeneratedFit=88 pixelFit=True ppu=2 screenPerLocal=2 verts=48 visible=13 lines=1 rasterExtents=(x:0.00, y:0.00, width:2742.40, height:136.00) glyphBounds=(x:-1368.00, y:-34.00, width:619.00, height:69.00) physicalFont=88 preferredLocal=313x49.5
+DISPLAY_LAYOUT_QA LAYOUT INFO statistics screen-complete  controls=3 texts=10 issues=0 safe=(x:0.00, y:0.00, width:3840.00, height:2160.00)
+DISPLAY_LAYOUT_QA PASS UI action available: Main menu
+DISPLAY_LAYOUT_QA PASS UI action available: Simulation lab
+DISPLAY_LAYOUT_QA PASS lab-setup actual coordinator screen LabSetup
+DISPLAY_LAYOUT_QA PASS actual dimensions retained at lab-setup
+DISPLAY_LAYOUT_QA PASS lab-setup contains active controls
+DISPLAY_LAYOUT_QA PASS lab-setup actual screenshot size
+DISPLAY_LAYOUT_QA LAYOUT INFO lab-setup text-metrics Combat Simulator[0]/Beyblade HUD[87]/Menu screen[1]/Menu safe area[0]/Menu panel[0]/Title[3] local=(1025.60, 68.00) configured=44 bestFit=True range=26..44 cachedFit=88 regeneratedFit=88 pixelFit=True ppu=2 screenPerLocal=2 verts=80 visible=21 lines=1 rasterExtents=(x:0.00, y:0.00, width:2051.20, height:136.00) glyphBounds=(x:-1024.00, y:-51.00, width:901.00, height:86.00) physicalFont=88 preferredLocal=451.5x49.5
+DISPLAY_LAYOUT_QA LAYOUT INFO lab-setup screen-complete  controls=35 texts=74 issues=0 safe=(x:0.00, y:0.00, width:3840.00, height:2160.00)
+DISPLAY_LAYOUT_QA PASS UI action available: Main menu
+DISPLAY_LAYOUT_QA PASS UI action available: Multiplayer
+DISPLAY_LAYOUT_QA PASS UI action available: Room capacity: 4
+DISPLAY_LAYOUT_QA PASS UI action available: Room capacity: 5
+DISPLAY_LAYOUT_QA PASS UI action available: Room capacity: 6
+DISPLAY_LAYOUT_QA PASS UI action available: Room capacity: 7
+DISPLAY_LAYOUT_QA PASS eight-slot room capacity selected through real lobby UI
+DISPLAY_LAYOUT_QA PASS online-capacity-8 actual coordinator screen Online
+DISPLAY_LAYOUT_QA PASS actual dimensions retained at online-capacity-8
+DISPLAY_LAYOUT_QA PASS online-capacity-8 contains active controls
+DISPLAY_LAYOUT_QA PASS online-capacity-8 actual screenshot size
+DISPLAY_LAYOUT_QA LAYOUT INFO online-capacity-8 text-metrics Combat Simulator[0]/Beyblade HUD[87]/Menu screen[1]/Menu safe area[0]/Menu panel[0]/Title[3] local=(1371.20, 68.00) configured=44 bestFit=True range=26..44 cachedFit=88 regeneratedFit=88 pixelFit=True ppu=2 screenPerLocal=2 verts=52 visible=17 lines=1 rasterExtents=(x:0.00, y:0.00, width:2742.40, height:136.00) glyphBounds=(x:-1369.00, y:-34.00, width:778.00, height:69.00) physicalFont=88 preferredLocal=393x49.5
+DISPLAY_LAYOUT_QA LAYOUT INFO online-capacity-8 screen-complete  controls=8 texts=20 issues=0 safe=(x:0.00, y:0.00, width:3840.00, height:2160.00)
+DISPLAY_LAYOUT_QA LAYOUT UNVERIFIED online-capacity-8 connected-roster  Disconnected lobby only; actual connected roster requires independent Photon clients.
+DISPLAY_LAYOUT_QA PASS UI action available: Main menu
+DISPLAY_LAYOUT_QA PASS UI action available: Play
+DISPLAY_LAYOUT_QA PASS UI action available: Competitors: 4
+DISPLAY_LAYOUT_QA PASS UI action available: Competitors: 5
+DISPLAY_LAYOUT_QA PASS UI action available: Competitors: 6
+DISPLAY_LAYOUT_QA PASS UI action available: Competitors: 7
+DISPLAY_LAYOUT_QA PASS UI action available: Competitors: 8
+DISPLAY_LAYOUT_QA PASS real setup count 2
+DISPLAY_LAYOUT_QA PASS setup-2 actual coordinator screen Configuration
+DISPLAY_LAYOUT_QA PASS actual dimensions retained at setup-2
+DISPLAY_LAYOUT_QA PASS setup-2 contains active controls
+DISPLAY_LAYOUT_QA PASS setup-2 actual screenshot size
+DISPLAY_LAYOUT_QA LAYOUT INFO setup-2 text-metrics Combat Simulator[0]/Beyblade HUD[87]/Menu screen[1]/Menu safe area[0]/Menu panel[0]/Title[3] local=(1025.60, 68.00) configured=44 bestFit=True range=26..44 cachedFit=88 regeneratedFit=88 pixelFit=True ppu=2 screenPerLocal=2 verts=72 visible=19 lines=1 rasterExtents=(x:0.00, y:0.00, width:2051.20, height:136.00) glyphBounds=(x:-1024.00, y:-51.00, width:807.00, height:86.00) physicalFont=88 preferredLocal=405.5x49.5
+DISPLAY_LAYOUT_QA LAYOUT INFO setup-2 screen-complete  controls=10 texts=26 issues=0 safe=(x:0.00, y:0.00, width:3840.00, height:2160.00)
+DISPLAY_LAYOUT_QA PASS UI action available: Select stadium
+DISPLAY_LAYOUT_QA PASS stadium actual coordinator screen Stadium
+DISPLAY_LAYOUT_QA PASS actual dimensions retained at stadium
+DISPLAY_LAYOUT_QA PASS stadium contains active controls
+DISPLAY_LAYOUT_QA PASS stadium actual screenshot size
+DISPLAY_LAYOUT_QA LAYOUT INFO stadium text-metrics Combat Simulator[0]/Beyblade HUD[87]/Menu screen[1]/Menu safe area[0]/Menu panel[0]/Title[3] local=(1025.60, 68.00) configured=44 bestFit=True range=26..44 cachedFit=88 regeneratedFit=88 pixelFit=True ppu=2 screenPerLocal=2 verts=68 visible=19 lines=1 rasterExtents=(x:0.00, y:0.00, width:2051.20, height:136.00) glyphBounds=(x:-1024.00, y:-51.00, width:829.00, height:86.00) physicalFont=88 preferredLocal=417.5x49.5
+DISPLAY_LAYOUT_QA LAYOUT INFO stadium screen-complete  controls=6 texts=17 issues=0 safe=(x:0.00, y:0.00, width:3840.00, height:2160.00)
+DISPLAY_LAYOUT_QA PASS UI action available: Confirm arena
+DISPLAY_LAYOUT_QA PASS intro actual coordinator screen Intro
+DISPLAY_LAYOUT_QA PASS actual dimensions retained at intro
+DISPLAY_LAYOUT_QA PASS intro contains active controls
+DISPLAY_LAYOUT_QA PASS intro actual screenshot size
+DISPLAY_LAYOUT_QA LAYOUT INFO intro text-metrics Combat Simulator[0]/Beyblade HUD[87]/Menu screen[1]/Menu safe area[0]/Menu panel[0]/Title[3] local=(1371.20, 68.00) configured=44 bestFit=True range=26..44 cachedFit=88 regeneratedFit=88 pixelFit=True ppu=2 screenPerLocal=2 verts=80 visible=24 lines=1 rasterExtents=(x:0.00, y:0.00, width:2742.40, height:136.00) glyphBounds=(x:-1368.00, y:-51.00, width:1006.00, height:86.00) physicalFont=88 preferredLocal=503x49.5
+DISPLAY_LAYOUT_QA LAYOUT INFO intro screen-complete  controls=3 texts=12 issues=0 safe=(x:0.00, y:0.00, width:3840.00, height:2160.00)
+DISPLAY_LAYOUT_QA PASS UI action available: Prepare launch
+DISPLAY_LAYOUT_QA PASS launch actual coordinator screen Launch
+DISPLAY_LAYOUT_QA PASS actual dimensions retained at launch
+DISPLAY_LAYOUT_QA PASS launch contains active controls
+DISPLAY_LAYOUT_QA PASS launch actual screenshot size
+DISPLAY_LAYOUT_QA LAYOUT INFO launch text-metrics Combat Simulator[0]/Beyblade HUD[87]/Launch screen[3]/Launch console[0]/Title[2] local=(1484.00, 42.00) configured=30 bestFit=True range=20..30 cachedFit=60 regeneratedFit=60 pixelFit=True ppu=2 screenPerLocal=2 verts=72 visible=21 lines=1 rasterExtents=(x:0.00, y:0.00, width:2968.00, height:84.00) glyphBounds=(x:-1481.00, y:-23.00, width:788.00, height:47.00) physicalFont=60 preferredLocal=395.5x33.5
+DISPLAY_LAYOUT_QA LAYOUT INFO launch screen-complete  controls=1 texts=9 issues=0 safe=(x:0.00, y:0.00, width:3840.00, height:2160.00)
+DISPLAY_LAYOUT_QA PASS UI action available: LAUNCH
+DISPLAY_LAYOUT_QA PASS actual live battle entered
+DISPLAY_LAYOUT_QA PASS actual battle roster 2
+DISPLAY_LAYOUT_QA PASS battle-2 actual coordinator screen Battle
+DISPLAY_LAYOUT_QA PASS actual dimensions retained at battle-2
+DISPLAY_LAYOUT_QA PASS battle-2 contains active controls
+DISPLAY_LAYOUT_QA PASS battle-2 actual screenshot size
+DISPLAY_LAYOUT_QA LAYOUT INFO battle-2 text-metrics Combat Simulator[0]/Beyblade HUD[87]/Battle screen[2]/PLAYER 01[0]/Identity[2] local=(360.86, 37.00) configured=22 bestFit=True range=15..22 cachedFit=44 regeneratedFit=44 pixelFit=True ppu=2 screenPerLocal=2 verts=32 visible=9 lines=1 rasterExtents=(x:0.00, y:0.00, width:721.73, height:74.00) glyphBounds=(x:-359.00, y:-18.00, width:231.00, height:35.00) physicalFont=44 preferredLocal=119x24.5
+DISPLAY_LAYOUT_QA LAYOUT INFO battle-2 screen-complete  controls=3 texts=26 issues=0 safe=(x:0.00, y:0.00, width:3840.00, height:2160.00)
+DISPLAY_LAYOUT_QA PASS UI action available: Toggle telemetry
+QA HUD action=Toggle telemetry screen=Battle frame=2510 focus=True keyboard=54
+DISPLAY_LAYOUT_QA PASS telemetry-2 actual coordinator screen Battle
+DISPLAY_LAYOUT_QA PASS actual dimensions retained at telemetry-2
+DISPLAY_LAYOUT_QA PASS telemetry-2 contains active controls
+DISPLAY_LAYOUT_QA PASS telemetry-2 actual screenshot size
+DISPLAY_LAYOUT_QA LAYOUT INFO telemetry-2 text-metrics Combat Simulator[0]/Beyblade HUD[87]/Battle screen[2]/Match clock[2]/Time[1] local=(299.20, 46.20) configured=34 bestFit=True range=20..34 cachedFit=68 regeneratedFit=68 pixelFit=True ppu=2 screenPerLocal=1.999998 verts=20 visible=5 lines=1 rasterExtents=(x:0.00, y:0.00, width:598.40, height:92.40) glyphBounds=(x:-87.00, y:-26.00, width:172.00, height:52.00) physicalFont=67.99992 preferredLocal=87.5x38
+DISPLAY_LAYOUT_QA LAYOUT INFO telemetry-2 screen-complete  controls=3 texts=21 issues=0 safe=(x:0.00, y:0.00, width:3840.00, height:2160.00)
+DISPLAY_LAYOUT_QA PASS UI action available: Toggle telemetry
+QA HUD action=Toggle telemetry screen=Battle frame=2513 focus=True keyboard=54
+DISPLAY_LAYOUT_QA PASS SinglePlayer simulation completed
+DISPLAY_LAYOUT_QA PASS SinglePlayer frame samples available
+DISPLAY_LAYOUT_QA PASS SinglePlayer measured simulation timing available
+DISPLAY_LAYOUT_QA MATCH mode=SinglePlayer difficulty=Normal winner=1 reason=SpinOut simulationSeconds=143.49 frames=151 meanFps=86.80 meanFrameMs=11.521 p95FrameMs=8.233 substeps=34437 meanSubstepUs=2.203 peakCallMs=0.424 competitors=2
+DISPLAY_LAYOUT_QA PASS result-2 actual coordinator screen Results
+DISPLAY_LAYOUT_QA PASS actual dimensions retained at result-2
+DISPLAY_LAYOUT_QA PASS result-2 contains active controls
+DISPLAY_LAYOUT_QA PASS result-2 actual screenshot size
+DISPLAY_LAYOUT_QA LAYOUT INFO result-2 text-metrics Combat Simulator[0]/Beyblade HUD[87]/Menu screen[1]/Menu safe area[0]/Terminal arena showcase[0]/Terminal shot caption[2]/Arena showcase eyebrow[1] local=(635.90, 43.09) configured=20 bestFit=True range=15..20 cachedFit=40 regeneratedFit=40 pixelFit=True ppu=2 screenPerLocal=2.000001 verts=60 visible=20 lines=1 rasterExtents=(x:0.00, y:0.00, width:1271.81, height:86.18) glyphBounds=(x:-637.00, y:-16.00, width:438.00, height:33.00) physicalFont=40.00003 preferredLocal=219x22
+DISPLAY_LAYOUT_QA LAYOUT INFO result-2 screen-complete  controls=7 texts=36 issues=0 safe=(x:0.00, y:0.00, width:3840.00, height:2160.00)
+DISPLAY_LAYOUT_QA PASS UI action available: Match analytics
+DISPLAY_LAYOUT_QA PASS analytics-2 actual coordinator screen Results
+DISPLAY_LAYOUT_QA PASS actual dimensions retained at analytics-2
+DISPLAY_LAYOUT_QA PASS analytics-2 contains active controls
+DISPLAY_LAYOUT_QA PASS analytics-2 actual screenshot size
+DISPLAY_LAYOUT_QA LAYOUT INFO analytics-2 text-metrics Combat Simulator[0]/Beyblade HUD[87]/Menu screen[1]/Menu safe area[0]/Menu panel[1]/Title[3] local=(1371.20, 68.00) configured=44 bestFit=True range=26..44 cachedFit=88 regeneratedFit=88 pixelFit=True ppu=2 screenPerLocal=2 verts=56 visible=15 lines=1 rasterExtents=(x:0.00, y:0.00, width:2742.40, height:136.00) glyphBounds=(x:-1366.00, y:-51.00, width:646.00, height:84.00) physicalFont=88 preferredLocal=327x49.5
+DISPLAY_LAYOUT_QA LAYOUT INFO analytics-2 screen-complete  controls=3 texts=12 issues=0 safe=(x:0.00, y:0.00, width:3840.00, height:2160.00)
+DISPLAY_LAYOUT_QA PASS UI action available: Results overview
+DISPLAY_LAYOUT_QA PASS UI action available: Replay
+DISPLAY_LAYOUT_QA PASS UI action available: Replay pause
+DISPLAY_LAYOUT_QA PASS replay-paused-2 actual coordinator screen Replay
+DISPLAY_LAYOUT_QA PASS actual dimensions retained at replay-paused-2
+DISPLAY_LAYOUT_QA PASS replay-paused-2 contains active controls
+DISPLAY_LAYOUT_QA PASS replay-paused-2 actual screenshot size
+DISPLAY_LAYOUT_QA LAYOUT INFO replay-paused-2 text-metrics Combat Simulator[0]/Beyblade HUD[87]/Battle screen[2]/PLAYER 01[0]/Identity[2] local=(360.86, 37.00) configured=22 bestFit=True range=15..22 cachedFit=44 regeneratedFit=44 pixelFit=True ppu=2 screenPerLocal=2 verts=32 visible=9 lines=1 rasterExtents=(x:0.00, y:0.00, width:721.73, height:74.00) glyphBounds=(x:-359.00, y:-18.00, width:231.00, height:35.00) physicalFont=44 preferredLocal=119x24.5
+DISPLAY_LAYOUT_QA LAYOUT INFO replay-paused-2 screen-complete  controls=8 texts=26 issues=0 safe=(x:0.00, y:0.00, width:3840.00, height:2160.00)
+DISPLAY_LAYOUT_QA PASS UI action available: Return to results
+DISPLAY_LAYOUT_QA PASS UI action available: Main menu
+DISPLAY_LAYOUT_QA PASS UI action available: Play
+DISPLAY_LAYOUT_QA PASS UI action available: Competitors: 2
+DISPLAY_LAYOUT_QA PASS UI action available: Competitors: 3
+DISPLAY_LAYOUT_QA PASS real setup count 4
+DISPLAY_LAYOUT_QA PASS setup-4 actual coordinator screen Configuration
+DISPLAY_LAYOUT_QA PASS actual dimensions retained at setup-4
+DISPLAY_LAYOUT_QA PASS setup-4 contains active controls
+DISPLAY_LAYOUT_QA PASS setup-4 actual screenshot size
+DISPLAY_LAYOUT_QA LAYOUT INFO setup-4 text-metrics Combat Simulator[0]/Beyblade HUD[87]/Menu screen[1]/Menu safe area[0]/Menu panel[1]/Title[3] local=(1025.60, 68.00) configured=44 bestFit=True range=26..44 cachedFit=88 regeneratedFit=88 pixelFit=True ppu=2 screenPerLocal=2 verts=72 visible=19 lines=1 rasterExtents=(x:0.00, y:0.00, width:2051.20, height:136.00) glyphBounds=(x:-1024.00, y:-51.00, width:807.00, height:86.00) physicalFont=88 preferredLocal=405.5x49.5
+DISPLAY_LAYOUT_QA LAYOUT INFO setup-4 screen-complete  controls=10 texts=26 issues=0 safe=(x:0.00, y:0.00, width:3840.00, height:2160.00)
+DISPLAY_LAYOUT_QA PASS UI action available: Select stadium
+DISPLAY_LAYOUT_QA PASS UI action available: Confirm arena
+DISPLAY_LAYOUT_QA PASS UI action available: Prepare launch
+DISPLAY_LAYOUT_QA PASS UI action available: LAUNCH
+DISPLAY_LAYOUT_QA PASS actual live battle entered
+DISPLAY_LAYOUT_QA PASS actual battle roster 4
+DISPLAY_LAYOUT_QA PASS battle-4 actual coordinator screen Battle
+DISPLAY_LAYOUT_QA PASS actual dimensions retained at battle-4
+DISPLAY_LAYOUT_QA PASS battle-4 contains active controls
+DISPLAY_LAYOUT_QA PASS battle-4 actual screenshot size
+DISPLAY_LAYOUT_QA LAYOUT INFO battle-4 text-metrics Combat Simulator[0]/Beyblade HUD[87]/Battle screen[2]/Match clock[2]/Time[1] local=(299.20, 46.20) configured=34 bestFit=True range=20..34 cachedFit=68 regeneratedFit=68 pixelFit=True ppu=2 screenPerLocal=1.999998 verts=20 visible=5 lines=1 rasterExtents=(x:0.00, y:0.00, width:598.40, height:92.40) glyphBounds=(x:-87.00, y:-26.00, width:172.00, height:52.00) physicalFont=67.99992 preferredLocal=87.5x38
+DISPLAY_LAYOUT_QA LAYOUT INFO battle-4 screen-complete  controls=3 texts=25 issues=0 safe=(x:0.00, y:0.00, width:3840.00, height:2160.00)
+DISPLAY_LAYOUT_QA PASS UI action available: Toggle telemetry
+QA HUD action=Toggle telemetry screen=Battle frame=2849 focus=True keyboard=54
+DISPLAY_LAYOUT_QA PASS telemetry-4 actual coordinator screen Battle
+DISPLAY_LAYOUT_QA PASS actual dimensions retained at telemetry-4
+DISPLAY_LAYOUT_QA PASS telemetry-4 contains active controls
+DISPLAY_LAYOUT_QA PASS telemetry-4 actual screenshot size
+DISPLAY_LAYOUT_QA LAYOUT INFO telemetry-4 text-metrics Combat Simulator[0]/Beyblade HUD[87]/Battle screen[2]/Match clock[2]/Time[1] local=(299.20, 46.20) configured=34 bestFit=True range=20..34 cachedFit=68 regeneratedFit=68 pixelFit=True ppu=2 screenPerLocal=1.999998 verts=20 visible=5 lines=1 rasterExtents=(x:0.00, y:0.00, width:598.40, height:92.40) glyphBounds=(x:-87.00, y:-26.00, width:172.00, height:52.00) physicalFont=67.99992 preferredLocal=87.5x38
+DISPLAY_LAYOUT_QA LAYOUT INFO telemetry-4 screen-complete  controls=3 texts=29 issues=0 safe=(x:0.00, y:0.00, width:3840.00, height:2160.00)
+DISPLAY_LAYOUT_QA PASS UI action available: Toggle telemetry
+QA HUD action=Toggle telemetry screen=Battle frame=2852 focus=True keyboard=54
+DISPLAY_LAYOUT_QA PASS SinglePlayer simulation completed
+DISPLAY_LAYOUT_QA PASS SinglePlayer frame samples available
+DISPLAY_LAYOUT_QA PASS SinglePlayer measured simulation timing available
+DISPLAY_LAYOUT_QA MATCH mode=SinglePlayer difficulty=Normal winner=1 reason=SpinOut simulationSeconds=150.88 frames=158 meanFps=89.95 meanFrameMs=11.117 p95FrameMs=6.879 substeps=36210 meanSubstepUs=4.896 peakCallMs=0.363 competitors=4
+DISPLAY_LAYOUT_QA PASS result-4 actual coordinator screen Results
+DISPLAY_LAYOUT_QA PASS actual dimensions retained at result-4
+DISPLAY_LAYOUT_QA PASS result-4 contains active controls
+DISPLAY_LAYOUT_QA PASS result-4 actual screenshot size
+DISPLAY_LAYOUT_QA LAYOUT INFO result-4 text-metrics Combat Simulator[0]/Beyblade HUD[87]/Menu screen[1]/Menu safe area[0]/Terminal arena showcase[0]/Terminal shot caption[2]/Arena showcase eyebrow[1] local=(635.90, 43.09) configured=20 bestFit=True range=15..20 cachedFit=40 regeneratedFit=40 pixelFit=True ppu=2 screenPerLocal=2.000001 verts=60 visible=20 lines=1 rasterExtents=(x:0.00, y:0.00, width:1271.81, height:86.18) glyphBounds=(x:-637.00, y:-16.00, width:438.00, height:33.00) physicalFont=40.00003 preferredLocal=219x22
+DISPLAY_LAYOUT_QA LAYOUT INFO result-4 screen-complete  controls=7 texts=38 issues=0 safe=(x:0.00, y:0.00, width:3840.00, height:2160.00)
+DISPLAY_LAYOUT_QA PASS UI action available: Match analytics
+DISPLAY_LAYOUT_QA PASS analytics-4 actual coordinator screen Results
+DISPLAY_LAYOUT_QA PASS actual dimensions retained at analytics-4
+DISPLAY_LAYOUT_QA PASS analytics-4 contains active controls
+DISPLAY_LAYOUT_QA PASS analytics-4 actual screenshot size
+DISPLAY_LAYOUT_QA LAYOUT INFO analytics-4 text-metrics Combat Simulator[0]/Beyblade HUD[87]/Menu screen[1]/Menu safe area[0]/Menu panel[1]/Title[3] local=(1371.20, 68.00) configured=44 bestFit=True range=26..44 cachedFit=88 regeneratedFit=88 pixelFit=True ppu=2 screenPerLocal=2 verts=56 visible=15 lines=1 rasterExtents=(x:0.00, y:0.00, width:2742.40, height:136.00) glyphBounds=(x:-1366.00, y:-51.00, width:646.00, height:84.00) physicalFont=88 preferredLocal=327x49.5
+DISPLAY_LAYOUT_QA LAYOUT INFO analytics-4 screen-complete  controls=3 texts=12 issues=0 safe=(x:0.00, y:0.00, width:3840.00, height:2160.00)
+DISPLAY_LAYOUT_QA PASS UI action available: Results overview
+DISPLAY_LAYOUT_QA PASS UI action available: Replay
+DISPLAY_LAYOUT_QA PASS UI action available: Replay pause
+DISPLAY_LAYOUT_QA PASS replay-paused-4 actual coordinator screen Replay
+DISPLAY_LAYOUT_QA PASS actual dimensions retained at replay-paused-4
+DISPLAY_LAYOUT_QA PASS replay-paused-4 contains active controls
+DISPLAY_LAYOUT_QA PASS replay-paused-4 actual screenshot size
+DISPLAY_LAYOUT_QA LAYOUT INFO replay-paused-4 text-metrics Combat Simulator[0]/Beyblade HUD[87]/Battle screen[2]/Match clock[2]/Time[1] local=(299.20, 46.20) configured=34 bestFit=True range=20..34 cachedFit=68 regeneratedFit=68 pixelFit=True ppu=2 screenPerLocal=1.999998 verts=20 visible=5 lines=1 rasterExtents=(x:0.00, y:0.00, width:598.40, height:92.40) glyphBounds=(x:-87.00, y:-26.00, width:172.00, height:52.00) physicalFont=67.99992 preferredLocal=87.5x38
+DISPLAY_LAYOUT_QA LAYOUT INFO replay-paused-4 screen-complete  controls=8 texts=25 issues=0 safe=(x:0.00, y:0.00, width:3840.00, height:2160.00)
+DISPLAY_LAYOUT_QA PASS UI action available: Return to results
+DISPLAY_LAYOUT_QA PASS UI action available: Main menu
+DISPLAY_LAYOUT_QA PASS UI action available: Play
+DISPLAY_LAYOUT_QA PASS UI action available: Competitors: 4
+DISPLAY_LAYOUT_QA PASS UI action available: Competitors: 5
+DISPLAY_LAYOUT_QA PASS UI action available: Competitors: 6
+DISPLAY_LAYOUT_QA PASS UI action available: Competitors: 7
+DISPLAY_LAYOUT_QA PASS real setup count 8
+DISPLAY_LAYOUT_QA PASS setup-8 actual coordinator screen Configuration
+DISPLAY_LAYOUT_QA PASS actual dimensions retained at setup-8
+DISPLAY_LAYOUT_QA PASS setup-8 contains active controls
+DISPLAY_LAYOUT_QA PASS setup-8 actual screenshot size
+DISPLAY_LAYOUT_QA LAYOUT INFO setup-8 text-metrics Combat Simulator[0]/Beyblade HUD[87]/Menu screen[1]/Menu safe area[0]/Menu panel[1]/Title[3] local=(1025.60, 68.00) configured=44 bestFit=True range=26..44 cachedFit=88 regeneratedFit=88 pixelFit=True ppu=2 screenPerLocal=2 verts=72 visible=19 lines=1 rasterExtents=(x:0.00, y:0.00, width:2051.20, height:136.00) glyphBounds=(x:-1024.00, y:-51.00, width:807.00, height:86.00) physicalFont=88 preferredLocal=405.5x49.5
+DISPLAY_LAYOUT_QA LAYOUT INFO setup-8 screen-complete  controls=10 texts=26 issues=0 safe=(x:0.00, y:0.00, width:3840.00, height:2160.00)
+DISPLAY_LAYOUT_QA PASS UI action available: Select stadium
+DISPLAY_LAYOUT_QA PASS UI action available: Confirm arena
+DISPLAY_LAYOUT_QA PASS UI action available: Prepare launch
+DISPLAY_LAYOUT_QA PASS UI action available: LAUNCH
+DISPLAY_LAYOUT_QA PASS actual live battle entered
+DISPLAY_LAYOUT_QA PASS actual battle roster 8
+DISPLAY_LAYOUT_QA PASS battle-8 actual coordinator screen Battle
+DISPLAY_LAYOUT_QA PASS actual dimensions retained at battle-8
+DISPLAY_LAYOUT_QA PASS battle-8 contains active controls
+DISPLAY_LAYOUT_QA PASS battle-8 actual screenshot size
+DISPLAY_LAYOUT_QA LAYOUT INFO battle-8 text-metrics Combat Simulator[0]/Beyblade HUD[87]/Battle screen[2]/Match clock[2]/Time[1] local=(299.20, 46.20) configured=34 bestFit=True range=20..34 cachedFit=68 regeneratedFit=68 pixelFit=True ppu=2 screenPerLocal=1.999998 verts=20 visible=5 lines=1 rasterExtents=(x:0.00, y:0.00, width:598.40, height:92.40) glyphBounds=(x:-87.00, y:-26.00, width:172.00, height:52.00) physicalFont=67.99992 preferredLocal=87.5x38
+DISPLAY_LAYOUT_QA LAYOUT INFO battle-8 screen-complete  controls=3 texts=37 issues=0 safe=(x:0.00, y:0.00, width:3840.00, height:2160.00)
+DISPLAY_LAYOUT_QA PASS UI action available: Toggle telemetry
+QA HUD action=Toggle telemetry screen=Battle frame=3207 focus=True keyboard=54
+DISPLAY_LAYOUT_QA PASS telemetry-8 actual coordinator screen Battle
+DISPLAY_LAYOUT_QA PASS actual dimensions retained at telemetry-8
+DISPLAY_LAYOUT_QA PASS telemetry-8 contains active controls
+DISPLAY_LAYOUT_QA PASS telemetry-8 actual screenshot size
+DISPLAY_LAYOUT_QA LAYOUT INFO telemetry-8 text-metrics Combat Simulator[0]/Beyblade HUD[87]/Battle screen[2]/Match clock[2]/Time[1] local=(299.20, 46.20) configured=34 bestFit=True range=20..34 cachedFit=68 regeneratedFit=68 pixelFit=True ppu=2 screenPerLocal=1.999998 verts=20 visible=5 lines=1 rasterExtents=(x:0.00, y:0.00, width:598.40, height:92.40) glyphBounds=(x:-87.00, y:-26.00, width:172.00, height:52.00) physicalFont=67.99992 preferredLocal=87.5x38
+DISPLAY_LAYOUT_QA LAYOUT INFO telemetry-8 screen-complete  controls=3 texts=46 issues=0 safe=(x:0.00, y:0.00, width:3840.00, height:2160.00)
+DISPLAY_LAYOUT_QA PASS UI action available: Toggle telemetry
+QA HUD action=Toggle telemetry screen=Battle frame=3210 focus=True keyboard=54
+DISPLAY_LAYOUT_QA PASS SinglePlayer simulation completed
+DISPLAY_LAYOUT_QA PASS SinglePlayer frame samples available
+DISPLAY_LAYOUT_QA PASS SinglePlayer measured simulation timing available
+DISPLAY_LAYOUT_QA MATCH mode=SinglePlayer difficulty=Normal winner=1 reason=SpinOut simulationSeconds=135.34 frames=143 meanFps=78.40 meanFrameMs=12.755 p95FrameMs=8.397 substeps=32481 meanSubstepUs=9.501 peakCallMs=0.387 competitors=8
+DISPLAY_LAYOUT_QA PASS result-8 actual coordinator screen Results
+DISPLAY_LAYOUT_QA PASS actual dimensions retained at result-8
+DISPLAY_LAYOUT_QA PASS result-8 contains active controls
+DISPLAY_LAYOUT_QA PASS result-8 actual screenshot size
+DISPLAY_LAYOUT_QA LAYOUT INFO result-8 text-metrics Combat Simulator[0]/Beyblade HUD[87]/Menu screen[1]/Menu safe area[0]/Terminal arena showcase[0]/Terminal shot caption[2]/Arena showcase eyebrow[1] local=(635.90, 43.09) configured=20 bestFit=True range=15..20 cachedFit=40 regeneratedFit=40 pixelFit=True ppu=2 screenPerLocal=2.000001 verts=60 visible=20 lines=1 rasterExtents=(x:0.00, y:0.00, width:1271.81, height:86.18) glyphBounds=(x:-637.00, y:-16.00, width:438.00, height:33.00) physicalFont=40.00003 preferredLocal=219x22
+DISPLAY_LAYOUT_QA LAYOUT INFO result-8 screen-complete  controls=7 texts=42 issues=0 safe=(x:0.00, y:0.00, width:3840.00, height:2160.00)
+DISPLAY_LAYOUT_QA PASS UI action available: Match analytics
+DISPLAY_LAYOUT_QA PASS analytics-8 actual coordinator screen Results
+DISPLAY_LAYOUT_QA PASS actual dimensions retained at analytics-8
+DISPLAY_LAYOUT_QA PASS analytics-8 contains active controls
+DISPLAY_LAYOUT_QA PASS analytics-8 actual screenshot size
+DISPLAY_LAYOUT_QA LAYOUT INFO analytics-8 text-metrics Combat Simulator[0]/Beyblade HUD[87]/Menu screen[1]/Menu safe area[0]/Menu panel[1]/Title[3] local=(1371.20, 68.00) configured=44 bestFit=True range=26..44 cachedFit=88 regeneratedFit=88 pixelFit=True ppu=2 screenPerLocal=2 verts=56 visible=15 lines=1 rasterExtents=(x:0.00, y:0.00, width:2742.40, height:136.00) glyphBounds=(x:-1366.00, y:-51.00, width:646.00, height:84.00) physicalFont=88 preferredLocal=327x49.5
+DISPLAY_LAYOUT_QA LAYOUT INFO analytics-8 screen-complete  controls=3 texts=12 issues=0 safe=(x:0.00, y:0.00, width:3840.00, height:2160.00)
+DISPLAY_LAYOUT_QA PASS UI action available: Results overview
+DISPLAY_LAYOUT_QA PASS UI action available: Replay
+DISPLAY_LAYOUT_QA PASS UI action available: Replay pause
+DISPLAY_LAYOUT_QA PASS replay-paused-8 actual coordinator screen Replay
+DISPLAY_LAYOUT_QA PASS actual dimensions retained at replay-paused-8
+DISPLAY_LAYOUT_QA PASS replay-paused-8 contains active controls
+DISPLAY_LAYOUT_QA PASS replay-paused-8 actual screenshot size
+DISPLAY_LAYOUT_QA LAYOUT INFO replay-paused-8 text-metrics Combat Simulator[0]/Beyblade HUD[87]/Battle screen[2]/Match clock[2]/Time[1] local=(299.20, 46.20) configured=34 bestFit=True range=20..34 cachedFit=68 regeneratedFit=68 pixelFit=True ppu=2 screenPerLocal=1.999998 verts=20 visible=5 lines=1 rasterExtents=(x:0.00, y:0.00, width:598.40, height:92.40) glyphBounds=(x:-87.00, y:-26.00, width:172.00, height:52.00) physicalFont=67.99992 preferredLocal=87.5x38
+DISPLAY_LAYOUT_QA LAYOUT INFO replay-paused-8 screen-complete  controls=8 texts=37 issues=0 safe=(x:0.00, y:0.00, width:3840.00, height:2160.00)
+DISPLAY_LAYOUT_QA PASS UI action available: Return to results
+DISPLAY_LAYOUT_QA PASS UI action available: Main menu
+DISPLAY_LAYOUT_QA PASS UI action available: Replays
+DISPLAY_LAYOUT_QA PASS replay-library actual coordinator screen ReplayLibrary
+DISPLAY_LAYOUT_QA PASS actual dimensions retained at replay-library
+DISPLAY_LAYOUT_QA PASS replay-library contains active controls
+DISPLAY_LAYOUT_QA PASS replay-library actual screenshot size
+DISPLAY_LAYOUT_QA LAYOUT INFO replay-library text-metrics Combat Simulator[0]/Beyblade HUD[87]/Menu screen[1]/Menu safe area[0]/Menu panel[1]/Title[3] local=(1371.20, 68.00) configured=44 bestFit=True range=26..44 cachedFit=88 regeneratedFit=88 pixelFit=True ppu=2 screenPerLocal=2 verts=52 visible=14 lines=1 rasterExtents=(x:0.00, y:0.00, width:2742.40, height:136.00) glyphBounds=(x:-1366.00, y:-51.00, width:614.00, height:84.00) physicalFont=88 preferredLocal=310.5x49.5
+DISPLAY_LAYOUT_QA LAYOUT INFO replay-library screen-complete  controls=4 texts=12 issues=0 safe=(x:0.00, y:0.00, width:3840.00, height:2160.00)
+DISPLAY_LAYOUT_QA PASS UI action available: Saved replay: 1. SinglePlayer • Defeat • 135.3s
+DISPLAY_LAYOUT_QA PASS saved-replay-details actual coordinator screen ReplayLibrary
+DISPLAY_LAYOUT_QA PASS actual dimensions retained at saved-replay-details
+DISPLAY_LAYOUT_QA PASS saved-replay-details contains active controls
+DISPLAY_LAYOUT_QA PASS saved-replay-details actual screenshot size
+DISPLAY_LAYOUT_QA LAYOUT INFO saved-replay-details text-metrics Combat Simulator[0]/Beyblade HUD[87]/Menu screen[1]/Menu safe area[0]/Menu panel[1]/Title[3] local=(1371.20, 68.00) configured=44 bestFit=True range=26..44 cachedFit=88 regeneratedFit=88 pixelFit=True ppu=2 screenPerLocal=2 verts=40 visible=11 lines=1 rasterExtents=(x:0.00, y:0.00, width:2742.40, height:136.00) glyphBounds=(x:-1369.00, y:-34.00, width:536.00, height:69.00) physicalFont=88 preferredLocal=271.5x49.5
+DISPLAY_LAYOUT_QA LAYOUT INFO saved-replay-details screen-complete  controls=4 texts=32 issues=0 safe=(x:0.00, y:0.00, width:3840.00, height:2160.00)
+DISPLAY_LAYOUT_QA PASS UI action available: Main menu
+DISPLAY_LAYOUT_QA PASS HUD scale changed only through normal settings menu
+DISPLAY_LAYOUT_QA PASS UI action available: Settings
+DISPLAY_LAYOUT_QA PASS UI action available: Accessibility
+DISPLAY_LAYOUT_QA PASS UI action available: HUD scale +
+DISPLAY_LAYOUT_QA PASS UI action available: HUD scale +
+DISPLAY_LAYOUT_QA PASS UI action available: HUD scale +
+DISPLAY_LAYOUT_QA PASS UI action available: HUD scale +
+DISPLAY_LAYOUT_QA PASS UI action available: HUD scale +
+DISPLAY_LAYOUT_QA PASS eighth-pass HUD scale applied
+DISPLAY_LAYOUT_QA PASS UI action available: Main menu
+DISPLAY_LAYOUT_QA PASS UI action available: Settings
+DISPLAY_LAYOUT_QA PASS UI action available: Accessibility
+DISPLAY_LAYOUT_QA PASS UI action available: Toggle high contrast
+DISPLAY_LAYOUT_QA PASS accessibility-125 actual coordinator screen Settings
+DISPLAY_LAYOUT_QA PASS actual dimensions retained at accessibility-125
+DISPLAY_LAYOUT_QA PASS accessibility-125 contains active controls
+DISPLAY_LAYOUT_QA PASS accessibility-125 actual screenshot size
+DISPLAY_LAYOUT_QA LAYOUT INFO accessibility-125 text-metrics Combat Simulator[0]/Beyblade HUD[87]/Menu screen[1]/Menu safe area[0]/Menu panel[1]/Title[3] local=(1079.36, 68.00) configured=44 bestFit=True range=26..44 cachedFit=109 regeneratedFit=109 pixelFit=True ppu=2.5 screenPerLocal=2.5 verts=52 visible=13 lines=1 rasterExtents=(x:0.00, y:0.00, width:2698.40, height:170.00) glyphBounds=(x:-1350.00, y:-62.00, width:668.00, height:104.00) physicalFont=109 preferredLocal=267.2x48.80001
+DISPLAY_LAYOUT_QA LAYOUT INFO accessibility-125 screen-complete  controls=7 texts=19 issues=0 safe=(x:0.00, y:0.00, width:3840.00, height:2160.00)
+DISPLAY_LAYOUT_QA PASS UI action available: Settings
+DISPLAY_LAYOUT_QA PASS settings-125 actual coordinator screen Settings
+DISPLAY_LAYOUT_QA PASS actual dimensions retained at settings-125
+DISPLAY_LAYOUT_QA PASS settings-125 contains active controls
+DISPLAY_LAYOUT_QA PASS settings-125 actual screenshot size
+DISPLAY_LAYOUT_QA LAYOUT INFO settings-125 text-metrics Combat Simulator[0]/Beyblade HUD[87]/Menu screen[1]/Menu safe area[0]/Menu panel[1]/Title[3] local=(1371.20, 68.00) configured=44 bestFit=True range=26..44 cachedFit=109 regeneratedFit=109 pixelFit=True ppu=2.5 screenPerLocal=2.5 verts=32 visible=8 lines=1 rasterExtents=(x:0.00, y:0.00, width:3428.00, height:170.00) glyphBounds=(x:-1712.00, y:-62.00, width:425.00, height:105.00) physicalFont=109 preferredLocal=172.4x48.80001
+DISPLAY_LAYOUT_QA LAYOUT INFO settings-125 screen-complete  controls=15 texts=41 issues=0 safe=(x:0.00, y:0.00, width:3840.00, height:2160.00)
+DISPLAY_LAYOUT_QA PASS UI action available: Display settings
+DISPLAY_LAYOUT_QA PASS display-settings-125 actual coordinator screen Settings
+DISPLAY_LAYOUT_QA PASS actual dimensions retained at display-settings-125
+DISPLAY_LAYOUT_QA PASS display-settings-125 contains active controls
+DISPLAY_LAYOUT_QA PASS display-settings-125 actual screenshot size
+DISPLAY_LAYOUT_QA LAYOUT INFO display-settings-125 text-metrics Combat Simulator[0]/Beyblade HUD[87]/Menu screen[1]/Menu safe area[0]/Menu panel[1]/Title[3] local=(1079.36, 68.00) configured=44 bestFit=True range=26..44 cachedFit=109 regeneratedFit=109 pixelFit=True ppu=2.5 screenPerLocal=2.5 verts=60 visible=16 lines=1 rasterExtents=(x:0.00, y:0.00, width:2698.40, height:170.00) glyphBounds=(x:-1343.00, y:-62.00, width:828.00, height:104.00) physicalFont=109 preferredLocal=335.2001x48.80001
+DISPLAY_LAYOUT_QA LAYOUT INFO display-settings-125 screen-complete  controls=17 texts=31 issues=0 safe=(x:0.00, y:0.00, width:3840.00, height:2160.00)
+DISPLAY_LAYOUT_QA PASS UI action available: Back to settings
+DISPLAY_LAYOUT_QA PASS UI action available: Main menu
+DISPLAY_LAYOUT_QA PASS home-125 actual coordinator screen Menu
+DISPLAY_LAYOUT_QA PASS actual dimensions retained at home-125
+DISPLAY_LAYOUT_QA PASS home-125 contains active controls
+DISPLAY_LAYOUT_QA PASS home-125 actual screenshot size
+DISPLAY_LAYOUT_QA LAYOUT INFO home-125 text-metrics Combat Simulator[0]/Beyblade HUD[87]/Menu screen[1]/Menu safe area[0]/Home showcase[4]/Home header[1]/Brand[1] local=(513.15, 69.64) configured=43 bestFit=True range=17..43 cachedFit=107 regeneratedFit=107 pixelFit=True ppu=2.5 screenPerLocal=2.500001 verts=32 visible=8 lines=1 rasterExtents=(x:0.00, y:0.00, width:1282.87, height:174.10) glyphBounds=(x:-635.00, y:-38.00, width:577.00, height:79.00) physicalFont=107.0001 preferredLocal=234.4x48.00001
+DISPLAY_LAYOUT_QA LAYOUT INFO home-125 screen-complete  controls=12 texts=39 issues=0 safe=(x:0.00, y:0.00, width:3840.00, height:2160.00)
+DISPLAY_LAYOUT_QA PASS UI action available: Play
+DISPLAY_LAYOUT_QA PASS setup-125 actual coordinator screen Configuration
+DISPLAY_LAYOUT_QA PASS actual dimensions retained at setup-125
+DISPLAY_LAYOUT_QA PASS setup-125 contains active controls
+DISPLAY_LAYOUT_QA PASS setup-125 actual screenshot size
+DISPLAY_LAYOUT_QA LAYOUT INFO setup-125 text-metrics Combat Simulator[0]/Beyblade HUD[87]/Menu screen[1]/Menu safe area[0]/Menu panel[1]/Title[3] local=(802.88, 68.00) configured=44 bestFit=True range=26..44 cachedFit=109 regeneratedFit=109 pixelFit=True ppu=2.5 screenPerLocal=2.5 verts=72 visible=19 lines=1 rasterExtents=(x:0.00, y:0.00, width:2007.20, height:170.00) glyphBounds=(x:-1002.00, y:-62.00, width:1003.00, height:105.00) physicalFont=109 preferredLocal=403.2001x48.80001
+DISPLAY_LAYOUT_QA LAYOUT INFO setup-125 screen-complete  controls=10 texts=26 issues=0 safe=(x:0.00, y:0.00, width:3840.00, height:2160.00)
+DISPLAY_LAYOUT_QA PASS UI action available: Main menu
+DISPLAY_LAYOUT_QA PASS HUD scale changed only through normal settings menu
+DISPLAY_LAYOUT_QA PASS UI action available: Settings
+DISPLAY_LAYOUT_QA PASS UI action available: Accessibility
+DISPLAY_LAYOUT_QA PASS UI action available: HUD scale -
+DISPLAY_LAYOUT_QA PASS UI action available: HUD scale -
+DISPLAY_LAYOUT_QA PASS UI action available: HUD scale -
+DISPLAY_LAYOUT_QA PASS UI action available: HUD scale -
+DISPLAY_LAYOUT_QA PASS UI action available: HUD scale -
+DISPLAY_LAYOUT_QA PASS eighth-pass HUD scale applied
+DISPLAY_LAYOUT_QA PASS UI action available: Main menu
+DISPLAY_LAYOUT_QA PASS UI action available: Settings
+DISPLAY_LAYOUT_QA PASS UI action available: Accessibility
+DISPLAY_LAYOUT_QA PASS UI action available: Toggle high contrast
+DISPLAY_LAYOUT_QA PASS UI action available: Settings
+DISPLAY_LAYOUT_QA PASS UI action available: VFX quality
+DISPLAY_LAYOUT_QA PASS layout matrix includes the opt-in VFX testbed
+DISPLAY_LAYOUT_QA PASS UI action available: VFX High
+DISPLAY_LAYOUT_QA PASS UI action available: VFX testbed
+DISPLAY_LAYOUT_QA PASS actual testbed viewport active
+DISPLAY_LAYOUT_QA PASS extra-vfx-testbed actual coordinator screen VfxTestbed
+DISPLAY_LAYOUT_QA PASS actual dimensions retained at extra-vfx-testbed
+DISPLAY_LAYOUT_QA PASS extra-vfx-testbed contains active controls
+DISPLAY_LAYOUT_QA PASS extra-vfx-testbed actual screenshot size
+DISPLAY_LAYOUT_QA LAYOUT INFO extra-vfx-testbed text-metrics Combat Simulator[0]/Beyblade HUD[87]/Menu screen[1]/Menu safe area[0]/Menu panel[1]/Title[3] local=(622.40, 68.00) configured=44 bestFit=True range=26..44 cachedFit=88 regeneratedFit=88 pixelFit=True ppu=2 screenPerLocal=2 verts=40 visible=11 lines=1 rasterExtents=(x:0.00, y:0.00, width:1244.80, height:136.00) glyphBounds=(x:-624.00, y:-34.00, width:507.00, height:67.00) physicalFont=88 preferredLocal=254.5x49.5
+DISPLAY_LAYOUT_QA LAYOUT INFO extra-vfx-testbed screen-complete  controls=15 texts=34 issues=0 safe=(x:0.00, y:0.00, width:3840.00, height:2160.00)
+DISPLAY_LAYOUT_QA PASS UI action available: Special Move: Astral Wings
+DISPLAY_LAYOUT_QA PASS actual testbed Surge Astral Wings
+DISPLAY_LAYOUT_QA PASS extra-surge-astral-wings actual coordinator screen VfxTestbed
+DISPLAY_LAYOUT_QA PASS actual dimensions retained at extra-surge-astral-wings
+DISPLAY_LAYOUT_QA PASS actual Surge overlay and render texture visible
+DISPLAY_LAYOUT_QA PASS Surge overlay noninteractive
+DISPLAY_LAYOUT_QA PASS Surge frame exists
+DISPLAY_LAYOUT_QA PASS extra-surge-astral-wings contains active controls
+DISPLAY_LAYOUT_QA PASS extra-surge-astral-wings actual screenshot size
+DISPLAY_LAYOUT_QA LAYOUT INFO extra-surge-astral-wings text-metrics Combat Simulator[0]/Beyblade HUD[87]/Menu screen[1]/Menu safe area[0]/Menu panel[1]/Title[3] local=(622.40, 68.00) configured=44 bestFit=True range=26..44 cachedFit=88 regeneratedFit=88 pixelFit=True ppu=2 screenPerLocal=2 verts=40 visible=11 lines=1 rasterExtents=(x:0.00, y:0.00, width:1244.80, height:136.00) glyphBounds=(x:-624.00, y:-34.00, width:507.00, height:67.00) physicalFont=88 preferredLocal=254.5x49.5
+DISPLAY_LAYOUT_QA LAYOUT INFO extra-surge-astral-wings screen-complete  controls=15 texts=38 issues=0 safe=(x:0.00, y:0.00, width:3840.00, height:2160.00)
+DISPLAY_LAYOUT_QA PASS Surge stayed active through capture: Astral Wings
+DISPLAY_LAYOUT_QA PASS UI action available: Special Move: Fire Phoenix
+DISPLAY_LAYOUT_QA PASS actual testbed Surge Fire Phoenix
+DISPLAY_LAYOUT_QA PASS extra-surge-fire-phoenix actual coordinator screen VfxTestbed
+DISPLAY_LAYOUT_QA PASS actual dimensions retained at extra-surge-fire-phoenix
+DISPLAY_LAYOUT_QA PASS actual Surge overlay and render texture visible
+DISPLAY_LAYOUT_QA PASS Surge overlay noninteractive
+DISPLAY_LAYOUT_QA PASS Surge frame exists
+DISPLAY_LAYOUT_QA PASS extra-surge-fire-phoenix contains active controls
+DISPLAY_LAYOUT_QA PASS extra-surge-fire-phoenix actual screenshot size
+DISPLAY_LAYOUT_QA LAYOUT INFO extra-surge-fire-phoenix text-metrics Combat Simulator[0]/Beyblade HUD[87]/Menu screen[1]/Menu safe area[0]/Menu panel[1]/Title[3] local=(622.40, 68.00) configured=44 bestFit=True range=26..44 cachedFit=88 regeneratedFit=88 pixelFit=True ppu=2 screenPerLocal=2 verts=40 visible=11 lines=1 rasterExtents=(x:0.00, y:0.00, width:1244.80, height:136.00) glyphBounds=(x:-624.00, y:-34.00, width:507.00, height:67.00) physicalFont=88 preferredLocal=254.5x49.5
+DISPLAY_LAYOUT_QA LAYOUT INFO extra-surge-fire-phoenix screen-complete  controls=15 texts=38 issues=0 safe=(x:0.00, y:0.00, width:3840.00, height:2160.00)
+DISPLAY_LAYOUT_QA PASS Surge stayed active through capture: Fire Phoenix
+DISPLAY_LAYOUT_QA PASS UI action available: Special Move: Storm Dragon
+DISPLAY_LAYOUT_QA PASS actual testbed Surge Storm Dragon
+DISPLAY_LAYOUT_QA PASS extra-surge-storm-dragon actual coordinator screen VfxTestbed
+DISPLAY_LAYOUT_QA PASS actual dimensions retained at extra-surge-storm-dragon
+DISPLAY_LAYOUT_QA PASS actual Surge overlay and render texture visible
+DISPLAY_LAYOUT_QA PASS Surge overlay noninteractive
+DISPLAY_LAYOUT_QA PASS Surge frame exists
+DISPLAY_LAYOUT_QA PASS extra-surge-storm-dragon contains active controls
+DISPLAY_LAYOUT_QA PASS extra-surge-storm-dragon actual screenshot size
+DISPLAY_LAYOUT_QA LAYOUT INFO extra-surge-storm-dragon text-metrics Combat Simulator[0]/Beyblade HUD[87]/Menu screen[1]/Menu safe area[0]/Menu panel[1]/Title[3] local=(622.40, 68.00) configured=44 bestFit=True range=26..44 cachedFit=88 regeneratedFit=88 pixelFit=True ppu=2 screenPerLocal=2 verts=40 visible=11 lines=1 rasterExtents=(x:0.00, y:0.00, width:1244.80, height:136.00) glyphBounds=(x:-624.00, y:-34.00, width:507.00, height:67.00) physicalFont=88 preferredLocal=254.5x49.5
+DISPLAY_LAYOUT_QA LAYOUT INFO extra-surge-storm-dragon screen-complete  controls=15 texts=38 issues=0 safe=(x:0.00, y:0.00, width:3840.00, height:2160.00)
+DISPLAY_LAYOUT_QA PASS Surge stayed active through capture: Storm Dragon
+DISPLAY_LAYOUT_QA PASS UI action available: Return to VFX quality
+DISPLAY_LAYOUT_QA PASS testbed exit restores arena viewport and ends cinematic
+DISPLAY_LAYOUT_QA PASS UI action available: Main menu
+DISPLAY_LAYOUT_QA LAYOUT UNVERIFIED extra-lock-aspect editor-native-apply  Native display manager rejects Apply in Editor; lock setting requires standalone evidence.
+DISPLAY_LAYOUT_QA LAYOUT UNVERIFIED pause screen-absent  No independent live Pause screen in coordinator; replay pause captured instead.
+DISPLAY_LAYOUT_QA LAYOUT_COMPLETE screens=45 issues=0 report=C:/Users/Prit/AppData/LocalLow/DefaultCompany/Beyblade\DisplayVirtualLayoutQA\4902c8ba7cc04486a5fd0534d7b6a3cc\layout.tsv
+DISPLAY_LAYOUT_QA PASS layout matrix cell has zero findings (see layout.tsv)
+DISPLAY_LAYOUT_QA SUCCESS assertions=345 phase=layout extra-surge-storm-dragon All assertions passed
+Saving results to: C:/Users/Prit/AppData/LocalLow/DefaultCompany/Beyblade\TestResults.xml
+]]></output>
+            </test-case>
+          </test-suite>
+        </test-suite>
+      </test-suite>
+    </test-suite>
+  </test-suite>
+</test-run>

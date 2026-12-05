@@ -1,0 +1,104 @@
+﻿[
+    {
+        "Scenario":  "2-complete",
+        "Capacity":  2,
+        "Room":  "asia@BCS-N2-91558aef70e4",
+        "Round":  2,
+        "Slots":  [
+                      0,
+                      1
+                  ],
+        "Result":  "winner=1 reason=SpinOut elapsed=141.521",
+        "Terminal":  "0:2:0:SpinOut:0.00:0.03560:0.00699:0.00000:0.00000:0.0000:0.0000:False:False;1:1:0:None:198.84:-0.03790:-0.00162:-0.00162:0.02193:0.6600:0.0000:False:False",
+        "Logs":  "D:\\Unity\\Beyblade\\Beyblade\\docs\\display\\reports\\Indexed-Graphical-Candidate7\\2-complete",
+        "Exit":  0,
+        "LobbyCapture":  {
+                             "Path":  "D:\\Unity\\Beyblade\\Beyblade\\docs\\display\\reports\\Indexed-Graphical-Candidate7\\2-complete\\connected-lobby.png",
+                             "Width":  1920,
+                             "Height":  1080,
+                             "Count":  2,
+                             "Capacity":  2,
+                             "Round":  2,
+                             "Sha256":  "A6805E29F9DA4379F05EECCBBCDE1AA15E39D844F7580C66295328CB22460B5A"
+                         }
+    },
+    {
+        "Scenario":  "4-complete",
+        "Capacity":  4,
+        "Room":  "in@BCS-N4-ef947b1c2f62",
+        "Round":  3,
+        "Slots":  [
+                      0,
+                      2,
+                      1,
+                      3
+                  ],
+        "Result":  "winner=2 reason=SpinOut elapsed=129.817",
+        "Terminal":  "0:2:0:SpinOut:0.00:-0.03117:0.02867:0.00000:0.00000:0.0000:0.0000:False:False;1:3:0:SpinOut:0.00:-0.03840:0.02824:0.00000:0.00000:0.0000:0.0000:False:False;2:1:0:None:217.49:0.03464:-0.00520:-0.00179:-0.03237:0.7331:0.0000:False:False;3:4:0:SpinOut:0.00:0.03311:0.04713:0.00000:0.00000:0.0000:0.0000:False:False",
+        "Logs":  "D:\\Unity\\Beyblade\\Beyblade\\docs\\display\\reports\\Indexed-Graphical-Candidate7\\4-complete",
+        "Exit":  0,
+        "LobbyCapture":  {
+                             "Path":  "D:\\Unity\\Beyblade\\Beyblade\\docs\\display\\reports\\Indexed-Graphical-Candidate7\\4-complete\\connected-lobby.png",
+                             "Width":  1920,
+                             "Height":  1080,
+                             "Count":  4,
+                             "Capacity":  4,
+                             "Round":  3,
+                             "Sha256":  "66EACD9BAB5B5EB34F9E643D37956E968EF5E9EA46935213E95F66702778764A"
+                         }
+    },
+    {
+        "Scenario":  "8-complete",
+        "Capacity":  8,
+        "Room":  "asia@BCS-N8-dc7edd3e4ded",
+        "Round":  6,
+        "Slots":  [
+                      0,
+                      2,
+                      3,
+                      1,
+                      4,
+                      5,
+                      6,
+                      7
+                  ],
+        "Result":  "winner=3 reason=SpinOut elapsed=105.800",
+        "Terminal":  "0:2:0:SpinOut:0.00:-0.03109:-0.01996:0.00000:0.00000:0.0000:0.0000:False:False;1:8:0:SpinOut:0.00:0.01305:0.00933:0.00000:0.00000:0.0000:0.0000:False:False;2:6:0:SpinOut:0.00:-0.05618:0.06491:0.00000:0.00000:0.0000:0.0000:False:False;3:1:0:None:242.92:0.03418:0.01494:0.00148:-0.00956:0.8304:0.0000:False:False;4:3:0:SpinOut:0.00:0.04530:-0.00864:0.00000:0.00000:0.0000:0.0000:False:False;5:5:0:SpinOut:0.00:0.00486:-0.02492:0.00000:0.00000:0.0000:0.0000:False:False;6:7:0:SpinOut:0.00:0.00024:0.00096:0.00000:0.00000:0.0000:0.0000:False:False;7:4:0:SpinOut:0.00:0.01917:-0.03858:0.00000:0.00000:0.0000:0.0000:False:False",
+        "Logs":  "D:\\Unity\\Beyblade\\Beyblade\\docs\\display\\reports\\Indexed-Graphical-Candidate7\\8-complete",
+        "Exit":  0,
+        "LobbyCapture":  {
+                             "Path":  "D:\\Unity\\Beyblade\\Beyblade\\docs\\display\\reports\\Indexed-Graphical-Candidate7\\8-complete\\connected-lobby.png",
+                             "Width":  1920,
+                             "Height":  1080,
+                             "Count":  8,
+                             "Capacity":  8,
+                             "Round":  6,
+                             "Sha256":  "8525464AB1CC2015D1A10868436AD2E02A31ED8A01C5FC2433D32695444B6456"
+                         }
+    },
+    {
+        "Scenario":  "4-departure",
+        "Capacity":  4,
+        "Room":  "asia@BCS-N4-52aad9acdb83",
+        "Round":  3,
+        "Slots":  [
+                      0,
+                      2,
+                      1,
+                      3
+                  ],
+        "Result":  "winner=2 reason=SpinOut elapsed=139.550",
+        "Terminal":  "0:3:0:SpinOut:0.00:0.00823:0.04055:0.00000:0.00000:0.0000:0.0000:False:False;1:2:0:SpinOut:0.00:-0.04363:-0.00893:0.00000:0.00000:0.0000:0.0000:False:False;2:1:0:None:165.14:0.02680:-0.03162:-0.00879:0.00124:0.5764:0.0000:False:False;3:4:0:Disconnect:0.00:0.22269:-0.11263:0.00000:0.00000:0.0000:0.0000:False:False",
+        "Logs":  "D:\\Unity\\Beyblade\\Beyblade\\docs\\display\\reports\\Indexed-Graphical-Candidate7\\4-departure",
+        "Exit":  0,
+        "LobbyCapture":  {
+                             "Path":  "D:\\Unity\\Beyblade\\Beyblade\\docs\\display\\reports\\Indexed-Graphical-Candidate7\\4-departure\\connected-lobby.png",
+                             "Width":  1920,
+                             "Height":  1080,
+                             "Count":  4,
+                             "Capacity":  4,
+                             "Round":  3,
+                             "Sha256":  "D1EF411763C891E1B08DF737AAAFF227CB3267F6D017C04448E67D80DF88C374"
+                         }
+    }
+]

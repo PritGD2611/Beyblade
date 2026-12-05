@@ -26,7 +26,18 @@ namespace BeybladeCombat
                 var component = existing.GetComponent<NetworkObject>();
                 if (!component || !existing.GetComponent<OnlineMatchState>())
                     throw new InvalidOperationException($"Existing prefab at {PrefabPath} is incompatible.");
-                return component;
+                // Re-bake in place when the network behaviour's woven layout changes.
+                // Keep the prefab GUID and Fusion spawnable identity stable.
+                var contents = PrefabUtility.LoadPrefabContents(PrefabPath);
+                try
+                {
+                    new NetworkObjectBaker().Bake(contents);
+                    if (!PrefabUtility.SaveAsPrefabAsset(contents, PrefabPath))
+                        throw new InvalidOperationException("Failed to rebake online match prefab.");
+                }
+                finally { PrefabUtility.UnloadPrefabContents(contents); }
+                AssetDatabase.ImportAsset(PrefabPath, ImportAssetOptions.ForceSynchronousImport);
+                return AssetDatabase.LoadAssetAtPath<GameObject>(PrefabPath).GetComponent<NetworkObject>();
             }
 
             var root = new GameObject("OnlineMatchState");

@@ -20,16 +20,57 @@ namespace BeybladeCombat
             }
         }
 
-        /// <summary>Creates a stateless slot-B decision function; BattleMatch holds its intent between decisions.</summary>
+        /// <summary>Creates a deterministic slot-B engagement policy; BattleMatch holds intent between decisions.</summary>
         public static Func<BattleSimulation, Vector2> CreateAdaptivePolicy(
             TopSpec self, TopSpec opponent, StadiumSpec stadium, Difficulty difficulty) =>
-            simulation => ChooseControl(self, opponent, stadium, difficulty, simulation.B, simulation.A);
+            EngagementPolicy.Create(1, difficulty);
 
-        /// <summary>Chooses a bounded planar steering intent from public physical state.</summary>
+        /// <summary>Indexed free-for-all engagement policy; also supports authority-owned bots.</summary>
+        public static Func<BattleSimulation, Vector2> CreateMultiPolicy(
+            int slot, StadiumSpec stadium, Difficulty difficulty) =>
+            EngagementPolicy.Create(slot, difficulty);
+
+        /// <summary>Reads the current engagement phase and target (retreat source when disengaging).</summary>
+        public static bool TryGetEngagementState(BattleSimulation simulation, int slot,
+            out AiEngagementState state, out int target) =>
+            EngagementPolicy.TryGetState(simulation, slot, out state, out target);
+
+        public static int ChooseTarget(BattleSimulation simulation, int slot, Difficulty difficulty)
+        {
+            if (simulation == null || slot < 0 || slot >= simulation.Count) return -1;
+            TopState self = simulation.GetState(slot);
+            if (!IsActive(self)) return -1;
+            int best = -1;
+            float bestScore = float.NegativeInfinity;
+            // Alternating clockwise/counter-clockwise preferences spread targets across
+            // the field instead of assigning every bot to slot zero. Close threats win.
+            int preferred = (slot + (slot % 2 == 0 ? 1 : simulation.Count - 1)) % simulation.Count;
+            for (int offset = 1; offset < simulation.Count; offset++)
+            {
+                int candidate = (slot + offset) % simulation.Count;
+                TopState rival = simulation.GetState(candidate);
+                if (!IsActive(rival)) continue;
+                float distance = Vector2.Distance(self.Position, rival.Position);
+                float weakness = 1f - Mathf.Clamp01(rival.Stability);
+                weakness += Mathf.Clamp01(rival.BurstStress);
+                weakness += Mathf.Clamp01(1f - rival.Rpm / Mathf.Max(self.Rpm, 1f));
+                float score = -distance + weakness * (.035f + Adaptation(difficulty) * .065f);
+                if (candidate == preferred) score += .16f;
+                if (score > bestScore) { bestScore = score; best = candidate; }
+            }
+            return best;
+        }
+
+        private static bool IsActive(TopState state) =>
+            !state.Burst && !state.Out && state.Rpm > 35f &&
+            IsFinite(state.Rpm) && FiniteVector(state.Position) && FiniteVector(state.Velocity);
+
+        /// <summary>Legacy stateless steering heuristic for standalone callers; match policies use engagement cycles.</summary>
         public static Vector2 ChooseControl(TopSpec self, TopSpec opponent, StadiumSpec stadium,
             Difficulty difficulty, TopState state, TopState rival)
         {
-            if (state.Burst || state.Out || rival.Burst || rival.Out || state.Rpm <= 35f ||
+            if (state.Burst || state.Out || rival.Burst || rival.Out ||
+                state.Rpm <= BattleTuning.StopRpm || rival.Rpm <= BattleTuning.StopRpm ||
                 !IsFinite(state.Rpm) || !IsFinite(rival.Rpm) ||
                 !FiniteVector(state.Position) || !FiniteVector(state.Velocity) ||
                 !FiniteVector(rival.Position) || !FiniteVector(rival.Velocity))
@@ -60,10 +101,18 @@ namespace BeybladeCombat
             float distance = separation.magnitude;
             Vector2 threat = separation.normalized;
             float reach = topRadius + PositiveOr(opponent.Radius, .035f);
-            float closing = Vector2.Dot(state.Velocity - rival.Velocity, threat);
+            Vector2 relativeVelocity = state.Velocity - rival.Velocity;
+            float closing = Vector2.Dot(relativeVelocity, threat);
             bool threatened = distance < reach + .10f + Mathf.Max(0f, closing) * horizon;
+            // A nearby rival that is moving parallel or holding position is not
+            // an imminent hit. Perpetual retreat from distance alone can settle
+            // into a stable non-contact orbit against a pursuing top.
+            float closestTime = Mathf.Clamp(Vector2.Dot(separation, relativeVelocity) /
+                Mathf.Max(.0001f, relativeVelocity.sqrMagnitude), 0f, horizon + .18f);
+            float closestDistance = (separation - relativeVelocity * closestTime).magnitude;
+            bool incoming = closing > .12f && closestDistance < reach + .025f && threatened;
             Vector2 inward = -radial;
-            if (vulnerable || (!pressure && threatened))
+            if (vulnerable || (!pressure && incoming))
             {
                 // Avoid a close incoming contact while favoring the safe interior.
                 if (!threatened && state.Position.magnitude < limit * .45f) return Vector2.zero;
@@ -77,12 +126,16 @@ namespace BeybladeCombat
                 Vector2 target = rival.Position + rival.Velocity * (.16f * adaptation);
                 target = Vector2.ClampMagnitude(target, limit * .85f);
                 Vector2 pursuit = target - state.Position;
-                // Do not pay for steering into an already aligned, imminent impact.
-                if (distance < reach + .025f && closing > .2f) return Vector2.zero;
-                Vector2 desired = pursuit.normalized * (.48f + .40f * adaptation);
-                Vector2 velocityDirection = state.Velocity.normalized;
-                if (Vector2.Dot(desired, velocityDirection) > .72f && closing > .2f)
-                    desired *= .35f;
+                // Only coast when relative motion actually predicts blade contact.
+                // Alignment of our velocity alone ignores target motion and the
+                // restoring acceleration of the bowl.
+                if (distance < reach + .025f && closing > .2f &&
+                    closestDistance < reach * .85f) return Vector2.zero;
+                Vector2 heading = pursuit.normalized;
+                if (heading.sqrMagnitude < 1e-8f) heading = threat;
+                Vector2 lateral = relativeVelocity - heading * Vector2.Dot(relativeVelocity, heading);
+                Vector2 desired = heading * (.75f + .25f * adaptation)
+                    - lateral * (.55f + .65f * adaptation);
                 return Vector2.ClampMagnitude(desired + inward * (risk * .12f), 1f);
             }
 
@@ -141,7 +194,7 @@ namespace BeybladeCombat
 
             return new LaunchSignature
             {
-                Rpm = Clamp(rpmBase + rpmRange * Lerp(0.35f, 1f, aggression), 650f, 1250f),
+                Rpm = BattleTuning.LaunchRpm(self, Clamp01((rpmBase + rpmRange * Lerp(0.35f, 1f, aggression) - 650f) / 600f)),
                 Angle = Clamp(tilt, 0f, 25f),
                 Aim = Clamp(aim, -45f, 45f),
                 Quality = Clamp01(qualityBase + qualityRange * stability),

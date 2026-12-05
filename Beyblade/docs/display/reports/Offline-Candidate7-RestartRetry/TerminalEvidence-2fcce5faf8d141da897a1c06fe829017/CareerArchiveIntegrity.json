@@ -1,0 +1,460 @@
+﻿{
+    "Status":  "PASS",
+    "Scope":  "Envelope, ledger, ownership, grant uniqueness, history, replay terminal/state and migration integrity only",
+    "Roots":  [
+                  {
+                      "Root":  "D:\\Unity\\Beyblade\\Beyblade\\docs\\display\\reports\\Offline-Candidate7-RestartRetry\\TerminalEvidence-2fcce5faf8d141da897a1c06fe829017\\IsolatedRoot",
+                      "Primary":  {
+                                      "Name":  "profile.json",
+                                      "SHA256":  "13F071C41CBEEBDB8BBE1940783FAEBA5DE7085C79DC3392DD51E913FE2C5407",
+                                      "Revision":  74,
+                                      "Balance":  4720,
+                                      "Experience":  3677,
+                                      "Transactions":  45,
+                                      "Processed":  17,
+                                      "Titles":  3,
+                                      "Achievements":  5,
+                                      "Owned":  12
+                                  },
+                      "Backup":  {
+                                     "Name":  "profile.json.bak",
+                                     "SHA256":  "BF087650BDFAD0565A51F4664DA4DC25E2C6FDF309825B5EDADB4840FB769704",
+                                     "Revision":  73,
+                                     "Balance":  4616,
+                                     "Experience":  3593,
+                                     "Transactions":  44,
+                                     "Processed":  16,
+                                     "Titles":  3,
+                                     "Achievements":  5,
+                                     "Owned":  12
+                                 },
+                      "ReplayCount":  18,
+                      "ReplayFrames":  10241,
+                      "Replays":  [
+                                      {
+                                          "Name":  "replay-06022d4e97d94669a970c3ef05d6c6f4.json",
+                                          "Competitors":  4,
+                                          "Winner":  0,
+                                          "Duration":  226.2041778564453,
+                                          "Placements":  [
+                                                             1,
+                                                             2,
+                                                             4,
+                                                             3
+                                                         ],
+                                          "Knockouts":  [
+                                                            0,
+                                                            0,
+                                                            0,
+                                                            0
+                                                        ],
+                                          "Frames":  772,
+                                          "Collisions":  466,
+                                          "SHA256":  "63DCE4E48D64468AB1D43F2712F49271E1A50D1DDA23FF3122EC413DB3C671BD"
+                                      },
+                                      {
+                                          "Name":  "replay-0761ba74e3bd4453896845fc59c6eecc.json",
+                                          "Competitors":  4,
+                                          "Winner":  0,
+                                          "Duration":  170.4875030517578,
+                                          "Placements":  [
+                                                             1,
+                                                             3,
+                                                             4,
+                                                             2
+                                                         ],
+                                          "Knockouts":  [
+                                                            0,
+                                                            0,
+                                                            0,
+                                                            0
+                                                        ],
+                                          "Frames":  582,
+                                          "Collisions":  453,
+                                          "SHA256":  "65D598EB06A83E66098B25FA9B33CFDAB63D0445A61086197CE9F1D44AAB9D0E"
+                                      },
+                                      {
+                                          "Name":  "replay-0a1983d616f243cd9f38bce1aad8be1c.json",
+                                          "Competitors":  4,
+                                          "Winner":  1,
+                                          "Duration":  154.2166748046875,
+                                          "Placements":  [
+                                                             3,
+                                                             1,
+                                                             4,
+                                                             2
+                                                         ],
+                                          "Knockouts":  [
+                                                            0,
+                                                            0,
+                                                            0,
+                                                            0
+                                                        ],
+                                          "Frames":  527,
+                                          "Collisions":  473,
+                                          "SHA256":  "200B5D355AB306CD046EB66F8B829FF84320BB7E8C5F5AF4C6797D46F2242E34"
+                                      },
+                                      {
+                                          "Name":  "replay-0ab01dda0b604ca5bfa89f5de205197a.json",
+                                          "Competitors":  4,
+                                          "Winner":  0,
+                                          "Duration":  175.4541778564453,
+                                          "Placements":  [
+                                                             1,
+                                                             3,
+                                                             4,
+                                                             2
+                                                         ],
+                                          "Knockouts":  [
+                                                            0,
+                                                            0,
+                                                            0,
+                                                            0
+                                                        ],
+                                          "Frames":  599,
+                                          "Collisions":  477,
+                                          "SHA256":  "0BF6AEC15A8C58742151078E01877AA3476477420087A28D420BD35D70B49065"
+                                      },
+                                      {
+                                          "Name":  "replay-1df1714c14e945eba95054265c98af15.json",
+                                          "Competitors":  2,
+                                          "Winner":  1,
+                                          "Duration":  135.8416748046875,
+                                          "Placements":  [
+                                                             2,
+                                                             1
+                                                         ],
+                                          "Knockouts":  [
+                                                            0,
+                                                            0
+                                                        ],
+                                          "Frames":  464,
+                                          "Collisions":  88,
+                                          "SHA256":  "F72AD0041021C069136F9D2BA444F7826B31A9A459864E7047AFD455E22AED93"
+                                      },
+                                      {
+                                          "Name":  "replay-497311f2ad1f490abb1bd62856bb7984.json",
+                                          "Competitors":  4,
+                                          "Winner":  0,
+                                          "Duration":  196.78334045410157,
+                                          "Placements":  [
+                                                             1,
+                                                             3,
+                                                             4,
+                                                             2
+                                                         ],
+                                          "Knockouts":  [
+                                                            0,
+                                                            0,
+                                                            0,
+                                                            0
+                                                        ],
+                                          "Frames":  672,
+                                          "Collisions":  54,
+                                          "SHA256":  "436F8E924EE6E0E40E9F3A21B67D57FED6982A877D6E3105370B6F18B16BE611"
+                                      },
+                                      {
+                                          "Name":  "replay-4ec58acd181646d894c6cefc6a9333dd.json",
+                                          "Competitors":  2,
+                                          "Winner":  1,
+                                          "Duration":  166.97500610351563,
+                                          "Placements":  [
+                                                             2,
+                                                             1
+                                                         ],
+                                          "Knockouts":  [
+                                                            0,
+                                                            0
+                                                        ],
+                                          "Frames":  570,
+                                          "Collisions":  100,
+                                          "SHA256":  "84F50A8410C17279CCCC312C924B257E7368CD1B89ECE3E1D1DA8B837DDC8DA6"
+                                      },
+                                      {
+                                          "Name":  "replay-592f4c0d0b2b466481e2181217104933.json",
+                                          "Competitors":  5,
+                                          "Winner":  1,
+                                          "Duration":  186.2375030517578,
+                                          "Placements":  [
+                                                             2,
+                                                             1,
+                                                             5,
+                                                             3,
+                                                             4
+                                                         ],
+                                          "Knockouts":  [
+                                                            0,
+                                                            0,
+                                                            0,
+                                                            0,
+                                                            0
+                                                        ],
+                                          "Frames":  636,
+                                          "Collisions":  986,
+                                          "SHA256":  "7DA5F02FC678655EE85C42D98AAFBB3311978AFDA222A1E82ADCF5BCD54FCC0C"
+                                      },
+                                      {
+                                          "Name":  "replay-69dafbd0e3e84da6ab85bdd531ee046d.json",
+                                          "Competitors":  4,
+                                          "Winner":  0,
+                                          "Duration":  231.8583526611328,
+                                          "Placements":  [
+                                                             1,
+                                                             3,
+                                                             4,
+                                                             2
+                                                         ],
+                                          "Knockouts":  [
+                                                            0,
+                                                            0,
+                                                            0,
+                                                            0
+                                                        ],
+                                          "Frames":  791,
+                                          "Collisions":  248,
+                                          "SHA256":  "E3E962785DD09F7C9EA81E9A6E3460FA1A610EE123CCCE6760030A22DA443E3A"
+                                      },
+                                      {
+                                          "Name":  "replay-75dd912f35234f1aaba0d874cc746132.json",
+                                          "Competitors":  5,
+                                          "Winner":  0,
+                                          "Duration":  164.92083740234376,
+                                          "Placements":  [
+                                                             1,
+                                                             5,
+                                                             4,
+                                                             2,
+                                                             3
+                                                         ],
+                                          "Knockouts":  [
+                                                            0,
+                                                            0,
+                                                            0,
+                                                            0,
+                                                            0
+                                                        ],
+                                          "Frames":  563,
+                                          "Collisions":  510,
+                                          "SHA256":  "284BED2895B2152F302C46F4013615CC5822CB0DDD74B1B0996B093E7A63EF8D"
+                                      },
+                                      {
+                                          "Name":  "replay-932a2529c1f94c098eb6cefdf86cd644.json",
+                                          "Competitors":  5,
+                                          "Winner":  1,
+                                          "Duration":  177.52500915527345,
+                                          "Placements":  [
+                                                             2,
+                                                             1,
+                                                             5,
+                                                             3,
+                                                             4
+                                                         ],
+                                          "Knockouts":  [
+                                                            0,
+                                                            0,
+                                                            0,
+                                                            0,
+                                                            0
+                                                        ],
+                                          "Frames":  606,
+                                          "Collisions":  866,
+                                          "SHA256":  "510F7A6363F74D5699493A0288BCF3E1895D65D8DEA99A03B06652EC9E725549"
+                                      },
+                                      {
+                                          "Name":  "replay-9a51aa7036fc47a1a03c8f4d339e2b07.json",
+                                          "Competitors":  8,
+                                          "Winner":  1,
+                                          "Duration":  127.03750610351563,
+                                          "Placements":  [
+                                                             6,
+                                                             1,
+                                                             7,
+                                                             3,
+                                                             5,
+                                                             2,
+                                                             4,
+                                                             8
+                                                         ],
+                                          "Knockouts":  [
+                                                            0,
+                                                            0,
+                                                            0,
+                                                            0,
+                                                            0,
+                                                            0,
+                                                            0,
+                                                            0
+                                                        ],
+                                          "Frames":  434,
+                                          "Collisions":  1878,
+                                          "SHA256":  "71E152F4E4BB7AFCFD4F783302392D095E1E7692F360976FA1C3BDD4814170E5"
+                                      },
+                                      {
+                                          "Name":  "replay-a3e9c0fd63f344209e6ca4b6d8102095.json",
+                                          "Competitors":  5,
+                                          "Winner":  0,
+                                          "Duration":  160.2916717529297,
+                                          "Placements":  [
+                                                             1,
+                                                             4,
+                                                             5,
+                                                             2,
+                                                             3
+                                                         ],
+                                          "Knockouts":  [
+                                                            0,
+                                                            0,
+                                                            0,
+                                                            0,
+                                                            0
+                                                        ],
+                                          "Frames":  548,
+                                          "Collisions":  668,
+                                          "SHA256":  "87686E4C9E877508FF61F280743DCB22DEAAB2BF0F24E17CCBBD1C91F4B44845"
+                                      },
+                                      {
+                                          "Name":  "replay-a79c3e5c31084e739348fc9366bfb364.json",
+                                          "Competitors":  6,
+                                          "Winner":  0,
+                                          "Duration":  134.5416717529297,
+                                          "Placements":  [
+                                                             1,
+                                                             6,
+                                                             5,
+                                                             2,
+                                                             4,
+                                                             3
+                                                         ],
+                                          "Knockouts":  [
+                                                            0,
+                                                            0,
+                                                            0,
+                                                            0,
+                                                            0,
+                                                            0
+                                                        ],
+                                          "Frames":  460,
+                                          "Collisions":  1121,
+                                          "SHA256":  "414DF7B5E3EA243D4CDB8683CE8D4D67D2A15CFC8E2BF2D73889B10F1992208D"
+                                      },
+                                      {
+                                          "Name":  "replay-b1a57907ca3a4b969253f3c827b5186d.json",
+                                          "Competitors":  2,
+                                          "Winner":  1,
+                                          "Duration":  139.48333740234376,
+                                          "Placements":  [
+                                                             2,
+                                                             1
+                                                         ],
+                                          "Knockouts":  [
+                                                            0,
+                                                            0
+                                                        ],
+                                          "Frames":  477,
+                                          "Collisions":  89,
+                                          "SHA256":  "D516002072FC8A6598020DC5567F8EFA8199700C4892498C2146AF9A2F751C1B"
+                                      },
+                                      {
+                                          "Name":  "replay-b3ba9522a13d438c9838785520c3534c.json",
+                                          "Competitors":  4,
+                                          "Winner":  0,
+                                          "Duration":  180.90000915527345,
+                                          "Placements":  [
+                                                             1,
+                                                             3,
+                                                             4,
+                                                             2
+                                                         ],
+                                          "Knockouts":  [
+                                                            0,
+                                                            0,
+                                                            0,
+                                                            0
+                                                        ],
+                                          "Frames":  618,
+                                          "Collisions":  129,
+                                          "SHA256":  "B9EF2170628FBD0CA88B56BCFDB3A95D3D3203AD7C7E8C86B49A71D9FB00A80D"
+                                      },
+                                      {
+                                          "Name":  "replay-e90cde258d23412d98dd9f1144d8c3c3.json",
+                                          "Competitors":  4,
+                                          "Winner":  0,
+                                          "Duration":  80.92083740234375,
+                                          "Placements":  [
+                                                             1,
+                                                             3,
+                                                             2,
+                                                             4
+                                                         ],
+                                          "Knockouts":  [
+                                                            0,
+                                                            0,
+                                                            1,
+                                                            0
+                                                        ],
+                                          "Frames":  277,
+                                          "Collisions":  272,
+                                          "SHA256":  "75A55F18873523396CCCDF70AE3C9CCCC901563C503ADA50B48EA7C1A921E793"
+                                      },
+                                      {
+                                          "Name":  "replay-fea844b320254125811c40647f01c3e2.json",
+                                          "Competitors":  4,
+                                          "Winner":  0,
+                                          "Duration":  188.8833465576172,
+                                          "Placements":  [
+                                                             1,
+                                                             4,
+                                                             3,
+                                                             2
+                                                         ],
+                                          "Knockouts":  [
+                                                            0,
+                                                            0,
+                                                            0,
+                                                            0
+                                                        ],
+                                          "Frames":  645,
+                                          "Collisions":  1279,
+                                          "SHA256":  "AC1F76CFD3E1B41EB9F89966FC82543B3A888A6772500B06C2A7EAA04E53CBBD"
+                                      }
+                                  ],
+                      "MigrationFixtures":  [
+                                                {
+                                                    "Name":  "future.json",
+                                                    "Version":  99,
+                                                    "SHA256":  "342837B28AE3741708E395E5BF1E84ABC4A3175A8426E2DB4B6BC4A6464F58A3"
+                                                },
+                                                {
+                                                    "Name":  "v1.json",
+                                                    "Version":  3,
+                                                    "SHA256":  "AC12D1B3D4F9B909355D9842E971218D735B738B03B621E688FC82D46D029EBD"
+                                                },
+                                                {
+                                                    "Name":  "v1.json.bak",
+                                                    "Version":  1,
+                                                    "SHA256":  "EFAD3425725C3CDB68792B0A24EBC3302D36DF0A0370354303ACC28888FEDAC4"
+                                                },
+                                                {
+                                                    "Name":  "v2.json",
+                                                    "Version":  3,
+                                                    "SHA256":  "57766BE33096057605AA170012ED72C8ED70D860564931F26800E1959BBE034A"
+                                                },
+                                                {
+                                                    "Name":  "v2.json.bak",
+                                                    "Version":  2,
+                                                    "SHA256":  "940986F3A25CDA81BF3244C2C6FA4409067F4E793B2786E7BCB41D5D12B28C3F"
+                                                },
+                                                {
+                                                    "Name":  "v3.json",
+                                                    "Version":  3,
+                                                    "SHA256":  "57766BE33096057605AA170012ED72C8ED70D860564931F26800E1959BBE034A"
+                                                },
+                                                {
+                                                    "Name":  "v3.json.bak",
+                                                    "Version":  3,
+                                                    "SHA256":  "D84D94FAD507BFCC95AB8EE1D6C5E043B62620C5206FE4435AF27E279B99DF7F"
+                                                }
+                                            ]
+                  }
+              ]
+}

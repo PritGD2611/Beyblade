@@ -19,6 +19,8 @@ namespace BeybladeCombat
         [Min(1)] public int ExperiencePerLevel = 250;
         [Min(1)] public int CareerWinsPerTier = 3;
         [Min(0)] public int CareerTierBonus = 100;
+        [Min(0)] public int KnockoutCoins = 12;
+        [Min(0)] public int KnockoutExperience = 8;
         public TournamentDefinition[] Tournaments = TournamentDefinition.Defaults();
         public ChallengeDefinition[] Challenges = ChallengeDefinition.Defaults();
 
@@ -29,6 +31,21 @@ namespace BeybladeCombat
         internal int Experience(bool win, float quality, bool burst) =>
             Bounded(win ? WinExperience : LossExperience) + Mathf.RoundToInt(Bounded(QualityExperience) * quality) +
             (win && burst ? Bounded(BurstExperience) : 0);
+
+        // Preserve legacy duel economics. Multi-way placement is interpolated
+        // between the existing win/loss budgets, with separate measured KO credit.
+        internal int PlacementCoins(bool win, float quality, bool burst, int count, int placement, int knockouts) =>
+            Coins(win, quality, burst) + PlacementBonus(win, count, placement, WinCoins, LossCoins) +
+            (count > 2 ? Bounded(KnockoutCoins) * knockouts : 0);
+
+        internal int PlacementExperience(bool win, float quality, bool burst, int count, int placement, int knockouts) =>
+            Experience(win, quality, burst) + PlacementBonus(win, count, placement, WinExperience, LossExperience) +
+            (count > 2 ? Bounded(KnockoutExperience) * knockouts : 0);
+
+        static int PlacementBonus(bool win, int count, int placement, int winReward, int lossReward) =>
+            !win && count > 2 && placement > 1 && placement < count
+                ? Mathf.RoundToInt(Mathf.Max(0, Bounded(winReward) - Bounded(lossReward)) *
+                    (count - placement) / (float)(count - 1)) : 0;
 
         internal static int Bounded(int value) => Mathf.Clamp(value, 0, 1000000);
         internal int LevelFor(int xp) => 1 + xp / Mathf.Clamp(ExperiencePerLevel, 1, 1000000);

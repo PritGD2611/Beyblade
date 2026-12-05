@@ -2,6 +2,8 @@ using System.Collections.Generic;
 using UnityEngine;
 using UnityEngine.Rendering;
 using UnityEngine.Rendering.Universal;
+using UnityEngine.UI;
+using BeybladeCombat.Vfx;
 
 namespace BeybladeCombat
 {
@@ -14,6 +16,7 @@ namespace BeybladeCombat
         const float PedestalScale = .68f;
         const float InitialYaw = 22f;
         Camera _camera;
+        VolumeBlender _menuPost;
         RenderTexture _texture;
         // Preserve the live rotating assembly with direct physical part holders.
         // Decorations and lamps are siblings, never part of the equipment hierarchy.
@@ -23,6 +26,7 @@ namespace BeybladeCombat
         // selectors; imported meshes are shared, not copied into owned buffers.
         readonly Dictionary<string, Mesh> _studioMeshes = new Dictionary<string, Mesh>();
         readonly Dictionary<string, Material> _studioMaterials = new Dictionary<string, Material>();
+        readonly PreviewStudioVfx _studioVfx = new PreviewStudioVfx();
         TopPart[] _lastParts;
         GameObject[] _lastPartModels;
         Vector3[] _lastPartDimensions;
@@ -35,8 +39,49 @@ namespace BeybladeCombat
         float _showcaseRadius, _showcaseHalfHeight;
         Vector3 _restPosition, _scaledCenter;
         float _aspect = 4f / 3f, _phase, _yaw, _ringYaw;
+        SpinDirection _spinDirection=SpinDirection.Right;
         bool _reducedMotion, _highContrast, _visible, _showcase, _renderScope, _partsPreview;
+        VfxQualityTier _previewTier = VfxQualityTier.High;
+        bool _textureQualityDirty;
+        RawImage _boundPreview;
+        int _pixelWidth, _pixelHeight;
+        readonly Vector3[] _pixelCorners = new Vector3[4];
         public Texture Texture => _texture;
+
+        /// <summary>Bind a live preview image after its HUD layout is created. The
+        /// original texture remains owned by this studio and is resized in place.</summary>
+        public void BindPreview(RawImage image)
+        {
+            if (!image || !_texture || image.texture != _texture) return;
+            _boundPreview = image;
+            var fitter = image.GetComponent<AspectRatioFitter>();
+            if (fitter) fitter.enabled = false;
+            var rect = image.rectTransform;
+            rect.anchorMin = Vector2.zero;
+            rect.anchorMax = Vector2.one;
+            rect.offsetMin = rect.offsetMax = Vector2.zero;
+            RefreshBoundSize();
+        }
+
+        void RefreshBoundSize()
+        {
+            if (!_visible || !_boundPreview || !_boundPreview.isActiveAndEnabled ||
+                _boundPreview.texture != _texture) return;
+            var canvas = _boundPreview.canvas;
+            if (!canvas) return;
+            _boundPreview.rectTransform.GetWorldCorners(_pixelCorners);
+            Camera screenCamera = canvas.renderMode == RenderMode.ScreenSpaceOverlay ? null : canvas.worldCamera;
+            Vector2 origin = RectTransformUtility.WorldToScreenPoint(screenCamera, _pixelCorners[0]);
+            Vector2 right = RectTransformUtility.WorldToScreenPoint(screenCamera, _pixelCorners[3]);
+            Vector2 up = RectTransformUtility.WorldToScreenPoint(screenCamera, _pixelCorners[1]);
+            int width = Mathf.RoundToInt(Vector2.Distance(origin, right));
+            int height = Mathf.RoundToInt(Vector2.Distance(origin, up));
+            if (width <= 1 || height <= 1 || (width == _pixelWidth && height == _pixelHeight)) return;
+            _pixelWidth = width;
+            _pixelHeight = height;
+            ResizeTexture();
+            if (_stage) Frame();
+        }
 
         public void SetShowcase(GameObject pedestal, bool highContrast = false)
         {
@@ -48,6 +93,7 @@ namespace BeybladeCombat
         public void SetHighContrast(bool enabled)
         {
             _highContrast = enabled;
+            _studioVfx.SetContrast(enabled);
             ApplyPalette();
         }
 
@@ -60,8 +106,12 @@ namespace BeybladeCombat
                 _yaw = InitialYaw;
                 _ringYaw = 0f;
                 Pose();
+                _studioVfx.Tick(0f, true);
             }
         }
+
+        /// <summary>Choose the visible rotation direction without recreating the assembled preview.</summary>
+        public void SetSpinDirection(SpinDirection direction) => _spinDirection=direction;
 
         /// <summary>Optional display aspect. Keeps the same Texture object on resize so
         /// existing RawImage references remain valid. Defaults to 4:3.</summary>
@@ -78,12 +128,15 @@ namespace BeybladeCombat
 
         void OnEnable()
         {
+            VfxQualitySettings.Changed += ApplyQuality;
             RenderPipelineManager.beginCameraRendering += BeginCameraRendering;
             RenderPipelineManager.endCameraRendering += EndCameraRendering;
+            ApplyQuality();
         }
 
         void OnDisable()
         {
+            VfxQualitySettings.Changed -= ApplyQuality;
             RenderPipelineManager.beginCameraRendering -= BeginCameraRendering;
             RenderPipelineManager.endCameraRendering -= EndCameraRendering;
             Hide();
@@ -108,7 +161,7 @@ namespace BeybladeCombat
             foreach (var renderer in _renderers)
                 if (renderer) renderer.forceRenderingOff = !enabled;
             if (_key) _key.enabled = enabled;
-            if (_rim) _rim.enabled = enabled;
+            if (_rim) _rim.enabled = enabled && _previewTier != VfxQualityTier.Low;
             if (_fill) _fill.enabled = enabled;
         }
 
@@ -131,36 +184,68 @@ namespace BeybladeCombat
             _camera.nearClipPlane = .05f;
             _camera.farClipPlane = 40f;
             _camera.depth = -100f;
-            _camera.allowHDR = false;
+            _camera.allowHDR = true;
             _camera.allowMSAA = true;
             _camera.useOcclusionCulling = false;
             var data = _camera.GetUniversalAdditionalCameraData();
             data.renderPostProcessing = false;
             data.renderShadows = false;
             data.volumeLayerMask = 0;
-            // The preview uses opaque Lit geometry only. Don't inherit the
-            // arena pipeline's extra sampled depth/opaque color copies.
+            // Studio geometry and soft effects need no sampled scene color
+            // or depth texture. Keep these extra arena copies disabled.
             data.requiresDepthOption = CameraOverrideOption.Off;
             data.requiresColorOption = CameraOverrideOption.Off;
+            _menuPost = go.AddComponent<VolumeBlender>();
+            _menuPost.SetPresentationEnabled(false);
+            _menuPost.Initialize(_camera, Layer, VfxRenderProfile.Menu);
             ResizeTexture();
             ApplyPalette();
         }
 
         void ResizeTexture()
         {
+            _textureQualityDirty = false;
             // At 4:3 use 1024x768; widen to 1280 or increase height for portrait.
             int width = Mathf.Clamp(Mathf.RoundToInt(768f * _aspect), 640, 1280);
             int height = Mathf.Clamp(Mathf.RoundToInt(width / _aspect), 320, 1024);
+            if (_pixelWidth > 0 && _pixelHeight > 0)
+            {
+                width = _pixelWidth;
+                height = _pixelHeight;
+            }
+            float scale = VfxQualitySettings.Scale(.667f, .833f, 1f, 1f);
+            int cap = Mathf.Max(1, Mathf.Min(4096, SystemInfo.maxTextureSize));
+            scale = Mathf.Min(scale, cap / (float)Mathf.Max(width, height));
+            width = Mathf.Max(1, Mathf.RoundToInt(width * scale));
+            height = Mathf.Max(1, Mathf.RoundToInt(height * scale));
             var desc = new RenderTextureDescriptor(width, height, RenderTextureFormat.ARGB32, 24)
-            { msaaSamples = 4, useMipMap = false, autoGenerateMips = false };
+            { msaaSamples = VfxQualitySettings.Budget(1, 2, 4, 4), useMipMap = false, autoGenerateMips = false };
             int samples = Mathf.Max(1, SystemInfo.GetRenderTextureSupportedMSAASampleCount(desc));
             if (_texture.IsCreated() && _texture.width == width && _texture.height == height &&
-                _texture.antiAliasing == samples) return;
+                _texture.antiAliasing == samples)
+            {
+                _camera.aspect = width / (float)height;
+                return;
+            }
             _texture.Release();
             _texture.width = width; _texture.height = height;
             _texture.antiAliasing = samples;
             _texture.Create();
             _camera.aspect = width / (float)height;
+        }
+
+        void ApplyQuality()
+        {
+            // Post-only changes are handled by VolumeBlender independently.
+            var tier = VfxQualitySettings.Tier;
+            if (_previewTier == tier) return;
+            _previewTier = tier;
+            _studioVfx.ApplyQuality();
+            if (_rim) _rim.enabled = _renderScope && tier != VfxQualityTier.Low;
+            _textureQualityDirty = true;
+            if (!_texture || !_visible) return;
+            ResizeTexture();
+            if (_stage) Frame();
         }
 
         Transform Node(string name, Transform parent)
@@ -210,6 +295,11 @@ namespace BeybladeCombat
         {
             showcase = showcase && CompleteAssembly(parts);
             if (MatchesParts(parts, showcase)) return ResumeStage();
+            // Hide() is also called by ordinary menu refreshes. Compare actual
+            // equipment before releasing the old stage, not the visibility flag.
+            bool swap = showcase && _showcase && _partsPreview && _stage &&
+                EquipmentChanged(parts);
+            float oldYaw = _yaw, oldPhase = _phase, oldRingYaw = _ringYaw;
             BeginStage(showcase);
             _partsPreview = true;
             RememberParts(parts);
@@ -241,7 +331,14 @@ namespace BeybladeCombat
                     height += Mathf.Max(.001f, part.Height);
                 }
             }
+            if (swap && !_reducedMotion)
+            {
+                _yaw = oldYaw;
+                _phase = oldPhase;
+                _ringYaw = oldRingYaw;
+            }
             FinishStage();
+            if (swap && !_reducedMotion && !_highContrast) _studioVfx.TriggerSwap();
             return _texture;
         }
 
@@ -274,6 +371,15 @@ namespace BeybladeCombat
 
         static Vector3 Dimensions(TopPart p) => new Vector3(p.Radius, p.Height, p.AuthoredVisualRadius);
 
+        bool EquipmentChanged(TopPart[] parts)
+        {
+            if (parts == null || _lastParts == null || parts.Length != _lastParts.Length) return false;
+            for (int i = 0; i < parts.Length; i++)
+                if (parts[i] != _lastParts[i] ||
+                    (parts[i] && parts[i].Model != _lastPartModels[i])) return true;
+            return false;
+        }
+
         void RememberParts(TopPart[] parts)
         {
             _lastPedestal = _pedestal;
@@ -291,10 +397,16 @@ namespace BeybladeCombat
 
         Texture ResumeStage()
         {
-            if (!_texture.IsCreated()) ResizeTexture();
+            ApplyQuality();
+            if (_textureQualityDirty || !_texture.IsCreated())
+            {
+                ResizeTexture();
+                Frame();
+            }
             _visible = true;
             _stage.gameObject.SetActive(true);
             _camera.enabled = isActiveAndEnabled;
+            if (_menuPost) _menuPost.SetPresentationEnabled(_camera.enabled);
             return _texture;
         }
 
@@ -318,6 +430,11 @@ namespace BeybladeCombat
                 _showcaseRadius = Mathf.Sqrt(centered.extents.x * centered.extents.x +
                     centered.extents.z * centered.extents.z);
                 _showcaseHalfHeight = centered.extents.y + HoverAmplitude;
+                Color accent = Color.cyan;
+                if (_lastParts != null)
+                    foreach (var part in _lastParts)
+                        if (part && part.Kind == PartKind.Blade) { accent = part.Accent; break; }
+                _studioVfx.Build(_stage, accent);
             }
             _frameBounds = PreviewShowcaseGeometry.SweptBounds(centered, _restPosition, _showcase ? HoverAmplitude : 0);
             if (_showcase)
@@ -330,6 +447,7 @@ namespace BeybladeCombat
             _stage.position = new Vector3(1000, 0, 1000);
             BuildStudioReflection();
             LiftImportedMaterialReadability();
+            if (_textureQualityDirty || !_texture.IsCreated()) ResizeTexture();
             Frame();
             ApplyPalette();
             _visible = true;
@@ -340,6 +458,7 @@ namespace BeybladeCombat
             SetRenderScope(false);
             _stage.gameObject.SetActive(true);
             _camera.enabled = isActiveAndEnabled;
+            if (_menuPost) _menuPost.SetPresentationEnabled(_camera.enabled);
         }
 
         void BuildLights()
@@ -459,6 +578,31 @@ namespace BeybladeCombat
             _dim = StudioMaterial("Preview luminous blue", true);
             _halo = StudioMaterial("Preview halo edge", true);
 
+            // Low six-sided foundation extends around the original pedestal;
+            // the existing imported asset and its transform are retained.
+            var hex = Node("Hex showcase foundation", _stage);
+            if (!_studioMeshes.TryGetValue("Hex showcase foundation", out var hexMesh) || !hexMesh)
+            {
+                hexMesh = PreviewStudioVfx.HexSkirt();
+                hexMesh.UploadMeshData(true);
+                _studioMeshes["Hex showcase foundation"] = hexMesh;
+            }
+            hex.gameObject.AddComponent<MeshFilter>().sharedMesh = hexMesh;
+            var hexRenderer = hex.gameObject.AddComponent<MeshRenderer>();
+            hexRenderer.sharedMaterial = _trim;
+            PreviewShowcaseGeometry.Configure(hexRenderer);
+            var trace = Node("Hex luminous perimeter", _stage);
+            if (!_studioMeshes.TryGetValue("Hex luminous perimeter", out var traceMesh) || !traceMesh)
+            {
+                traceMesh = PreviewStudioVfx.HexTrace();
+                traceMesh.UploadMeshData(true);
+                _studioMeshes["Hex luminous perimeter"] = traceMesh;
+            }
+            trace.gameObject.AddComponent<MeshFilter>().sharedMesh = traceMesh;
+            var traceRenderer = trace.gameObject.AddComponent<MeshRenderer>();
+            traceRenderer.sharedMaterial = _bright;
+            PreviewShowcaseGeometry.Configure(traceRenderer);
+
             var baseRoot = Node("Showcase pedestal", _stage);
             bool authored = false;
             if (_pedestal)
@@ -565,6 +709,14 @@ namespace BeybladeCombat
         public void Hide()
         {
             _visible = false;
+            _boundPreview = null;
+            if (_pixelWidth > 0 || _pixelHeight > 0)
+            {
+                _pixelWidth = _pixelHeight = 0;
+                _textureQualityDirty = true;
+            }
+            _studioVfx.ClearSwap();
+            if (_menuPost) _menuPost.SetPresentationEnabled(false);
             if (_camera) _camera.enabled = false;
             SetRenderScope(false);
             if (_stage) _stage.gameObject.SetActive(false);
@@ -574,14 +726,18 @@ namespace BeybladeCombat
         {
             if (!_visible || _reducedMotion || !_root) return;
             float dt = Mathf.Min(.1f, Time.unscaledDeltaTime);
-            _yaw = Mathf.Repeat(_yaw + (_showcase ? 19f : 24f) * dt, 360f);
+            _yaw = Mathf.Repeat(_yaw + (_showcase ? 19f : 24f) * dt * (_spinDirection==SpinDirection.Left?-1f:1f), 360f);
             _phase = Mathf.Repeat(_phase + dt * 1.7f, Mathf.PI * 2f);
             _ringYaw = Mathf.Repeat(_ringYaw - 6.65f * dt, 360f);
             Pose();
+            if (_showcase) _studioVfx.Tick(Time.unscaledDeltaTime, false);
         }
+
+        void LateUpdate() => RefreshBoundSize();
 
         void ReleaseStage()
         {
+            _studioVfx.ClearStage();
             if (_stage)
             {
                 _stage.gameObject.SetActive(false);
@@ -605,6 +761,7 @@ namespace BeybladeCombat
             if (_camera) { _camera.targetTexture = null; Destroy(_camera.gameObject); }
             if (_texture) { _texture.Release(); Destroy(_texture); }
             if (_studioEnvironment) Destroy(_studioEnvironment);
+            _studioVfx.Dispose();
             foreach (var mesh in _studioMeshes.Values) if (mesh) Destroy(mesh);
             foreach (var material in _studioMaterials.Values) if (material) Destroy(material);
             _studioMeshes.Clear();

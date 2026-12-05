@@ -1,0 +1,25 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: d482ac57a7454a0bae7f4dc58c13a8e9, type: 3}
+  m_Name: ImpactParticleProfile
+  m_EditorClassIdentifier:
+  _lightSparks: 3
+  _mediumSparks: 7
+  _heavySparks: 12
+  _sparkGain: 2.6
+  _gravity: 16
+  _restitution: .34
+  _dustOpacity: .22
+  _hot: {r: 1, g: .98, b: .82, a: 1}
+  _warm: {r: 1, g: .42, b: .065, a: 1}
+  _cold: {r: .26, g: .035, b: .008, a: 1}
+  _dust: {r: .52, g: .47, b: .42, a: 1}

@@ -1,0 +1,35 @@
+﻿{
+    "scope":  "isolated role files only; absent roots not synthesized",
+    "roles":  [
+                  {
+                      "scenario":  "8-capacity-2-present",
+                      "role":  "guest-1",
+                      "slot":  1,
+                      "rootId":  "5b5dc3419f1e45b99cebc3a4629d4a62",
+                      "rootExists":  false,
+                      "noLocalRewards":  true,
+                      "files":  [
+
+                                ]
+                  },
+                  {
+                      "scenario":  "8-capacity-2-present",
+                      "role":  "host",
+                      "slot":  0,
+                      "rootId":  "4a3460a79f0e4468b357301586a4bda3",
+                      "rootExists":  true,
+                      "noLocalRewards":  true,
+                      "files":  [
+                                    {
+                                        "source":  "C:\\Users\\Prit\\AppData\\LocalLow\\DefaultCompany\\Beyblade\\OnlineQA\\4a3460a79f0e4468b357301586a4bda3\\Replays\\replay-58a72ff42c234792a1023685c61008c1.json",
+                                        "archive":  "IsolatedData\\8-capacity-2-present\\host\\4a3460a79f0e4468b357301586a4bda3\\Replays\\replay-58a72ff42c234792a1023685c61008c1.json",
+                                        "bytes":  787286,
+                                        "sha256":  "6CE60A2581CA80A10EB62241C050B47B71C44503B5DABEBB7298B95DF8375C04",
+                                        "payloadChecksum":  "20DFB3D4D30AFBD3B5B4DDF36A104DC87167D76FE7459FBD2A7CD16FB8F61F86",
+                                        "replayId":  "58a72ff42c234792a1023685c61008c1",
+                                        "frames":  484
+                                    }
+                                ]
+                  }
+              ]
+}

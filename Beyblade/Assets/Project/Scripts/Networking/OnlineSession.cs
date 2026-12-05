@@ -32,6 +32,7 @@ namespace BeybladeCombat
         private CombatCatalog _catalog;
         private OnlineLoadout _a, _b;
         private int _stadium;
+        private int _hostCapacity = OnlineMatchState.DefaultCapacity;
 
         public NetworkRunner Runner => _runner;
         public bool IsStarting => _startCancellation != null || (_startTask != null && !_startTask.IsCompleted);
@@ -112,7 +113,14 @@ namespace BeybladeCombat
             _configured = true;
         }
 
-        public Task<bool> HostAsync(string room) => BeginAsync(room, GameMode.Host);
+        public Task<bool> HostAsync(string room, int capacity = OnlineMatchState.DefaultCapacity)
+        {
+            if (_leaving || IsStarting || IsRecovering || _runner) return Task.FromResult(false);
+            if (!OnlineMatchState.ValidCapacity(capacity))
+                return FailBegin("Room capacity must be between 2 and 8 players.", false);
+            _hostCapacity = capacity;
+            return BeginAsync(room, GameMode.Host);
+        }
         public Task<bool> JoinAsync(string room) => BeginAsync(room, GameMode.Client);
         /// <summary>Join the previous guest room with a new runner and fresh round, not a state resume.</summary>
         public Task<bool> ReconnectAsync()
@@ -207,7 +215,7 @@ namespace BeybladeCombat
                 {
                     GameMode = mode,
                     SessionName = room,
-                    PlayerCount = 2,
+                    PlayerCount = mode == GameMode.Host ? _hostCapacity : (int?)null,
                     IsVisible = false,
                     IsOpen = true,
                     EnableClientSessionCreation = false,
@@ -268,7 +276,7 @@ namespace BeybladeCombat
                     _match = runner.Spawn(prefab, onBeforeSpawned: (_, obj) =>
                     {
                         var state = obj.GetComponent<OnlineMatchState>();
-                        state.ConfigureAuthority(_catalog, _a, _b, _stadium);
+                        state.ConfigureAuthority(_catalog, _a, _b, _stadium, _hostCapacity);
                         state.SetCompletionSink(RetainCompletedHostMatch);
                     });
                     if (!_match)
@@ -412,7 +420,10 @@ namespace BeybladeCombat
         }
 
         public bool SetReady(bool ready) => Match?.SetReady(ready) ?? false;
+        public bool StartRound() => Match?.StartRound() ?? false;
+        public bool StartMatch() => StartRound();
         public bool SubmitLaunch(LaunchSignature launch) => Match?.SubmitLaunch(launch) ?? false;
+        public bool SubmitLaunch(LaunchSignature launch, float charge) => Match?.SubmitLaunch(launch, charge) ?? false;
         public bool SubmitControl(Vector2 direction) => Match?.SubmitControl(direction) ?? false;
         public BattleMatch CompletedHostMatch => Match?.CompletedHostMatch;
         public bool RequestRematch() => Match?.RequestRematch() ?? false;
@@ -460,7 +471,9 @@ namespace BeybladeCombat
                 request.Refuse();
                 return;
             }
-            if (OnlineCompatibility.TokenMatches(_connectionToken, token))
+            if (_match && _match.IsSpawned && !_match.AdmissionOpen)
+                request.Refuse();
+            else if (OnlineCompatibility.TokenMatches(_connectionToken, token))
                 request.Accept();
             else
             {

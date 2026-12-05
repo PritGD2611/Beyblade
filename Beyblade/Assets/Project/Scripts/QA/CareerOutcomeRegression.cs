@@ -90,7 +90,7 @@ namespace BeybladeCombat
                 loss = Field<BattleMatch>(game, "_match");
                 lossId = Field<string>(game, "_matchId");
                 launch = Field<LaunchSignature>(game, "_launch");
-                Check(loss.Winner == 1 && !Field<bool>(game, "_careerResultCommitted") && !string.IsNullOrEmpty(profile.LastError),
+                Check(loss.Winner > 0 && !Field<bool>(game, "_careerResultCommitted") && !string.IsNullOrEmpty(profile.LastError),
                     "actual Elite defeat completed but real profile write failed");
                 CheckBlockedOutcome(eliteId, coins, xp, ledger, history, before, backup);
                 CheckCareerTitle(null);
@@ -104,7 +104,7 @@ namespace BeybladeCombat
                 CheckVisibleAction("Retry tournament save");
                 replayPath = Path.Combine(ReplayPath, "replay-" + lossId + ".json");
                 Check(archive.List().Length == replays + 1 && archive.TryLoad(lossId, out var recorded) &&
-                    recorded.Metadata.Winner == 1 && recorded.Replay.TryGetMeasuredReport(out var measured) && measured.Equals(loss.Report),
+                    recorded.Metadata.Winner == loss.Winner && recorded.Replay.TryGetMeasuredReport(out var measured) && JsonUtility.ToJson(measured) == JsonUtility.ToJson(loss.Report),
                     "failed profile write retains exactly one authentic terminal replay");
                 replayBytes = File.ReadAllBytes(replayPath);
                 yield return PointerClickVisible("Retry tournament save");

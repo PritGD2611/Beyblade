@@ -1,0 +1,15 @@
+# Explicit one-shot requests and local generated validation artifacts.
+/.run-native-validation
+/.refresh-vfx-tests
+/QA/Phase6TestSourceArchive/
+/QA/Phase7TestSourceArchive/
+/.build-vfx-candidate
+/QA/Native-*/
+/QA/Build-*/
+/QA/Phase*Visual*/
+/QA/Phase8Offline*/
+/QA/Phase8Online*/
+/QA/Phase2ThemeCaptures*/
+/QA/Phase3TopCaptures*/
+/QA/Phase4ImpactCaptures*/
+/QA/Phase5SurgeCaptures*/

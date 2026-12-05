@@ -1,0 +1,42 @@
+﻿{
+    "status":  "Failed",
+    "qaId":  "a57557baa6884374a33397549741dc7b",
+    "exe":  "D:\\Unity\\Beyblade\\Beyblade\\Builds\\WindowsDisplayCandidate5\\BeybladeCombatSimulator.exe",
+    "exeSha256":  "3D2B0639CCC2E3BF326257F74AFCF6832808836A9BDB66B01473FE4D4D093889",
+    "assemblySha256":  "7AE374B5E908512972AF4E592417C5AEAA9D7045B931090A99521ED8066FFA12",
+    "startedUtc":  "2026-12-03T10:24:23.5577868Z",
+    "steps":  [
+                  {
+                      "name":  "Fresh isolated native borderless startup",
+                      "utc":  "2026-12-03T10:24:28.7914199Z",
+                      "passed":  true
+                  }
+              ],
+    "error":  "Cannot focus owned player HWND (activation-denied). Run on unlocked interactive Windows desktop or manually activate the player.",
+    "finishedUtc":  "2026-12-03T10:24:44.5035872Z",
+    "productionFingerprintBefore":  "absent",
+    "isolatedFingerprintBefore":  "absent",
+    "phase":  "Focus: verify owned foreground (bounded)",
+    "phaseStartedUtc":  "2026-12-03T10:24:28.8896644Z",
+    "focusAttempts":  [
+                          {
+                              "utc":  "2026-12-03T10:24:28.8577270Z",
+                              "playerPid":  41312,
+                              "playerSession":  6,
+                              "callerSession":  6,
+                              "callerDesktop":  "Default",
+                              "inputDesktop":  "Default",
+                              "foregroundPidBefore":  12052,
+                              "method":  "activation-denied",
+                              "focused":  false,
+                              "foregroundPidAfter":  12052
+                          }
+                      ],
+    "cleanup":  {
+                    "pid":  41312,
+                    "closeRequested":  true,
+                    "exited":  true,
+                    "exitCode":  0,
+                    "error":  null
+                }
+}

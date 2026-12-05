@@ -1,0 +1,15 @@
+﻿{
+    "status":  "Failed",
+    "qaId":  "dd738febb48646fdb7c6f87d3257c88b",
+    "exe":  "D:\\Unity\\Beyblade\\Beyblade\\Builds\\WindowsDisplayCandidate1\\BeybladeCombatSimulator.exe",
+    "exeSha256":  "3D2B0639CCC2E3BF326257F74AFCF6832808836A9BDB66B01473FE4D4D093889",
+    "assemblySha256":  "970DA42CEF5244ACE1755DDA2C89132C49AAC244F85A6CD0B69C6B0CB06A8CCF",
+    "startedUtc":  "2026-12-03T09:42:02.2220919Z",
+    "steps":  [
+
+              ],
+    "error":  "Timed out waiting for new engine log marker: ^DISPLAY Display settings verified\\.",
+    "finishedUtc":  "2026-12-03T09:42:49.8365620Z",
+    "productionFingerprintBefore":  "absent",
+    "isolatedFingerprintBefore":  "absent"
+}

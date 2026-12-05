@@ -1,0 +1,15 @@
+Original failed replay rejected; exit=1
+powershell : separate replay: BCS_SMOKE FAILED System.InvalidOperationException: Playback does not use the
+authoritative recording
+At line:4 char:786
++ ... on'; $bad = powershell -NoProfile -ExecutionPolicy Bypass -File Docum ...
++                 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: (separate replay...ative recording:String) [], RemoteException
+    + FullyQualifiedErrorId : NativeCommandError
+
+At D:\Unity\Beyblade\Beyblade\Documentation\QA\Validate-MultiBeyRecoveryEvidence.ps1:38 char:55
++ ... atch 'BCS_SMOKE FAILED[^\r\n]*') { throw "${Label}: $($Matches[0])" }
++                                        ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : OperationStopped: (separate replay...ative recording:String) [], RuntimeException
+    + FullyQualifiedErrorId : separate replay: BCS_SMOKE FAILED System.InvalidOperationException: Playback does not us
+   e the authoritative recording

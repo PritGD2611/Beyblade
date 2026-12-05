@@ -1,0 +1,401 @@
+﻿{
+    "Run":  "Phase8-C8-VirtualRetry",
+    "Disposition":  "PASS - explicit virtual only",
+    "Tests":  3,
+    "Passed":  3,
+    "Failed":  0,
+    "DurationSeconds":  "58.3996846",
+    "ExpectedPNGs":  144,
+    "ActualPNGs":  144,
+    "ComparableLabelsPerCell":  45,
+    "AddedIndexedLiveLabelsPerCell":  3,
+    "TotalRawFiles":  166,
+    "TotalRawBytes":  293539431,
+    "ManifestSHA256":  "C770F8678A626B4D434BAFE305012B5CB1129F836574632C70A79DDA06789DC9",
+    "ResultsSHA256":  "375436DBA83AF954CA8889C62915EA1EA17EB50B8431828E5B573E280EFE54E2",
+    "ArchiveRelativePath":  "TerminalEvidence",
+    "Cells":  [
+                  {
+                      "Size":  "2560x1440",
+                      "Root":  "c799e0c28bce4ac08aabb68484a46655",
+                      "Begin":  "DISPLAY_LAYOUT_QA BEGIN root=C:/Users/Prit/AppData/LocalLow/DefaultCompany/Beyblade\\DisplayVirtualLayoutQA\\c799e0c28bce4ac08aabb68484a46655",
+                      "Terminal":  "DISPLAY_LAYOUT_QA SUCCESS assertions=467 phase=layout extra-indexed-live-125-adaptive-telemetry-on All assertions passed",
+                      "Test":  "BeybladeCombat.Tests.DisplayVirtualLayoutTests.Layout2560x1440",
+                      "Result":  "Passed",
+                      "Files":  54,
+                      "Bytes":  72427719,
+                      "PNG":  48,
+                      "ExpectedPNG":  48,
+                      "DecodedDimensionMismatches":  0,
+                      "LabelMismatches":  0,
+                      "TextMetrics":  48,
+                      "BadMetrics":  0,
+                      "Severity":  [
+                                       "INFO=100",
+                                       "PASS=411",
+                                       "UNVERIFIED=5"
+                                   ],
+                      "Unverified":  [
+                                         {
+                                             "screen":  "online-capacity-8",
+                                             "check":  "connected-roster",
+                                             "element":  "",
+                                             "detail":  "Disconnected lobby only; actual connected roster requires independent Photon clients."
+                                         },
+                                         {
+                                             "screen":  "extra-lock-aspect",
+                                             "check":  "editor-native-apply",
+                                             "element":  "",
+                                             "detail":  "Native display manager rejects Apply in Editor; lock setting requires standalone evidence."
+                                         },
+                                         {
+                                             "screen":  "extra-indexed-live-125-locked",
+                                             "check":  "editor-native-apply",
+                                             "element":  "",
+                                             "detail":  "Adaptive accessible live match audited; native aspect-lock Apply requires standalone."
+                                         },
+                                         {
+                                             "screen":  "extra-indexed-live-125-adaptive",
+                                             "check":  "editor-native-hotkey",
+                                             "element":  "F3",
+                                             "detail":  "Telemetry toggled by real HUD action in virtual GameView; key delivery requires standalone."
+                                         },
+                                         {
+                                             "screen":  "pause",
+                                             "check":  "screen-absent",
+                                             "element":  "",
+                                             "detail":  "No independent live Pause screen in coordinator; replay pause captured instead."
+                                         }
+                                     ],
+                      "AccessibleRows":  [
+                                             {
+                                                 "screen":  "extra-indexed-live-125-adaptive-go",
+                                                 "severity":  "INFO",
+                                                 "check":  "indexed-live-playfield",
+                                                 "detail":  "hud=(x:678.93, y:346.67, width:1202.13, height:873.33) viewport=(x:0.00, y:0.00, width:2560.00, height:1440.00) GO=(x:972.80, y:1146.67, width:614.40, height:73.33) intersection=(x:678.93, y:346.67, width:1202.13, height:794.00)"
+                                             },
+                                             {
+                                                 "screen":  "extra-indexed-live-125-adaptive-go",
+                                                 "severity":  "PASS",
+                                                 "check":  "indexed-full-rim",
+                                                 "detail":  "96 rim samples radius=4.8 height=0.95 intersection=(x:678.93, y:346.67, width:1202.13, height:794.00)"
+                                             },
+                                             {
+                                                 "screen":  "extra-indexed-live-125-adaptive-go",
+                                                 "severity":  "PASS",
+                                                 "check":  "indexed-renderer-envelope",
+                                                 "detail":  "enabled meshes checked=64 clipped=0 eight world AABB corners per mesh"
+                                             },
+                                             {
+                                                 "screen":  "extra-indexed-live-125-adaptive-go",
+                                                 "severity":  "INFO",
+                                                 "check":  "screen-complete",
+                                                 "detail":  "controls=3 texts=39 issues=0 safe=(x:0.00, y:0.00, width:2560.00, height:1440.00)"
+                                             },
+                                             {
+                                                 "screen":  "extra-indexed-live-125-adaptive-telemetry-off",
+                                                 "severity":  "INFO",
+                                                 "check":  "indexed-live-playfield",
+                                                 "detail":  "hud=(x:678.93, y:346.67, width:1202.13, height:873.33) viewport=(x:0.00, y:0.00, width:2560.00, height:1440.00) GO=(x:972.80, y:1146.67, width:614.40, height:73.33) intersection=(x:678.93, y:346.67, width:1202.13, height:794.00)"
+                                             },
+                                             {
+                                                 "screen":  "extra-indexed-live-125-adaptive-telemetry-off",
+                                                 "severity":  "PASS",
+                                                 "check":  "indexed-full-rim",
+                                                 "detail":  "96 rim samples radius=4.8 height=0.95 intersection=(x:678.93, y:346.67, width:1202.13, height:794.00)"
+                                             },
+                                             {
+                                                 "screen":  "extra-indexed-live-125-adaptive-telemetry-off",
+                                                 "severity":  "PASS",
+                                                 "check":  "indexed-renderer-envelope",
+                                                 "detail":  "enabled meshes checked=64 clipped=0 eight world AABB corners per mesh"
+                                             },
+                                             {
+                                                 "screen":  "extra-indexed-live-125-adaptive-telemetry-off",
+                                                 "severity":  "INFO",
+                                                 "check":  "screen-complete",
+                                                 "detail":  "controls=3 texts=35 issues=0 safe=(x:0.00, y:0.00, width:2560.00, height:1440.00)"
+                                             },
+                                             {
+                                                 "screen":  "extra-indexed-live-125-adaptive-telemetry-on",
+                                                 "severity":  "INFO",
+                                                 "check":  "indexed-live-playfield",
+                                                 "detail":  "hud=(x:678.93, y:376.67, width:1202.13, height:843.33) viewport=(x:0.00, y:0.00, width:2560.00, height:1440.00) GO=(x:972.80, y:1146.67, width:614.40, height:73.33) intersection=(x:678.93, y:376.67, width:1202.13, height:764.00)"
+                                             },
+                                             {
+                                                 "screen":  "extra-indexed-live-125-adaptive-telemetry-on",
+                                                 "severity":  "PASS",
+                                                 "check":  "indexed-full-rim",
+                                                 "detail":  "96 rim samples radius=4.8 height=0.95 intersection=(x:678.93, y:376.67, width:1202.13, height:764.00)"
+                                             },
+                                             {
+                                                 "screen":  "extra-indexed-live-125-adaptive-telemetry-on",
+                                                 "severity":  "PASS",
+                                                 "check":  "indexed-renderer-envelope",
+                                                 "detail":  "enabled meshes checked=64 clipped=0 eight world AABB corners per mesh"
+                                             },
+                                             {
+                                                 "screen":  "extra-indexed-live-125-adaptive-telemetry-on",
+                                                 "severity":  "INFO",
+                                                 "check":  "screen-complete",
+                                                 "detail":  "controls=3 texts=43 issues=0 safe=(x:0.00, y:0.00, width:2560.00, height:1440.00)"
+                                             }
+                                         ]
+                  },
+                  {
+                      "Size":  "3440x1440",
+                      "Root":  "ee318ce6da9449ea8ed3e862610a10e6",
+                      "Begin":  "DISPLAY_LAYOUT_QA BEGIN root=C:/Users/Prit/AppData/LocalLow/DefaultCompany/Beyblade\\DisplayVirtualLayoutQA\\ee318ce6da9449ea8ed3e862610a10e6",
+                      "Terminal":  "DISPLAY_LAYOUT_QA SUCCESS assertions=467 phase=layout extra-indexed-live-125-adaptive-telemetry-on All assertions passed",
+                      "Test":  "BeybladeCombat.Tests.DisplayVirtualLayoutTests.Layout3440x1440",
+                      "Result":  "Passed",
+                      "Files":  54,
+                      "Bytes":  84761707,
+                      "PNG":  48,
+                      "ExpectedPNG":  48,
+                      "DecodedDimensionMismatches":  0,
+                      "LabelMismatches":  0,
+                      "TextMetrics":  48,
+                      "BadMetrics":  0,
+                      "Severity":  [
+                                       "INFO=100",
+                                       "PASS=411",
+                                       "UNVERIFIED=5"
+                                   ],
+                      "Unverified":  [
+                                         {
+                                             "screen":  "online-capacity-8",
+                                             "check":  "connected-roster",
+                                             "element":  "",
+                                             "detail":  "Disconnected lobby only; actual connected roster requires independent Photon clients."
+                                         },
+                                         {
+                                             "screen":  "extra-lock-aspect",
+                                             "check":  "editor-native-apply",
+                                             "element":  "",
+                                             "detail":  "Native display manager rejects Apply in Editor; lock setting requires standalone evidence."
+                                         },
+                                         {
+                                             "screen":  "extra-indexed-live-125-locked",
+                                             "check":  "editor-native-apply",
+                                             "element":  "",
+                                             "detail":  "Adaptive accessible live match audited; native aspect-lock Apply requires standalone."
+                                         },
+                                         {
+                                             "screen":  "extra-indexed-live-125-adaptive",
+                                             "check":  "editor-native-hotkey",
+                                             "element":  "F3",
+                                             "detail":  "Telemetry toggled by real HUD action in virtual GameView; key delivery requires standalone."
+                                         },
+                                         {
+                                             "screen":  "pause",
+                                             "check":  "screen-absent",
+                                             "element":  "",
+                                             "detail":  "No independent live Pause screen in coordinator; replay pause captured instead."
+                                         }
+                                     ],
+                      "AccessibleRows":  [
+                                             {
+                                                 "screen":  "extra-indexed-live-125-adaptive-go",
+                                                 "severity":  "INFO",
+                                                 "check":  "indexed-live-playfield",
+                                                 "detail":  "hud=(x:1042.94, y:367.70, width:1354.12, height:838.96) viewport=(x:0.00, y:0.00, width:3440.00, height:1440.00) GO=(x:1374.40, y:1128.87, width:691.20, height:77.78) intersection=(x:1042.94, y:367.70, width:1354.12, height:755.18)"
+                                             },
+                                             {
+                                                 "screen":  "extra-indexed-live-125-adaptive-go",
+                                                 "severity":  "PASS",
+                                                 "check":  "indexed-full-rim",
+                                                 "detail":  "96 rim samples radius=4.8 height=0.95 intersection=(x:1042.94, y:367.70, width:1354.12, height:755.18)"
+                                             },
+                                             {
+                                                 "screen":  "extra-indexed-live-125-adaptive-go",
+                                                 "severity":  "PASS",
+                                                 "check":  "indexed-renderer-envelope",
+                                                 "detail":  "enabled meshes checked=64 clipped=0 eight world AABB corners per mesh"
+                                             },
+                                             {
+                                                 "screen":  "extra-indexed-live-125-adaptive-go",
+                                                 "severity":  "INFO",
+                                                 "check":  "screen-complete",
+                                                 "detail":  "controls=3 texts=39 issues=0 safe=(x:0.00, y:0.00, width:3440.00, height:1440.00)"
+                                             },
+                                             {
+                                                 "screen":  "extra-indexed-live-125-adaptive-telemetry-off",
+                                                 "severity":  "INFO",
+                                                 "check":  "indexed-live-playfield",
+                                                 "detail":  "hud=(x:1042.94, y:367.70, width:1354.12, height:838.96) viewport=(x:0.00, y:0.00, width:3440.00, height:1440.00) GO=(x:1374.40, y:1128.87, width:691.20, height:77.78) intersection=(x:1042.94, y:367.70, width:1354.12, height:755.18)"
+                                             },
+                                             {
+                                                 "screen":  "extra-indexed-live-125-adaptive-telemetry-off",
+                                                 "severity":  "PASS",
+                                                 "check":  "indexed-full-rim",
+                                                 "detail":  "96 rim samples radius=4.8 height=0.95 intersection=(x:1042.94, y:367.70, width:1354.12, height:755.18)"
+                                             },
+                                             {
+                                                 "screen":  "extra-indexed-live-125-adaptive-telemetry-off",
+                                                 "severity":  "PASS",
+                                                 "check":  "indexed-renderer-envelope",
+                                                 "detail":  "enabled meshes checked=64 clipped=0 eight world AABB corners per mesh"
+                                             },
+                                             {
+                                                 "screen":  "extra-indexed-live-125-adaptive-telemetry-off",
+                                                 "severity":  "INFO",
+                                                 "check":  "screen-complete",
+                                                 "detail":  "controls=3 texts=35 issues=0 safe=(x:0.00, y:0.00, width:3440.00, height:1440.00)"
+                                             },
+                                             {
+                                                 "screen":  "extra-indexed-live-125-adaptive-telemetry-on",
+                                                 "severity":  "INFO",
+                                                 "check":  "indexed-live-playfield",
+                                                 "detail":  "hud=(x:1042.94, y:401.28, width:1354.12, height:805.37) viewport=(x:0.00, y:0.00, width:3440.00, height:1440.00) GO=(x:1374.40, y:1128.87, width:691.20, height:77.78) intersection=(x:1042.94, y:401.28, width:1354.12, height:721.59)"
+                                             },
+                                             {
+                                                 "screen":  "extra-indexed-live-125-adaptive-telemetry-on",
+                                                 "severity":  "PASS",
+                                                 "check":  "indexed-full-rim",
+                                                 "detail":  "96 rim samples radius=4.8 height=0.95 intersection=(x:1042.94, y:401.28, width:1354.12, height:721.59)"
+                                             },
+                                             {
+                                                 "screen":  "extra-indexed-live-125-adaptive-telemetry-on",
+                                                 "severity":  "PASS",
+                                                 "check":  "indexed-renderer-envelope",
+                                                 "detail":  "enabled meshes checked=64 clipped=0 eight world AABB corners per mesh"
+                                             },
+                                             {
+                                                 "screen":  "extra-indexed-live-125-adaptive-telemetry-on",
+                                                 "severity":  "INFO",
+                                                 "check":  "screen-complete",
+                                                 "detail":  "controls=3 texts=43 issues=0 safe=(x:0.00, y:0.00, width:3440.00, height:1440.00)"
+                                             }
+                                         ]
+                  },
+                  {
+                      "Size":  "3840x2160",
+                      "Root":  "1bd3f99eed3049e5803917524fbcd553",
+                      "Begin":  "DISPLAY_LAYOUT_QA BEGIN root=C:/Users/Prit/AppData/LocalLow/DefaultCompany/Beyblade\\DisplayVirtualLayoutQA\\1bd3f99eed3049e5803917524fbcd553",
+                      "Terminal":  "DISPLAY_LAYOUT_QA SUCCESS assertions=467 phase=layout extra-indexed-live-125-adaptive-telemetry-on All assertions passed",
+                      "Test":  "BeybladeCombat.Tests.DisplayVirtualLayoutTests.Layout3840x2160",
+                      "Result":  "Passed",
+                      "Files":  54,
+                      "Bytes":  136145364,
+                      "PNG":  48,
+                      "ExpectedPNG":  48,
+                      "DecodedDimensionMismatches":  0,
+                      "LabelMismatches":  0,
+                      "TextMetrics":  48,
+                      "BadMetrics":  0,
+                      "Severity":  [
+                                       "INFO=100",
+                                       "PASS=411",
+                                       "UNVERIFIED=5"
+                                   ],
+                      "Unverified":  [
+                                         {
+                                             "screen":  "online-capacity-8",
+                                             "check":  "connected-roster",
+                                             "element":  "",
+                                             "detail":  "Disconnected lobby only; actual connected roster requires independent Photon clients."
+                                         },
+                                         {
+                                             "screen":  "extra-lock-aspect",
+                                             "check":  "editor-native-apply",
+                                             "element":  "",
+                                             "detail":  "Native display manager rejects Apply in Editor; lock setting requires standalone evidence."
+                                         },
+                                         {
+                                             "screen":  "extra-indexed-live-125-locked",
+                                             "check":  "editor-native-apply",
+                                             "element":  "",
+                                             "detail":  "Adaptive accessible live match audited; native aspect-lock Apply requires standalone."
+                                         },
+                                         {
+                                             "screen":  "extra-indexed-live-125-adaptive",
+                                             "check":  "editor-native-hotkey",
+                                             "element":  "F3",
+                                             "detail":  "Telemetry toggled by real HUD action in virtual GameView; key delivery requires standalone."
+                                         },
+                                         {
+                                             "screen":  "pause",
+                                             "check":  "screen-absent",
+                                             "element":  "",
+                                             "detail":  "No independent live Pause screen in coordinator; replay pause captured instead."
+                                         }
+                                     ],
+                      "AccessibleRows":  [
+                                             {
+                                                 "screen":  "extra-indexed-live-125-adaptive-go",
+                                                 "severity":  "INFO",
+                                                 "check":  "indexed-live-playfield",
+                                                 "detail":  "hud=(x:1018.40, y:520.00, width:1803.20, height:1310.00) viewport=(x:0.00, y:0.00, width:3840.00, height:2160.00) GO=(x:1459.20, y:1720.00, width:921.60, height:110.00) intersection=(x:1018.40, y:520.00, width:1803.20, height:1194.00)"
+                                             },
+                                             {
+                                                 "screen":  "extra-indexed-live-125-adaptive-go",
+                                                 "severity":  "PASS",
+                                                 "check":  "indexed-full-rim",
+                                                 "detail":  "96 rim samples radius=4.8 height=0.95 intersection=(x:1018.40, y:520.00, width:1803.20, height:1194.00)"
+                                             },
+                                             {
+                                                 "screen":  "extra-indexed-live-125-adaptive-go",
+                                                 "severity":  "PASS",
+                                                 "check":  "indexed-renderer-envelope",
+                                                 "detail":  "enabled meshes checked=64 clipped=0 eight world AABB corners per mesh"
+                                             },
+                                             {
+                                                 "screen":  "extra-indexed-live-125-adaptive-go",
+                                                 "severity":  "INFO",
+                                                 "check":  "screen-complete",
+                                                 "detail":  "controls=3 texts=39 issues=0 safe=(x:0.00, y:0.00, width:3840.00, height:2160.00)"
+                                             },
+                                             {
+                                                 "screen":  "extra-indexed-live-125-adaptive-telemetry-off",
+                                                 "severity":  "INFO",
+                                                 "check":  "indexed-live-playfield",
+                                                 "detail":  "hud=(x:1018.40, y:520.00, width:1803.20, height:1310.00) viewport=(x:0.00, y:0.00, width:3840.00, height:2160.00) GO=(x:1459.20, y:1720.00, width:921.60, height:110.00) intersection=(x:1018.40, y:520.00, width:1803.20, height:1194.00)"
+                                             },
+                                             {
+                                                 "screen":  "extra-indexed-live-125-adaptive-telemetry-off",
+                                                 "severity":  "PASS",
+                                                 "check":  "indexed-full-rim",
+                                                 "detail":  "96 rim samples radius=4.8 height=0.95 intersection=(x:1018.40, y:520.00, width:1803.20, height:1194.00)"
+                                             },
+                                             {
+                                                 "screen":  "extra-indexed-live-125-adaptive-telemetry-off",
+                                                 "severity":  "PASS",
+                                                 "check":  "indexed-renderer-envelope",
+                                                 "detail":  "enabled meshes checked=64 clipped=0 eight world AABB corners per mesh"
+                                             },
+                                             {
+                                                 "screen":  "extra-indexed-live-125-adaptive-telemetry-off",
+                                                 "severity":  "INFO",
+                                                 "check":  "screen-complete",
+                                                 "detail":  "controls=3 texts=35 issues=0 safe=(x:0.00, y:0.00, width:3840.00, height:2160.00)"
+                                             },
+                                             {
+                                                 "screen":  "extra-indexed-live-125-adaptive-telemetry-on",
+                                                 "severity":  "INFO",
+                                                 "check":  "indexed-live-playfield",
+                                                 "detail":  "hud=(x:1018.40, y:567.50, width:1803.20, height:1262.50) viewport=(x:0.00, y:0.00, width:3840.00, height:2160.00) GO=(x:1459.20, y:1720.00, width:921.60, height:110.00) intersection=(x:1018.40, y:567.50, width:1803.20, height:1146.50)"
+                                             },
+                                             {
+                                                 "screen":  "extra-indexed-live-125-adaptive-telemetry-on",
+                                                 "severity":  "PASS",
+                                                 "check":  "indexed-full-rim",
+                                                 "detail":  "96 rim samples radius=4.8 height=0.95 intersection=(x:1018.40, y:567.50, width:1803.20, height:1146.50)"
+                                             },
+                                             {
+                                                 "screen":  "extra-indexed-live-125-adaptive-telemetry-on",
+                                                 "severity":  "PASS",
+                                                 "check":  "indexed-renderer-envelope",
+                                                 "detail":  "enabled meshes checked=64 clipped=0 eight world AABB corners per mesh"
+                                             },
+                                             {
+                                                 "screen":  "extra-indexed-live-125-adaptive-telemetry-on",
+                                                 "severity":  "INFO",
+                                                 "check":  "screen-complete",
+                                                 "detail":  "controls=3 texts=43 issues=0 safe=(x:0.00, y:0.00, width:3840.00, height:2160.00)"
+                                             }
+                                         ]
+                  }
+              ],
+    "Scope":  "Real HUD telemetry action in Editor; F3 delivery and both native lock paths unverified; connected roster and absent live Pause unverified. No native geometry or release claim."
+}

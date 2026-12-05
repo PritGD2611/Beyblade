@@ -1,0 +1,73 @@
+<?xml version="1.0" encoding="utf-8"?>
+<test-run id="2" testcasecount="1" result="Passed" total="1" passed="1" failed="0" inconclusive="0" skipped="0" asserts="0" engine-version="3.5.0.0" clr-version="4.0.30319.42000" start-time="2026-12-03 04:56:19Z" end-time="2026-12-03 04:56:42Z" duration="22.5340336">
+  <test-suite type="TestSuite" id="1436" name="Beyblade" fullname="Beyblade" runstate="Runnable" testcasecount="326" result="Passed" start-time="2026-12-03 04:56:19Z" end-time="2026-12-03 04:56:42Z" duration="22.534034" total="1" passed="1" failed="0" inconclusive="0" skipped="0" asserts="0">
+    <properties>
+      <property name="platform" value="EditMode" />
+    </properties>
+    <test-suite type="Assembly" id="1369" name="BeybladeCombat.EditModeTests.dll" fullname="D:/Unity/Beyblade/Beyblade/Library/ScriptAssemblies/BeybladeCombat.EditModeTests.dll" runstate="Runnable" testcasecount="282" result="Passed" start-time="2026-12-03 04:56:19Z" end-time="2026-12-03 04:56:42Z" duration="22.426196" total="1" passed="1" failed="0" inconclusive="0" skipped="0" asserts="0">
+      <properties>
+        <property name="_PID" value="38036" />
+        <property name="_APPDOMAIN" value="Unity Child Domain" />
+        <property name="platform" value="EditMode" />
+        <property name="EditorOnly" value="True" />
+      </properties>
+      <test-suite type="TestSuite" id="1370" name="BeybladeCombat" fullname="BeybladeCombat" runstate="Runnable" testcasecount="282" result="Passed" start-time="2026-12-03 04:56:19Z" end-time="2026-12-03 04:56:42Z" duration="22.418642" total="1" passed="1" failed="0" inconclusive="0" skipped="0" asserts="0">
+        <properties />
+        <test-suite type="TestSuite" id="1371" name="Tests" fullname="BeybladeCombat.Tests" runstate="Runnable" testcasecount="282" result="Passed" start-time="2026-12-03 04:56:19Z" end-time="2026-12-03 04:56:42Z" duration="22.411732" total="1" passed="1" failed="0" inconclusive="0" skipped="0" asserts="0">
+          <properties />
+          <test-suite type="TestFixture" id="1171" name="IndexedCareerIntegrationTests" fullname="BeybladeCombat.Tests.IndexedCareerIntegrationTests" classname="BeybladeCombat.Tests.IndexedCareerIntegrationTests" runstate="Runnable" testcasecount="4" result="Passed" start-time="2026-12-03 04:56:19Z" end-time="2026-12-03 04:56:42Z" duration="22.304753" total="1" passed="1" failed="0" inconclusive="0" skipped="0" asserts="0">
+            <properties />
+            <test-case id="1175" name="MastersChampionshipRequiresThreeActualIndexedVictories" fullname="BeybladeCombat.Tests.IndexedCareerIntegrationTests.MastersChampionshipRequiresThreeActualIndexedVictories" methodname="MastersChampionshipRequiresThreeActualIndexedVictories" classname="BeybladeCombat.Tests.IndexedCareerIntegrationTests" runstate="Runnable" seed="78277495" result="Passed" start-time="2026-12-03 04:56:19Z" end-time="2026-12-03 04:56:42Z" duration="22.264742" asserts="0">
+              <properties>
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+              <output><![CDATA[REAL_CAREER count=2 stadium=standard blade_zephyr/ratchet_standard/tip_needle Right q=0.95 tilt=8 aim=0 winner=0 placement=1 KO=0 seconds=184.921
+REAL_CAREER count=2 stadium=standard blade_zephyr/ratchet_standard/tip_needle Right q=0.95 tilt=8 aim=0 winner=0 placement=1 KO=0 seconds=184.921
+REAL_CAREER count=2 stadium=standard blade_zephyr/ratchet_standard/tip_needle Right q=0.95 tilt=8 aim=0 winner=0 placement=1 KO=0 seconds=184.921
+REAL_CAREER count=2 stadium=standard blade_zephyr/ratchet_standard/tip_needle Right q=0.95 tilt=8 aim=0 winner=0 placement=1 KO=0 seconds=184.921
+REAL_CAREER count=2 stadium=standard blade_zephyr/ratchet_standard/tip_needle Right q=0.95 tilt=8 aim=0 winner=0 placement=1 KO=0 seconds=184.921
+REAL_CAREER count=2 stadium=standard blade_zephyr/ratchet_standard/tip_needle Right q=0.95 tilt=8 aim=0 winner=0 placement=1 KO=0 seconds=184.921
+REAL_CAREER count=6 stadium=attack blade_zephyr/ratchet_standard/tip_needle Left q=0.99 tilt=8 aim=0 winner=0 placement=1 KO=0 seconds=165.488
+MASTERS_TRIAL round=0 trial=1 winner=0 place=1 rivalRPM=0.0 contacts=804 steeringJ=0.000000
+REAL_CAREER count=6 stadium=attack blade_zephyr/ratchet_standard/tip_needle Left q=0.99 tilt=8 aim=0 winner=0 placement=1 KO=0 seconds=165.488
+MASTERS_ACTUAL round=0 count=6 trials=1 winner=0 placement=1 strategy=blade_zephyr/ratchet_standard/tip_needle Left q=0.99 tilt=8 aim=0 status=Active
+REAL_CAREER count=6 stadium=attack blade_zephyr/ratchet_standard/tip_needle Left q=0.975 tilt=8 aim=0 winner=0 placement=1 KO=0 seconds=158.975
+REAL_CAREER count=6 stadium=attack blade_zephyr/ratchet_standard/tip_needle Left q=0.98 tilt=8 aim=0 winner=0 placement=1 KO=0 seconds=154.983
+REAL_CAREER count=6 stadium=attack blade_zephyr/ratchet_standard/tip_needle Left q=0.985 tilt=8 aim=0 winner=0 placement=1 KO=0 seconds=166.492
+REAL_CAREER count=6 stadium=attack blade_zephyr/ratchet_standard/tip_needle Left q=0.99 tilt=8 aim=0 winner=0 placement=1 KO=0 seconds=165.488
+REAL_CAREER count=6 stadium=attack blade_zephyr/ratchet_standard/tip_needle Left q=0.995 tilt=8 aim=0 winner=0 placement=1 KO=0 seconds=140.708
+REAL_CAREER count=6 stadium=attack blade_zephyr/ratchet_standard/tip_needle Left q=1 tilt=8 aim=0 winner=0 placement=1 KO=0 seconds=158.983
+MASTERS_QUALITY_BAND round=0 wins=6/6 selected=blade_zephyr/ratchet_standard/tip_needle Left q=0.99 tilt=8 aim=0
+REAL_CAREER count=7 stadium=bank blade_venom/ratchet_feather/tip_needle Left q=1 tilt=8 aim=-15 winner=0 placement=1 KO=0 seconds=182.221
+MASTERS_TRIAL round=1 trial=1 winner=0 place=1 rivalRPM=0.0 contacts=286 steeringJ=0.000000
+REAL_CAREER count=7 stadium=bank blade_venom/ratchet_feather/tip_needle Left q=1 tilt=8 aim=-15 winner=0 placement=1 KO=0 seconds=182.221
+MASTERS_ACTUAL round=1 count=7 trials=1 winner=0 placement=1 strategy=blade_venom/ratchet_feather/tip_needle Left q=1 tilt=8 aim=-15 status=Active
+REAL_CAREER count=7 stadium=bank blade_venom/ratchet_feather/tip_needle Left q=0.975 tilt=8 aim=-15 winner=6 placement=2 KO=0 seconds=155.633
+REAL_CAREER count=7 stadium=bank blade_venom/ratchet_feather/tip_needle Left q=0.98 tilt=8 aim=-15 winner=0 placement=1 KO=0 seconds=194.004
+REAL_CAREER count=7 stadium=bank blade_venom/ratchet_feather/tip_needle Left q=0.985 tilt=8 aim=-15 winner=0 placement=1 KO=0 seconds=197.775
+REAL_CAREER count=7 stadium=bank blade_venom/ratchet_feather/tip_needle Left q=0.99 tilt=8 aim=-15 winner=6 placement=2 KO=0 seconds=194.046
+REAL_CAREER count=7 stadium=bank blade_venom/ratchet_feather/tip_needle Left q=0.995 tilt=8 aim=-15 winner=6 placement=2 KO=0 seconds=164.317
+REAL_CAREER count=7 stadium=bank blade_venom/ratchet_feather/tip_needle Left q=1 tilt=8 aim=-15 winner=0 placement=1 KO=0 seconds=182.221
+MASTERS_QUALITY_BAND round=1 wins=3/6 selected=blade_venom/ratchet_feather/tip_needle Left q=1 tilt=8 aim=-15
+REAL_CAREER count=8 stadium=standard blade_venom/ratchet_feather/tip_needle Left q=1 tilt=8 aim=-15 winner=0 placement=1 KO=0 seconds=142.271
+MASTERS_TRIAL round=2 trial=1 winner=0 place=1 rivalRPM=0.0 contacts=340 steeringJ=0.000000
+REAL_CAREER count=8 stadium=standard blade_venom/ratchet_feather/tip_needle Left q=1 tilt=8 aim=-15 winner=0 placement=1 KO=0 seconds=142.271
+MASTERS_ACTUAL round=2 count=8 trials=1 winner=0 placement=1 strategy=blade_venom/ratchet_feather/tip_needle Left q=1 tilt=8 aim=-15 status=Champion
+REAL_CAREER count=8 stadium=standard blade_venom/ratchet_feather/tip_needle Left q=0.975 tilt=8 aim=-15 winner=1 placement=2 KO=0 seconds=172.871
+REAL_CAREER count=8 stadium=standard blade_venom/ratchet_feather/tip_needle Left q=0.98 tilt=8 aim=-15 winner=0 placement=1 KO=0 seconds=122.571
+REAL_CAREER count=8 stadium=standard blade_venom/ratchet_feather/tip_needle Left q=0.985 tilt=8 aim=-15 winner=0 placement=1 KO=0 seconds=137.688
+REAL_CAREER count=8 stadium=standard blade_venom/ratchet_feather/tip_needle Left q=0.99 tilt=8 aim=-15 winner=0 placement=1 KO=0 seconds=131.996
+REAL_CAREER count=8 stadium=standard blade_venom/ratchet_feather/tip_needle Left q=0.995 tilt=8 aim=-15 winner=0 placement=1 KO=0 seconds=142.046
+REAL_CAREER count=8 stadium=standard blade_venom/ratchet_feather/tip_needle Left q=1 tilt=8 aim=-15 winner=0 placement=1 KO=0 seconds=142.271
+MASTERS_QUALITY_BAND round=2 wins=5/6 selected=blade_venom/ratchet_feather/tip_needle Left q=1 tilt=8 aim=-15
+MASTERS_CHAMPIONSHIP_VERIFIED actual 6/7/8 winners slot0; durable title and unique cup reward.
+Saving results to: C:/Users/Prit/AppData/LocalLow/DefaultCompany/Beyblade\TestResults.xml
+]]></output>
+            </test-case>
+          </test-suite>
+        </test-suite>
+      </test-suite>
+    </test-suite>
+  </test-suite>
+</test-run>

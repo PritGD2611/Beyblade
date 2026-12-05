@@ -1,0 +1,30 @@
+﻿{
+    "Disposition":  "Interrupted by host restart; incomplete, not a pass or measured application failure",
+    "WrapperSessionExit":  1073807364,
+    "PlayerExit":  null,
+    "TerminalMarker":  null,
+    "OriginalStatus":  "Running",
+    "OriginalStatusSHA256":  "F43F41D7D9D65C0C503F272E4146EAE351561AF3C52BD9F15AEA9BA103FF5E48",
+    "PlayerLogSHA256":  "B15771503BC39B192DADB69C16699B7D98CCCA879F9C274DFAFE9059512107F1",
+    "ObservedBoot":  "2026-12-03T18:53:02.5000000+05:30",
+    "Events":  [
+                   {
+                       "Time":  "2026-12-03T18:53:19.7258631+05:30",
+                       "Id":  6005,
+                       "Provider":  "EventLog",
+                       "Message":  "The Event log service was started."
+                   },
+                   {
+                       "Time":  "2026-12-03T18:52:45.8689541+05:30",
+                       "Id":  6006,
+                       "Provider":  "EventLog",
+                       "Message":  "The Event log service was stopped."
+                   }
+               ],
+    "PassMarkers":  566,
+    "CompletedMatches":  [
+                             "OFFLINE_QA MATCH mode=Practice difficulty=Normal winner=1 reason=SpinOut simulationSeconds=135.81 frames=8192 meanFps=642.50 meanFrameMs=1.556 p95FrameMs=2.380 substeps=32595 meanSubstepUs=7.451 peakCallMs=10.063 competitors=2"
+                         ],
+    "Root":  "C:/Users/Prit/AppData/LocalLow/DefaultCompany/Beyblade\\OfflineQA\\bccb090541cf437892040e8e91d29be0",
+    "ObservedUtc":  "2026-12-03T13:25:31.4826778Z"
+}

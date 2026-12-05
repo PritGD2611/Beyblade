@@ -1,0 +1,73 @@
+﻿{
+    "status":  "Failed",
+    "phase":  "Await engine verification",
+    "startedUtc":  "2026-12-03T12:53:04.9363201Z",
+    "finishedUtc":  "2026-12-03T12:53:13.9295169Z",
+    "priorNativeStatus":  "D:\\Unity\\Beyblade\\Beyblade\\docs\\display\\reports\\Native-Candidate7\\Status.json",
+    "buildIdentity":  "D:\\Unity\\Beyblade\\Beyblade\\docs\\display\\reports\\Build-Candidate7\\build-identity.json",
+    "qaId":  "5066e4b3e3404490a8c5a8f459567af6",
+    "playerPid":  37664,
+    "exitCode":  0,
+    "error":  "Startup reported failure, fallback, exception or preserved launch.",
+    "preferences":  {
+                        "Before":  {
+                                       "productionFingerprint":  "absent",
+                                       "isolatedFingerprint":  "DihvOE16bHpC9EmMlkW1GBKbwsWNNuLK1g2M8r4xw2I=",
+                                       "engineFingerprint":  "KFemTIclIekj6I91QFms+ZrXYz1UHY4SKxSfnR4+r5M="
+                                   },
+                        "AfterFailureCleanup":  {
+                                                    "productionFingerprint":  "absent",
+                                                    "isolatedFingerprint":  "absent",
+                                                    "engineFingerprint":  "7rnLfLdCC+AKWCke0NQvcMaouT+Oefv43SZhgK0dJWA="
+                                                }
+                    },
+    "engineDisplayPreferencesChanged":  true,
+    "cleanup":  {
+                    "pid":  37664,
+                    "closeRequested":  true,
+                    "exited":  true,
+                    "exitCode":  0,
+                    "error":  null
+                },
+    "exe":  "D:\\Unity\\Beyblade\\Beyblade\\Builds\\WindowsDisplayCandidate7\\BeybladeCombatSimulator.exe",
+    "exeSha256":  "3D2B0639CCC2E3BF326257F74AFCF6832808836A9BDB66B01473FE4D4D093889",
+    "assemblySha256":  "77F16FE4879C84F1D61E8BF66F26D0F8DCD946FF515473C395781E4693A90215",
+    "historicalEvidence":  [
+                               {
+                                   "path":  "D:\\Unity\\Beyblade\\Beyblade\\docs\\display\\reports\\Native-Candidate7\\Status.json",
+                                   "sha256":  "3B5CE10EE3EA57F7D4952E9FE737BA419698113EE775B73B45AE912A587B9EAE"
+                               },
+                               {
+                                   "path":  "D:\\Unity\\Beyblade\\Beyblade\\docs\\display\\reports\\Build-Candidate7\\build-identity.json",
+                                   "sha256":  "74327AA4D5D8764C4CDE40CFEF9D5DBA02C5CB9606C1E4B45947748151D40061"
+                               },
+                               {
+                                   "path":  "D:\\Unity\\Beyblade\\Beyblade\\docs\\display\\reports\\Native-Candidate7\\01-fresh-borderless.json",
+                                   "sha256":  "DE21E0A825AC93AC6F72391CD8175FDCC079E60D595CBC99E54F2D93A73F969F"
+                               },
+                               {
+                                   "path":  "D:\\Unity\\Beyblade\\Beyblade\\docs\\display\\reports\\Native-Candidate7\\15-restart-windowed.json",
+                                   "sha256":  "2AE76D5F919B8F1CF9217C416F7F7D64416F11499147656CEECF992763542B54"
+                               },
+                               {
+                                   "path":  "D:\\Unity\\Beyblade\\Beyblade\\docs\\display\\reports\\Native-Candidate7\\Fresh.log",
+                                   "sha256":  "A1546ACAEFF1C4E4F0582D70A9181CDFA247CF2C610BC888EA2563A9A67FA230"
+                               },
+                               {
+                                   "path":  "D:\\Unity\\Beyblade\\Beyblade\\docs\\display\\reports\\Native-Candidate7\\Restart.log",
+                                   "sha256":  "9E7E3B887E0FAFD4C5714CA3A61B98D949305F5DD31C866D3D6E7CCDDD5F4137"
+                               }
+                           ],
+    "isolatedRoot":  "C:\\Users\\Prit\\AppData\\LocalLow\\DefaultCompany\\Beyblade\\DisplayNativeQA\\5066e4b3e3404490a8c5a8f459567af6",
+    "expectedDescription":  "FullScreenWindow 1920x1080 @ 179999/1000 monitor=12:MSI G244F E2:0",
+    "arguments":  [
+                      "-display-native-qa",
+                      "-display-native-qa-id",
+                      "5066e4b3e3404490a8c5a8f459567af6",
+                      "-reset-display",
+                      "-logFile",
+                      "\"D:\\Unity\\Beyblade\\Beyblade\\docs\\display\\reports\\StartupReset-Candidate7\\Reset.log\""
+                  ],
+    "productionFingerprintUnchangedAfterFailure":  true,
+    "evidenceStable":  true
+}

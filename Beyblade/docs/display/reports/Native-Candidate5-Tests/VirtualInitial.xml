@@ -1,0 +1,152 @@
+<?xml version="1.0" encoding="utf-8"?>
+<test-run id="2" testcasecount="3" result="Failed(Child)" total="3" passed="0" failed="3" inconclusive="0" skipped="0" asserts="0" engine-version="3.5.0.0" clr-version="4.0.30319.42000" start-time="2026-12-03 10:33:44Z" end-time="2026-12-03 10:33:47Z" duration="2.706117">
+  <test-suite type="TestSuite" id="1127" name="Beyblade" fullname="Beyblade" runstate="Runnable" testcasecount="87" result="Failed" site="Child" start-time="2026-12-03 10:33:44Z" end-time="2026-12-03 10:33:47Z" duration="2.706117" total="3" passed="0" failed="3" inconclusive="0" skipped="0" asserts="0">
+    <properties>
+      <property name="platform" value="PlayMode" />
+    </properties>
+    <failure>
+      <message><![CDATA[One or more child tests had errors]]></message>
+    </failure>
+    <test-suite type="Assembly" id="1121" name="BeybladeCombat.PlayModeTests.dll" fullname="D:/Unity/Beyblade/Beyblade/Library/ScriptAssemblies/BeybladeCombat.PlayModeTests.dll" runstate="Runnable" testcasecount="87" result="Failed" site="Child" start-time="2026-12-03 10:33:44Z" end-time="2026-12-03 10:33:47Z" duration="2.689463" total="3" passed="0" failed="3" inconclusive="0" skipped="0" asserts="0">
+      <properties>
+        <property name="_PID" value="5448" />
+        <property name="_APPDOMAIN" value="Unity Child Domain" />
+        <property name="platform" value="PlayMode" />
+        <property name="EditorOnly" value="False" />
+      </properties>
+      <failure>
+        <message><![CDATA[One or more child tests had errors]]></message>
+      </failure>
+      <test-suite type="TestSuite" id="1122" name="BeybladeCombat" fullname="BeybladeCombat" runstate="Runnable" testcasecount="87" result="Failed" site="Child" start-time="2026-12-03 10:33:44Z" end-time="2026-12-03 10:33:47Z" duration="2.685769" total="3" passed="0" failed="3" inconclusive="0" skipped="0" asserts="0">
+        <properties />
+        <failure>
+          <message><![CDATA[One or more child tests had errors]]></message>
+        </failure>
+        <test-suite type="TestSuite" id="1123" name="Tests" fullname="BeybladeCombat.Tests" runstate="Runnable" testcasecount="87" result="Failed" site="Child" start-time="2026-12-03 10:33:44Z" end-time="2026-12-03 10:33:47Z" duration="2.682108" total="3" passed="0" failed="3" inconclusive="0" skipped="0" asserts="0">
+          <properties />
+          <failure>
+            <message><![CDATA[One or more child tests had errors]]></message>
+          </failure>
+          <test-suite type="TestFixture" id="1020" name="DisplayVirtualLayoutTests" fullname="BeybladeCombat.Tests.DisplayVirtualLayoutTests" classname="BeybladeCombat.Tests.DisplayVirtualLayoutTests" runstate="Runnable" testcasecount="3" result="Failed" site="Child" start-time="2026-12-03 10:33:44Z" end-time="2026-12-03 10:33:47Z" duration="2.677950" total="3" passed="0" failed="3" inconclusive="0" skipped="0" asserts="0">
+            <properties />
+            <failure>
+              <message><![CDATA[One or more child tests had errors]]></message>
+            </failure>
+            <test-case id="1021" name="Layout2560x1440" fullname="BeybladeCombat.Tests.DisplayVirtualLayoutTests.Layout2560x1440" methodname="Layout2560x1440" classname="BeybladeCombat.Tests.DisplayVirtualLayoutTests" runstate="Explicit" seed="1068491204" result="Failed" start-time="2026-12-03 10:33:44Z" end-time="2026-12-03 10:33:46Z" duration="1.648790" asserts="0">
+              <properties>
+                <property name="_JOINTYPE" value="UnityCombinatorial" />
+                <property name="_SKIPREASON" value="Requires graphical Editor GameView; native display state is not tested" />
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+              <failure>
+                <message><![CDATA[Unhandled log message: '[Error] DISPLAY_LAYOUT_QA FAILURE assertions=6 phase=startup System.InvalidOperationException: QA keyboard layout supports background delivery
+  at BeybladeCombat.OfflineRegression.Check (System.Boolean condition, System.String description) [0x0002a] in D:\Unity\Beyblade\Beyblade\Assets\Project\Scripts\QA\OfflineRegression.cs:2836 
+  at BeybladeCombat.OfflineRegression+<Scenario>d__116.MoveNext () [0x006ef] in D:\Unity\Beyblade\Beyblade\Assets\Project\Scripts\QA\OfflineRegression.cs:204 
+  at BeybladeCombat.OfflineRegression+<RunGuarded>d__115.MoveNext () [0x00049] in D:\Unity\Beyblade\Beyblade\Assets\Project\Scripts\QA\OfflineRegression.cs:129 '. Use UnityEngine.TestTools.LogAssert.Expect
+TearDown : Unhandled log message: '[Error] Invalid index 0 7 1'. Use UnityEngine.TestTools.LogAssert.Expect]]></message>
+                <stack-trace><![CDATA[System.Reflection.MethodBase:Invoke (object,object[])
+BeybladeCombat.Tests.DisplayVirtualLayoutTests/<Cleanup>d__20:MoveNext () (at Assets/Project/Tests/PlayMode/DisplayVirtualLayoutTests.cs:126)
+UnityEngine.SetupCoroutine:InvokeMoveNext (System.Collections.IEnumerator,intptr)
+
+]]></stack-trace>
+              </failure>
+              <output><![CDATA[DISPLAY Launch display preserved; display changes are session only.
+DISPLAY_LAYOUT_QA BEGIN root=C:/Users/Prit/AppData/LocalLow/DefaultCompany/Beyblade\DisplayVirtualLayoutQA\9f5552ae6e084a9fa9bd821f17481ab2
+DISPLAY_LAYOUT_QA PASS isolated profile path
+DISPLAY_LAYOUT_QA PASS isolated replay path
+DISPLAY_LAYOUT_QA PASS isolated input preference key
+DISPLAY_LAYOUT_QA HARDWARE screen=2560x1440 displayMode=Windowed desktop=1920x1080 refreshHz=180.00 quality=PC targetFps=-1 vsync=0 cpu=Intel(R) Core(TM) i7-14650HX logicalCores=24 ramMB=15986 gpu=NVIDIA GeForce RTX 5060 Laptop GPU vramMB=7899 graphicsApi=Direct3D12 os=Windows 11  (10.0.26200) unity=6000.3.8f1
+DISPLAY_LAYOUT_QA PASS fresh isolated state
+DISPLAY_LAYOUT_QA PASS starter inventory and balance
+DISPLAY_LAYOUT_QA INPUT isolated device=1 layout=Keyboard
+DISPLAY_LAYOUT_QA INPUT isolated device=2 layout=Mouse
+DISPLAY_LAYOUT_QA PASS external input devices isolated for unattended QA
+DISPLAY_LAYOUT_QA FAILURE assertions=6 phase=startup System.InvalidOperationException: QA keyboard layout supports background delivery
+  at BeybladeCombat.OfflineRegression.Check (System.Boolean condition, System.String description) [0x0002a] in D:\Unity\Beyblade\Beyblade\Assets\Project\Scripts\QA\OfflineRegression.cs:2836 
+  at BeybladeCombat.OfflineRegression+<Scenario>d__116.MoveNext () [0x006ef] in D:\Unity\Beyblade\Beyblade\Assets\Project\Scripts\QA\OfflineRegression.cs:204 
+  at BeybladeCombat.OfflineRegression+<RunGuarded>d__115.MoveNext () [0x00049] in D:\Unity\Beyblade\Beyblade\Assets\Project\Scripts\QA\OfflineRegression.cs:129 
+Invalid index 0 7 1
+]]></output>
+            </test-case>
+            <test-case id="1022" name="Layout3440x1440" fullname="BeybladeCombat.Tests.DisplayVirtualLayoutTests.Layout3440x1440" methodname="Layout3440x1440" classname="BeybladeCombat.Tests.DisplayVirtualLayoutTests" runstate="Explicit" seed="968004668" result="Failed" start-time="2026-12-03 10:33:46Z" end-time="2026-12-03 10:33:46Z" duration="0.486929" asserts="0">
+              <properties>
+                <property name="_JOINTYPE" value="UnityCombinatorial" />
+                <property name="_SKIPREASON" value="Requires graphical Editor GameView; native display state is not tested" />
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+              <failure>
+                <message><![CDATA[Unhandled log message: '[Error] DISPLAY_LAYOUT_QA FAILURE assertions=6 phase=startup System.InvalidOperationException: QA keyboard layout supports background delivery
+  at BeybladeCombat.OfflineRegression.Check (System.Boolean condition, System.String description) [0x0002a] in D:\Unity\Beyblade\Beyblade\Assets\Project\Scripts\QA\OfflineRegression.cs:2836 
+  at BeybladeCombat.OfflineRegression+<Scenario>d__116.MoveNext () [0x006ef] in D:\Unity\Beyblade\Beyblade\Assets\Project\Scripts\QA\OfflineRegression.cs:204 
+  at BeybladeCombat.OfflineRegression+<RunGuarded>d__115.MoveNext () [0x00049] in D:\Unity\Beyblade\Beyblade\Assets\Project\Scripts\QA\OfflineRegression.cs:129 '. Use UnityEngine.TestTools.LogAssert.Expect
+TearDown : Unhandled log message: '[Error] Invalid index 1 7 2'. Use UnityEngine.TestTools.LogAssert.Expect]]></message>
+                <stack-trace><![CDATA[System.Reflection.MethodBase:Invoke (object,object[])
+BeybladeCombat.Tests.DisplayVirtualLayoutTests/<Cleanup>d__20:MoveNext () (at Assets/Project/Tests/PlayMode/DisplayVirtualLayoutTests.cs:126)
+UnityEngine.SetupCoroutine:InvokeMoveNext (System.Collections.IEnumerator,intptr)
+
+]]></stack-trace>
+              </failure>
+              <output><![CDATA[DISPLAY Launch display preserved; display changes are session only.
+DISPLAY_LAYOUT_QA BEGIN root=C:/Users/Prit/AppData/LocalLow/DefaultCompany/Beyblade\DisplayVirtualLayoutQA\bd78224e2043442aac724c2ac889ab52
+DISPLAY_LAYOUT_QA PASS isolated profile path
+DISPLAY_LAYOUT_QA PASS isolated replay path
+DISPLAY_LAYOUT_QA PASS isolated input preference key
+DISPLAY_LAYOUT_QA HARDWARE screen=3440x1440 displayMode=Windowed desktop=1920x1080 refreshHz=180.00 quality=PC targetFps=-1 vsync=0 cpu=Intel(R) Core(TM) i7-14650HX logicalCores=24 ramMB=15986 gpu=NVIDIA GeForce RTX 5060 Laptop GPU vramMB=7899 graphicsApi=Direct3D12 os=Windows 11  (10.0.26200) unity=6000.3.8f1
+DISPLAY_LAYOUT_QA PASS fresh isolated state
+DISPLAY_LAYOUT_QA PASS starter inventory and balance
+DISPLAY_LAYOUT_QA INPUT isolated device=1 layout=Keyboard
+DISPLAY_LAYOUT_QA INPUT isolated device=2 layout=Mouse
+DISPLAY_LAYOUT_QA PASS external input devices isolated for unattended QA
+DISPLAY_LAYOUT_QA FAILURE assertions=6 phase=startup System.InvalidOperationException: QA keyboard layout supports background delivery
+  at BeybladeCombat.OfflineRegression.Check (System.Boolean condition, System.String description) [0x0002a] in D:\Unity\Beyblade\Beyblade\Assets\Project\Scripts\QA\OfflineRegression.cs:2836 
+  at BeybladeCombat.OfflineRegression+<Scenario>d__116.MoveNext () [0x006ef] in D:\Unity\Beyblade\Beyblade\Assets\Project\Scripts\QA\OfflineRegression.cs:204 
+  at BeybladeCombat.OfflineRegression+<RunGuarded>d__115.MoveNext () [0x00049] in D:\Unity\Beyblade\Beyblade\Assets\Project\Scripts\QA\OfflineRegression.cs:129 
+Invalid index 1 7 2
+]]></output>
+            </test-case>
+            <test-case id="1023" name="Layout3840x2160" fullname="BeybladeCombat.Tests.DisplayVirtualLayoutTests.Layout3840x2160" methodname="Layout3840x2160" classname="BeybladeCombat.Tests.DisplayVirtualLayoutTests" runstate="Explicit" seed="304475438" result="Failed" start-time="2026-12-03 10:33:46Z" end-time="2026-12-03 10:33:47Z" duration="0.515984" asserts="0">
+              <properties>
+                <property name="_JOINTYPE" value="UnityCombinatorial" />
+                <property name="_SKIPREASON" value="Requires graphical Editor GameView; native display state is not tested" />
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+              <failure>
+                <message><![CDATA[Unhandled log message: '[Error] DISPLAY_LAYOUT_QA FAILURE assertions=6 phase=startup System.InvalidOperationException: QA keyboard layout supports background delivery
+  at BeybladeCombat.OfflineRegression.Check (System.Boolean condition, System.String description) [0x0002a] in D:\Unity\Beyblade\Beyblade\Assets\Project\Scripts\QA\OfflineRegression.cs:2836 
+  at BeybladeCombat.OfflineRegression+<Scenario>d__116.MoveNext () [0x006ef] in D:\Unity\Beyblade\Beyblade\Assets\Project\Scripts\QA\OfflineRegression.cs:204 
+  at BeybladeCombat.OfflineRegression+<RunGuarded>d__115.MoveNext () [0x00049] in D:\Unity\Beyblade\Beyblade\Assets\Project\Scripts\QA\OfflineRegression.cs:129 '. Use UnityEngine.TestTools.LogAssert.Expect
+TearDown : Unhandled log message: '[Error] Invalid index 2 7 3'. Use UnityEngine.TestTools.LogAssert.Expect]]></message>
+                <stack-trace><![CDATA[System.Reflection.MethodBase:Invoke (object,object[])
+BeybladeCombat.Tests.DisplayVirtualLayoutTests/<Cleanup>d__20:MoveNext () (at Assets/Project/Tests/PlayMode/DisplayVirtualLayoutTests.cs:126)
+UnityEngine.SetupCoroutine:InvokeMoveNext (System.Collections.IEnumerator,intptr)
+
+]]></stack-trace>
+              </failure>
+              <output><![CDATA[DISPLAY Launch display preserved; display changes are session only.
+DISPLAY_LAYOUT_QA BEGIN root=C:/Users/Prit/AppData/LocalLow/DefaultCompany/Beyblade\DisplayVirtualLayoutQA\1667239de08f44d0af21e086bfec76bb
+DISPLAY_LAYOUT_QA PASS isolated profile path
+DISPLAY_LAYOUT_QA PASS isolated replay path
+DISPLAY_LAYOUT_QA PASS isolated input preference key
+DISPLAY_LAYOUT_QA HARDWARE screen=3840x2160 displayMode=Windowed desktop=1920x1080 refreshHz=180.00 quality=PC targetFps=-1 vsync=0 cpu=Intel(R) Core(TM) i7-14650HX logicalCores=24 ramMB=15986 gpu=NVIDIA GeForce RTX 5060 Laptop GPU vramMB=7899 graphicsApi=Direct3D12 os=Windows 11  (10.0.26200) unity=6000.3.8f1
+DISPLAY_LAYOUT_QA PASS fresh isolated state
+DISPLAY_LAYOUT_QA PASS starter inventory and balance
+DISPLAY_LAYOUT_QA INPUT isolated device=1 layout=Keyboard
+DISPLAY_LAYOUT_QA INPUT isolated device=2 layout=Mouse
+DISPLAY_LAYOUT_QA PASS external input devices isolated for unattended QA
+DISPLAY_LAYOUT_QA FAILURE assertions=6 phase=startup System.InvalidOperationException: QA keyboard layout supports background delivery
+  at BeybladeCombat.OfflineRegression.Check (System.Boolean condition, System.String description) [0x0002a] in D:\Unity\Beyblade\Beyblade\Assets\Project\Scripts\QA\OfflineRegression.cs:2836 
+  at BeybladeCombat.OfflineRegression+<Scenario>d__116.MoveNext () [0x006ef] in D:\Unity\Beyblade\Beyblade\Assets\Project\Scripts\QA\OfflineRegression.cs:204 
+  at BeybladeCombat.OfflineRegression+<RunGuarded>d__115.MoveNext () [0x00049] in D:\Unity\Beyblade\Beyblade\Assets\Project\Scripts\QA\OfflineRegression.cs:129 
+Invalid index 2 7 3
+Saving results to: C:/Users/Prit/AppData/LocalLow/DefaultCompany/Beyblade\TestResults.xml
+]]></output>
+            </test-case>
+          </test-suite>
+        </test-suite>
+      </test-suite>
+    </test-suite>
+  </test-suite>
+</test-run>

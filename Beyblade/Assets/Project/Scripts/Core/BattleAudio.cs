@@ -1,3 +1,4 @@
+using System.Collections.Generic;
 using UnityEngine;
 using UnityEngine.Audio;
 
@@ -12,6 +13,7 @@ namespace BeybladeCombat
         float _cueGain=1,_contactGain=1,_landingGain=1,_uiGain=1,_spinGain;
         float _nextImpact,_nextLanding;
         int _lastLandingA,_lastLandingB;
+        readonly int[] _indexedLandings=new int[8];
         bool _syncLandingOnMotion;
         bool _replayMode,_replayPaused;
         bool _labPaused;
@@ -262,16 +264,21 @@ namespace BeybladeCombat
         public void Impact(float strength)
         {
             if(_replayMode&&_replayPaused)return;
-            if(float.IsNaN(strength)||float.IsInfinity(strength)||strength<.005f||Time.unscaledTime<_nextImpact)return;
+            if(float.IsNaN(strength)||float.IsInfinity(strength)||strength<.005f)return;
+            bool heavy=strength>=.09f;
+            if(Time.unscaledTime<_nextImpact&&(!heavy||_contactVoice.clip==_heavyImpact))return;
+            // A dense eight-top contact batch must not let an earlier light
+            // collision suppress a later heavy one. Keep one bounded voice.
             _nextImpact=Time.unscaledTime+.035f;
-            PlayVoice(_contactVoice,strength>=.09f?_heavyImpact:_impact,Mathf.Clamp(strength*13,.12f,1));
+            PlayVoice(_contactVoice,heavy?_heavyImpact:_impact,Mathf.Clamp(strength*13,.12f,1));
         }
         public void UpdateSpin(float rpm)
         {
             if(_replayMode||_labPaused)return;
             if(float.IsNaN(rpm)||float.IsInfinity(rpm))rpm=0;
-            _spin.pitch=Mathf.Clamp(rpm/900,.3f,1.8f);
-            _spinGain=Mathf.Clamp01(rpm/1200)*.25f;
+            float reference=Mathf.Max(1f,BattleTuning.Current.ReferenceRpm);
+            _spin.pitch=Mathf.Clamp(rpm/(reference*.75f),.3f,1.8f);
+            _spinGain=Mathf.Clamp01(rpm/reference)*.25f;
             _spin.volume=_spinGain*_effectsVolume;
         }
         public void Finish(bool win,bool burst)=>Finish(win?0:1,0,burst);
@@ -336,6 +343,35 @@ namespace BeybladeCombat
             float speed=velocity.magnitude;
             return float.IsNaN(speed)||float.IsInfinity(speed)?0:Mathf.Min(2.5f,speed);
         }
+        public void UpdateIndexedMotion(IReadOnlyList<TopState> states)
+        {
+            if(states==null||states.Count<2||states.Count>8||_replayMode)return;
+            if(states.Count==2){UpdateMotion(states[0],states[1]);return;}
+            int count=0;float rpm=0,wobble=0,speed=0,lateral=0,landing=0;
+            bool airborne=false;
+            for(int i=0;i<states.Count;i++)
+            {
+                var s=states[i];
+                if(_syncLandingOnMotion)_indexedLandings[i]=s.LandingCount;
+                if(s.LandingCount>_indexedLandings[i]&&!s.Out&&!s.Burst)landing=Mathf.Max(landing,s.LandingImpulse);
+                _indexedLandings[i]=Mathf.Max(_indexedLandings[i],s.LandingCount);
+                if(!Spins(s))continue;
+                count++;rpm+=s.Rpm;wobble+=s.Wobble;speed+=SafeSpeed(s.Velocity);lateral+=SafeLateral(s.Position.x);airborne|=!s.Grounded;
+            }
+            _syncLandingOnMotion=false;
+            if(!_labPaused)
+            {
+                UpdateSpin(count==0?0:rpm/count);
+                float wobbleAmount=count==0?0:Mathf.Clamp01(wobble/(count*45f));
+                if(!float.IsNaN(wobbleAmount))_spin.pitch*=1f+wobbleAmount*.12f;
+                _spinGain*=Mathf.Min(1f,count*.5f)*(airborne?.65f:1f);
+                _spinGain*=Mathf.Lerp(.76f,1f,Mathf.Clamp01((count==0?0:speed/count)/2.5f));
+                _spin.panStereo=count==0?0:Mathf.Clamp(lateral/count,-.28f,.28f);
+                _spin.volume=_spinGain*_effectsVolume;
+            }
+            if(landing>0&&!float.IsInfinity(landing)&&Time.unscaledTime>=_nextLanding)
+            {PlayVoice(_landingVoice,_landing,Mathf.Clamp(landing*18,.06f,.65f));_nextLanding=Time.unscaledTime+.06f;}
+        }
         static float SafeLateral(float x)=>float.IsNaN(x)||float.IsInfinity(x)?0:Mathf.Clamp(x*.7f,-.28f,.28f);
         void ObserveLandings(TopState a,TopState b)
         {
@@ -370,6 +406,7 @@ namespace BeybladeCombat
         {
             _source.Stop();_contactVoice.Stop();_landingVoice.Stop();_uiVoice.Stop();
             _lastLandingA=_lastLandingB=0;_nextImpact=_nextLanding=0;_syncLandingOnMotion=false;
+            System.Array.Clear(_indexedLandings,0,_indexedLandings.Length);
             _labPaused=false;
         }
         /// <summary>Replays use recorded collision dispatch, not live launch, spin,

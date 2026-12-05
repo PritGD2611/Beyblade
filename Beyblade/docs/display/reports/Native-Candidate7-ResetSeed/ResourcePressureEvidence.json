@@ -1,0 +1,16 @@
+﻿{
+    "ObservedUtc":  "2026-12-03T13:15:31.8137649Z",
+    "Scope":  "Stalled project-owned earlier Candidate5 read-only summary/audit process, not graphical QA or Unity; existing archive and integrity audit preserved",
+    "Pid":  28504,
+    "ParentPid":  35284,
+    "Started":  "2026-12-03T17:18:33.6693268+05:30",
+    "CommandSHA256":  "204A93795B76CF8125001E43C1373BBA11CD3AF9937F517D7489E85DDAA66955",
+    "PrivateBytes":  30051028992,
+    "CpuSeconds":  4777.0625,
+    "FreePhysicalKiBBefore":  762596,
+    "FreeVirtualKiBBefore":  1168508,
+    "Action":  "Terminate only verified owned stalled evidence-audit PowerShell PID 28504",
+    "Terminated":  true,
+    "FreePhysicalKiBAfter":  4452588,
+    "FreeVirtualKiBAfter":  30400380
+}

@@ -3,8 +3,14 @@ using UnityEngine;
 
 namespace BeybladeCombat
 {
+    /// <summary>Shared source of assembled part statistics for every loadout screen.</summary>
+    public interface PartStatsProvider
+    {
+        TopSpec Assemble(TopPart blade, TopPart ratchet, TopPart tip, SpinDirection direction);
+    }
+
     [CreateAssetMenu(menuName = "Beyblade Combat/Catalog")]
-    public sealed class CombatCatalog : ScriptableObject
+    public sealed class CombatCatalog : ScriptableObject, PartStatsProvider
     {
         public TopPart[] Parts;
         public StadiumDefinition[] Stadiums;

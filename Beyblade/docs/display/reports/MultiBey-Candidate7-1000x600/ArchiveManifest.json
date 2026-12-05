@@ -1,0 +1,229 @@
+﻿{
+    "Scope":  "Terminal crash partial evidence only; not scenario acceptance",
+    "Status":  "FailedOrIncomplete",
+    "ExitCode":  -2147483645,
+    "TerminalMarker":  null,
+    "PassMarkers":  186,
+    "CrashLogMatchesRun":  true,
+    "CrashLogSHA256":  "9DB1B035A7FB68AEABBCA6506F3EFFD9850CB0C54ED4FD0D1E15172BB79AB616",
+    "FileCount":  24,
+    "TotalBytes":  9566570,
+    "Files":  [
+                  {
+                      "Category":  "IsolatedData",
+                      "SourceRoot":  "C:\\Users\\Prit\\AppData\\LocalLow\\DefaultCompany\\Beyblade\\MultiBeyQA\\297c0f690c8c43a5b6f2860231e0005a",
+                      "SourceRelativePath":  "MigrationFixtures\\future.json",
+                      "ArchiveRelativePath":  "IsolatedData\\MigrationFixtures\\future.json",
+                      "Bytes":  121,
+                      "SourceSHA256":  "342837B28AE3741708E395E5BF1E84ABC4A3175A8426E2DB4B6BC4A6464F58A3",
+                      "CopySHA256":  "342837B28AE3741708E395E5BF1E84ABC4A3175A8426E2DB4B6BC4A6464F58A3"
+                  },
+                  {
+                      "Category":  "IsolatedData",
+                      "SourceRoot":  "C:\\Users\\Prit\\AppData\\LocalLow\\DefaultCompany\\Beyblade\\MultiBeyQA\\297c0f690c8c43a5b6f2860231e0005a",
+                      "SourceRelativePath":  "MigrationFixtures\\v1.json",
+                      "ArchiveRelativePath":  "IsolatedData\\MigrationFixtures\\v1.json",
+                      "Bytes":  1884,
+                      "SourceSHA256":  "1303AD812AF5C6B40A81D25320DCA5FC5C6C43D88BC6C2088665BDB368D9C250",
+                      "CopySHA256":  "1303AD812AF5C6B40A81D25320DCA5FC5C6C43D88BC6C2088665BDB368D9C250"
+                  },
+                  {
+                      "Category":  "IsolatedData",
+                      "SourceRoot":  "C:\\Users\\Prit\\AppData\\LocalLow\\DefaultCompany\\Beyblade\\MultiBeyQA\\297c0f690c8c43a5b6f2860231e0005a",
+                      "SourceRelativePath":  "MigrationFixtures\\v1.json.bak",
+                      "ArchiveRelativePath":  "IsolatedData\\MigrationFixtures\\v1.json.bak",
+                      "Bytes":  721,
+                      "SourceSHA256":  "EFAD3425725C3CDB68792B0A24EBC3302D36DF0A0370354303ACC28888FEDAC4",
+                      "CopySHA256":  "EFAD3425725C3CDB68792B0A24EBC3302D36DF0A0370354303ACC28888FEDAC4"
+                  },
+                  {
+                      "Category":  "IsolatedData",
+                      "SourceRoot":  "C:\\Users\\Prit\\AppData\\LocalLow\\DefaultCompany\\Beyblade\\MultiBeyQA\\297c0f690c8c43a5b6f2860231e0005a",
+                      "SourceRelativePath":  "MigrationFixtures\\v2.json",
+                      "ArchiveRelativePath":  "IsolatedData\\MigrationFixtures\\v2.json",
+                      "Bytes":  1887,
+                      "SourceSHA256":  "57766BE33096057605AA170012ED72C8ED70D860564931F26800E1959BBE034A",
+                      "CopySHA256":  "57766BE33096057605AA170012ED72C8ED70D860564931F26800E1959BBE034A"
+                  },
+                  {
+                      "Category":  "IsolatedData",
+                      "SourceRoot":  "C:\\Users\\Prit\\AppData\\LocalLow\\DefaultCompany\\Beyblade\\MultiBeyQA\\297c0f690c8c43a5b6f2860231e0005a",
+                      "SourceRelativePath":  "MigrationFixtures\\v2.json.bak",
+                      "ArchiveRelativePath":  "IsolatedData\\MigrationFixtures\\v2.json.bak",
+                      "Bytes":  1071,
+                      "SourceSHA256":  "940986F3A25CDA81BF3244C2C6FA4409067F4E793B2786E7BCB41D5D12B28C3F",
+                      "CopySHA256":  "940986F3A25CDA81BF3244C2C6FA4409067F4E793B2786E7BCB41D5D12B28C3F"
+                  },
+                  {
+                      "Category":  "IsolatedData",
+                      "SourceRoot":  "C:\\Users\\Prit\\AppData\\LocalLow\\DefaultCompany\\Beyblade\\MultiBeyQA\\297c0f690c8c43a5b6f2860231e0005a",
+                      "SourceRelativePath":  "MigrationFixtures\\v3.json",
+                      "ArchiveRelativePath":  "IsolatedData\\MigrationFixtures\\v3.json",
+                      "Bytes":  1887,
+                      "SourceSHA256":  "57766BE33096057605AA170012ED72C8ED70D860564931F26800E1959BBE034A",
+                      "CopySHA256":  "57766BE33096057605AA170012ED72C8ED70D860564931F26800E1959BBE034A"
+                  },
+                  {
+                      "Category":  "IsolatedData",
+                      "SourceRoot":  "C:\\Users\\Prit\\AppData\\LocalLow\\DefaultCompany\\Beyblade\\MultiBeyQA\\297c0f690c8c43a5b6f2860231e0005a",
+                      "SourceRelativePath":  "MigrationFixtures\\v3.json.bak",
+                      "ArchiveRelativePath":  "IsolatedData\\MigrationFixtures\\v3.json.bak",
+                      "Bytes":  1162,
+                      "SourceSHA256":  "D84D94FAD507BFCC95AB8EE1D6C5E043B62620C5206FE4435AF27E279B99DF7F",
+                      "CopySHA256":  "D84D94FAD507BFCC95AB8EE1D6C5E043B62620C5206FE4435AF27E279B99DF7F"
+                  },
+                  {
+                      "Category":  "IsolatedData",
+                      "SourceRoot":  "C:\\Users\\Prit\\AppData\\LocalLow\\DefaultCompany\\Beyblade\\MultiBeyQA\\297c0f690c8c43a5b6f2860231e0005a",
+                      "SourceRelativePath":  "profile.json",
+                      "ArchiveRelativePath":  "IsolatedData\\profile.json",
+                      "Bytes":  2856,
+                      "SourceSHA256":  "77B82401394C4B8652B71E7FDC9E906D46B09B2AF5A5E4AC2C6FF3F0C57DFECD",
+                      "CopySHA256":  "77B82401394C4B8652B71E7FDC9E906D46B09B2AF5A5E4AC2C6FF3F0C57DFECD"
+                  },
+                  {
+                      "Category":  "IsolatedData",
+                      "SourceRoot":  "C:\\Users\\Prit\\AppData\\LocalLow\\DefaultCompany\\Beyblade\\MultiBeyQA\\297c0f690c8c43a5b6f2860231e0005a",
+                      "SourceRelativePath":  "profile.json.bak",
+                      "ArchiveRelativePath":  "IsolatedData\\profile.json.bak",
+                      "Bytes":  2333,
+                      "SourceSHA256":  "264099AF9578B5153AB3B16C9244A465BEF27EE3306C6E67051878E54B7EBE8A",
+                      "CopySHA256":  "264099AF9578B5153AB3B16C9244A465BEF27EE3306C6E67051878E54B7EBE8A"
+                  },
+                  {
+                      "Category":  "IsolatedData",
+                      "SourceRoot":  "C:\\Users\\Prit\\AppData\\LocalLow\\DefaultCompany\\Beyblade\\MultiBeyQA\\297c0f690c8c43a5b6f2860231e0005a",
+                      "SourceRelativePath":  "Replays\\replay-56b86f07e0d54cef9566b034c80a535c.json",
+                      "ArchiveRelativePath":  "IsolatedData\\Replays\\replay-56b86f07e0d54cef9566b034c80a535c.json",
+                      "Bytes":  1763467,
+                      "SourceSHA256":  "785B31C16E3E46B866866FE38928CFC743100E001063824702DB3827DF9FA231",
+                      "CopySHA256":  "785B31C16E3E46B866866FE38928CFC743100E001063824702DB3827DF9FA231"
+                  },
+                  {
+                      "Category":  "IsolatedData",
+                      "SourceRoot":  "C:\\Users\\Prit\\AppData\\LocalLow\\DefaultCompany\\Beyblade\\MultiBeyQA\\297c0f690c8c43a5b6f2860231e0005a",
+                      "SourceRelativePath":  "Replays\\replay-9e0e52e122fb456f953cd862cc9b8943.json",
+                      "ArchiveRelativePath":  "IsolatedData\\Replays\\replay-9e0e52e122fb456f953cd862cc9b8943.json",
+                      "Bytes":  760225,
+                      "SourceSHA256":  "80E8B3F36D27450DA74A0395B98D665F96FF54C13AD4AC674A7608D050707FE6",
+                      "CopySHA256":  "80E8B3F36D27450DA74A0395B98D665F96FF54C13AD4AC674A7608D050707FE6"
+                  },
+                  {
+                      "Category":  "IsolatedData",
+                      "SourceRoot":  "C:\\Users\\Prit\\AppData\\LocalLow\\DefaultCompany\\Beyblade\\MultiBeyQA\\297c0f690c8c43a5b6f2860231e0005a",
+                      "SourceRelativePath":  "Screenshots\\normal-2-follow.png",
+                      "ArchiveRelativePath":  "IsolatedData\\Screenshots\\normal-2-follow.png",
+                      "Bytes":  578142,
+                      "SourceSHA256":  "AFEADFE6CA20B1B8AB3E80281A817136B06350F41A8546DB3FC9BE7F26D2C6D8",
+                      "CopySHA256":  "AFEADFE6CA20B1B8AB3E80281A817136B06350F41A8546DB3FC9BE7F26D2C6D8"
+                  },
+                  {
+                      "Category":  "IsolatedData",
+                      "SourceRoot":  "C:\\Users\\Prit\\AppData\\LocalLow\\DefaultCompany\\Beyblade\\MultiBeyQA\\297c0f690c8c43a5b6f2860231e0005a",
+                      "SourceRelativePath":  "Screenshots\\normal-2-live.png",
+                      "ArchiveRelativePath":  "IsolatedData\\Screenshots\\normal-2-live.png",
+                      "Bytes":  571519,
+                      "SourceSHA256":  "A25B2147E2B3946B3E595CC4252A1474E5AC705999A5EF282963CDCA2FCF76F6",
+                      "CopySHA256":  "A25B2147E2B3946B3E595CC4252A1474E5AC705999A5EF282963CDCA2FCF76F6"
+                  },
+                  {
+                      "Category":  "IsolatedData",
+                      "SourceRoot":  "C:\\Users\\Prit\\AppData\\LocalLow\\DefaultCompany\\Beyblade\\MultiBeyQA\\297c0f690c8c43a5b6f2860231e0005a",
+                      "SourceRelativePath":  "Screenshots\\normal-2-replay.png",
+                      "ArchiveRelativePath":  "IsolatedData\\Screenshots\\normal-2-replay.png",
+                      "Bytes":  564807,
+                      "SourceSHA256":  "68F3CC5C5DF11C35F1B1E8A36B0737F404E3AC334A72C2F198D602E276DB2353",
+                      "CopySHA256":  "68F3CC5C5DF11C35F1B1E8A36B0737F404E3AC334A72C2F198D602E276DB2353"
+                  },
+                  {
+                      "Category":  "IsolatedData",
+                      "SourceRoot":  "C:\\Users\\Prit\\AppData\\LocalLow\\DefaultCompany\\Beyblade\\MultiBeyQA\\297c0f690c8c43a5b6f2860231e0005a",
+                      "SourceRelativePath":  "Screenshots\\normal-2-result.png",
+                      "ArchiveRelativePath":  "IsolatedData\\Screenshots\\normal-2-result.png",
+                      "Bytes":  249374,
+                      "SourceSHA256":  "EDBBE9BA651A0DA09DF1A9E343D48961C8491968B8E7F04E8BAB547DE865488A",
+                      "CopySHA256":  "EDBBE9BA651A0DA09DF1A9E343D48961C8491968B8E7F04E8BAB547DE865488A"
+                  },
+                  {
+                      "Category":  "IsolatedData",
+                      "SourceRoot":  "C:\\Users\\Prit\\AppData\\LocalLow\\DefaultCompany\\Beyblade\\MultiBeyQA\\297c0f690c8c43a5b6f2860231e0005a",
+                      "SourceRelativePath":  "Screenshots\\normal-2-telemetry.png",
+                      "ArchiveRelativePath":  "IsolatedData\\Screenshots\\normal-2-telemetry.png",
+                      "Bytes":  627404,
+                      "SourceSHA256":  "7368EC471A7127A8F4D6E81F8009C28C95F6B4CC020A9727C8D992BAB91F2CC0",
+                      "CopySHA256":  "7368EC471A7127A8F4D6E81F8009C28C95F6B4CC020A9727C8D992BAB91F2CC0"
+                  },
+                  {
+                      "Category":  "IsolatedData",
+                      "SourceRoot":  "C:\\Users\\Prit\\AppData\\LocalLow\\DefaultCompany\\Beyblade\\MultiBeyQA\\297c0f690c8c43a5b6f2860231e0005a",
+                      "SourceRelativePath":  "Screenshots\\normal-4-follow.png",
+                      "ArchiveRelativePath":  "IsolatedData\\Screenshots\\normal-4-follow.png",
+                      "Bytes":  612254,
+                      "SourceSHA256":  "831E0116CCE67A7B6ACB62BC602CA86C4E2BFFFA720E1BB73D42C31DF35F48ED",
+                      "CopySHA256":  "831E0116CCE67A7B6ACB62BC602CA86C4E2BFFFA720E1BB73D42C31DF35F48ED"
+                  },
+                  {
+                      "Category":  "IsolatedData",
+                      "SourceRoot":  "C:\\Users\\Prit\\AppData\\LocalLow\\DefaultCompany\\Beyblade\\MultiBeyQA\\297c0f690c8c43a5b6f2860231e0005a",
+                      "SourceRelativePath":  "Screenshots\\normal-4-live.png",
+                      "ArchiveRelativePath":  "IsolatedData\\Screenshots\\normal-4-live.png",
+                      "Bytes":  611231,
+                      "SourceSHA256":  "53D03E4962B06007E5DB71ADD9B090540AEA2CD35B54B84F90655835B7842DC9",
+                      "CopySHA256":  "53D03E4962B06007E5DB71ADD9B090540AEA2CD35B54B84F90655835B7842DC9"
+                  },
+                  {
+                      "Category":  "IsolatedData",
+                      "SourceRoot":  "C:\\Users\\Prit\\AppData\\LocalLow\\DefaultCompany\\Beyblade\\MultiBeyQA\\297c0f690c8c43a5b6f2860231e0005a",
+                      "SourceRelativePath":  "Screenshots\\normal-4-replay.png",
+                      "ArchiveRelativePath":  "IsolatedData\\Screenshots\\normal-4-replay.png",
+                      "Bytes":  574854,
+                      "SourceSHA256":  "2BC9AD3A6F7BED88B8A08165529353E5A04F1D17278152ACBF5463CE89C289B4",
+                      "CopySHA256":  "2BC9AD3A6F7BED88B8A08165529353E5A04F1D17278152ACBF5463CE89C289B4"
+                  },
+                  {
+                      "Category":  "IsolatedData",
+                      "SourceRoot":  "C:\\Users\\Prit\\AppData\\LocalLow\\DefaultCompany\\Beyblade\\MultiBeyQA\\297c0f690c8c43a5b6f2860231e0005a",
+                      "SourceRelativePath":  "Screenshots\\normal-4-result.png",
+                      "ArchiveRelativePath":  "IsolatedData\\Screenshots\\normal-4-result.png",
+                      "Bytes":  265720,
+                      "SourceSHA256":  "7E21E9CFD6E05DE77CCC75C193FCA1BF4E6B99ED68DA08C86CD94708690B1183",
+                      "CopySHA256":  "7E21E9CFD6E05DE77CCC75C193FCA1BF4E6B99ED68DA08C86CD94708690B1183"
+                  },
+                  {
+                      "Category":  "IsolatedData",
+                      "SourceRoot":  "C:\\Users\\Prit\\AppData\\LocalLow\\DefaultCompany\\Beyblade\\MultiBeyQA\\297c0f690c8c43a5b6f2860231e0005a",
+                      "SourceRelativePath":  "Screenshots\\normal-4-spectating-56b86f07e0d54cef9566b034c80a535c.png",
+                      "ArchiveRelativePath":  "IsolatedData\\Screenshots\\normal-4-spectating-56b86f07e0d54cef9566b034c80a535c.png",
+                      "Bytes":  629498,
+                      "SourceSHA256":  "37AB69A9AC87A473432E535EBCC1A839767A822B1A020559DAABF75E337FB538",
+                      "CopySHA256":  "37AB69A9AC87A473432E535EBCC1A839767A822B1A020559DAABF75E337FB538"
+                  },
+                  {
+                      "Category":  "IsolatedData",
+                      "SourceRoot":  "C:\\Users\\Prit\\AppData\\LocalLow\\DefaultCompany\\Beyblade\\MultiBeyQA\\297c0f690c8c43a5b6f2860231e0005a",
+                      "SourceRelativePath":  "Screenshots\\normal-4-telemetry.png",
+                      "ArchiveRelativePath":  "IsolatedData\\Screenshots\\normal-4-telemetry.png",
+                      "Bytes":  630492,
+                      "SourceSHA256":  "27023AF3ADCB2F10532FC786CD21E1D162FD4FCFAF5FCA587F0A38301678C43C",
+                      "CopySHA256":  "27023AF3ADCB2F10532FC786CD21E1D162FD4FCFAF5FCA587F0A38301678C43C"
+                  },
+                  {
+                      "Category":  "CrashData",
+                      "SourceRoot":  "C:\\Users\\Prit\\AppData\\Local\\Temp\\DefaultCompany\\Beyblade\\Crashes\\Crash_2026-12-03_124010117",
+                      "SourceRelativePath":  "crash.dmp",
+                      "ArchiveRelativePath":  "CrashData\\crash.dmp",
+                      "Bytes":  1074362,
+                      "SourceSHA256":  "ABE496441805A7E78BAC2DBC3766E3B321017A667EDF60E51DB820754817F675",
+                      "CopySHA256":  "ABE496441805A7E78BAC2DBC3766E3B321017A667EDF60E51DB820754817F675"
+                  },
+                  {
+                      "Category":  "CrashData",
+                      "SourceRoot":  "C:\\Users\\Prit\\AppData\\Local\\Temp\\DefaultCompany\\Beyblade\\Crashes\\Crash_2026-12-03_124010117",
+                      "SourceRelativePath":  "Player.log",
+                      "ArchiveRelativePath":  "CrashData\\Player.log",
+                      "Bytes":  39299,
+                      "SourceSHA256":  "9DB1B035A7FB68AEABBCA6506F3EFFD9850CB0C54ED4FD0D1E15172BB79AB616",
+                      "CopySHA256":  "9DB1B035A7FB68AEABBCA6506F3EFFD9850CB0C54ED4FD0D1E15172BB79AB616"
+                  }
+              ]
+}

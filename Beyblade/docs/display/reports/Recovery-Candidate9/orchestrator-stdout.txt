@@ -1,0 +1,55 @@
+Started host PID=34972 log=D:\Unity\Beyblade\Beyblade\docs\display\reports\Recovery-Candidate9\host.log
+host: BCS_SMOKE CONNECTED host
+host: BCS_SMOKE SHARE CODE code=asia@BCS-5473da7865ea room=BCS-5473da7865ea
+Started incompatible PID=33084 log=D:\Unity\Beyblade\Beyblade\docs\display\reports\Recovery-Candidate9\incompatible.log
+incompatible: BCS_SMOKE PROBE SHARE CODE code=asia@BCS-5473da7865ea
+incompatible: BCS_SMOKE INCOMPATIBLE REJECTED status=Room connection refused: incompatible catalog or protocol, or host rejected admission. Use the same game build.
+host: Online compatibility: refused missing or mismatched catalog/protocol connection token
+Started protocol PID=31768 log=D:\Unity\Beyblade\Beyblade\docs\display\reports\Recovery-Candidate9\protocol.log
+protocol: BCS_SMOKE PROTOCOL ALTERED current=5 probe=4 catalog=d3e627f18d20ea0160f549b89a202e2354f1019bcb5ff9f5fae9d094217ce6cf
+protocol: BCS_SMOKE PROBE SHARE CODE code=asia@BCS-5473da7865ea
+protocol: BCS_SMOKE PROTOCOL REJECTED reason=ConnectionRefused
+host: Online compatibility: refused missing or mismatched catalog/protocol connection token.
+<color=#144078>[Fusion]</color> RegisterUniqueIdPlayerMapping actorid:3 id:12558510048124010818, player:[Player:3]
+Online compatibility: refused missing or mismatched catalog/protocol connection token
+Started guest PID=35796 log=D:\Unity\Beyblade\Beyblade\docs\display\reports\Recovery-Candidate9\guest.log
+guest: BCS_SMOKE SHARE CODE code=asia@BCS-5473da7865ea room=BCS-5473da7865ea
+guest: BCS_SMOKE MISSING ROOM RETRY SUCCEEDED code=asia@BCS-5473da7865ea
+host: BCS_SMOKE THIRD PEER GATE READY slot=0 round=2
+guest: BCS_SMOKE THIRD PEER GATE READY slot=1 round=2
+Started third PID=18276 log=D:\Unity\Beyblade\Beyblade\docs\display\reports\Recovery-Candidate9\third.log
+third: BCS_SMOKE THIRD PEER REFUSED code=asia@BCS-5473da7865ea
+host: BCS_SMOKE THIRD PEER PAIR INTACT slot=0 round=2
+guest: BCS_SMOKE THIRD PEER PAIR INTACT slot=1 round=2
+host: BCS_SMOKE LAUNCH TIMEOUT ARMED slot=0 round=2 remaining=29.094 launchedA=1 launchedB=0
+host: BCS_SMOKE LAUNCH TIMEOUT RESET slot=0 round=3 previous=2 waited=29.970
+host: BCS_SMOKE LAUNCH TIMEOUT NEGATIVES slot=0 round=3 previous=2
+host: BCS_SMOKE LAUNCH TIMEOUT UI READY slot=0 round=3
+guest: BCS_SMOKE LAUNCH TIMEOUT ARMED slot=1 round=2 remaining=29.063 launchedA=1 launchedB=0
+guest: BCS_SMOKE LAUNCH TIMEOUT RESET slot=1 round=3 previous=2 waited=29.971
+guest: BCS_SMOKE LAUNCH TIMEOUT NEGATIVES slot=1 round=3 previous=2
+guest: BCS_SMOKE LAUNCH TIMEOUT UI READY slot=1 round=3
+host: BCS_SMOKE LAUNCH LEAVE ARMED slot=0 round=3 remaining=29.094 launchedA=1 launchedB=0
+guest: BCS_SMOKE LAUNCH LEAVE ARMED slot=1 round=3 remaining=29.047 launchedA=1 launchedB=0
+guest: BCS_SMOKE LAUNCH LEAVE CLEAN slot=1 round=3 code=asia@BCS-5473da7865ea
+host: BCS_SMOKE LAUNCH LEAVE HOST RESET slot=0 round=3 code=asia@BCS-5473da7865ea
+guest: BCS_SMOKE LAUNCH LEAVE FRESH JOIN slot=1 previous=3 code=asia@BCS-5473da7865ea
+host: BCS_SMOKE LAUNCH LEAVE REJOIN READY slot=0 round=5 previous=3
+host: BCS_SMOKE LAUNCH LEAVE UI READY slot=0 round=5
+guest: BCS_SMOKE LAUNCH LEAVE REJOIN READY slot=1 round=5 previous=3
+guest: BCS_SMOKE LAUNCH LEAVE UI READY slot=1 round=5
+host: BCS_SMOKE RUNNING iteration=1 round=5
+guest: BCS_SMOKE RUNNING iteration=1 round=5
+guest: BCS_SMOKE GUEST RECOVERABLE round=7 room=BCS-5473da7865ea code=asia@BCS-5473da7865ea
+host: BCS_SMOKE DISCONNECTED iteration=3 round=7 elapsed=0.342 winner=0 reason=Disconnect
+guest: BCS_SMOKE RECONNECT API SUCCEEDED room=BCS-5473da7865ea code=asia@BCS-5473da7865ea
+host: BCS_SMOKE HOST ABRUPT EXIT round=8
+guest: BCS_SMOKE REJOIN RUNNING slot=1 round=8 elapsed=0.671
+host: BCS_SMOKE HOST ABRUPT EXIT round=8
+BCS_SMOKE NO LOCAL REWARDS
+BCS_SMOKE ORCHESTRATOR HOST DEPARTURE mode=orchestrator-forced round=8 exit=-1 log=D:\Unity\Beyblade\Beyblade\docs\display\reports\Recovery-Candidate9\host.log
+guest: BCS_SMOKE REJOIN FAILURE RECOVERABLE code=asia@BCS-5473da7865ea
+guest: BCS_SMOKE PASSED recovery
+Started replay PID=36220 log=D:\Unity\Beyblade\Beyblade\docs\display\reports\Recovery-Candidate9\replay.log
+replay: BCS_SMOKE PASSED replay playback
+BCS_SMOKE ORCHESTRATOR PASSED room=BCS-5473da7865ea code=asia@BCS-5473da7865ea logs=D:\Unity\Beyblade\Beyblade\docs\display\reports\Recovery-Candidate9

@@ -1,0 +1,24 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 2e62dcbd95ee42d3a18b7d46e35252db, type: 3}
+  m_Name: CircuitTheme
+  m_EditorClassIdentifier:
+  _stadiumId: standard
+  _floor: {r: .12, g: .17, b: .23, a: 1}
+  _alloy: {r: .19, g: .25, b: .32, a: 1}
+  _primary: {r: .12, g: .72, b: .95, a: 1}
+  _secondary: {r: 1, g: .46, b: .12, a: 1}
+  _metallic: .62
+  _smoothness: .64
+  _wear: .30
+  _pattern: .45
+  _ringGain: 1.55

@@ -1,0 +1,16 @@
+{
+    "status":  "FailedOrIncomplete",
+    "startedUtc":  "2026-12-03T15:56:16.1137147Z",
+    "wrapperPid":  13028,
+    "playerPid":  22380,
+    "executable":  "D:\\Unity\\Beyblade\\Beyblade\\Builds\\WindowsDisplayPhase8-Candidate9\\BeybladeCombatSimulator.exe",
+    "exeSha256":  "3D2B0639CCC2E3BF326257F74AFCF6832808836A9BDB66B01473FE4D4D093889",
+    "assemblySha256":  "AD65AD6A06724AA8AC4E375798665631E7130C6504D6EC54D98BC07858A66B31",
+    "mode":  "multi-bey",
+    "resolution":  "1000x600",
+    "exitCode":  1,
+    "terminalMarker":  "MULTIBEY_QA FAILURE assertions=393 phase=indexed accessibility System.InvalidOperationException: display and quality unchanged",
+    "root":  "C:/Users/Prit/AppData/LocalLow/DefaultCompany/Beyblade\\MultiBeyQA\\cdcec6735fd24a4f90a793653b7183e1",
+    "error":  null,
+    "finishedUtc":  "2026-12-03T16:15:23.0854488Z"
+}

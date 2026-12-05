@@ -1,0 +1,9 @@
+﻿MATCHED BCS_SMOKE RESULT winner=0 reason=SpinOut elapsed=148.475 rpmA=1033.36 rpmB=0.00 iteration=1
+VERIFIED HOST RECORDING iteration=1 round=5 id=5a10cb37206b4efab5d8d0ce76faf694 frames=507
+MATCHED BCS_SMOKE RESULT winner=0 reason=SpinOut elapsed=191.338 rpmA=622.90 rpmB=0.00 iteration=2
+VERIFIED HOST RECORDING iteration=2 round=6 id=6a5f4689a9b04de6af09e6482dec2823 frames=653
+VERIFIED HOST RECORDING iteration=3 round=7 id=7986bdc3be7e471fa81548ab013a0887 frames=2
+ORIGINAL ORCHESTRATOR FAILED exit=1 (retained replay assertion failure; not a passing orchestrator)
+SEPARATE REPLAY PASSED marker verified; exit=0 (retained exit file)
+COMBINED STAGE EVIDENCE PASSED room=BCS-c122bb4c2473 code=asia@BCS-c122bb4c2473 roots=7 replays=3 prestigeRequired=True
+Read-only log validation; no new network execution or reconstruction of unrecorded process exit codes.

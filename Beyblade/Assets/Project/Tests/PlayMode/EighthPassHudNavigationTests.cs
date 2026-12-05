@@ -5,6 +5,8 @@ using System.Linq;
 using System.Reflection;
 using NUnit.Framework;
 using UnityEngine;
+using UnityEngine.InputSystem;
+using UnityEngine.InputSystem.LowLevel;
 using UnityEngine.TestTools;
 using Object = UnityEngine.Object;
 
@@ -85,30 +87,42 @@ namespace BeybladeCombat.Tests
         [UnityTest]
         public IEnumerator LongResultAndComparisonTextCanBePagedWithPinnedActionsAndInspectionRestoresScroll()
         {
-            Type system = Resolve("UnityEngine.InputSystem.InputSystem");
-            Type keyboardType = Resolve("UnityEngine.InputSystem.Keyboard");
-            Type keyType = Resolve("UnityEngine.InputSystem.Key");
-            Type stateType = Resolve("UnityEngine.InputSystem.LowLevel.KeyboardState");
-            object previous = keyboardType.GetProperty("current").GetValue(null);
-            object keyboard = system.GetMethod("AddDevice", new[] { typeof(string), typeof(string), typeof(string) })
-                .Invoke(null, new object[] { "Keyboard", "HudMenuPagingTestKeyboard", null });
-            var queue = system.GetMethods().Single(m => m.Name == "QueueStateEvent" && m.IsGenericMethodDefinition)
-                .MakeGenericMethod(stateType);
-            var update = system.GetMethod("Update", Type.EmptyTypes);
-            var makeCurrent = keyboardType.GetMethod("MakeCurrent");
+            // The unattended Editor can lose foreground focus. Use the same
+            // background-capable synthetic keyboard contract as standalone QA.
+            // Editor routing also needs a scoped override when GameView is not focused.
+            string layout = "HudMenuPagingTestKeyboard_" + Guid.NewGuid().ToString("N");
+            Keyboard previous = Keyboard.current;
+            Keyboard keyboard = null;
+            var settings = InputSystem.settings;
+            var previousBackground = settings.backgroundBehavior;
+            var previousEditorRouting = settings.editorInputBehaviorInPlayMode;
+            bool previousRunInBackground = Application.runInBackground;
             var lateUpdate = hud.GetType().GetMethod("LateUpdate", BindingFlags.NonPublic | BindingFlags.Instance);
             void Keys(params string[] names)
             {
-                var keys = Array.CreateInstance(keyType, names.Length);
-                for (int i = 0; i < names.Length; i++) keys.SetValue(Enum.Parse(keyType, names[i]), i);
-                var state = Activator.CreateInstance(stateType, new object[] { keys });
-                queue.Invoke(null, new[] { keyboard, state, (object)(-1d) });
-                update.Invoke(null, null);
-                makeCurrent.Invoke(keyboard, null);
+                var keys = names.Select(name => (Key)Enum.Parse(typeof(Key), name)).ToArray();
+                InputSystem.QueueStateEvent(keyboard, new KeyboardState(keys));
+                InputSystem.Update();
+                keyboard.MakeCurrent();
+                Assert.That(Keyboard.current, Is.SameAs(keyboard));
+                foreach (var key in new[] { Key.PageUp, Key.PageDown })
+                {
+                    bool pressed = keys.Contains(key);
+                    Assert.That(keyboard[key].isPressed, Is.EqualTo(pressed), "Raw paging key state: " + key);
+                    if (pressed)
+                        Assert.That(keyboard[key].wasPressedThisFrame, Is.True, "Raw paging key edge: " + key);
+                }
                 lateUpdate.Invoke(hud, null);
             }
             try
             {
+                Application.runInBackground = true;
+                settings.backgroundBehavior = InputSettings.BackgroundBehavior.IgnoreFocus;
+                settings.editorInputBehaviorInPlayMode = InputSettings.EditorInputBehaviorInPlayMode.AllDeviceInputAlwaysGoesToGameView;
+                InputSystem.RegisterLayout("{\"name\":\"" + layout + "\",\"extend\":\"Keyboard\",\"runInBackground\":\"enabled\"}");
+                keyboard = (Keyboard)InputSystem.AddDevice(layout);
+                Assert.That(keyboard.enabled && keyboard.canRunInBackground, Is.True,
+                    "Paging keyboard must accept synthetic events while the Editor is unfocused");
                 var snapshots = Resolve("BeybladeCombat.MatchSnapshot");
                 var frames = Array.CreateInstance(snapshots, 2);
                 var first = Activator.CreateInstance(snapshots);
@@ -194,9 +208,18 @@ namespace BeybladeCombat.Tests
             }
             finally
             {
-                system.GetMethods().Single(m => m.Name == "RemoveDevice" && m.GetParameters().Length == 1)
-                    .Invoke(null, new[] { keyboard });
-                if (previous != null) makeCurrent.Invoke(previous, null);
+                try
+                {
+                    if (keyboard != null && keyboard.added) InputSystem.RemoveDevice(keyboard);
+                    InputSystem.RemoveLayout(layout);
+                    if (previous != null && previous.added) previous.MakeCurrent();
+                }
+                finally
+                {
+                    settings.editorInputBehaviorInPlayMode = previousEditorRouting;
+                    settings.backgroundBehavior = previousBackground;
+                    Application.runInBackground = previousRunInBackground;
+                }
             }
         }
 

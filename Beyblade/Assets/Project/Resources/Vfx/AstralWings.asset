@@ -1,0 +1,20 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 4f227e4cbd8540d6bb3990ca518c5ac5, type: 3}
+  m_Name: AstralWings
+  m_EditorClassIdentifier:
+  _name: Astral Wings
+  _shape: 0
+  _primary: {r: 0.26, g: 0.6, b: 1, a: 1}
+  _secondary: {r: 0.9, g: 0.83, b: 1, a: 1}
+  _lightning: {r: 0.42, g: 1, b: 0.8, a: 1}
+  _bladeIds: []

@@ -1,0 +1,561 @@
+requested	actual	screen	severity	check	element	detail
+3840x1080	3840x1080	startup	INFO	display		requested=3840x1080 actual=3840x1080 mode=Windowed safe=(x:0.00, y:0.00, width:3840.00, height:1080.00)
+3840x1080	3840x1080	home	PASS	control-reachable	Combat Simulator[0]/Beyblade HUD[87]/Menu screen[1]/Home showcase[3]/Home header[1]/Action[3]	fixed
+3840x1080	3840x1080	home	PASS	control-reachable	Combat Simulator[0]/Beyblade HUD[87]/Menu screen[1]/Home showcase[3]/Home header[1]/Action[4]	fixed
+3840x1080	3840x1080	home	PASS	control-reachable	Combat Simulator[0]/Beyblade HUD[87]/Menu screen[1]/Home showcase[3]/Home header[1]/Action[5]	fixed
+3840x1080	3840x1080	home	PASS	control-reachable	Combat Simulator[0]/Beyblade HUD[87]/Menu screen[1]/Home showcase[3]/Home header[1]/Action[6]	fixed
+3840x1080	3840x1080	home	PASS	control-reachable	Combat Simulator[0]/Beyblade HUD[87]/Menu screen[1]/Home showcase[3]/Mode selection[2]/Action[2]	fixed
+3840x1080	3840x1080	home	PASS	control-reachable	Combat Simulator[0]/Beyblade HUD[87]/Menu screen[1]/Home showcase[3]/Mode selection[2]/Action[3]	fixed
+3840x1080	3840x1080	home	PASS	control-reachable	Combat Simulator[0]/Beyblade HUD[87]/Menu screen[1]/Home showcase[3]/Mode selection[2]/Action[4]	fixed
+3840x1080	3840x1080	home	PASS	control-reachable	Combat Simulator[0]/Beyblade HUD[87]/Menu screen[1]/Home showcase[3]/Mode selection[2]/Action[5]	fixed
+3840x1080	3840x1080	home	PASS	control-reachable	Combat Simulator[0]/Beyblade HUD[87]/Menu screen[1]/Home showcase[3]/Live equipment showcase[3]/Action[5]	fixed
+3840x1080	3840x1080	home	PASS	control-reachable	Combat Simulator[0]/Beyblade HUD[87]/Menu screen[1]/Home showcase[3]/Profile and garage[4]/Action[5]	fixed
+3840x1080	3840x1080	home	PASS	control-reachable	Combat Simulator[0]/Beyblade HUD[87]/Menu screen[1]/Home showcase[3]/Profile and garage[4]/Action[6]	fixed
+3840x1080	3840x1080	home	PASS	control-reachable	Combat Simulator[0]/Beyblade HUD[87]/Menu screen[1]/Home showcase[3]/Profile and garage[4]/Action[7]	fixed
+3840x1080	3840x1080	home	FAIL	text-overflow	Combat Simulator[0]/Beyblade HUD[87]/Menu screen[1]/Home showcase[3]/Home header[1]/Brand[1]	local=(907.12, 43.53) preferred=296.2777x60.10408 text=BEYBLADE
+3840x1080	3840x1080	home	FAIL	text-overflow	Combat Simulator[0]/Beyblade HUD[87]/Menu screen[1]/Home showcase[3]/Live equipment showcase[3]/Equipped top name[2]	local=(1099.15, 55.75) preferred=338.7042x62.9325 text=Ember Talon
+3840x1080	3840x1080	home	FAIL	text-overflow	Combat Simulator[0]/Beyblade HUD[87]/Menu screen[1]/Home showcase[3]/Live equipment showcase[3]/Action[5]/Caption[2]	local=(844.10, 50.90) preferred=106.7731x57.27565 text=Play
+3840x1080	3840x1080	home	FAIL	text-overflow	Combat Simulator[0]/Beyblade HUD[87]/Menu screen[1]/Home showcase[3]/Profile and garage[4]/Actual garage statistics[4]/Garage values[1]	local=(579.54, 169.25) preferred=434.1636x224.1528 text=Ember Talon Core 60 / Rush Flat Right spin  •  40 g Attack 1.35  •  Defense 0.85 Stamina 0.76  •  Balance 0.83 7/16 parts owned
+3840x1080	3840x1080	home	FAIL	text-overflow	Combat Simulator[0]/Beyblade HUD[87]/Menu screen[1]/Home showcase[3]/Home footer[5]/Home context[1]	local=(1736.05, 63.23) preferred=514.7737x84.14571 text=Physics-driven competitive spinning-top battles Level 1  •  500 SUPI 
+3840x1080	3840x1080	home	INFO	screen-complete		controls=12 texts=39 issues=5 safe=(x:0.00, y:0.00, width:3840.00, height:1080.00)
+3840x1080	3840x1080	settings	PASS	control-reachable	Combat Simulator[0]/Beyblade HUD[87]/Menu screen[1]/Menu panel[0]/Scrollable content[5]/Viewport[0]/Content[0]/Settings dashboard[1]/Settings card 0[0]/Action[3]	scrollable
+3840x1080	3840x1080	settings	PASS	control-reachable	Combat Simulator[0]/Beyblade HUD[87]/Menu screen[1]/Menu panel[0]/Scrollable content[5]/Viewport[0]/Content[0]/Settings dashboard[1]/Settings card 0[0]/Action[4]	scrollable
+3840x1080	3840x1080	settings	PASS	control-reachable	Combat Simulator[0]/Beyblade HUD[87]/Menu screen[1]/Menu panel[0]/Scrollable content[5]/Viewport[0]/Content[0]/Settings dashboard[1]/Settings card 0[0]/Action[5]	scrollable
+3840x1080	3840x1080	settings	PASS	control-reachable	Combat Simulator[0]/Beyblade HUD[87]/Menu screen[1]/Menu panel[0]/Scrollable content[5]/Viewport[0]/Content[0]/Settings dashboard[1]/Settings card 0[0]/Action[6]	scrollable
+3840x1080	3840x1080	settings	PASS	control-reachable	Combat Simulator[0]/Beyblade HUD[87]/Menu screen[1]/Menu panel[0]/Scrollable content[5]/Viewport[0]/Content[0]/Settings dashboard[1]/Settings card 0[0]/Action[7]	scrollable
+3840x1080	3840x1080	settings	PASS	control-reachable	Combat Simulator[0]/Beyblade HUD[87]/Menu screen[1]/Menu panel[0]/Scrollable content[5]/Viewport[0]/Content[0]/Settings dashboard[1]/Settings card 0[0]/Action[8]	scrollable
+3840x1080	3840x1080	settings	PASS	control-reachable	Combat Simulator[0]/Beyblade HUD[87]/Menu screen[1]/Menu panel[0]/Scrollable content[5]/Viewport[0]/Content[0]/Settings dashboard[1]/Settings card 1[1]/Action[3]	scrollable
+3840x1080	3840x1080	settings	PASS	control-reachable	Combat Simulator[0]/Beyblade HUD[87]/Menu screen[1]/Menu panel[0]/Scrollable content[5]/Viewport[0]/Content[0]/Settings dashboard[1]/Settings card 1[1]/Action[4]	scrollable
+3840x1080	3840x1080	settings	PASS	control-reachable	Combat Simulator[0]/Beyblade HUD[87]/Menu screen[1]/Menu panel[0]/Scrollable content[5]/Viewport[0]/Content[0]/Settings dashboard[1]/Settings card 1[1]/Action[5]	scrollable
+3840x1080	3840x1080	settings	PASS	control-reachable	Combat Simulator[0]/Beyblade HUD[87]/Menu screen[1]/Menu panel[0]/Scrollable content[5]/Viewport[0]/Content[0]/Settings dashboard[1]/Settings card 1[1]/Action[6]	scrollable
+3840x1080	3840x1080	settings	PASS	control-reachable	Combat Simulator[0]/Beyblade HUD[87]/Menu screen[1]/Menu panel[0]/Scrollable content[5]/Viewport[0]/Content[0]/Settings dashboard[1]/Settings card 1[1]/Action[7]	scrollable
+3840x1080	3840x1080	settings	PASS	control-reachable	Combat Simulator[0]/Beyblade HUD[87]/Menu screen[1]/Menu panel[0]/Scrollable content[5]/Viewport[0]/Content[0]/Settings dashboard[1]/Settings card 1[1]/Action[8]	scrollable
+3840x1080	3840x1080	settings	PASS	control-reachable	Combat Simulator[0]/Beyblade HUD[87]/Menu screen[1]/Menu panel[0]/Scrollable content[5]/Viewport[0]/Content[0]/Settings dashboard[1]/Settings card 1[1]/Action[9]	scrollable
+3840x1080	3840x1080	settings	PASS	control-reachable	Combat Simulator[0]/Beyblade HUD[87]/Menu screen[1]/Menu panel[0]/Scrollable content[5]/Viewport[0]/Content[0]/Settings dashboard[1]/Settings card 2[2]/Action[3]	scrollable
+3840x1080	3840x1080	settings	PASS	control-reachable	Combat Simulator[0]/Beyblade HUD[87]/Menu screen[1]/Menu panel[0]/Scrollable content[5]/Viewport[0]/Content[0]/Settings dashboard[1]/Settings card 3[3]/Action[3]	scrollable
+3840x1080	3840x1080	settings	PASS	control-reachable	Combat Simulator[0]/Beyblade HUD[87]/Menu screen[1]/Menu panel[0]/Pinned result actions[6]/Action[0]	fixed
+3840x1080	3840x1080	settings	INFO	screen-complete		controls=16 texts=43 issues=0 safe=(x:0.00, y:0.00, width:3840.00, height:1080.00)
+3840x1080	3840x1080	keyboard-controls	PASS	control-reachable	Combat Simulator[0]/Beyblade HUD[87]/Menu screen[1]/Menu panel[0]/Scrollable content[5]/Viewport[0]/Content[0]/Action[1]	scrollable
+3840x1080	3840x1080	keyboard-controls	PASS	control-reachable	Combat Simulator[0]/Beyblade HUD[87]/Menu screen[1]/Menu panel[0]/Scrollable content[5]/Viewport[0]/Content[0]/Action[2]	scrollable
+3840x1080	3840x1080	keyboard-controls	PASS	control-reachable	Combat Simulator[0]/Beyblade HUD[87]/Menu screen[1]/Menu panel[0]/Scrollable content[5]/Viewport[0]/Content[0]/Action[3]	scrollable
+3840x1080	3840x1080	keyboard-controls	PASS	control-reachable	Combat Simulator[0]/Beyblade HUD[87]/Menu screen[1]/Menu panel[0]/Scrollable content[5]/Viewport[0]/Content[0]/Action[4]	scrollable
+3840x1080	3840x1080	keyboard-controls	PASS	control-reachable	Combat Simulator[0]/Beyblade HUD[87]/Menu screen[1]/Menu panel[0]/Scrollable content[5]/Viewport[0]/Content[0]/Action[5]	scrollable
+3840x1080	3840x1080	keyboard-controls	PASS	control-reachable	Combat Simulator[0]/Beyblade HUD[87]/Menu screen[1]/Menu panel[0]/Scrollable content[5]/Viewport[0]/Content[0]/Action[6]	scrollable
+3840x1080	3840x1080	keyboard-controls	PASS	control-reachable	Combat Simulator[0]/Beyblade HUD[87]/Menu screen[1]/Menu panel[0]/Scrollable content[5]/Viewport[0]/Content[0]/Action[7]	scrollable
+3840x1080	3840x1080	keyboard-controls	PASS	control-reachable	Combat Simulator[0]/Beyblade HUD[87]/Menu screen[1]/Menu panel[0]/Scrollable content[5]/Viewport[0]/Content[0]/Action[8]	scrollable
+3840x1080	3840x1080	keyboard-controls	PASS	control-reachable	Combat Simulator[0]/Beyblade HUD[87]/Menu screen[1]/Menu panel[0]/Scrollable content[5]/Viewport[0]/Content[0]/Action[9]	scrollable
+3840x1080	3840x1080	keyboard-controls	PASS	control-reachable	Combat Simulator[0]/Beyblade HUD[87]/Menu screen[1]/Menu panel[0]/Scrollable content[5]/Viewport[0]/Content[0]/Action[10]	scrollable
+3840x1080	3840x1080	keyboard-controls	PASS	control-reachable	Combat Simulator[0]/Beyblade HUD[87]/Menu screen[1]/Menu panel[0]/Scrollable content[5]/Viewport[0]/Content[0]/Action[11]	scrollable
+3840x1080	3840x1080	keyboard-controls	PASS	control-reachable	Combat Simulator[0]/Beyblade HUD[87]/Menu screen[1]/Menu panel[0]/Scrollable content[5]/Viewport[0]/Content[0]/Action[12]	scrollable
+3840x1080	3840x1080	keyboard-controls	PASS	control-reachable	Combat Simulator[0]/Beyblade HUD[87]/Menu screen[1]/Menu panel[0]/Scrollable content[5]/Viewport[0]/Content[0]/Action[13]	scrollable
+3840x1080	3840x1080	keyboard-controls	PASS	control-reachable	Combat Simulator[0]/Beyblade HUD[87]/Menu screen[1]/Menu panel[0]/Scrollable content[5]/Viewport[0]/Content[0]/Action[14]	scrollable
+3840x1080	3840x1080	keyboard-controls	PASS	control-reachable	Combat Simulator[0]/Beyblade HUD[87]/Menu screen[1]/Menu panel[0]/Scrollable content[5]/Viewport[0]/Content[0]/Action[15]	scrollable
+3840x1080	3840x1080	keyboard-controls	PASS	control-reachable	Combat Simulator[0]/Beyblade HUD[87]/Menu screen[1]/Menu panel[0]/Scrollable content[5]/Viewport[0]/Content[0]/Action[16]	scrollable
+3840x1080	3840x1080	keyboard-controls	PASS	control-reachable	Combat Simulator[0]/Beyblade HUD[87]/Menu screen[1]/Menu panel[0]/Scrollable content[5]/Viewport[0]/Content[0]/Action[17]	scrollable
+3840x1080	3840x1080	keyboard-controls	INFO	screen-complete		controls=17 texts=38 issues=0 safe=(x:0.00, y:0.00, width:3840.00, height:1080.00)
+3840x1080	3840x1080	vfx-settings	PASS	control-reachable	Combat Simulator[0]/Beyblade HUD[87]/Menu screen[1]/Menu panel[0]/Scrollable content[5]/Viewport[0]/Content[0]/Action[1]	scrollable
+3840x1080	3840x1080	vfx-settings	PASS	control-reachable	Combat Simulator[0]/Beyblade HUD[87]/Menu screen[1]/Menu panel[0]/Scrollable content[5]/Viewport[0]/Content[0]/Action[2]	scrollable
+3840x1080	3840x1080	vfx-settings	PASS	control-reachable	Combat Simulator[0]/Beyblade HUD[87]/Menu screen[1]/Menu panel[0]/Scrollable content[5]/Viewport[0]/Content[0]/Action[3]	scrollable
+3840x1080	3840x1080	vfx-settings	PASS	control-reachable	Combat Simulator[0]/Beyblade HUD[87]/Menu screen[1]/Menu panel[0]/Scrollable content[5]/Viewport[0]/Content[0]/Action[4]	scrollable
+3840x1080	3840x1080	vfx-settings	PASS	control-reachable	Combat Simulator[0]/Beyblade HUD[87]/Menu screen[1]/Menu panel[0]/Scrollable content[5]/Viewport[0]/Content[0]/Action[5]	scrollable
+3840x1080	3840x1080	vfx-settings	PASS	control-reachable	Combat Simulator[0]/Beyblade HUD[87]/Menu screen[1]/Menu panel[0]/Scrollable content[5]/Viewport[0]/Content[0]/Action[6]	scrollable
+3840x1080	3840x1080	vfx-settings	PASS	control-reachable	Combat Simulator[0]/Beyblade HUD[87]/Menu screen[1]/Menu panel[0]/Scrollable content[5]/Viewport[0]/Content[0]/Action[7]	scrollable
+3840x1080	3840x1080	vfx-settings	INFO	screen-complete		controls=7 texts=18 issues=0 safe=(x:0.00, y:0.00, width:3840.00, height:1080.00)
+3840x1080	3840x1080	accessibility	PASS	control-reachable	Combat Simulator[0]/Beyblade HUD[87]/Menu screen[1]/Menu panel[0]/Scrollable content[5]/Viewport[0]/Content[0]/Action[1]	scrollable
+3840x1080	3840x1080	accessibility	PASS	control-reachable	Combat Simulator[0]/Beyblade HUD[87]/Menu screen[1]/Menu panel[0]/Scrollable content[5]/Viewport[0]/Content[0]/Action[2]	scrollable
+3840x1080	3840x1080	accessibility	PASS	control-reachable	Combat Simulator[0]/Beyblade HUD[87]/Menu screen[1]/Menu panel[0]/Scrollable content[5]/Viewport[0]/Content[0]/Action[3]	scrollable
+3840x1080	3840x1080	accessibility	PASS	control-reachable	Combat Simulator[0]/Beyblade HUD[87]/Menu screen[1]/Menu panel[0]/Scrollable content[5]/Viewport[0]/Content[0]/Action[4]	scrollable
+3840x1080	3840x1080	accessibility	PASS	control-reachable	Combat Simulator[0]/Beyblade HUD[87]/Menu screen[1]/Menu panel[0]/Scrollable content[5]/Viewport[0]/Content[0]/Action[5]	scrollable
+3840x1080	3840x1080	accessibility	PASS	control-reachable	Combat Simulator[0]/Beyblade HUD[87]/Menu screen[1]/Menu panel[0]/Scrollable content[5]/Viewport[0]/Content[0]/Action[6]	scrollable
+3840x1080	3840x1080	accessibility	PASS	control-reachable	Combat Simulator[0]/Beyblade HUD[87]/Menu screen[1]/Menu panel[0]/Scrollable content[5]/Viewport[0]/Content[0]/Action[7]	scrollable
+3840x1080	3840x1080	accessibility	INFO	screen-complete		controls=7 texts=19 issues=0 safe=(x:0.00, y:0.00, width:3840.00, height:1080.00)
+3840x1080	3840x1080	shop	PASS	control-reachable	Combat Simulator[0]/Beyblade HUD[87]/Menu screen[1]/Menu panel[0]/Scrollable content[5]/Viewport[0]/Content[0]/Action[1]	scrollable
+3840x1080	3840x1080	shop	PASS	control-reachable	Combat Simulator[0]/Beyblade HUD[87]/Menu screen[1]/Menu panel[0]/Scrollable content[5]/Viewport[0]/Content[0]/Action[2]	scrollable
+3840x1080	3840x1080	shop	PASS	control-reachable	Combat Simulator[0]/Beyblade HUD[87]/Menu screen[1]/Menu panel[0]/Scrollable content[5]/Viewport[0]/Content[0]/Action[3]	scrollable
+3840x1080	3840x1080	shop	PASS	control-reachable	Combat Simulator[0]/Beyblade HUD[87]/Menu screen[1]/Menu panel[0]/Scrollable content[5]/Viewport[0]/Content[0]/Action[4]	scrollable
+3840x1080	3840x1080	shop	PASS	control-reachable	Combat Simulator[0]/Beyblade HUD[87]/Menu screen[1]/Menu panel[0]/Scrollable content[5]/Viewport[0]/Content[0]/Action[5]	scrollable
+3840x1080	3840x1080	shop	PASS	control-reachable	Combat Simulator[0]/Beyblade HUD[87]/Menu screen[1]/Menu panel[0]/Scrollable content[5]/Viewport[0]/Content[0]/Action[6]	scrollable
+3840x1080	3840x1080	shop	PASS	control-reachable	Combat Simulator[0]/Beyblade HUD[87]/Menu screen[1]/Menu panel[0]/Scrollable content[5]/Viewport[0]/Content[0]/Action[7]	scrollable
+3840x1080	3840x1080	shop	PASS	control-reachable	Combat Simulator[0]/Beyblade HUD[87]/Menu screen[1]/Menu panel[0]/Scrollable content[5]/Viewport[0]/Content[0]/Action[8]	scrollable
+3840x1080	3840x1080	shop	PASS	control-reachable	Combat Simulator[0]/Beyblade HUD[87]/Menu screen[1]/Menu panel[0]/Scrollable content[5]/Viewport[0]/Content[0]/Action[9]	scrollable
+3840x1080	3840x1080	shop	PASS	control-reachable	Combat Simulator[0]/Beyblade HUD[87]/Menu screen[1]/Menu panel[0]/Scrollable content[5]/Viewport[0]/Content[0]/Action[10]	scrollable
+3840x1080	3840x1080	shop	PASS	control-reachable	Combat Simulator[0]/Beyblade HUD[87]/Menu screen[1]/Menu panel[0]/Scrollable content[5]/Viewport[0]/Content[0]/Action[11]	scrollable
+3840x1080	3840x1080	shop	PASS	control-reachable	Combat Simulator[0]/Beyblade HUD[87]/Menu screen[1]/Menu panel[0]/Scrollable content[5]/Viewport[0]/Content[0]/Action[12]	scrollable
+3840x1080	3840x1080	shop	PASS	control-reachable	Combat Simulator[0]/Beyblade HUD[87]/Menu screen[1]/Menu panel[0]/Scrollable content[5]/Viewport[0]/Content[0]/Action[13]	scrollable
+3840x1080	3840x1080	shop	PASS	control-reachable	Combat Simulator[0]/Beyblade HUD[87]/Menu screen[1]/Menu panel[0]/Scrollable content[5]/Viewport[0]/Content[0]/Action[14]	scrollable
+3840x1080	3840x1080	shop	PASS	control-reachable	Combat Simulator[0]/Beyblade HUD[87]/Menu screen[1]/Menu panel[0]/Scrollable content[5]/Viewport[0]/Content[0]/Action[15]	scrollable
+3840x1080	3840x1080	shop	PASS	control-reachable	Combat Simulator[0]/Beyblade HUD[87]/Menu screen[1]/Menu panel[0]/Scrollable content[5]/Viewport[0]/Content[0]/Action[16]	scrollable
+3840x1080	3840x1080	shop	PASS	control-reachable	Combat Simulator[0]/Beyblade HUD[87]/Menu screen[1]/Menu panel[0]/Pinned result actions[6]/Action[0]	fixed
+3840x1080	3840x1080	shop	PASS	control-reachable	Combat Simulator[0]/Beyblade HUD[87]/Menu screen[1]/Menu panel[0]/Pinned result actions[6]/Action[1]	fixed
+3840x1080	3840x1080	shop	INFO	screen-complete		controls=18 texts=57 issues=0 safe=(x:0.00, y:0.00, width:3840.00, height:1080.00)
+3840x1080	3840x1080	inventory	PASS	control-reachable	Combat Simulator[0]/Beyblade HUD[87]/Menu screen[1]/Menu panel[0]/Scrollable content[5]/Viewport[0]/Content[0]/Action[1]	scrollable
+3840x1080	3840x1080	inventory	PASS	control-reachable	Combat Simulator[0]/Beyblade HUD[87]/Menu screen[1]/Menu panel[0]/Scrollable content[5]/Viewport[0]/Content[0]/Action[2]	scrollable
+3840x1080	3840x1080	inventory	PASS	control-reachable	Combat Simulator[0]/Beyblade HUD[87]/Menu screen[1]/Menu panel[0]/Scrollable content[5]/Viewport[0]/Content[0]/Action[3]	scrollable
+3840x1080	3840x1080	inventory	PASS	control-reachable	Combat Simulator[0]/Beyblade HUD[87]/Menu screen[1]/Menu panel[0]/Scrollable content[5]/Viewport[0]/Content[0]/Action[4]	scrollable
+3840x1080	3840x1080	inventory	INFO	screen-complete		controls=4 texts=12 issues=0 safe=(x:0.00, y:0.00, width:3840.00, height:1080.00)
+3840x1080	3840x1080	career	PASS	control-reachable	Combat Simulator[0]/Beyblade HUD[87]/Menu screen[1]/Career dashboard[3]/Career featured event[3]/Action[6]	fixed
+3840x1080	3840x1080	career	PASS	control-reachable	Combat Simulator[0]/Beyblade HUD[87]/Menu screen[1]/Career dashboard[3]/Career action center[4]/Action[2]	fixed
+3840x1080	3840x1080	career	PASS	control-reachable	Combat Simulator[0]/Beyblade HUD[87]/Menu screen[1]/Career dashboard[3]/Career action center[4]/Action[3]	fixed
+3840x1080	3840x1080	career	PASS	control-reachable	Combat Simulator[0]/Beyblade HUD[87]/Menu screen[1]/Career dashboard[3]/Career action center[4]/Action[4]	fixed
+3840x1080	3840x1080	career	PASS	control-reachable	Combat Simulator[0]/Beyblade HUD[87]/Menu screen[1]/Career dashboard[3]/Career action center[4]/Action[5]	fixed
+3840x1080	3840x1080	career	PASS	control-reachable	Combat Simulator[0]/Beyblade HUD[87]/Menu screen[1]/Career dashboard[3]/Career action center[4]/Action[6]	fixed
+3840x1080	3840x1080	career	PASS	control-reachable	Combat Simulator[0]/Beyblade HUD[87]/Menu screen[1]/Career dashboard[3]/Career dashboard footer[5]/Action[2]	fixed
+3840x1080	3840x1080	career	FAIL	text-overflow	Combat Simulator[0]/Beyblade HUD[87]/Menu screen[1]/Career dashboard[3]/Career dashboard header[1]/Career dashboard title[2]	local=(1707.38, 44.29) preferred=466.6905x60.81118 text=CAREER CIRCUIT
+3840x1080	3840x1080	career	FAIL	text-overflow	Combat Simulator[0]/Beyblade HUD[87]/Menu screen[1]/Career dashboard[3]/Career action center[4]/Action[2]/Caption[2]	local=(1169.14, 36.80) preferred=245.3661x43.84062 text=Tournaments
+3840x1080	3840x1080	career	FAIL	text-overflow	Combat Simulator[0]/Beyblade HUD[87]/Menu screen[1]/Career dashboard[3]/Career action center[4]/Action[3]/Caption[2]	local=(1169.14, 36.80) preferred=215.6676x43.84062 text=Encounters
+3840x1080	3840x1080	career	FAIL	text-overflow	Combat Simulator[0]/Beyblade HUD[87]/Menu screen[1]/Career dashboard[3]/Career action center[4]/Action[4]/Caption[2]	local=(1169.14, 36.80) preferred=209.3036x43.84062 text=Challenges
+3840x1080	3840x1080	career	INFO	screen-complete		controls=7 texts=33 issues=4 safe=(x:0.00, y:0.00, width:3840.00, height:1080.00)
+3840x1080	3840x1080	tournaments	PASS	control-reachable	Combat Simulator[0]/Beyblade HUD[87]/Menu screen[1]/Career dashboard[3]/Tournament cup directory[2]/Cup card rookie_cup[2]/Action[1]	fixed
+3840x1080	3840x1080	tournaments	PASS	control-reachable	Combat Simulator[0]/Beyblade HUD[87]/Menu screen[1]/Career dashboard[3]/Tournament cup directory[2]/Cup card rift_cup[4]/Action[1]	fixed
+3840x1080	3840x1080	tournaments	PASS	control-reachable	Combat Simulator[0]/Beyblade HUD[87]/Menu screen[1]/Career dashboard[3]/Career dashboard footer[4]/Action[2]	fixed
+3840x1080	3840x1080	tournaments	PASS	control-reachable	Combat Simulator[0]/Beyblade HUD[87]/Menu screen[1]/Career dashboard[3]/Career dashboard footer[4]/Action[3]	fixed
+3840x1080	3840x1080	tournaments	FAIL	text-overflow	Combat Simulator[0]/Beyblade HUD[87]/Menu screen[1]/Career dashboard[3]/Career dashboard header[1]/Career dashboard title[2]	local=(1707.38, 44.29) preferred=624.3753x60.81118 text=TOURNAMENT CIRCUIT
+3840x1080	3840x1080	tournaments	INFO	screen-complete		controls=4 texts=35 issues=1 safe=(x:0.00, y:0.00, width:3840.00, height:1080.00)
+3840x1080	3840x1080	statistics	PASS	control-reachable	Combat Simulator[0]/Beyblade HUD[87]/Menu screen[1]/Menu panel[0]/Scrollable content[5]/Viewport[0]/Content[0]/Action[1]	scrollable
+3840x1080	3840x1080	statistics	PASS	control-reachable	Combat Simulator[0]/Beyblade HUD[87]/Menu screen[1]/Menu panel[0]/Scrollable content[5]/Viewport[0]/Content[0]/Action[2]	scrollable
+3840x1080	3840x1080	statistics	PASS	control-reachable	Combat Simulator[0]/Beyblade HUD[87]/Menu screen[1]/Menu panel[0]/Scrollable content[5]/Viewport[0]/Content[0]/Action[3]	scrollable
+3840x1080	3840x1080	statistics	INFO	screen-complete		controls=3 texts=10 issues=0 safe=(x:0.00, y:0.00, width:3840.00, height:1080.00)
+3840x1080	3840x1080	lab-setup	PASS	control-reachable	Combat Simulator[0]/Beyblade HUD[87]/Menu screen[1]/Menu panel[0]/Scrollable content[5]/Viewport[0]/Content[0]/Action[0]	scrollable
+3840x1080	3840x1080	lab-setup	PASS	control-reachable	Combat Simulator[0]/Beyblade HUD[87]/Menu screen[1]/Menu panel[0]/Scrollable content[5]/Viewport[0]/Content[0]/Action[1]	scrollable
+3840x1080	3840x1080	lab-setup	PASS	control-reachable	Combat Simulator[0]/Beyblade HUD[87]/Menu screen[1]/Menu panel[0]/Scrollable content[5]/Viewport[0]/Content[0]/Action[2]	scrollable
+3840x1080	3840x1080	lab-setup	PASS	control-reachable	Combat Simulator[0]/Beyblade HUD[87]/Menu screen[1]/Menu panel[0]/Scrollable content[5]/Viewport[0]/Content[0]/Action[3]	scrollable
+3840x1080	3840x1080	lab-setup	PASS	control-reachable	Combat Simulator[0]/Beyblade HUD[87]/Menu screen[1]/Menu panel[0]/Scrollable content[5]/Viewport[0]/Content[0]/Action[4]	scrollable
+3840x1080	3840x1080	lab-setup	PASS	control-reachable	Combat Simulator[0]/Beyblade HUD[87]/Menu screen[1]/Menu panel[0]/Scrollable content[5]/Viewport[0]/Content[0]/Action[5]	scrollable
+3840x1080	3840x1080	lab-setup	PASS	control-reachable	Combat Simulator[0]/Beyblade HUD[87]/Menu screen[1]/Menu panel[0]/Scrollable content[5]/Viewport[0]/Content[0]/Action[6]	scrollable
+3840x1080	3840x1080	lab-setup	PASS	control-reachable	Combat Simulator[0]/Beyblade HUD[87]/Menu screen[1]/Menu panel[0]/Scrollable content[5]/Viewport[0]/Content[0]/Action[7]	scrollable
+3840x1080	3840x1080	lab-setup	PASS	control-reachable	Combat Simulator[0]/Beyblade HUD[87]/Menu screen[1]/Menu panel[0]/Scrollable content[5]/Viewport[0]/Content[0]/Action[8]	scrollable
+3840x1080	3840x1080	lab-setup	PASS	control-reachable	Combat Simulator[0]/Beyblade HUD[87]/Menu screen[1]/Menu panel[0]/Scrollable content[5]/Viewport[0]/Content[0]/Action[9]	scrollable
+3840x1080	3840x1080	lab-setup	PASS	control-reachable	Combat Simulator[0]/Beyblade HUD[87]/Menu screen[1]/Menu panel[0]/Scrollable content[5]/Viewport[0]/Content[0]/Action[10]	scrollable
+3840x1080	3840x1080	lab-setup	PASS	control-reachable	Combat Simulator[0]/Beyblade HUD[87]/Menu screen[1]/Menu panel[0]/Scrollable content[5]/Viewport[0]/Content[0]/Action[11]	scrollable
+3840x1080	3840x1080	lab-setup	PASS	control-reachable	Combat Simulator[0]/Beyblade HUD[87]/Menu screen[1]/Menu panel[0]/Scrollable content[5]/Viewport[0]/Content[0]/Action[12]	scrollable
+3840x1080	3840x1080	lab-setup	PASS	control-reachable	Combat Simulator[0]/Beyblade HUD[87]/Menu screen[1]/Menu panel[0]/Scrollable content[5]/Viewport[0]/Content[0]/Action[13]	scrollable
+3840x1080	3840x1080	lab-setup	PASS	control-reachable	Combat Simulator[0]/Beyblade HUD[87]/Menu screen[1]/Menu panel[0]/Scrollable content[5]/Viewport[0]/Content[0]/Action[14]	scrollable
+3840x1080	3840x1080	lab-setup	PASS	control-reachable	Combat Simulator[0]/Beyblade HUD[87]/Menu screen[1]/Menu panel[0]/Scrollable content[5]/Viewport[0]/Content[0]/Action[15]	scrollable
+3840x1080	3840x1080	lab-setup	PASS	control-reachable	Combat Simulator[0]/Beyblade HUD[87]/Menu screen[1]/Menu panel[0]/Scrollable content[5]/Viewport[0]/Content[0]/Action[16]	scrollable
+3840x1080	3840x1080	lab-setup	PASS	control-reachable	Combat Simulator[0]/Beyblade HUD[87]/Menu screen[1]/Menu panel[0]/Scrollable content[5]/Viewport[0]/Content[0]/Action[17]	scrollable
+3840x1080	3840x1080	lab-setup	PASS	control-reachable	Combat Simulator[0]/Beyblade HUD[87]/Menu screen[1]/Menu panel[0]/Scrollable content[5]/Viewport[0]/Content[0]/Action[18]	scrollable
+3840x1080	3840x1080	lab-setup	PASS	control-reachable	Combat Simulator[0]/Beyblade HUD[87]/Menu screen[1]/Menu panel[0]/Scrollable content[5]/Viewport[0]/Content[0]/Action[19]	scrollable
+3840x1080	3840x1080	lab-setup	PASS	control-reachable	Combat Simulator[0]/Beyblade HUD[87]/Menu screen[1]/Menu panel[0]/Scrollable content[5]/Viewport[0]/Content[0]/Action[20]	scrollable
+3840x1080	3840x1080	lab-setup	PASS	control-reachable	Combat Simulator[0]/Beyblade HUD[87]/Menu screen[1]/Menu panel[0]/Scrollable content[5]/Viewport[0]/Content[0]/Action[21]	scrollable
+3840x1080	3840x1080	lab-setup	PASS	control-reachable	Combat Simulator[0]/Beyblade HUD[87]/Menu screen[1]/Menu panel[0]/Scrollable content[5]/Viewport[0]/Content[0]/Action[22]	scrollable
+3840x1080	3840x1080	lab-setup	PASS	control-reachable	Combat Simulator[0]/Beyblade HUD[87]/Menu screen[1]/Menu panel[0]/Scrollable content[5]/Viewport[0]/Content[0]/Action[23]	scrollable
+3840x1080	3840x1080	lab-setup	PASS	control-reachable	Combat Simulator[0]/Beyblade HUD[87]/Menu screen[1]/Menu panel[0]/Scrollable content[5]/Viewport[0]/Content[0]/Action[24]	scrollable
+3840x1080	3840x1080	lab-setup	PASS	control-reachable	Combat Simulator[0]/Beyblade HUD[87]/Menu screen[1]/Menu panel[0]/Scrollable content[5]/Viewport[0]/Content[0]/Action[25]	scrollable
+3840x1080	3840x1080	lab-setup	PASS	control-reachable	Combat Simulator[0]/Beyblade HUD[87]/Menu screen[1]/Menu panel[0]/Scrollable content[5]/Viewport[0]/Content[0]/Action[26]	scrollable
+3840x1080	3840x1080	lab-setup	PASS	control-reachable	Combat Simulator[0]/Beyblade HUD[87]/Menu screen[1]/Menu panel[0]/Scrollable content[5]/Viewport[0]/Content[0]/Action[27]	scrollable
+3840x1080	3840x1080	lab-setup	PASS	control-reachable	Combat Simulator[0]/Beyblade HUD[87]/Menu screen[1]/Menu panel[0]/Scrollable content[5]/Viewport[0]/Content[0]/Action[28]	scrollable
+3840x1080	3840x1080	lab-setup	PASS	control-reachable	Combat Simulator[0]/Beyblade HUD[87]/Menu screen[1]/Menu panel[0]/Pinned result actions[6]/Action[0]	fixed
+3840x1080	3840x1080	lab-setup	PASS	control-reachable	Combat Simulator[0]/Beyblade HUD[87]/Menu screen[1]/Menu panel[0]/Pinned result actions[6]/Action[1]	fixed
+3840x1080	3840x1080	lab-setup	PASS	control-reachable	Combat Simulator[0]/Beyblade HUD[87]/Menu screen[1]/Menu panel[0]/Lab navigation[9]/Lab jump[0]	fixed
+3840x1080	3840x1080	lab-setup	PASS	control-reachable	Combat Simulator[0]/Beyblade HUD[87]/Menu screen[1]/Menu panel[0]/Lab navigation[9]/Lab jump[1]	fixed
+3840x1080	3840x1080	lab-setup	PASS	control-reachable	Combat Simulator[0]/Beyblade HUD[87]/Menu screen[1]/Menu panel[0]/Lab navigation[9]/Lab jump[2]	fixed
+3840x1080	3840x1080	lab-setup	PASS	control-reachable	Combat Simulator[0]/Beyblade HUD[87]/Menu screen[1]/Menu panel[0]/Lab navigation[9]/Lab jump[3]	fixed
+3840x1080	3840x1080	lab-setup	INFO	screen-complete		controls=35 texts=74 issues=0 safe=(x:0.00, y:0.00, width:3840.00, height:1080.00)
+3840x1080	3840x1080	online-capacity-8	PASS	control-reachable	Combat Simulator[0]/Beyblade HUD[87]/Menu screen[1]/Menu panel[0]/Scrollable content[5]/Viewport[0]/Content[0]/Action[1]	scrollable
+3840x1080	3840x1080	online-capacity-8	PASS	control-reachable	Combat Simulator[0]/Beyblade HUD[87]/Menu screen[1]/Menu panel[0]/Scrollable content[5]/Viewport[0]/Content[0]/Action[2]	scrollable
+3840x1080	3840x1080	online-capacity-8	PASS	control-reachable	Combat Simulator[0]/Beyblade HUD[87]/Menu screen[1]/Menu panel[0]/Scrollable content[5]/Viewport[0]/Content[0]/Action[3]	scrollable
+3840x1080	3840x1080	online-capacity-8	PASS	control-reachable	Combat Simulator[0]/Beyblade HUD[87]/Menu screen[1]/Menu panel[0]/Scrollable content[5]/Viewport[0]/Content[0]/Action[4]	scrollable
+3840x1080	3840x1080	online-capacity-8	PASS	control-reachable	Combat Simulator[0]/Beyblade HUD[87]/Menu screen[1]/Menu panel[0]/Scrollable content[5]/Viewport[0]/Content[0]/Action[5]	scrollable
+3840x1080	3840x1080	online-capacity-8	PASS	control-reachable	Combat Simulator[0]/Beyblade HUD[87]/Menu screen[1]/Menu panel[0]/Scrollable content[5]/Viewport[0]/Content[0]/Action[6]	scrollable
+3840x1080	3840x1080	online-capacity-8	PASS	control-reachable	Combat Simulator[0]/Beyblade HUD[87]/Menu screen[1]/Menu panel[0]/Scrollable content[5]/Viewport[0]/Content[0]/Action[7]	scrollable
+3840x1080	3840x1080	online-capacity-8	PASS	control-reachable	Combat Simulator[0]/Beyblade HUD[87]/Menu screen[1]/Menu panel[0]/Scrollable content[5]/Viewport[0]/Content[0]/Action[8]	scrollable
+3840x1080	3840x1080	online-capacity-8	INFO	screen-complete		controls=8 texts=20 issues=0 safe=(x:0.00, y:0.00, width:3840.00, height:1080.00)
+3840x1080	3840x1080	online-capacity-8	UNVERIFIED	connected-roster		Disconnected lobby only; actual connected roster requires independent Photon clients.
+3840x1080	3840x1080	setup-2	PASS	control-reachable	Combat Simulator[0]/Beyblade HUD[87]/Menu screen[1]/Menu panel[0]/Scrollable content[5]/Viewport[0]/Content[0]/Action[1]	scrollable
+3840x1080	3840x1080	setup-2	PASS	control-reachable	Combat Simulator[0]/Beyblade HUD[87]/Menu screen[1]/Menu panel[0]/Scrollable content[5]/Viewport[0]/Content[0]/Action[2]	scrollable
+3840x1080	3840x1080	setup-2	PASS	control-reachable	Combat Simulator[0]/Beyblade HUD[87]/Menu screen[1]/Menu panel[0]/Scrollable content[5]/Viewport[0]/Content[0]/Action[3]	scrollable
+3840x1080	3840x1080	setup-2	PASS	control-reachable	Combat Simulator[0]/Beyblade HUD[87]/Menu screen[1]/Menu panel[0]/Scrollable content[5]/Viewport[0]/Content[0]/Action[4]	scrollable
+3840x1080	3840x1080	setup-2	PASS	control-reachable	Combat Simulator[0]/Beyblade HUD[87]/Menu screen[1]/Menu panel[0]/Scrollable content[5]/Viewport[0]/Content[0]/Action[5]	scrollable
+3840x1080	3840x1080	setup-2	PASS	control-reachable	Combat Simulator[0]/Beyblade HUD[87]/Menu screen[1]/Menu panel[0]/Scrollable content[5]/Viewport[0]/Content[0]/Action[6]	scrollable
+3840x1080	3840x1080	setup-2	PASS	control-reachable	Combat Simulator[0]/Beyblade HUD[87]/Menu screen[1]/Menu panel[0]/Scrollable content[5]/Viewport[0]/Content[0]/Action[7]	scrollable
+3840x1080	3840x1080	setup-2	PASS	control-reachable	Combat Simulator[0]/Beyblade HUD[87]/Menu screen[1]/Menu panel[0]/Scrollable content[5]/Viewport[0]/Content[0]/Action[8]	scrollable
+3840x1080	3840x1080	setup-2	PASS	control-reachable	Combat Simulator[0]/Beyblade HUD[87]/Menu screen[1]/Menu panel[0]/Pinned result actions[6]/Action[0]	fixed
+3840x1080	3840x1080	setup-2	PASS	control-reachable	Combat Simulator[0]/Beyblade HUD[87]/Menu screen[1]/Menu panel[0]/Pinned result actions[6]/Action[1]	fixed
+3840x1080	3840x1080	setup-2	INFO	screen-complete		controls=10 texts=26 issues=0 safe=(x:0.00, y:0.00, width:3840.00, height:1080.00)
+3840x1080	3840x1080	stadium	PASS	control-reachable	Combat Simulator[0]/Beyblade HUD[87]/Menu screen[1]/Menu panel[0]/Scrollable content[5]/Viewport[0]/Content[0]/Action[1]	scrollable
+3840x1080	3840x1080	stadium	PASS	control-reachable	Combat Simulator[0]/Beyblade HUD[87]/Menu screen[1]/Menu panel[0]/Scrollable content[5]/Viewport[0]/Content[0]/Action[2]	scrollable
+3840x1080	3840x1080	stadium	PASS	control-reachable	Combat Simulator[0]/Beyblade HUD[87]/Menu screen[1]/Menu panel[0]/Scrollable content[5]/Viewport[0]/Content[0]/Action[3]	scrollable
+3840x1080	3840x1080	stadium	PASS	control-reachable	Combat Simulator[0]/Beyblade HUD[87]/Menu screen[1]/Menu panel[0]/Scrollable content[5]/Viewport[0]/Content[0]/Action[4]	scrollable
+3840x1080	3840x1080	stadium	PASS	control-reachable	Combat Simulator[0]/Beyblade HUD[87]/Menu screen[1]/Menu panel[0]/Scrollable content[5]/Viewport[0]/Content[0]/Action[5]	scrollable
+3840x1080	3840x1080	stadium	PASS	control-reachable	Combat Simulator[0]/Beyblade HUD[87]/Menu screen[1]/Menu panel[0]/Pinned result actions[6]/Action[0]	fixed
+3840x1080	3840x1080	stadium	INFO	screen-complete		controls=6 texts=17 issues=0 safe=(x:0.00, y:0.00, width:3840.00, height:1080.00)
+3840x1080	3840x1080	intro	PASS	control-reachable	Combat Simulator[0]/Beyblade HUD[87]/Menu screen[1]/Menu panel[0]/Scrollable content[5]/Viewport[0]/Content[0]/Action[1]	scrollable
+3840x1080	3840x1080	intro	PASS	control-reachable	Combat Simulator[0]/Beyblade HUD[87]/Menu screen[1]/Menu panel[0]/Scrollable content[5]/Viewport[0]/Content[0]/Action[2]	scrollable
+3840x1080	3840x1080	intro	PASS	control-reachable	Combat Simulator[0]/Beyblade HUD[87]/Menu screen[1]/Menu panel[0]/Pinned result actions[6]/Action[0]	fixed
+3840x1080	3840x1080	intro	FAIL	text-overflow	Combat Simulator[0]/Arena Presentation[91]/Match cinematic noninteractive overlay[39]/Announcement[0]/Announcement headline[4]	local=(619.09, 30.79) preferred=273.6503x43.84062 text=MATCH INTRO
+3840x1080	3840x1080	intro	INFO	screen-complete		controls=3 texts=12 issues=1 safe=(x:0.00, y:0.00, width:3840.00, height:1080.00)
+3840x1080	3840x1080	launch	PASS	control-reachable	Combat Simulator[0]/Beyblade HUD[87]/Launch screen[3]/Launch console[0]/Execute launch[10]	fixed
+3840x1080	3840x1080	launch	FAIL	text-overflow	Combat Simulator[0]/Beyblade HUD[87]/Launch screen[3]/Launch console[0]/Title[2]	local=(2120.23, 42.00) preferred=550.1291x46.66905 text=LAUNCH / BELOW TARGET
+3840x1080	3840x1080	launch	FAIL	text-overflow	Combat Simulator[0]/Arena Presentation[91]/Match cinematic noninteractive overlay[39]/Announcement[0]/Announcement headline[4]	local=(757.57, 39.86) preferred=174.6554x55.15433 text=READY
+3840x1080	3840x1080	launch	FAIL	text-overflow	Combat Simulator[0]/Arena Presentation[91]/Match cinematic noninteractive overlay[39]/Announcement[0]/Announcement detail[5]	local=(757.57, 21.31) preferred=328.0976x29.69848 text=PREPARE YOUR LAUNCH
+3840x1080	3840x1080	launch	INFO	screen-complete		controls=1 texts=9 issues=3 safe=(x:0.00, y:0.00, width:3840.00, height:1080.00)
+3840x1080	3840x1080	battle-2	PASS	control-reachable	Combat Simulator[0]/Beyblade HUD[87]/Battle screen[2]/Battle action dock[4]/Battle action[0]	fixed
+3840x1080	3840x1080	battle-2	PASS	control-reachable	Combat Simulator[0]/Beyblade HUD[87]/Battle screen[2]/Battle action dock[4]/Battle action[1]	fixed
+3840x1080	3840x1080	battle-2	PASS	control-reachable	Combat Simulator[0]/Beyblade HUD[87]/Battle screen[2]/Battle action dock[4]/Battle action[2]	fixed
+3840x1080	3840x1080	battle-2	FAIL	text-overflow	Combat Simulator[0]/Beyblade HUD[87]/Battle screen[2]/PLAYER 01[0]/Identity[2]	local=(525.65, 29.00) preferred=166.1701x33.94113 text=PLAYER 01
+3840x1080	3840x1080	battle-2	FAIL	text-overflow	Combat Simulator[0]/Beyblade HUD[87]/Battle screen[2]/PLAYER 01[0]/Spin speed[3]	local=(960.66, 41.00) preferred=236.8808x53.03301 text=7,312 RPM
+3840x1080	3840x1080	battle-2	FAIL	text-overflow	Combat Simulator[0]/Beyblade HUD[87]/Battle screen[2]/OPPONENT 02[1]/Identity[2]	local=(525.65, 29.00) preferred=212.8391x33.94113 text=OPPONENT 02
+3840x1080	3840x1080	battle-2	FAIL	text-overflow	Combat Simulator[0]/Beyblade HUD[87]/Battle screen[2]/OPPONENT 02[1]/Spin speed[3]	local=(960.66, 41.00) preferred=236.8808x53.03301 text=6,568 RPM
+3840x1080	3840x1080	battle-2	FAIL	text-overflow	Combat Simulator[0]/Beyblade HUD[87]/Battle screen[2]/Match clock[2]/Time[1]	local=(426.45, 46.20) preferred=120.2082x53.03301 text=00:00
+3840x1080	3840x1080	battle-2	FAIL	text-overflow	Combat Simulator[0]/Beyblade HUD[87]/Battle screen[2]/Live keyboard navigation[5]/Keyboard hint[0]	local=(2389.46, 22.00) preferred=738.9266x26.16295 text=Tab / Shift+Tab: choose action   •   Ctrl+Tab: activate focused action
+3840x1080	3840x1080	battle-2	FAIL	text-overflow	Combat Simulator[0]/Arena Presentation[91]/Match cinematic noninteractive overlay[39]/Announcement[0]/Announcement headline[4]	local=(757.57, 39.86) preferred=92.63099x55.15433 text=GO!
+3840x1080	3840x1080	battle-2	FAIL	text-overflow	Combat Simulator[0]/Arena Presentation[91]/Match cinematic noninteractive overlay[39]/Announcement[0]/Announcement detail[5]	local=(757.57, 21.31) preferred=160.5132x29.69848 text=MATCH LIVE
+3840x1080	3840x1080	battle-2	INFO	screen-complete		controls=3 texts=26 issues=8 safe=(x:0.00, y:0.00, width:3840.00, height:1080.00)
+3840x1080	3840x1080	telemetry-2	PASS	control-reachable	Combat Simulator[0]/Beyblade HUD[87]/Battle screen[2]/Battle action dock[4]/Battle action[0]	fixed
+3840x1080	3840x1080	telemetry-2	PASS	control-reachable	Combat Simulator[0]/Beyblade HUD[87]/Battle screen[2]/Battle action dock[4]/Battle action[1]	fixed
+3840x1080	3840x1080	telemetry-2	PASS	control-reachable	Combat Simulator[0]/Beyblade HUD[87]/Battle screen[2]/Battle action dock[4]/Battle action[2]	fixed
+3840x1080	3840x1080	telemetry-2	FAIL	text-overflow	Combat Simulator[0]/Beyblade HUD[87]/Battle screen[2]/Match clock[2]/Time[1]	local=(426.45, 46.20) preferred=120.2082x53.03301 text=00:00
+3840x1080	3840x1080	telemetry-2	FAIL	text-overflow	Combat Simulator[0]/Beyblade HUD[87]/Battle screen[2]/Live keyboard navigation[5]/Keyboard hint[0]	local=(2389.46, 22.00) preferred=738.9266x26.16295 text=Tab / Shift+Tab: choose action   •   Ctrl+Tab: activate focused action
+3840x1080	3840x1080	telemetry-2	FAIL	text-overflow	Combat Simulator[0]/Beyblade HUD[87]/Battle screen[2]/Competitor roster[7]/Competitor 1[2]/Identity[1]	local=(581.36, 23.99) preferred=306.8843x32.52691 text=01  YOU / Ember Talon
+3840x1080	3840x1080	telemetry-2	FAIL	text-overflow	Combat Simulator[0]/Beyblade HUD[87]/Battle screen[2]/Competitor roster[7]/Competitor 1[2]/RPM[2]	local=(581.36, 28.99) preferred=173.2412x38.18377 text=7,304 RPM
+3840x1080	3840x1080	telemetry-2	FAIL	text-overflow	Combat Simulator[0]/Beyblade HUD[87]/Battle screen[2]/Competitor roster[7]/Competitor 1[2]/Stability and stress[3]	local=(581.36, 24.53) preferred=272.9432x28.99138 text=STB 89%  /  BURST 0%
+3840x1080	3840x1080	telemetry-2	FAIL	text-overflow	Combat Simulator[0]/Beyblade HUD[87]/Battle screen[2]/Competitor roster[7]/Competitor 1[2]/Telemetry[6]	local=(581.36, 24.64) preferred=317.4909x30.40559 text=-56 RPM/s | 0.000 Ns | 0s
+3840x1080	3840x1080	telemetry-2	FAIL	text-overflow	Combat Simulator[0]/Beyblade HUD[87]/Battle screen[2]/Competitor roster[7]/Competitor 2[3]/Identity[1]	local=(581.36, 23.99) preferred=199.4041x32.52691 text=02  Aegis Ring
+3840x1080	3840x1080	telemetry-2	FAIL	text-overflow	Combat Simulator[0]/Beyblade HUD[87]/Battle screen[2]/Competitor roster[7]/Competitor 2[3]/RPM[2]	local=(581.36, 28.99) preferred=173.2412x38.18377 text=6,563 RPM
+3840x1080	3840x1080	telemetry-2	FAIL	text-overflow	Combat Simulator[0]/Beyblade HUD[87]/Battle screen[2]/Competitor roster[7]/Competitor 2[3]/Stability and stress[3]	local=(581.36, 24.53) preferred=272.9432x28.99138 text=STB 92%  /  BURST 0%
+3840x1080	3840x1080	telemetry-2	FAIL	text-overflow	Combat Simulator[0]/Beyblade HUD[87]/Battle screen[2]/Competitor roster[7]/Competitor 2[3]/Telemetry[6]	local=(581.36, 24.64) preferred=317.4909x30.40559 text=-33 RPM/s | 0.000 Ns | 0s
+3840x1080	3840x1080	telemetry-2	FAIL	text-overflow	Combat Simulator[0]/Arena Presentation[91]/Match cinematic noninteractive overlay[39]/Announcement[0]/Announcement headline[4]	local=(757.57, 39.86) preferred=92.63099x55.15433 text=GO!
+3840x1080	3840x1080	telemetry-2	FAIL	text-overflow	Combat Simulator[0]/Arena Presentation[91]/Match cinematic noninteractive overlay[39]/Announcement[0]/Announcement detail[5]	local=(757.57, 21.31) preferred=160.5132x29.69848 text=MATCH LIVE
+3840x1080	3840x1080	telemetry-2	INFO	screen-complete		controls=3 texts=21 issues=12 safe=(x:0.00, y:0.00, width:3840.00, height:1080.00)
+3840x1080	3840x1080	result-2	PASS	control-reachable	Combat Simulator[0]/Beyblade HUD[87]/Menu screen[1]/Menu panel[1]/Pinned result actions[6]/Action[0]	fixed
+3840x1080	3840x1080	result-2	PASS	control-reachable	Combat Simulator[0]/Beyblade HUD[87]/Menu screen[1]/Menu panel[1]/Pinned result actions[6]/Action[1]	fixed
+3840x1080	3840x1080	result-2	PASS	control-reachable	Combat Simulator[0]/Beyblade HUD[87]/Menu screen[1]/Menu panel[1]/Pinned result actions[6]/Action[2]	fixed
+3840x1080	3840x1080	result-2	PASS	control-reachable	Combat Simulator[0]/Beyblade HUD[87]/Menu screen[1]/Menu panel[1]/Pinned result actions[6]/Action[3]	fixed
+3840x1080	3840x1080	result-2	PASS	control-reachable	Combat Simulator[0]/Beyblade HUD[87]/Menu screen[1]/Menu panel[1]/Pinned result actions[6]/Action[4]	fixed
+3840x1080	3840x1080	result-2	PASS	control-reachable	Combat Simulator[0]/Beyblade HUD[87]/Menu screen[1]/Menu panel[1]/Pinned result actions[6]/Action[5]	fixed
+3840x1080	3840x1080	result-2	PASS	control-reachable	Combat Simulator[0]/Beyblade HUD[87]/Menu screen[1]/Menu panel[1]/Inspect arena action[8]	fixed
+3840x1080	3840x1080	result-2	FAIL	text-overflow	Combat Simulator[0]/Beyblade HUD[87]/Menu screen[1]/Terminal arena showcase[0]/Terminal shot caption[2]/Actual outcome[2]	local=(899.30, 35.55) preferred=175.3625x48.79037 text=DEFEAT
+3840x1080	3840x1080	result-2	FAIL	text-overflow	Combat Simulator[0]/Arena Presentation[91]/Match cinematic noninteractive overlay[39]/Announcement[0]/Announcement headline[4]	local=(619.09, 30.79) preferred=156.9777x43.84062 text=DEFEAT
+3840x1080	3840x1080	result-2	INFO	screen-complete		controls=7 texts=36 issues=2 safe=(x:0.00, y:0.00, width:3840.00, height:1080.00)
+3840x1080	3840x1080	analytics-2	PASS	control-reachable	Combat Simulator[0]/Beyblade HUD[87]/Menu screen[1]/Menu panel[1]/Scrollable content[5]/Viewport[0]/Content[0]/Action[1]	scrollable
+3840x1080	3840x1080	analytics-2	PASS	control-reachable	Combat Simulator[0]/Beyblade HUD[87]/Menu screen[1]/Menu panel[1]/Scrollable content[5]/Viewport[0]/Content[0]/Action[2]	scrollable
+3840x1080	3840x1080	analytics-2	PASS	control-reachable	Combat Simulator[0]/Beyblade HUD[87]/Menu screen[1]/Menu panel[1]/Scrollable content[5]/Viewport[0]/Content[0]/Action[3]	scrollable
+3840x1080	3840x1080	analytics-2	FAIL	text-overflow	Combat Simulator[0]/Arena Presentation[91]/Match cinematic noninteractive overlay[39]/Announcement[0]/Announcement headline[4]	local=(619.09, 30.79) preferred=156.9777x43.84062 text=DEFEAT
+3840x1080	3840x1080	analytics-2	INFO	screen-complete		controls=3 texts=12 issues=1 safe=(x:0.00, y:0.00, width:3840.00, height:1080.00)
+3840x1080	3840x1080	replay-paused-2	PASS	control-reachable	Combat Simulator[0]/Beyblade HUD[87]/Battle screen[2]/Battle action dock[4]/Battle action[0]	fixed
+3840x1080	3840x1080	replay-paused-2	PASS	control-reachable	Combat Simulator[0]/Beyblade HUD[87]/Battle screen[2]/Battle action dock[4]/Battle action[1]	fixed
+3840x1080	3840x1080	replay-paused-2	PASS	control-reachable	Combat Simulator[0]/Beyblade HUD[87]/Battle screen[2]/Battle action dock[4]/Battle action[2]	fixed
+3840x1080	3840x1080	replay-paused-2	PASS	control-reachable	Combat Simulator[0]/Beyblade HUD[87]/Battle screen[2]/Battle action dock[4]/Battle action[3]	fixed
+3840x1080	3840x1080	replay-paused-2	PASS	control-reachable	Combat Simulator[0]/Beyblade HUD[87]/Battle screen[2]/Battle action dock[4]/Battle action[4]	fixed
+3840x1080	3840x1080	replay-paused-2	PASS	control-reachable	Combat Simulator[0]/Beyblade HUD[87]/Battle screen[2]/Battle action dock[4]/Battle action[5]	fixed
+3840x1080	3840x1080	replay-paused-2	PASS	control-reachable	Combat Simulator[0]/Beyblade HUD[87]/Battle screen[2]/Battle action dock[4]/Battle action[6]	fixed
+3840x1080	3840x1080	replay-paused-2	PASS	control-reachable	Combat Simulator[0]/Beyblade HUD[87]/Battle screen[2]/Battle action dock[4]/Battle action[7]	fixed
+3840x1080	3840x1080	replay-paused-2	FAIL	text-overflow	Combat Simulator[0]/Beyblade HUD[87]/Battle screen[2]/PLAYER 01[0]/Identity[2]	local=(525.65, 29.00) preferred=166.1701x33.94113 text=PLAYER 01
+3840x1080	3840x1080	replay-paused-2	FAIL	text-overflow	Combat Simulator[0]/Beyblade HUD[87]/Battle screen[2]/PLAYER 01[0]/Spin speed[3]	local=(960.66, 41.00) preferred=236.8808x53.03301 text=7,299 RPM
+3840x1080	3840x1080	replay-paused-2	FAIL	text-overflow	Combat Simulator[0]/Beyblade HUD[87]/Battle screen[2]/OPPONENT 02[1]/Identity[2]	local=(525.65, 29.00) preferred=212.8391x33.94113 text=OPPONENT 02
+3840x1080	3840x1080	replay-paused-2	FAIL	text-overflow	Combat Simulator[0]/Beyblade HUD[87]/Battle screen[2]/OPPONENT 02[1]/Spin speed[3]	local=(960.66, 41.00) preferred=236.8808x53.03301 text=6,553 RPM
+3840x1080	3840x1080	replay-paused-2	FAIL	text-overflow	Combat Simulator[0]/Beyblade HUD[87]/Battle screen[2]/Match clock[2]/Time[1]	local=(426.45, 46.20) preferred=120.2082x53.03301 text=00:00
+3840x1080	3840x1080	replay-paused-2	FAIL	text-overflow	Combat Simulator[0]/Beyblade HUD[87]/Battle screen[2]/Live keyboard navigation[5]/Keyboard hint[0]	local=(2389.46, 22.00) preferred=738.9266x26.16295 text=Tab / Shift+Tab: choose action   •   Ctrl+Tab: activate focused action
+3840x1080	3840x1080	replay-paused-2	INFO	screen-complete		controls=8 texts=26 issues=6 safe=(x:0.00, y:0.00, width:3840.00, height:1080.00)
+3840x1080	3840x1080	setup-4	PASS	control-reachable	Combat Simulator[0]/Beyblade HUD[87]/Menu screen[1]/Menu panel[1]/Scrollable content[5]/Viewport[0]/Content[0]/Action[1]	scrollable
+3840x1080	3840x1080	setup-4	PASS	control-reachable	Combat Simulator[0]/Beyblade HUD[87]/Menu screen[1]/Menu panel[1]/Scrollable content[5]/Viewport[0]/Content[0]/Action[2]	scrollable
+3840x1080	3840x1080	setup-4	PASS	control-reachable	Combat Simulator[0]/Beyblade HUD[87]/Menu screen[1]/Menu panel[1]/Scrollable content[5]/Viewport[0]/Content[0]/Action[3]	scrollable
+3840x1080	3840x1080	setup-4	PASS	control-reachable	Combat Simulator[0]/Beyblade HUD[87]/Menu screen[1]/Menu panel[1]/Scrollable content[5]/Viewport[0]/Content[0]/Action[4]	scrollable
+3840x1080	3840x1080	setup-4	PASS	control-reachable	Combat Simulator[0]/Beyblade HUD[87]/Menu screen[1]/Menu panel[1]/Scrollable content[5]/Viewport[0]/Content[0]/Action[5]	scrollable
+3840x1080	3840x1080	setup-4	PASS	control-reachable	Combat Simulator[0]/Beyblade HUD[87]/Menu screen[1]/Menu panel[1]/Scrollable content[5]/Viewport[0]/Content[0]/Action[6]	scrollable
+3840x1080	3840x1080	setup-4	PASS	control-reachable	Combat Simulator[0]/Beyblade HUD[87]/Menu screen[1]/Menu panel[1]/Scrollable content[5]/Viewport[0]/Content[0]/Action[7]	scrollable
+3840x1080	3840x1080	setup-4	PASS	control-reachable	Combat Simulator[0]/Beyblade HUD[87]/Menu screen[1]/Menu panel[1]/Scrollable content[5]/Viewport[0]/Content[0]/Action[8]	scrollable
+3840x1080	3840x1080	setup-4	PASS	control-reachable	Combat Simulator[0]/Beyblade HUD[87]/Menu screen[1]/Menu panel[1]/Pinned result actions[6]/Action[0]	fixed
+3840x1080	3840x1080	setup-4	PASS	control-reachable	Combat Simulator[0]/Beyblade HUD[87]/Menu screen[1]/Menu panel[1]/Pinned result actions[6]/Action[1]	fixed
+3840x1080	3840x1080	setup-4	INFO	screen-complete		controls=10 texts=26 issues=0 safe=(x:0.00, y:0.00, width:3840.00, height:1080.00)
+3840x1080	3840x1080	battle-4	PASS	control-reachable	Combat Simulator[0]/Beyblade HUD[87]/Battle screen[2]/Battle action dock[4]/Battle action[0]	fixed
+3840x1080	3840x1080	battle-4	PASS	control-reachable	Combat Simulator[0]/Beyblade HUD[87]/Battle screen[2]/Battle action dock[4]/Battle action[1]	fixed
+3840x1080	3840x1080	battle-4	PASS	control-reachable	Combat Simulator[0]/Beyblade HUD[87]/Battle screen[2]/Battle action dock[4]/Battle action[2]	fixed
+3840x1080	3840x1080	battle-4	FAIL	text-overflow	Combat Simulator[0]/Beyblade HUD[87]/Battle screen[2]/Match clock[2]/Time[1]	local=(426.45, 46.20) preferred=120.2082x53.03301 text=00:00
+3840x1080	3840x1080	battle-4	FAIL	text-overflow	Combat Simulator[0]/Beyblade HUD[87]/Battle screen[2]/Live keyboard navigation[5]/Keyboard hint[0]	local=(2389.46, 22.00) preferred=738.9266x26.16295 text=Tab / Shift+Tab: choose action   •   Ctrl+Tab: activate focused action
+3840x1080	3840x1080	battle-4	FAIL	text-overflow	Combat Simulator[0]/Beyblade HUD[87]/Battle screen[2]/Competitor roster[7]/Competitor 1[2]/Identity[1]	local=(581.36, 23.99) preferred=306.8843x32.52691 text=01  YOU / Ember Talon
+3840x1080	3840x1080	battle-4	FAIL	text-overflow	Combat Simulator[0]/Beyblade HUD[87]/Battle screen[2]/Competitor roster[7]/Competitor 1[2]/RPM[2]	local=(581.36, 28.99) preferred=173.2412x38.18377 text=7,315 RPM
+3840x1080	3840x1080	battle-4	FAIL	text-overflow	Combat Simulator[0]/Beyblade HUD[87]/Battle screen[2]/Competitor roster[7]/Competitor 1[2]/Stability and stress[3]	local=(581.36, 24.53) preferred=272.9432x28.99138 text=STB 89%  /  BURST 0%
+3840x1080	3840x1080	battle-4	FAIL	text-overflow	Combat Simulator[0]/Beyblade HUD[87]/Battle screen[2]/Competitor roster[7]/Competitor 2[3]/Identity[1]	local=(581.36, 23.99) preferred=199.4041x32.52691 text=02  Aegis Ring
+3840x1080	3840x1080	battle-4	FAIL	text-overflow	Combat Simulator[0]/Beyblade HUD[87]/Battle screen[2]/Competitor roster[7]/Competitor 2[3]/RPM[2]	local=(581.36, 28.99) preferred=173.2412x38.18377 text=6,560 RPM
+3840x1080	3840x1080	battle-4	FAIL	text-overflow	Combat Simulator[0]/Beyblade HUD[87]/Battle screen[2]/Competitor roster[7]/Competitor 2[3]/Stability and stress[3]	local=(581.36, 24.53) preferred=272.9432x28.99138 text=STB 93%  /  BURST 0%
+3840x1080	3840x1080	battle-4	FAIL	text-overflow	Combat Simulator[0]/Beyblade HUD[87]/Battle screen[2]/Competitor roster[7]/Competitor 3[4]/Identity[1]	local=(581.36, 23.99) preferred=199.4041x32.52691 text=03  Aegis Ring
+3840x1080	3840x1080	battle-4	FAIL	text-overflow	Combat Simulator[0]/Beyblade HUD[87]/Battle screen[2]/Competitor roster[7]/Competitor 3[4]/RPM[2]	local=(581.36, 28.99) preferred=173.2412x38.18377 text=6,664 RPM
+3840x1080	3840x1080	battle-4	FAIL	text-overflow	Combat Simulator[0]/Beyblade HUD[87]/Battle screen[2]/Competitor roster[7]/Competitor 3[4]/Stability and stress[3]	local=(581.36, 24.53) preferred=272.9432x28.99138 text=STB 84%  /  BURST 0%
+3840x1080	3840x1080	battle-4	FAIL	text-overflow	Combat Simulator[0]/Beyblade HUD[87]/Battle screen[2]/Competitor roster[7]/Competitor 4[5]/Identity[1]	local=(581.36, 23.99) preferred=215.6676x32.52691 text=04  Zephyr Halo
+3840x1080	3840x1080	battle-4	FAIL	text-overflow	Combat Simulator[0]/Beyblade HUD[87]/Battle screen[2]/Competitor roster[7]/Competitor 4[5]/RPM[2]	local=(581.36, 28.99) preferred=173.2412x38.18377 text=7,641 RPM
+3840x1080	3840x1080	battle-4	FAIL	text-overflow	Combat Simulator[0]/Beyblade HUD[87]/Battle screen[2]/Competitor roster[7]/Competitor 4[5]/Stability and stress[3]	local=(581.36, 24.53) preferred=272.9432x28.99138 text=STB 87%  /  BURST 0%
+3840x1080	3840x1080	battle-4	FAIL	text-overflow	Combat Simulator[0]/Arena Presentation[92]/Match cinematic noninteractive overlay[39]/Announcement[0]/Announcement headline[4]	local=(757.57, 39.86) preferred=92.63099x55.15433 text=GO!
+3840x1080	3840x1080	battle-4	FAIL	text-overflow	Combat Simulator[0]/Arena Presentation[92]/Match cinematic noninteractive overlay[39]/Announcement[0]/Announcement detail[5]	local=(757.57, 21.31) preferred=160.5132x29.69848 text=MATCH LIVE
+3840x1080	3840x1080	battle-4	INFO	screen-complete		controls=3 texts=25 issues=16 safe=(x:0.00, y:0.00, width:3840.00, height:1080.00)
+3840x1080	3840x1080	telemetry-4	PASS	control-reachable	Combat Simulator[0]/Beyblade HUD[87]/Battle screen[2]/Battle action dock[4]/Battle action[0]	fixed
+3840x1080	3840x1080	telemetry-4	PASS	control-reachable	Combat Simulator[0]/Beyblade HUD[87]/Battle screen[2]/Battle action dock[4]/Battle action[1]	fixed
+3840x1080	3840x1080	telemetry-4	PASS	control-reachable	Combat Simulator[0]/Beyblade HUD[87]/Battle screen[2]/Battle action dock[4]/Battle action[2]	fixed
+3840x1080	3840x1080	telemetry-4	FAIL	text-overflow	Combat Simulator[0]/Beyblade HUD[87]/Battle screen[2]/Match clock[2]/Time[1]	local=(426.45, 46.20) preferred=120.2082x53.03301 text=00:00
+3840x1080	3840x1080	telemetry-4	FAIL	text-overflow	Combat Simulator[0]/Beyblade HUD[87]/Battle screen[2]/Live keyboard navigation[5]/Keyboard hint[0]	local=(2389.46, 22.00) preferred=738.9266x26.16295 text=Tab / Shift+Tab: choose action   •   Ctrl+Tab: activate focused action
+3840x1080	3840x1080	telemetry-4	FAIL	text-overflow	Combat Simulator[0]/Beyblade HUD[87]/Battle screen[2]/Competitor roster[7]/Competitor 1[2]/Identity[1]	local=(581.36, 23.99) preferred=306.8843x32.52691 text=01  YOU / Ember Talon
+3840x1080	3840x1080	telemetry-4	FAIL	text-overflow	Combat Simulator[0]/Beyblade HUD[87]/Battle screen[2]/Competitor roster[7]/Competitor 1[2]/RPM[2]	local=(581.36, 28.99) preferred=173.2412x38.18377 text=7,307 RPM
+3840x1080	3840x1080	telemetry-4	FAIL	text-overflow	Combat Simulator[0]/Beyblade HUD[87]/Battle screen[2]/Competitor roster[7]/Competitor 1[2]/Stability and stress[3]	local=(581.36, 24.53) preferred=272.9432x28.99138 text=STB 89%  /  BURST 0%
+3840x1080	3840x1080	telemetry-4	FAIL	text-overflow	Combat Simulator[0]/Beyblade HUD[87]/Battle screen[2]/Competitor roster[7]/Competitor 1[2]/Telemetry[6]	local=(581.36, 24.64) preferred=317.4909x30.40559 text=-56 RPM/s | 0.000 Ns | 0s
+3840x1080	3840x1080	telemetry-4	FAIL	text-overflow	Combat Simulator[0]/Beyblade HUD[87]/Battle screen[2]/Competitor roster[7]/Competitor 2[3]/Identity[1]	local=(581.36, 23.99) preferred=199.4041x32.52691 text=02  Aegis Ring
+3840x1080	3840x1080	telemetry-4	FAIL	text-overflow	Combat Simulator[0]/Beyblade HUD[87]/Battle screen[2]/Competitor roster[7]/Competitor 2[3]/RPM[2]	local=(581.36, 28.99) preferred=173.2412x38.18377 text=6,555 RPM
+3840x1080	3840x1080	telemetry-4	FAIL	text-overflow	Combat Simulator[0]/Beyblade HUD[87]/Battle screen[2]/Competitor roster[7]/Competitor 2[3]/Stability and stress[3]	local=(581.36, 24.53) preferred=272.9432x28.99138 text=STB 92%  /  BURST 0%
+3840x1080	3840x1080	telemetry-4	FAIL	text-overflow	Combat Simulator[0]/Beyblade HUD[87]/Battle screen[2]/Competitor roster[7]/Competitor 2[3]/Telemetry[6]	local=(581.36, 24.64) preferred=317.4909x30.40559 text=-33 RPM/s | 0.000 Ns | 0s
+3840x1080	3840x1080	telemetry-4	FAIL	text-overflow	Combat Simulator[0]/Beyblade HUD[87]/Battle screen[2]/Competitor roster[7]/Competitor 3[4]/Identity[1]	local=(581.36, 23.99) preferred=199.4041x32.52691 text=03  Aegis Ring
+3840x1080	3840x1080	telemetry-4	FAIL	text-overflow	Combat Simulator[0]/Beyblade HUD[87]/Battle screen[2]/Competitor roster[7]/Competitor 3[4]/RPM[2]	local=(581.36, 28.99) preferred=173.2412x38.18377 text=6,654 RPM
+3840x1080	3840x1080	telemetry-4	FAIL	text-overflow	Combat Simulator[0]/Beyblade HUD[87]/Battle screen[2]/Competitor roster[7]/Competitor 3[4]/Stability and stress[3]	local=(581.36, 24.53) preferred=272.9432x28.99138 text=STB 84%  /  BURST 0%
+3840x1080	3840x1080	telemetry-4	FAIL	text-overflow	Combat Simulator[0]/Beyblade HUD[87]/Battle screen[2]/Competitor roster[7]/Competitor 3[4]/Telemetry[6]	local=(581.36, 24.64) preferred=317.4909x30.40559 text=-81 RPM/s | 0.000 Ns | 0s
+3840x1080	3840x1080	telemetry-4	FAIL	text-overflow	Combat Simulator[0]/Beyblade HUD[87]/Battle screen[2]/Competitor roster[7]/Competitor 4[5]/Identity[1]	local=(581.36, 23.99) preferred=215.6676x32.52691 text=04  Zephyr Halo
+3840x1080	3840x1080	telemetry-4	FAIL	text-overflow	Combat Simulator[0]/Beyblade HUD[87]/Battle screen[2]/Competitor roster[7]/Competitor 4[5]/RPM[2]	local=(581.36, 28.99) preferred=173.2412x38.18377 text=7,635 RPM
+3840x1080	3840x1080	telemetry-4	FAIL	text-overflow	Combat Simulator[0]/Beyblade HUD[87]/Battle screen[2]/Competitor roster[7]/Competitor 4[5]/Stability and stress[3]	local=(581.36, 24.53) preferred=272.9432x28.99138 text=STB 87%  /  BURST 0%
+3840x1080	3840x1080	telemetry-4	FAIL	text-overflow	Combat Simulator[0]/Beyblade HUD[87]/Battle screen[2]/Competitor roster[7]/Competitor 4[5]/Telemetry[6]	local=(581.36, 24.64) preferred=317.4909x30.40559 text=-42 RPM/s | 0.000 Ns | 0s
+3840x1080	3840x1080	telemetry-4	FAIL	text-overflow	Combat Simulator[0]/Arena Presentation[92]/Match cinematic noninteractive overlay[39]/Announcement[0]/Announcement headline[4]	local=(757.57, 39.86) preferred=92.63099x55.15433 text=GO!
+3840x1080	3840x1080	telemetry-4	FAIL	text-overflow	Combat Simulator[0]/Arena Presentation[92]/Match cinematic noninteractive overlay[39]/Announcement[0]/Announcement detail[5]	local=(757.57, 21.31) preferred=160.5132x29.69848 text=MATCH LIVE
+3840x1080	3840x1080	telemetry-4	INFO	screen-complete		controls=3 texts=29 issues=20 safe=(x:0.00, y:0.00, width:3840.00, height:1080.00)
+3840x1080	3840x1080	result-4	PASS	control-reachable	Combat Simulator[0]/Beyblade HUD[87]/Menu screen[1]/Menu panel[1]/Pinned result actions[6]/Action[0]	fixed
+3840x1080	3840x1080	result-4	PASS	control-reachable	Combat Simulator[0]/Beyblade HUD[87]/Menu screen[1]/Menu panel[1]/Pinned result actions[6]/Action[1]	fixed
+3840x1080	3840x1080	result-4	PASS	control-reachable	Combat Simulator[0]/Beyblade HUD[87]/Menu screen[1]/Menu panel[1]/Pinned result actions[6]/Action[2]	fixed
+3840x1080	3840x1080	result-4	PASS	control-reachable	Combat Simulator[0]/Beyblade HUD[87]/Menu screen[1]/Menu panel[1]/Pinned result actions[6]/Action[3]	fixed
+3840x1080	3840x1080	result-4	PASS	control-reachable	Combat Simulator[0]/Beyblade HUD[87]/Menu screen[1]/Menu panel[1]/Pinned result actions[6]/Action[4]	fixed
+3840x1080	3840x1080	result-4	PASS	control-reachable	Combat Simulator[0]/Beyblade HUD[87]/Menu screen[1]/Menu panel[1]/Pinned result actions[6]/Action[5]	fixed
+3840x1080	3840x1080	result-4	PASS	control-reachable	Combat Simulator[0]/Beyblade HUD[87]/Menu screen[1]/Menu panel[1]/Inspect arena action[8]	fixed
+3840x1080	3840x1080	result-4	FAIL	text-overflow	Combat Simulator[0]/Beyblade HUD[87]/Menu screen[1]/Terminal arena showcase[0]/Terminal shot caption[2]/Actual outcome[2]	local=(899.30, 35.55) preferred=175.3625x48.79037 text=DEFEAT
+3840x1080	3840x1080	result-4	FAIL	text-overflow	Combat Simulator[0]/Arena Presentation[92]/Match cinematic noninteractive overlay[39]/Announcement[0]/Announcement headline[4]	local=(619.09, 30.79) preferred=156.9777x43.84062 text=DEFEAT
+3840x1080	3840x1080	result-4	INFO	screen-complete		controls=7 texts=38 issues=2 safe=(x:0.00, y:0.00, width:3840.00, height:1080.00)
+3840x1080	3840x1080	analytics-4	PASS	control-reachable	Combat Simulator[0]/Beyblade HUD[87]/Menu screen[1]/Menu panel[1]/Scrollable content[5]/Viewport[0]/Content[0]/Action[1]	scrollable
+3840x1080	3840x1080	analytics-4	PASS	control-reachable	Combat Simulator[0]/Beyblade HUD[87]/Menu screen[1]/Menu panel[1]/Scrollable content[5]/Viewport[0]/Content[0]/Action[2]	scrollable
+3840x1080	3840x1080	analytics-4	PASS	control-reachable	Combat Simulator[0]/Beyblade HUD[87]/Menu screen[1]/Menu panel[1]/Scrollable content[5]/Viewport[0]/Content[0]/Action[3]	scrollable
+3840x1080	3840x1080	analytics-4	FAIL	text-overflow	Combat Simulator[0]/Arena Presentation[92]/Match cinematic noninteractive overlay[39]/Announcement[0]/Announcement headline[4]	local=(619.09, 30.79) preferred=156.9777x43.84062 text=DEFEAT
+3840x1080	3840x1080	analytics-4	INFO	screen-complete		controls=3 texts=12 issues=1 safe=(x:0.00, y:0.00, width:3840.00, height:1080.00)
+3840x1080	3840x1080	replay-paused-4	PASS	control-reachable	Combat Simulator[0]/Beyblade HUD[87]/Battle screen[2]/Battle action dock[4]/Battle action[0]	fixed
+3840x1080	3840x1080	replay-paused-4	PASS	control-reachable	Combat Simulator[0]/Beyblade HUD[87]/Battle screen[2]/Battle action dock[4]/Battle action[1]	fixed
+3840x1080	3840x1080	replay-paused-4	PASS	control-reachable	Combat Simulator[0]/Beyblade HUD[87]/Battle screen[2]/Battle action dock[4]/Battle action[2]	fixed
+3840x1080	3840x1080	replay-paused-4	PASS	control-reachable	Combat Simulator[0]/Beyblade HUD[87]/Battle screen[2]/Battle action dock[4]/Battle action[3]	fixed
+3840x1080	3840x1080	replay-paused-4	PASS	control-reachable	Combat Simulator[0]/Beyblade HUD[87]/Battle screen[2]/Battle action dock[4]/Battle action[4]	fixed
+3840x1080	3840x1080	replay-paused-4	PASS	control-reachable	Combat Simulator[0]/Beyblade HUD[87]/Battle screen[2]/Battle action dock[4]/Battle action[5]	fixed
+3840x1080	3840x1080	replay-paused-4	PASS	control-reachable	Combat Simulator[0]/Beyblade HUD[87]/Battle screen[2]/Battle action dock[4]/Battle action[6]	fixed
+3840x1080	3840x1080	replay-paused-4	PASS	control-reachable	Combat Simulator[0]/Beyblade HUD[87]/Battle screen[2]/Battle action dock[4]/Battle action[7]	fixed
+3840x1080	3840x1080	replay-paused-4	FAIL	text-overflow	Combat Simulator[0]/Beyblade HUD[87]/Battle screen[2]/Match clock[2]/Time[1]	local=(426.45, 46.20) preferred=120.2082x53.03301 text=00:00
+3840x1080	3840x1080	replay-paused-4	FAIL	text-overflow	Combat Simulator[0]/Beyblade HUD[87]/Battle screen[2]/Live keyboard navigation[5]/Keyboard hint[0]	local=(2389.46, 22.00) preferred=738.9266x26.16295 text=Tab / Shift+Tab: choose action   •   Ctrl+Tab: activate focused action
+3840x1080	3840x1080	replay-paused-4	FAIL	text-overflow	Combat Simulator[0]/Beyblade HUD[87]/Battle screen[2]/Competitor roster[7]/Competitor 1[2]/Identity[1]	local=(581.36, 23.99) preferred=306.8843x32.52691 text=01  YOU / Ember Talon
+3840x1080	3840x1080	replay-paused-4	FAIL	text-overflow	Combat Simulator[0]/Beyblade HUD[87]/Battle screen[2]/Competitor roster[7]/Competitor 1[2]/RPM[2]	local=(581.36, 28.99) preferred=173.2412x38.18377 text=7,314 RPM
+3840x1080	3840x1080	replay-paused-4	FAIL	text-overflow	Combat Simulator[0]/Beyblade HUD[87]/Battle screen[2]/Competitor roster[7]/Competitor 1[2]/Stability and stress[3]	local=(581.36, 24.53) preferred=272.9432x28.99138 text=STB 89%  /  BURST 0%
+3840x1080	3840x1080	replay-paused-4	FAIL	text-overflow	Combat Simulator[0]/Beyblade HUD[87]/Battle screen[2]/Competitor roster[7]/Competitor 2[3]/Identity[1]	local=(581.36, 23.99) preferred=199.4041x32.52691 text=02  Aegis Ring
+3840x1080	3840x1080	replay-paused-4	FAIL	text-overflow	Combat Simulator[0]/Beyblade HUD[87]/Battle screen[2]/Competitor roster[7]/Competitor 2[3]/RPM[2]	local=(581.36, 28.99) preferred=173.2412x38.18377 text=6,560 RPM
+3840x1080	3840x1080	replay-paused-4	FAIL	text-overflow	Combat Simulator[0]/Beyblade HUD[87]/Battle screen[2]/Competitor roster[7]/Competitor 2[3]/Stability and stress[3]	local=(581.36, 24.53) preferred=272.9432x28.99138 text=STB 93%  /  BURST 0%
+3840x1080	3840x1080	replay-paused-4	FAIL	text-overflow	Combat Simulator[0]/Beyblade HUD[87]/Battle screen[2]/Competitor roster[7]/Competitor 3[4]/Identity[1]	local=(581.36, 23.99) preferred=199.4041x32.52691 text=03  Aegis Ring
+3840x1080	3840x1080	replay-paused-4	FAIL	text-overflow	Combat Simulator[0]/Beyblade HUD[87]/Battle screen[2]/Competitor roster[7]/Competitor 3[4]/RPM[2]	local=(581.36, 28.99) preferred=173.2412x38.18377 text=6,666 RPM
+3840x1080	3840x1080	replay-paused-4	FAIL	text-overflow	Combat Simulator[0]/Beyblade HUD[87]/Battle screen[2]/Competitor roster[7]/Competitor 3[4]/Stability and stress[3]	local=(581.36, 24.53) preferred=272.9432x28.99138 text=STB 84%  /  BURST 0%
+3840x1080	3840x1080	replay-paused-4	FAIL	text-overflow	Combat Simulator[0]/Beyblade HUD[87]/Battle screen[2]/Competitor roster[7]/Competitor 4[5]/Identity[1]	local=(581.36, 23.99) preferred=215.6676x32.52691 text=04  Zephyr Halo
+3840x1080	3840x1080	replay-paused-4	FAIL	text-overflow	Combat Simulator[0]/Beyblade HUD[87]/Battle screen[2]/Competitor roster[7]/Competitor 4[5]/RPM[2]	local=(581.36, 28.99) preferred=173.2412x38.18377 text=7,635 RPM
+3840x1080	3840x1080	replay-paused-4	FAIL	text-overflow	Combat Simulator[0]/Beyblade HUD[87]/Battle screen[2]/Competitor roster[7]/Competitor 4[5]/Stability and stress[3]	local=(581.36, 24.53) preferred=272.9432x28.99138 text=STB 87%  /  BURST 0%
+3840x1080	3840x1080	replay-paused-4	INFO	screen-complete		controls=8 texts=25 issues=14 safe=(x:0.00, y:0.00, width:3840.00, height:1080.00)
+3840x1080	3840x1080	setup-8	PASS	control-reachable	Combat Simulator[0]/Beyblade HUD[87]/Menu screen[1]/Menu panel[1]/Scrollable content[5]/Viewport[0]/Content[0]/Action[1]	scrollable
+3840x1080	3840x1080	setup-8	PASS	control-reachable	Combat Simulator[0]/Beyblade HUD[87]/Menu screen[1]/Menu panel[1]/Scrollable content[5]/Viewport[0]/Content[0]/Action[2]	scrollable
+3840x1080	3840x1080	setup-8	PASS	control-reachable	Combat Simulator[0]/Beyblade HUD[87]/Menu screen[1]/Menu panel[1]/Scrollable content[5]/Viewport[0]/Content[0]/Action[3]	scrollable
+3840x1080	3840x1080	setup-8	PASS	control-reachable	Combat Simulator[0]/Beyblade HUD[87]/Menu screen[1]/Menu panel[1]/Scrollable content[5]/Viewport[0]/Content[0]/Action[4]	scrollable
+3840x1080	3840x1080	setup-8	PASS	control-reachable	Combat Simulator[0]/Beyblade HUD[87]/Menu screen[1]/Menu panel[1]/Scrollable content[5]/Viewport[0]/Content[0]/Action[5]	scrollable
+3840x1080	3840x1080	setup-8	PASS	control-reachable	Combat Simulator[0]/Beyblade HUD[87]/Menu screen[1]/Menu panel[1]/Scrollable content[5]/Viewport[0]/Content[0]/Action[6]	scrollable
+3840x1080	3840x1080	setup-8	PASS	control-reachable	Combat Simulator[0]/Beyblade HUD[87]/Menu screen[1]/Menu panel[1]/Scrollable content[5]/Viewport[0]/Content[0]/Action[7]	scrollable
+3840x1080	3840x1080	setup-8	PASS	control-reachable	Combat Simulator[0]/Beyblade HUD[87]/Menu screen[1]/Menu panel[1]/Scrollable content[5]/Viewport[0]/Content[0]/Action[8]	scrollable
+3840x1080	3840x1080	setup-8	PASS	control-reachable	Combat Simulator[0]/Beyblade HUD[87]/Menu screen[1]/Menu panel[1]/Pinned result actions[6]/Action[0]	fixed
+3840x1080	3840x1080	setup-8	PASS	control-reachable	Combat Simulator[0]/Beyblade HUD[87]/Menu screen[1]/Menu panel[1]/Pinned result actions[6]/Action[1]	fixed
+3840x1080	3840x1080	setup-8	INFO	screen-complete		controls=10 texts=26 issues=0 safe=(x:0.00, y:0.00, width:3840.00, height:1080.00)
+3840x1080	3840x1080	battle-8	PASS	control-reachable	Combat Simulator[0]/Beyblade HUD[87]/Battle screen[2]/Battle action dock[4]/Battle action[0]	fixed
+3840x1080	3840x1080	battle-8	PASS	control-reachable	Combat Simulator[0]/Beyblade HUD[87]/Battle screen[2]/Battle action dock[4]/Battle action[1]	fixed
+3840x1080	3840x1080	battle-8	PASS	control-reachable	Combat Simulator[0]/Beyblade HUD[87]/Battle screen[2]/Battle action dock[4]/Battle action[2]	fixed
+3840x1080	3840x1080	battle-8	FAIL	text-overflow	Combat Simulator[0]/Beyblade HUD[87]/Battle screen[2]/Match clock[2]/Time[1]	local=(426.45, 46.20) preferred=120.2082x53.03301 text=00:00
+3840x1080	3840x1080	battle-8	FAIL	text-overflow	Combat Simulator[0]/Beyblade HUD[87]/Battle screen[2]/Live keyboard navigation[5]/Keyboard hint[0]	local=(2389.46, 22.00) preferred=738.9266x26.16295 text=Tab / Shift+Tab: choose action   •   Ctrl+Tab: activate focused action
+3840x1080	3840x1080	battle-8	FAIL	text-overflow	Combat Simulator[0]/Beyblade HUD[87]/Battle screen[2]/Competitor roster[7]/Competitor 1[2]/Identity[1]	local=(581.36, 23.89) preferred=306.8843x32.52691 text=01  YOU / Ember Talon
+3840x1080	3840x1080	battle-8	FAIL	text-overflow	Combat Simulator[0]/Beyblade HUD[87]/Battle screen[2]/Competitor roster[7]/Competitor 1[2]/RPM[2]	local=(581.36, 28.89) preferred=173.2412x38.18377 text=7,317 RPM
+3840x1080	3840x1080	battle-8	FAIL	text-overflow	Combat Simulator[0]/Beyblade HUD[87]/Battle screen[2]/Competitor roster[7]/Competitor 1[2]/Stability and stress[3]	local=(581.36, 24.45) preferred=272.9432x28.99138 text=STB 89%  /  BURST 0%
+3840x1080	3840x1080	battle-8	FAIL	text-overflow	Combat Simulator[0]/Beyblade HUD[87]/Battle screen[2]/Competitor roster[7]/Competitor 2[3]/Identity[1]	local=(581.36, 23.89) preferred=199.4041x32.52691 text=02  Aegis Ring
+3840x1080	3840x1080	battle-8	FAIL	text-overflow	Combat Simulator[0]/Beyblade HUD[87]/Battle screen[2]/Competitor roster[7]/Competitor 2[3]/RPM[2]	local=(581.36, 28.89) preferred=173.2412x38.18377 text=6,560 RPM
+3840x1080	3840x1080	battle-8	FAIL	text-overflow	Combat Simulator[0]/Beyblade HUD[87]/Battle screen[2]/Competitor roster[7]/Competitor 2[3]/Stability and stress[3]	local=(581.36, 24.45) preferred=272.9432x28.99138 text=STB 93%  /  BURST 0%
+3840x1080	3840x1080	battle-8	FAIL	text-overflow	Combat Simulator[0]/Beyblade HUD[87]/Battle screen[2]/Competitor roster[7]/Competitor 3[4]/Identity[1]	local=(581.36, 23.89) preferred=199.4041x32.52691 text=03  Aegis Ring
+3840x1080	3840x1080	battle-8	FAIL	text-overflow	Combat Simulator[0]/Beyblade HUD[87]/Battle screen[2]/Competitor roster[7]/Competitor 3[4]/RPM[2]	local=(581.36, 28.89) preferred=173.2412x38.18377 text=6,664 RPM
+3840x1080	3840x1080	battle-8	FAIL	text-overflow	Combat Simulator[0]/Beyblade HUD[87]/Battle screen[2]/Competitor roster[7]/Competitor 3[4]/Stability and stress[3]	local=(581.36, 24.45) preferred=272.9432x28.99138 text=STB 84%  /  BURST 0%
+3840x1080	3840x1080	battle-8	FAIL	text-overflow	Combat Simulator[0]/Beyblade HUD[87]/Battle screen[2]/Competitor roster[7]/Competitor 4[5]/Identity[1]	local=(581.36, 23.89) preferred=215.6676x32.52691 text=04  Zephyr Halo
+3840x1080	3840x1080	battle-8	FAIL	text-overflow	Combat Simulator[0]/Beyblade HUD[87]/Battle screen[2]/Competitor roster[7]/Competitor 4[5]/RPM[2]	local=(581.36, 28.89) preferred=173.2412x38.18377 text=7,641 RPM
+3840x1080	3840x1080	battle-8	FAIL	text-overflow	Combat Simulator[0]/Beyblade HUD[87]/Battle screen[2]/Competitor roster[7]/Competitor 4[5]/Stability and stress[3]	local=(581.36, 24.45) preferred=272.9432x28.99138 text=STB 87%  /  BURST 0%
+3840x1080	3840x1080	battle-8	FAIL	text-overflow	Combat Simulator[0]/Beyblade HUD[87]/Battle screen[2]/Competitor roster[7]/Competitor 5[6]/Identity[1]	local=(581.36, 23.89) preferred=220.6173x32.52691 text=05  Ember Talon
+3840x1080	3840x1080	battle-8	FAIL	text-overflow	Combat Simulator[0]/Beyblade HUD[87]/Battle screen[2]/Competitor roster[7]/Competitor 5[6]/RPM[2]	local=(581.36, 28.89) preferred=173.2412x38.18377 text=7,118 RPM
+3840x1080	3840x1080	battle-8	FAIL	text-overflow	Combat Simulator[0]/Beyblade HUD[87]/Battle screen[2]/Competitor roster[7]/Competitor 5[6]/Stability and stress[3]	local=(581.36, 24.45) preferred=272.9432x28.99138 text=STB 88%  /  BURST 0%
+3840x1080	3840x1080	battle-8	FAIL	text-overflow	Combat Simulator[0]/Beyblade HUD[87]/Battle screen[2]/Competitor roster[7]/Competitor 6[7]/Identity[1]	local=(581.36, 23.89) preferred=199.4041x32.52691 text=06  Aegis Ring
+3840x1080	3840x1080	battle-8	FAIL	text-overflow	Combat Simulator[0]/Beyblade HUD[87]/Battle screen[2]/Competitor roster[7]/Competitor 6[7]/RPM[2]	local=(581.36, 28.89) preferred=173.2412x38.18377 text=6,619 RPM
+3840x1080	3840x1080	battle-8	FAIL	text-overflow	Combat Simulator[0]/Beyblade HUD[87]/Battle screen[2]/Competitor roster[7]/Competitor 6[7]/Stability and stress[3]	local=(581.36, 24.45) preferred=272.9432x28.99138 text=STB 88%  /  BURST 0%
+3840x1080	3840x1080	battle-8	FAIL	text-overflow	Combat Simulator[0]/Beyblade HUD[87]/Battle screen[2]/Competitor roster[7]/Competitor 7[8]/Identity[1]	local=(581.36, 23.89) preferred=215.6676x32.52691 text=07  Zephyr Halo
+3840x1080	3840x1080	battle-8	FAIL	text-overflow	Combat Simulator[0]/Beyblade HUD[87]/Battle screen[2]/Competitor roster[7]/Competitor 7[8]/RPM[2]	local=(581.36, 28.89) preferred=173.2412x38.18377 text=7,635 RPM
+3840x1080	3840x1080	battle-8	FAIL	text-overflow	Combat Simulator[0]/Beyblade HUD[87]/Battle screen[2]/Competitor roster[7]/Competitor 7[8]/Stability and stress[3]	local=(581.36, 24.45) preferred=272.9432x28.99138 text=STB 87%  /  BURST 0%
+3840x1080	3840x1080	battle-8	FAIL	text-overflow	Combat Simulator[0]/Beyblade HUD[87]/Battle screen[2]/Competitor roster[7]/Competitor 8[9]/Identity[1]	local=(581.36, 23.89) preferred=220.6173x32.52691 text=08  Ember Talon
+3840x1080	3840x1080	battle-8	FAIL	text-overflow	Combat Simulator[0]/Beyblade HUD[87]/Battle screen[2]/Competitor roster[7]/Competitor 8[9]/RPM[2]	local=(581.36, 28.89) preferred=173.2412x38.18377 text=7,201 RPM
+3840x1080	3840x1080	battle-8	FAIL	text-overflow	Combat Simulator[0]/Beyblade HUD[87]/Battle screen[2]/Competitor roster[7]/Competitor 8[9]/Stability and stress[3]	local=(581.36, 24.45) preferred=272.9432x28.99138 text=STB 81%  /  BURST 0%
+3840x1080	3840x1080	battle-8	FAIL	text-overflow	Combat Simulator[0]/Arena Presentation[92]/Match cinematic noninteractive overlay[39]/Announcement[0]/Announcement headline[4]	local=(757.57, 39.86) preferred=92.63099x55.15433 text=GO!
+3840x1080	3840x1080	battle-8	FAIL	text-overflow	Combat Simulator[0]/Arena Presentation[92]/Match cinematic noninteractive overlay[39]/Announcement[0]/Announcement detail[5]	local=(757.57, 21.31) preferred=160.5132x29.69848 text=MATCH LIVE
+3840x1080	3840x1080	battle-8	INFO	screen-complete		controls=3 texts=37 issues=28 safe=(x:0.00, y:0.00, width:3840.00, height:1080.00)
+3840x1080	3840x1080	telemetry-8	PASS	control-reachable	Combat Simulator[0]/Beyblade HUD[87]/Battle screen[2]/Battle action dock[4]/Battle action[0]	fixed
+3840x1080	3840x1080	telemetry-8	PASS	control-reachable	Combat Simulator[0]/Beyblade HUD[87]/Battle screen[2]/Battle action dock[4]/Battle action[1]	fixed
+3840x1080	3840x1080	telemetry-8	PASS	control-reachable	Combat Simulator[0]/Beyblade HUD[87]/Battle screen[2]/Battle action dock[4]/Battle action[2]	fixed
+3840x1080	3840x1080	telemetry-8	FAIL	text-overflow	Combat Simulator[0]/Beyblade HUD[87]/Battle screen[2]/Match clock[2]/Time[1]	local=(426.45, 46.20) preferred=120.2082x53.03301 text=00:00
+3840x1080	3840x1080	telemetry-8	FAIL	text-overflow	Combat Simulator[0]/Beyblade HUD[87]/Battle screen[2]/Live keyboard navigation[5]/Keyboard hint[0]	local=(2389.46, 22.00) preferred=738.9266x26.16295 text=Tab / Shift+Tab: choose action   •   Ctrl+Tab: activate focused action
+3840x1080	3840x1080	telemetry-8	FAIL	text-overflow	Combat Simulator[0]/Beyblade HUD[87]/Battle screen[2]/Competitor roster[7]/Competitor 1[2]/Identity[1]	local=(581.36, 23.89) preferred=306.8843x32.52691 text=01  YOU / Ember Talon
+3840x1080	3840x1080	telemetry-8	FAIL	text-overflow	Combat Simulator[0]/Beyblade HUD[87]/Battle screen[2]/Competitor roster[7]/Competitor 1[2]/RPM[2]	local=(581.36, 28.89) preferred=173.2412x38.18377 text=7,309 RPM
+3840x1080	3840x1080	telemetry-8	FAIL	text-overflow	Combat Simulator[0]/Beyblade HUD[87]/Battle screen[2]/Competitor roster[7]/Competitor 1[2]/Stability and stress[3]	local=(581.36, 24.45) preferred=272.9432x28.99138 text=STB 89%  /  BURST 0%
+3840x1080	3840x1080	telemetry-8	FAIL	text-overflow	Combat Simulator[0]/Beyblade HUD[87]/Battle screen[2]/Competitor roster[7]/Competitor 1[2]/Telemetry[6]	local=(581.36, 24.56) preferred=317.4909x30.40559 text=-56 RPM/s | 0.000 Ns | 0s
+3840x1080	3840x1080	telemetry-8	FAIL	text-overflow	Combat Simulator[0]/Beyblade HUD[87]/Battle screen[2]/Competitor roster[7]/Competitor 2[3]/Identity[1]	local=(581.36, 23.89) preferred=199.4041x32.52691 text=02  Aegis Ring
+3840x1080	3840x1080	telemetry-8	FAIL	text-overflow	Combat Simulator[0]/Beyblade HUD[87]/Battle screen[2]/Competitor roster[7]/Competitor 2[3]/RPM[2]	local=(581.36, 28.89) preferred=173.2412x38.18377 text=6,555 RPM
+3840x1080	3840x1080	telemetry-8	FAIL	text-overflow	Combat Simulator[0]/Beyblade HUD[87]/Battle screen[2]/Competitor roster[7]/Competitor 2[3]/Stability and stress[3]	local=(581.36, 24.45) preferred=272.9432x28.99138 text=STB 92%  /  BURST 0%
+3840x1080	3840x1080	telemetry-8	FAIL	text-overflow	Combat Simulator[0]/Beyblade HUD[87]/Battle screen[2]/Competitor roster[7]/Competitor 2[3]/Telemetry[6]	local=(581.36, 24.56) preferred=317.4909x30.40559 text=-33 RPM/s | 0.000 Ns | 0s
+3840x1080	3840x1080	telemetry-8	FAIL	text-overflow	Combat Simulator[0]/Beyblade HUD[87]/Battle screen[2]/Competitor roster[7]/Competitor 3[4]/Identity[1]	local=(581.36, 23.89) preferred=199.4041x32.52691 text=03  Aegis Ring
+3840x1080	3840x1080	telemetry-8	FAIL	text-overflow	Combat Simulator[0]/Beyblade HUD[87]/Battle screen[2]/Competitor roster[7]/Competitor 3[4]/RPM[2]	local=(581.36, 28.89) preferred=173.2412x38.18377 text=6,655 RPM
+3840x1080	3840x1080	telemetry-8	FAIL	text-overflow	Combat Simulator[0]/Beyblade HUD[87]/Battle screen[2]/Competitor roster[7]/Competitor 3[4]/Stability and stress[3]	local=(581.36, 24.45) preferred=272.9432x28.99138 text=STB 84%  /  BURST 0%
+3840x1080	3840x1080	telemetry-8	FAIL	text-overflow	Combat Simulator[0]/Beyblade HUD[87]/Battle screen[2]/Competitor roster[7]/Competitor 3[4]/Telemetry[6]	local=(581.36, 24.56) preferred=317.4909x30.40559 text=-70 RPM/s | 0.000 Ns | 0s
+3840x1080	3840x1080	telemetry-8	FAIL	text-overflow	Combat Simulator[0]/Beyblade HUD[87]/Battle screen[2]/Competitor roster[7]/Competitor 4[5]/Identity[1]	local=(581.36, 23.89) preferred=215.6676x32.52691 text=04  Zephyr Halo
+3840x1080	3840x1080	telemetry-8	FAIL	text-overflow	Combat Simulator[0]/Beyblade HUD[87]/Battle screen[2]/Competitor roster[7]/Competitor 4[5]/RPM[2]	local=(581.36, 28.89) preferred=173.2412x38.18377 text=7,635 RPM
+3840x1080	3840x1080	telemetry-8	FAIL	text-overflow	Combat Simulator[0]/Beyblade HUD[87]/Battle screen[2]/Competitor roster[7]/Competitor 4[5]/Stability and stress[3]	local=(581.36, 24.45) preferred=272.9432x28.99138 text=STB 87%  /  BURST 0%
+3840x1080	3840x1080	telemetry-8	FAIL	text-overflow	Combat Simulator[0]/Beyblade HUD[87]/Battle screen[2]/Competitor roster[7]/Competitor 4[5]/Telemetry[6]	local=(581.36, 24.56) preferred=317.4909x30.40559 text=-44 RPM/s | 0.000 Ns | 0s
+3840x1080	3840x1080	telemetry-8	FAIL	text-overflow	Combat Simulator[0]/Beyblade HUD[87]/Battle screen[2]/Competitor roster[7]/Competitor 5[6]/Identity[1]	local=(581.36, 23.89) preferred=220.6173x32.52691 text=05  Ember Talon
+3840x1080	3840x1080	telemetry-8	FAIL	text-overflow	Combat Simulator[0]/Beyblade HUD[87]/Battle screen[2]/Competitor roster[7]/Competitor 5[6]/RPM[2]	local=(581.36, 28.89) preferred=173.2412x38.18377 text=7,010 RPM
+3840x1080	3840x1080	telemetry-8	FAIL	text-overflow	Combat Simulator[0]/Beyblade HUD[87]/Battle screen[2]/Competitor roster[7]/Competitor 5[6]/Stability and stress[3]	local=(581.36, 24.45) preferred=272.9432x28.99138 text=STB 81%  /  BURST 2%
+3840x1080	3840x1080	telemetry-8	FAIL	text-overflow	Combat Simulator[0]/Beyblade HUD[87]/Battle screen[2]/Competitor roster[7]/Competitor 5[6]/Telemetry[6]	local=(581.36, 24.56) preferred=317.4909x30.40559 text=-12 RPM/s | 0.060 Ns | 0s
+3840x1080	3840x1080	telemetry-8	FAIL	text-overflow	Combat Simulator[0]/Beyblade HUD[87]/Battle screen[2]/Competitor roster[7]/Competitor 6[7]/Identity[1]	local=(581.36, 23.89) preferred=199.4041x32.52691 text=06  Aegis Ring
+3840x1080	3840x1080	telemetry-8	FAIL	text-overflow	Combat Simulator[0]/Beyblade HUD[87]/Battle screen[2]/Competitor roster[7]/Competitor 6[7]/RPM[2]	local=(581.36, 28.89) preferred=173.2412x38.18377 text=6,397 RPM
+3840x1080	3840x1080	telemetry-8	FAIL	text-overflow	Combat Simulator[0]/Beyblade HUD[87]/Battle screen[2]/Competitor roster[7]/Competitor 6[7]/Stability and stress[3]	local=(581.36, 24.45) preferred=272.9432x28.99138 text=STB 81%  /  BURST 4%
+3840x1080	3840x1080	telemetry-8	FAIL	text-overflow	Combat Simulator[0]/Beyblade HUD[87]/Battle screen[2]/Competitor roster[7]/Competitor 6[7]/Telemetry[6]	local=(581.36, 24.56) preferred=301.9346x30.40559 text=-8 RPM/s | 0.060 Ns | 0s
+3840x1080	3840x1080	telemetry-8	FAIL	text-overflow	Combat Simulator[0]/Beyblade HUD[87]/Battle screen[2]/Competitor roster[7]/Competitor 7[8]/Identity[1]	local=(581.36, 23.89) preferred=215.6676x32.52691 text=07  Zephyr Halo
+3840x1080	3840x1080	telemetry-8	FAIL	text-overflow	Combat Simulator[0]/Beyblade HUD[87]/Battle screen[2]/Competitor roster[7]/Competitor 7[8]/RPM[2]	local=(581.36, 28.89) preferred=173.2412x38.18377 text=7,631 RPM
+3840x1080	3840x1080	telemetry-8	FAIL	text-overflow	Combat Simulator[0]/Beyblade HUD[87]/Battle screen[2]/Competitor roster[7]/Competitor 7[8]/Stability and stress[3]	local=(581.36, 24.45) preferred=272.9432x28.99138 text=STB 87%  /  BURST 0%
+3840x1080	3840x1080	telemetry-8	FAIL	text-overflow	Combat Simulator[0]/Beyblade HUD[87]/Battle screen[2]/Competitor roster[7]/Competitor 7[8]/Telemetry[6]	local=(581.36, 24.56) preferred=317.4909x30.40559 text=-35 RPM/s | 0.000 Ns | 0s
+3840x1080	3840x1080	telemetry-8	FAIL	text-overflow	Combat Simulator[0]/Beyblade HUD[87]/Battle screen[2]/Competitor roster[7]/Competitor 8[9]/Identity[1]	local=(581.36, 23.89) preferred=220.6173x32.52691 text=08  Ember Talon
+3840x1080	3840x1080	telemetry-8	FAIL	text-overflow	Combat Simulator[0]/Beyblade HUD[87]/Battle screen[2]/Competitor roster[7]/Competitor 8[9]/RPM[2]	local=(581.36, 28.89) preferred=173.2412x38.18377 text=6,954 RPM
+3840x1080	3840x1080	telemetry-8	FAIL	text-overflow	Combat Simulator[0]/Beyblade HUD[87]/Battle screen[2]/Competitor roster[7]/Competitor 8[9]/Stability and stress[3]	local=(581.36, 24.45) preferred=272.9432x28.99138 text=STB 75%  /  BURST 2%
+3840x1080	3840x1080	telemetry-8	FAIL	text-overflow	Combat Simulator[0]/Beyblade HUD[87]/Battle screen[2]/Competitor roster[7]/Competitor 8[9]/Telemetry[6]	local=(581.36, 24.56) preferred=317.4909x30.40559 text=-13 RPM/s | 0.122 Ns | 0s
+3840x1080	3840x1080	telemetry-8	FAIL	text-overflow	Combat Simulator[0]/Arena Presentation[92]/Match cinematic noninteractive overlay[39]/Announcement[0]/Announcement headline[4]	local=(757.57, 39.86) preferred=92.63099x55.15433 text=GO!
+3840x1080	3840x1080	telemetry-8	FAIL	text-overflow	Combat Simulator[0]/Arena Presentation[92]/Match cinematic noninteractive overlay[39]/Announcement[0]/Announcement detail[5]	local=(757.57, 21.31) preferred=160.5132x29.69848 text=MATCH LIVE
+3840x1080	3840x1080	telemetry-8	INFO	screen-complete		controls=3 texts=46 issues=36 safe=(x:0.00, y:0.00, width:3840.00, height:1080.00)
+3840x1080	3840x1080	result-8	PASS	control-reachable	Combat Simulator[0]/Beyblade HUD[87]/Menu screen[1]/Menu panel[1]/Pinned result actions[6]/Action[0]	fixed
+3840x1080	3840x1080	result-8	PASS	control-reachable	Combat Simulator[0]/Beyblade HUD[87]/Menu screen[1]/Menu panel[1]/Pinned result actions[6]/Action[1]	fixed
+3840x1080	3840x1080	result-8	PASS	control-reachable	Combat Simulator[0]/Beyblade HUD[87]/Menu screen[1]/Menu panel[1]/Pinned result actions[6]/Action[2]	fixed
+3840x1080	3840x1080	result-8	PASS	control-reachable	Combat Simulator[0]/Beyblade HUD[87]/Menu screen[1]/Menu panel[1]/Pinned result actions[6]/Action[3]	fixed
+3840x1080	3840x1080	result-8	PASS	control-reachable	Combat Simulator[0]/Beyblade HUD[87]/Menu screen[1]/Menu panel[1]/Pinned result actions[6]/Action[4]	fixed
+3840x1080	3840x1080	result-8	PASS	control-reachable	Combat Simulator[0]/Beyblade HUD[87]/Menu screen[1]/Menu panel[1]/Pinned result actions[6]/Action[5]	fixed
+3840x1080	3840x1080	result-8	PASS	control-reachable	Combat Simulator[0]/Beyblade HUD[87]/Menu screen[1]/Menu panel[1]/Inspect arena action[8]	fixed
+3840x1080	3840x1080	result-8	FAIL	text-overflow	Combat Simulator[0]/Beyblade HUD[87]/Menu screen[1]/Terminal arena showcase[0]/Terminal shot caption[2]/Actual outcome[2]	local=(899.30, 35.55) preferred=175.3625x48.79037 text=DEFEAT
+3840x1080	3840x1080	result-8	FAIL	text-overflow	Combat Simulator[0]/Beyblade HUD[87]/Menu screen[1]/Menu panel[1]/Scrollable content[5]/Viewport[0]/Content[0]/Recorded RPM history[1]/Slot 1 legend[3]	local=(316.56, 23.00) preferred=120.9153x26.16295 text=━  SLOT 01
+3840x1080	3840x1080	result-8	FAIL	text-overflow	Combat Simulator[0]/Beyblade HUD[87]/Menu screen[1]/Menu panel[1]/Scrollable content[5]/Viewport[0]/Content[0]/Recorded RPM history[1]/Slot 2 legend[4]	local=(316.56, 23.00) preferred=120.9153x26.16295 text=━  SLOT 02
+3840x1080	3840x1080	result-8	FAIL	text-overflow	Combat Simulator[0]/Beyblade HUD[87]/Menu screen[1]/Menu panel[1]/Scrollable content[5]/Viewport[0]/Content[0]/Recorded RPM history[1]/Slot 3 legend[5]	local=(316.56, 23.00) preferred=120.9153x26.16295 text=━  SLOT 03
+3840x1080	3840x1080	result-8	FAIL	text-overflow	Combat Simulator[0]/Beyblade HUD[87]/Menu screen[1]/Menu panel[1]/Scrollable content[5]/Viewport[0]/Content[0]/Recorded RPM history[1]/Slot 4 legend[6]	local=(316.56, 23.00) preferred=120.9153x26.16295 text=━  SLOT 04
+3840x1080	3840x1080	result-8	FAIL	text-overflow	Combat Simulator[0]/Beyblade HUD[87]/Menu screen[1]/Menu panel[1]/Scrollable content[5]/Viewport[0]/Content[0]/Recorded RPM history[1]/Slot 5 legend[7]	local=(316.56, 23.00) preferred=120.9153x26.16295 text=━  SLOT 05
+3840x1080	3840x1080	result-8	FAIL	text-overflow	Combat Simulator[0]/Beyblade HUD[87]/Menu screen[1]/Menu panel[1]/Scrollable content[5]/Viewport[0]/Content[0]/Recorded RPM history[1]/Slot 6 legend[8]	local=(316.56, 23.00) preferred=120.9153x26.16295 text=━  SLOT 06
+3840x1080	3840x1080	result-8	FAIL	text-overflow	Combat Simulator[0]/Beyblade HUD[87]/Menu screen[1]/Menu panel[1]/Scrollable content[5]/Viewport[0]/Content[0]/Recorded RPM history[1]/Slot 7 legend[9]	local=(316.56, 23.00) preferred=120.9153x26.16295 text=━  SLOT 07
+3840x1080	3840x1080	result-8	FAIL	text-overflow	Combat Simulator[0]/Beyblade HUD[87]/Menu screen[1]/Menu panel[1]/Scrollable content[5]/Viewport[0]/Content[0]/Recorded RPM history[1]/Slot 8 legend[10]	local=(316.56, 23.00) preferred=120.9153x26.16295 text=━  SLOT 08
+3840x1080	3840x1080	result-8	FAIL	text-overflow	Combat Simulator[0]/Arena Presentation[92]/Match cinematic noninteractive overlay[39]/Announcement[0]/Announcement headline[4]	local=(619.09, 30.79) preferred=156.9777x43.84062 text=DEFEAT
+3840x1080	3840x1080	result-8	INFO	screen-complete		controls=7 texts=42 issues=10 safe=(x:0.00, y:0.00, width:3840.00, height:1080.00)
+3840x1080	3840x1080	analytics-8	PASS	control-reachable	Combat Simulator[0]/Beyblade HUD[87]/Menu screen[1]/Menu panel[1]/Scrollable content[5]/Viewport[0]/Content[0]/Action[1]	scrollable
+3840x1080	3840x1080	analytics-8	PASS	control-reachable	Combat Simulator[0]/Beyblade HUD[87]/Menu screen[1]/Menu panel[1]/Scrollable content[5]/Viewport[0]/Content[0]/Action[2]	scrollable
+3840x1080	3840x1080	analytics-8	PASS	control-reachable	Combat Simulator[0]/Beyblade HUD[87]/Menu screen[1]/Menu panel[1]/Scrollable content[5]/Viewport[0]/Content[0]/Action[3]	scrollable
+3840x1080	3840x1080	analytics-8	FAIL	text-overflow	Combat Simulator[0]/Arena Presentation[92]/Match cinematic noninteractive overlay[39]/Announcement[0]/Announcement headline[4]	local=(619.09, 30.79) preferred=156.9777x43.84062 text=DEFEAT
+3840x1080	3840x1080	analytics-8	INFO	screen-complete		controls=3 texts=12 issues=1 safe=(x:0.00, y:0.00, width:3840.00, height:1080.00)
+3840x1080	3840x1080	replay-paused-8	PASS	control-reachable	Combat Simulator[0]/Beyblade HUD[87]/Battle screen[2]/Battle action dock[4]/Battle action[0]	fixed
+3840x1080	3840x1080	replay-paused-8	PASS	control-reachable	Combat Simulator[0]/Beyblade HUD[87]/Battle screen[2]/Battle action dock[4]/Battle action[1]	fixed
+3840x1080	3840x1080	replay-paused-8	PASS	control-reachable	Combat Simulator[0]/Beyblade HUD[87]/Battle screen[2]/Battle action dock[4]/Battle action[2]	fixed
+3840x1080	3840x1080	replay-paused-8	PASS	control-reachable	Combat Simulator[0]/Beyblade HUD[87]/Battle screen[2]/Battle action dock[4]/Battle action[3]	fixed
+3840x1080	3840x1080	replay-paused-8	PASS	control-reachable	Combat Simulator[0]/Beyblade HUD[87]/Battle screen[2]/Battle action dock[4]/Battle action[4]	fixed
+3840x1080	3840x1080	replay-paused-8	PASS	control-reachable	Combat Simulator[0]/Beyblade HUD[87]/Battle screen[2]/Battle action dock[4]/Battle action[5]	fixed
+3840x1080	3840x1080	replay-paused-8	PASS	control-reachable	Combat Simulator[0]/Beyblade HUD[87]/Battle screen[2]/Battle action dock[4]/Battle action[6]	fixed
+3840x1080	3840x1080	replay-paused-8	PASS	control-reachable	Combat Simulator[0]/Beyblade HUD[87]/Battle screen[2]/Battle action dock[4]/Battle action[7]	fixed
+3840x1080	3840x1080	replay-paused-8	FAIL	text-overflow	Combat Simulator[0]/Beyblade HUD[87]/Battle screen[2]/Match clock[2]/Time[1]	local=(426.45, 46.20) preferred=120.2082x53.03301 text=00:00
+3840x1080	3840x1080	replay-paused-8	FAIL	text-overflow	Combat Simulator[0]/Beyblade HUD[87]/Battle screen[2]/Live keyboard navigation[5]/Keyboard hint[0]	local=(2389.46, 22.00) preferred=738.9266x26.16295 text=Tab / Shift+Tab: choose action   •   Ctrl+Tab: activate focused action
+3840x1080	3840x1080	replay-paused-8	FAIL	text-overflow	Combat Simulator[0]/Beyblade HUD[87]/Battle screen[2]/Competitor roster[7]/Competitor 1[2]/Identity[1]	local=(581.36, 23.89) preferred=306.8843x32.52691 text=01  YOU / Ember Talon
+3840x1080	3840x1080	replay-paused-8	FAIL	text-overflow	Combat Simulator[0]/Beyblade HUD[87]/Battle screen[2]/Competitor roster[7]/Competitor 1[2]/RPM[2]	local=(581.36, 28.89) preferred=173.2412x38.18377 text=7,290 RPM
+3840x1080	3840x1080	replay-paused-8	FAIL	text-overflow	Combat Simulator[0]/Beyblade HUD[87]/Battle screen[2]/Competitor roster[7]/Competitor 1[2]/Stability and stress[3]	local=(581.36, 24.45) preferred=272.9432x28.99138 text=STB 88%  /  BURST 1%
+3840x1080	3840x1080	replay-paused-8	FAIL	text-overflow	Combat Simulator[0]/Beyblade HUD[87]/Battle screen[2]/Competitor roster[7]/Competitor 2[3]/Identity[1]	local=(581.36, 23.89) preferred=199.4041x32.52691 text=02  Aegis Ring
+3840x1080	3840x1080	replay-paused-8	FAIL	text-overflow	Combat Simulator[0]/Beyblade HUD[87]/Battle screen[2]/Competitor roster[7]/Competitor 2[3]/RPM[2]	local=(581.36, 28.89) preferred=173.2412x38.18377 text=6,560 RPM
+3840x1080	3840x1080	replay-paused-8	FAIL	text-overflow	Combat Simulator[0]/Beyblade HUD[87]/Battle screen[2]/Competitor roster[7]/Competitor 2[3]/Stability and stress[3]	local=(581.36, 24.45) preferred=272.9432x28.99138 text=STB 93%  /  BURST 0%
+3840x1080	3840x1080	replay-paused-8	FAIL	text-overflow	Combat Simulator[0]/Beyblade HUD[87]/Battle screen[2]/Competitor roster[7]/Competitor 3[4]/Identity[1]	local=(581.36, 23.89) preferred=199.4041x32.52691 text=03  Aegis Ring
+3840x1080	3840x1080	replay-paused-8	FAIL	text-overflow	Combat Simulator[0]/Beyblade HUD[87]/Battle screen[2]/Competitor roster[7]/Competitor 3[4]/RPM[2]	local=(581.36, 28.89) preferred=173.2412x38.18377 text=6,670 RPM
+3840x1080	3840x1080	replay-paused-8	FAIL	text-overflow	Combat Simulator[0]/Beyblade HUD[87]/Battle screen[2]/Competitor roster[7]/Competitor 3[4]/Stability and stress[3]	local=(581.36, 24.45) preferred=272.9432x28.99138 text=STB 84%  /  BURST 0%
+3840x1080	3840x1080	replay-paused-8	FAIL	text-overflow	Combat Simulator[0]/Beyblade HUD[87]/Battle screen[2]/Competitor roster[7]/Competitor 4[5]/Identity[1]	local=(581.36, 23.89) preferred=215.6676x32.52691 text=04  Zephyr Halo
+3840x1080	3840x1080	replay-paused-8	FAIL	text-overflow	Combat Simulator[0]/Beyblade HUD[87]/Battle screen[2]/Competitor roster[7]/Competitor 4[5]/RPM[2]	local=(581.36, 28.89) preferred=173.2412x38.18377 text=7,629 RPM
+3840x1080	3840x1080	replay-paused-8	FAIL	text-overflow	Combat Simulator[0]/Beyblade HUD[87]/Battle screen[2]/Competitor roster[7]/Competitor 4[5]/Stability and stress[3]	local=(581.36, 24.45) preferred=272.9432x28.99138 text=STB 87%  /  BURST 0%
+3840x1080	3840x1080	replay-paused-8	FAIL	text-overflow	Combat Simulator[0]/Beyblade HUD[87]/Battle screen[2]/Competitor roster[7]/Competitor 5[6]/Identity[1]	local=(581.36, 23.89) preferred=220.6173x32.52691 text=05  Ember Talon
+3840x1080	3840x1080	replay-paused-8	FAIL	text-overflow	Combat Simulator[0]/Beyblade HUD[87]/Battle screen[2]/Competitor roster[7]/Competitor 5[6]/RPM[2]	local=(581.36, 28.89) preferred=173.2412x38.18377 text=7,105 RPM
+3840x1080	3840x1080	replay-paused-8	FAIL	text-overflow	Combat Simulator[0]/Beyblade HUD[87]/Battle screen[2]/Competitor roster[7]/Competitor 5[6]/Stability and stress[3]	local=(581.36, 24.45) preferred=272.9432x28.99138 text=STB 87%  /  BURST 0%
+3840x1080	3840x1080	replay-paused-8	FAIL	text-overflow	Combat Simulator[0]/Beyblade HUD[87]/Battle screen[2]/Competitor roster[7]/Competitor 6[7]/Identity[1]	local=(581.36, 23.89) preferred=199.4041x32.52691 text=06  Aegis Ring
+3840x1080	3840x1080	replay-paused-8	FAIL	text-overflow	Combat Simulator[0]/Beyblade HUD[87]/Battle screen[2]/Competitor roster[7]/Competitor 6[7]/RPM[2]	local=(581.36, 28.89) preferred=173.2412x38.18377 text=6,596 RPM
+3840x1080	3840x1080	replay-paused-8	FAIL	text-overflow	Combat Simulator[0]/Beyblade HUD[87]/Battle screen[2]/Competitor roster[7]/Competitor 6[7]/Stability and stress[3]	local=(581.36, 24.45) preferred=272.9432x28.99138 text=STB 88%  /  BURST 0%
+3840x1080	3840x1080	replay-paused-8	FAIL	text-overflow	Combat Simulator[0]/Beyblade HUD[87]/Battle screen[2]/Competitor roster[7]/Competitor 7[8]/Identity[1]	local=(581.36, 23.89) preferred=215.6676x32.52691 text=07  Zephyr Halo
+3840x1080	3840x1080	replay-paused-8	FAIL	text-overflow	Combat Simulator[0]/Beyblade HUD[87]/Battle screen[2]/Competitor roster[7]/Competitor 7[8]/RPM[2]	local=(581.36, 28.89) preferred=173.2412x38.18377 text=7,626 RPM
+3840x1080	3840x1080	replay-paused-8	FAIL	text-overflow	Combat Simulator[0]/Beyblade HUD[87]/Battle screen[2]/Competitor roster[7]/Competitor 7[8]/Stability and stress[3]	local=(581.36, 24.45) preferred=272.9432x28.99138 text=STB 87%  /  BURST 0%
+3840x1080	3840x1080	replay-paused-8	FAIL	text-overflow	Combat Simulator[0]/Beyblade HUD[87]/Battle screen[2]/Competitor roster[7]/Competitor 8[9]/Identity[1]	local=(581.36, 23.89) preferred=220.6173x32.52691 text=08  Ember Talon
+3840x1080	3840x1080	replay-paused-8	FAIL	text-overflow	Combat Simulator[0]/Beyblade HUD[87]/Battle screen[2]/Competitor roster[7]/Competitor 8[9]/RPM[2]	local=(581.36, 28.89) preferred=173.2412x38.18377 text=7,186 RPM
+3840x1080	3840x1080	replay-paused-8	FAIL	text-overflow	Combat Simulator[0]/Beyblade HUD[87]/Battle screen[2]/Competitor roster[7]/Competitor 8[9]/Stability and stress[3]	local=(581.36, 24.45) preferred=272.9432x28.99138 text=STB 80%  /  BURST 0%
+3840x1080	3840x1080	replay-paused-8	INFO	screen-complete		controls=8 texts=37 issues=26 safe=(x:0.00, y:0.00, width:3840.00, height:1080.00)
+3840x1080	3840x1080	replay-library	PASS	control-reachable	Combat Simulator[0]/Beyblade HUD[87]/Menu screen[1]/Menu panel[1]/Scrollable content[5]/Viewport[0]/Content[0]/Action[1]	scrollable
+3840x1080	3840x1080	replay-library	PASS	control-reachable	Combat Simulator[0]/Beyblade HUD[87]/Menu screen[1]/Menu panel[1]/Scrollable content[5]/Viewport[0]/Content[0]/Action[2]	scrollable
+3840x1080	3840x1080	replay-library	PASS	control-reachable	Combat Simulator[0]/Beyblade HUD[87]/Menu screen[1]/Menu panel[1]/Scrollable content[5]/Viewport[0]/Content[0]/Action[3]	scrollable
+3840x1080	3840x1080	replay-library	PASS	control-reachable	Combat Simulator[0]/Beyblade HUD[87]/Menu screen[1]/Menu panel[1]/Scrollable content[5]/Viewport[0]/Content[0]/Action[4]	scrollable
+3840x1080	3840x1080	replay-library	INFO	screen-complete		controls=4 texts=12 issues=0 safe=(x:0.00, y:0.00, width:3840.00, height:1080.00)
+3840x1080	3840x1080	saved-replay-details	PASS	control-reachable	Combat Simulator[0]/Beyblade HUD[87]/Menu screen[1]/Menu panel[1]/Pinned result actions[6]/Action[0]	fixed
+3840x1080	3840x1080	saved-replay-details	PASS	control-reachable	Combat Simulator[0]/Beyblade HUD[87]/Menu screen[1]/Menu panel[1]/Pinned result actions[6]/Action[1]	fixed
+3840x1080	3840x1080	saved-replay-details	PASS	control-reachable	Combat Simulator[0]/Beyblade HUD[87]/Menu screen[1]/Menu panel[1]/Pinned result actions[6]/Action[2]	fixed
+3840x1080	3840x1080	saved-replay-details	PASS	control-reachable	Combat Simulator[0]/Beyblade HUD[87]/Menu screen[1]/Menu panel[1]/Pinned result actions[6]/Action[3]	fixed
+3840x1080	3840x1080	saved-replay-details	INFO	screen-complete		controls=4 texts=32 issues=0 safe=(x:0.00, y:0.00, width:3840.00, height:1080.00)
+3840x1080	3840x1080	accessibility-125	PASS	control-reachable	Combat Simulator[0]/Beyblade HUD[87]/Menu screen[1]/Menu panel[1]/Scrollable content[5]/Viewport[0]/Content[0]/Action[1]	scrollable
+3840x1080	3840x1080	accessibility-125	PASS	control-reachable	Combat Simulator[0]/Beyblade HUD[87]/Menu screen[1]/Menu panel[1]/Scrollable content[5]/Viewport[0]/Content[0]/Action[2]	scrollable
+3840x1080	3840x1080	accessibility-125	PASS	control-reachable	Combat Simulator[0]/Beyblade HUD[87]/Menu screen[1]/Menu panel[1]/Scrollable content[5]/Viewport[0]/Content[0]/Action[3]	scrollable
+3840x1080	3840x1080	accessibility-125	PASS	control-reachable	Combat Simulator[0]/Beyblade HUD[87]/Menu screen[1]/Menu panel[1]/Scrollable content[5]/Viewport[0]/Content[0]/Action[4]	scrollable
+3840x1080	3840x1080	accessibility-125	PASS	control-reachable	Combat Simulator[0]/Beyblade HUD[87]/Menu screen[1]/Menu panel[1]/Scrollable content[5]/Viewport[0]/Content[0]/Action[5]	scrollable
+3840x1080	3840x1080	accessibility-125	PASS	control-reachable	Combat Simulator[0]/Beyblade HUD[87]/Menu screen[1]/Menu panel[1]/Scrollable content[5]/Viewport[0]/Content[0]/Action[6]	scrollable
+3840x1080	3840x1080	accessibility-125	PASS	control-reachable	Combat Simulator[0]/Beyblade HUD[87]/Menu screen[1]/Menu panel[1]/Scrollable content[5]/Viewport[0]/Content[0]/Action[7]	scrollable
+3840x1080	3840x1080	accessibility-125	FAIL	text-overflow	Combat Simulator[0]/Beyblade HUD[87]/Menu screen[1]/Menu panel[1]/Title[3]	local=(2062.40, 68.00) preferred=404.6667x74 text=Accessibility
+3840x1080	3840x1080	accessibility-125	INFO	screen-complete		controls=7 texts=19 issues=1 safe=(x:0.00, y:0.00, width:3840.00, height:1080.00)
+3840x1080	3840x1080	settings-125	PASS	control-reachable	Combat Simulator[0]/Beyblade HUD[87]/Menu screen[1]/Menu panel[1]/Scrollable content[5]/Viewport[0]/Content[0]/Settings dashboard[1]/Settings card 0[0]/Action[3]	scrollable
+3840x1080	3840x1080	settings-125	PASS	control-reachable	Combat Simulator[0]/Beyblade HUD[87]/Menu screen[1]/Menu panel[1]/Scrollable content[5]/Viewport[0]/Content[0]/Settings dashboard[1]/Settings card 0[0]/Action[4]	scrollable
+3840x1080	3840x1080	settings-125	PASS	control-reachable	Combat Simulator[0]/Beyblade HUD[87]/Menu screen[1]/Menu panel[1]/Scrollable content[5]/Viewport[0]/Content[0]/Settings dashboard[1]/Settings card 0[0]/Action[5]	scrollable
+3840x1080	3840x1080	settings-125	PASS	control-reachable	Combat Simulator[0]/Beyblade HUD[87]/Menu screen[1]/Menu panel[1]/Scrollable content[5]/Viewport[0]/Content[0]/Settings dashboard[1]/Settings card 0[0]/Action[6]	scrollable
+3840x1080	3840x1080	settings-125	PASS	control-reachable	Combat Simulator[0]/Beyblade HUD[87]/Menu screen[1]/Menu panel[1]/Scrollable content[5]/Viewport[0]/Content[0]/Settings dashboard[1]/Settings card 0[0]/Action[7]	scrollable
+3840x1080	3840x1080	settings-125	PASS	control-reachable	Combat Simulator[0]/Beyblade HUD[87]/Menu screen[1]/Menu panel[1]/Scrollable content[5]/Viewport[0]/Content[0]/Settings dashboard[1]/Settings card 0[0]/Action[8]	scrollable
+3840x1080	3840x1080	settings-125	PASS	control-reachable	Combat Simulator[0]/Beyblade HUD[87]/Menu screen[1]/Menu panel[1]/Scrollable content[5]/Viewport[0]/Content[0]/Settings dashboard[1]/Settings card 1[1]/Action[3]	scrollable
+3840x1080	3840x1080	settings-125	PASS	control-reachable	Combat Simulator[0]/Beyblade HUD[87]/Menu screen[1]/Menu panel[1]/Scrollable content[5]/Viewport[0]/Content[0]/Settings dashboard[1]/Settings card 1[1]/Action[4]	scrollable
+3840x1080	3840x1080	settings-125	PASS	control-reachable	Combat Simulator[0]/Beyblade HUD[87]/Menu screen[1]/Menu panel[1]/Scrollable content[5]/Viewport[0]/Content[0]/Settings dashboard[1]/Settings card 1[1]/Action[5]	scrollable
+3840x1080	3840x1080	settings-125	PASS	control-reachable	Combat Simulator[0]/Beyblade HUD[87]/Menu screen[1]/Menu panel[1]/Scrollable content[5]/Viewport[0]/Content[0]/Settings dashboard[1]/Settings card 1[1]/Action[6]	scrollable
+3840x1080	3840x1080	settings-125	PASS	control-reachable	Combat Simulator[0]/Beyblade HUD[87]/Menu screen[1]/Menu panel[1]/Scrollable content[5]/Viewport[0]/Content[0]/Settings dashboard[1]/Settings card 1[1]/Action[7]	scrollable
+3840x1080	3840x1080	settings-125	PASS	control-reachable	Combat Simulator[0]/Beyblade HUD[87]/Menu screen[1]/Menu panel[1]/Scrollable content[5]/Viewport[0]/Content[0]/Settings dashboard[1]/Settings card 1[1]/Action[8]	scrollable
+3840x1080	3840x1080	settings-125	PASS	control-reachable	Combat Simulator[0]/Beyblade HUD[87]/Menu screen[1]/Menu panel[1]/Scrollable content[5]/Viewport[0]/Content[0]/Settings dashboard[1]/Settings card 1[1]/Action[9]	scrollable
+3840x1080	3840x1080	settings-125	PASS	control-reachable	Combat Simulator[0]/Beyblade HUD[87]/Menu screen[1]/Menu panel[1]/Scrollable content[5]/Viewport[0]/Content[0]/Settings dashboard[1]/Settings card 2[2]/Action[3]	scrollable
+3840x1080	3840x1080	settings-125	PASS	control-reachable	Combat Simulator[0]/Beyblade HUD[87]/Menu screen[1]/Menu panel[1]/Scrollable content[5]/Viewport[0]/Content[0]/Settings dashboard[1]/Settings card 3[3]/Action[3]	scrollable
+3840x1080	3840x1080	settings-125	PASS	control-reachable	Combat Simulator[0]/Beyblade HUD[87]/Menu screen[1]/Menu panel[1]/Pinned result actions[6]/Action[0]	fixed
+3840x1080	3840x1080	settings-125	FAIL	text-overflow	Combat Simulator[0]/Beyblade HUD[87]/Menu screen[1]/Menu panel[1]/Title[3]	local=(2292.80, 68.00) preferred=260x74 text=Settings
+3840x1080	3840x1080	settings-125	FAIL	text-overflow	Combat Simulator[0]/Beyblade HUD[87]/Menu screen[1]/Menu panel[1]/Scrollable content[5]/Viewport[0]/Content[0]/Settings dashboard[1]/Settings card 0[0]/Settings category[1]	local=(1091.40, 40.00) preferred=312x44.66667 text=01  /  AUDIO MIX
+3840x1080	3840x1080	settings-125	FAIL	text-overflow	Combat Simulator[0]/Beyblade HUD[87]/Menu screen[1]/Menu panel[1]/Scrollable content[5]/Viewport[0]/Content[0]/Settings dashboard[1]/Settings card 1[1]/Settings category[1]	local=(1091.40, 40.00) preferred=589.3333x44.66667 text=02  /  GRAPHICS & GAMEPLAY
+3840x1080	3840x1080	settings-125	FAIL	text-overflow	Combat Simulator[0]/Beyblade HUD[87]/Menu screen[1]/Menu panel[1]/Scrollable content[5]/Viewport[0]/Content[0]/Settings dashboard[1]/Settings card 2[2]/Settings category[1]	local=(1091.40, 40.00) preferred=405.3333x44.66667 text=03  /  ACCESSIBILITY
+3840x1080	3840x1080	settings-125	FAIL	text-overflow	Combat Simulator[0]/Beyblade HUD[87]/Menu screen[1]/Menu panel[1]/Scrollable content[5]/Viewport[0]/Content[0]/Settings dashboard[1]/Settings card 3[3]/Settings category[1]	local=(1091.40, 40.00) preferred=564.6667x44.66667 text=04  /  KEYBOARD CONTROLS
+3840x1080	3840x1080	settings-125	INFO	screen-complete		controls=16 texts=43 issues=5 safe=(x:0.00, y:0.00, width:3840.00, height:1080.00)
+3840x1080	3840x1080	home-125	PASS	control-reachable	Combat Simulator[0]/Beyblade HUD[87]/Menu screen[1]/Home showcase[4]/Home header[1]/Action[3]	fixed
+3840x1080	3840x1080	home-125	PASS	control-reachable	Combat Simulator[0]/Beyblade HUD[87]/Menu screen[1]/Home showcase[4]/Home header[1]/Action[4]	fixed
+3840x1080	3840x1080	home-125	PASS	control-reachable	Combat Simulator[0]/Beyblade HUD[87]/Menu screen[1]/Home showcase[4]/Home header[1]/Action[5]	fixed
+3840x1080	3840x1080	home-125	PASS	control-reachable	Combat Simulator[0]/Beyblade HUD[87]/Menu screen[1]/Home showcase[4]/Home header[1]/Action[6]	fixed
+3840x1080	3840x1080	home-125	PASS	control-reachable	Combat Simulator[0]/Beyblade HUD[87]/Menu screen[1]/Home showcase[4]/Mode selection[2]/Action[2]	fixed
+3840x1080	3840x1080	home-125	PASS	control-reachable	Combat Simulator[0]/Beyblade HUD[87]/Menu screen[1]/Home showcase[4]/Mode selection[2]/Action[3]	fixed
+3840x1080	3840x1080	home-125	PASS	control-reachable	Combat Simulator[0]/Beyblade HUD[87]/Menu screen[1]/Home showcase[4]/Mode selection[2]/Action[4]	fixed
+3840x1080	3840x1080	home-125	PASS	control-reachable	Combat Simulator[0]/Beyblade HUD[87]/Menu screen[1]/Home showcase[4]/Mode selection[2]/Action[5]	fixed
+3840x1080	3840x1080	home-125	PASS	control-reachable	Combat Simulator[0]/Beyblade HUD[87]/Menu screen[1]/Home showcase[4]/Live equipment showcase[3]/Action[5]	fixed
+3840x1080	3840x1080	home-125	PASS	control-reachable	Combat Simulator[0]/Beyblade HUD[87]/Menu screen[1]/Home showcase[4]/Profile and garage[4]/Action[5]	fixed
+3840x1080	3840x1080	home-125	PASS	control-reachable	Combat Simulator[0]/Beyblade HUD[87]/Menu screen[1]/Home showcase[4]/Profile and garage[4]/Action[6]	fixed
+3840x1080	3840x1080	home-125	PASS	control-reachable	Combat Simulator[0]/Beyblade HUD[87]/Menu screen[1]/Home showcase[4]/Profile and garage[4]/Action[7]	fixed
+3840x1080	3840x1080	home-125	FAIL	text-overflow	Combat Simulator[0]/Beyblade HUD[87]/Menu screen[1]/Home showcase[4]/Home header[1]/Brand[1]	local=(855.24, 41.04) preferred=298x60 text=BEYBLADE
+3840x1080	3840x1080	home-125	FAIL	text-overflow	Combat Simulator[0]/Beyblade HUD[87]/Menu screen[1]/Home showcase[4]/Home header[1]/Subtitle[2]	local=(847.87, 27.36) preferred=449.3333x34 text=C O M B A T   S I M U L A T O R
+3840x1080	3840x1080	home-125	FAIL	text-overflow	Combat Simulator[0]/Beyblade HUD[87]/Menu screen[1]/Home showcase[4]/Live equipment showcase[3]/Equipped top name[2]	local=(1036.29, 52.56) preferred=364x67.33334 text=Ember Talon
+3840x1080	3840x1080	home-125	FAIL	text-overflow	Combat Simulator[0]/Beyblade HUD[87]/Menu screen[1]/Home showcase[4]/Live equipment showcase[3]/Action[5]/Caption[2]	local=(793.54, 47.07) preferred=113.3333x60.66667 text=Play
+3840x1080	3840x1080	home-125	FAIL	text-overflow	Combat Simulator[0]/Beyblade HUD[87]/Menu screen[1]/Home showcase[4]/Profile and garage[4]/Actual player statistics[2]/Profile values[1]	local=(546.39, 74.00) preferred=462.6667x83.33334 text=LEVEL 1   •   648 SUPI 0 wins / 3 losses  •  138 XP
+3840x1080	3840x1080	home-125	FAIL	text-overflow	Combat Simulator[0]/Beyblade HUD[87]/Menu screen[1]/Home showcase[4]/Profile and garage[4]/Actual garage statistics[4]/Garage values[1]	local=(546.39, 159.57) preferred=456x238.6667 text=Ember Talon Core 60 / Rush Flat Right spin  •  40 g Attack 1.35  •  Defense 0.85 Stamina 0.76  •  Balance 0.83 7/16 parts owned
+3840x1080	3840x1080	home-125	FAIL	text-overflow	Combat Simulator[0]/Beyblade HUD[87]/Menu screen[1]/Home showcase[4]/Profile and garage[4]/Action[5]/Caption[2]	local=(551.10, 32.88) preferred=170x40 text=Configure
+3840x1080	3840x1080	home-125	FAIL	text-overflow	Combat Simulator[0]/Beyblade HUD[87]/Menu screen[1]/Home showcase[4]/Profile and garage[4]/Action[6]/Caption[2]	local=(551.10, 32.88) preferred=90x40 text=Shop
+3840x1080	3840x1080	home-125	FAIL	text-overflow	Combat Simulator[0]/Beyblade HUD[87]/Menu screen[1]/Home showcase[4]/Profile and garage[4]/Action[7]/Caption[2]	local=(551.10, 32.88) preferred=162x40 text=Inventory
+3840x1080	3840x1080	home-125	FAIL	text-overflow	Combat Simulator[0]/Beyblade HUD[87]/Menu screen[1]/Home showcase[4]/Home footer[5]/Home context[1]	local=(1636.76, 59.62) preferred=518x84.66666 text=Physics-driven competitive spinning-top battles Level 1  •  648 SUPI 
+3840x1080	3840x1080	home-125	FAIL	text-overflow	Combat Simulator[0]/Beyblade HUD[87]/Menu screen[1]/Home showcase[4]/Home footer[5]/Home controls[2]	local=(752.03, 59.62) preferred=498x68.66666 text=ARROWS / GAMEPAD   •   SELECT ENTER / CLICK   •   ACTIVATE
+3840x1080	3840x1080	home-125	INFO	screen-complete		controls=12 texts=39 issues=11 safe=(x:0.00, y:0.00, width:3840.00, height:1080.00)
+3840x1080	3840x1080	setup-125	PASS	control-reachable	Combat Simulator[0]/Beyblade HUD[87]/Menu screen[1]/Menu panel[1]/Scrollable content[5]/Viewport[0]/Content[0]/Action[1]	scrollable
+3840x1080	3840x1080	setup-125	PASS	control-reachable	Combat Simulator[0]/Beyblade HUD[87]/Menu screen[1]/Menu panel[1]/Scrollable content[5]/Viewport[0]/Content[0]/Action[2]	scrollable
+3840x1080	3840x1080	setup-125	PASS	control-reachable	Combat Simulator[0]/Beyblade HUD[87]/Menu screen[1]/Menu panel[1]/Scrollable content[5]/Viewport[0]/Content[0]/Action[3]	scrollable
+3840x1080	3840x1080	setup-125	PASS	control-reachable	Combat Simulator[0]/Beyblade HUD[87]/Menu screen[1]/Menu panel[1]/Scrollable content[5]/Viewport[0]/Content[0]/Action[4]	scrollable
+3840x1080	3840x1080	setup-125	PASS	control-reachable	Combat Simulator[0]/Beyblade HUD[87]/Menu screen[1]/Menu panel[1]/Scrollable content[5]/Viewport[0]/Content[0]/Action[5]	scrollable
+3840x1080	3840x1080	setup-125	PASS	control-reachable	Combat Simulator[0]/Beyblade HUD[87]/Menu screen[1]/Menu panel[1]/Scrollable content[5]/Viewport[0]/Content[0]/Action[6]	scrollable
+3840x1080	3840x1080	setup-125	PASS	control-reachable	Combat Simulator[0]/Beyblade HUD[87]/Menu screen[1]/Menu panel[1]/Scrollable content[5]/Viewport[0]/Content[0]/Action[7]	scrollable
+3840x1080	3840x1080	setup-125	PASS	control-reachable	Combat Simulator[0]/Beyblade HUD[87]/Menu screen[1]/Menu panel[1]/Scrollable content[5]/Viewport[0]/Content[0]/Action[8]	scrollable
+3840x1080	3840x1080	setup-125	PASS	control-reachable	Combat Simulator[0]/Beyblade HUD[87]/Menu screen[1]/Menu panel[1]/Pinned result actions[6]/Action[0]	fixed
+3840x1080	3840x1080	setup-125	PASS	control-reachable	Combat Simulator[0]/Beyblade HUD[87]/Menu screen[1]/Menu panel[1]/Pinned result actions[6]/Action[1]	fixed
+3840x1080	3840x1080	setup-125	FAIL	text-overflow	Combat Simulator[0]/Beyblade HUD[87]/Menu screen[1]/Menu panel[1]/Title[3]	local=(1396.80, 68.00) preferred=608.6667x74 text=Single-player setup
+3840x1080	3840x1080	setup-125	INFO	screen-complete		controls=10 texts=26 issues=1 safe=(x:0.00, y:0.00, width:3840.00, height:1080.00)
+3840x1080	3840x1080	pause	UNVERIFIED	screen-absent		No independent live Pause screen in coordinator; replay pause captured instead.

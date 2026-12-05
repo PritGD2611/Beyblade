@@ -145,7 +145,7 @@ namespace BeybladeCombat.Tests
                 ("BladeB", "missing"), ("StadiumId", "BANK"), ("TipB", " tip_needle"),
                 ("DirectionA", Enum.ToObject(GameApi.Type("SpinDirection"), 0)),
                 ("DirectionB", Enum.ToObject(GameApi.Type("SpinDirection"), 2)),
-                ("RpmA", float.NaN), ("RpmB", float.PositiveInfinity), ("RpmA", 649f), ("RpmB", 1251f),
+                ("RpmA", float.NaN), ("RpmB", float.PositiveInfinity), ("RpmA", 649f), ("RpmB", 8001f),
                 ("QualityA", -0.01f), ("QualityB", 1.01f), ("QualityA", float.NegativeInfinity),
                 ("TiltA", -1f), ("TiltB", 26f), ("AimA", -46f), ("AimB", 46f), ("AimB", float.NaN),
                 ("Spawn", -1), ("Spawn", 3)

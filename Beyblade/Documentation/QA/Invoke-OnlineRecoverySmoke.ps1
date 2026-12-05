@@ -203,7 +203,8 @@ try {
     Assert-HostAlive $hostPlayer
     New-Item -ItemType File -Path "$launchLeaveBase.join" | Out-Null
     $null = Wait-Marker $guest "(?m)^BCS_SMOKE LAUNCH LEAVE FRESH JOIN slot=1 previous=$resetRound code=$escapedShareCode\r?$" 60
-    $battleRound = $resetRound + 1
+    # Launch departure resets to a waiting lobby; the fresh join starts another round.
+    $battleRound = $resetRound + 2
     foreach ($peer in @($hostPlayer,$guest)) {
         $slot = if ($peer.Role -eq 'host') { 0 } else { 1 }
         $null = Wait-Marker $peer "(?m)^BCS_SMOKE LAUNCH LEAVE REJOIN READY slot=$slot round=$battleRound previous=$resetRound\r?$" 30
@@ -213,8 +214,9 @@ try {
     foreach ($peer in @($hostPlayer,$guest)) {
         $null = Wait-Marker $peer "(?m)^BCS_SMOKE RUNNING iteration=1 round=$battleRound\r?$" 60
     }
-    $null = Wait-Marker $guest 'BCS_SMOKE GUEST RECOVERABLE[^\r\n]*' 250
-    $abandoned = Wait-Marker $hostPlayer 'BCS_SMOKE DISCONNECTED iteration=3 round=(\d+)[^\r\n]*' 65
+    # Two complete long battles can run up to 300 simulation seconds apiece.
+    $null = Wait-Marker $guest 'BCS_SMOKE GUEST RECOVERABLE[^\r\n]*' 750
+    $abandoned = Wait-Marker $hostPlayer '(?m)^BCS_SMOKE DISCONNECTED iteration=3 round=(\d+) elapsed=\d+[.,]\d+ winner=0 reason=Disconnect\r?$' 80
     $round = $abandoned.Groups[1].Value
     if ([int]$round -ne ($battleRound + 2)) { throw 'Unexpected round progression after launch timeout and voluntary leave' }
     $fresh = [int]$round + 1
@@ -308,10 +310,10 @@ try {
     $hostLog = Read-Log $hostPlayer
     $playbackLog = Read-Log $playback
     $playedIds = @()
-    foreach ($iteration in @(1,2)) {
+    foreach ($iteration in @(1,2,3)) {
         $verified = [regex]::Match($hostLog,"BCS_SMOKE HOST REPLAY VERIFIED iteration=$iteration round=\d+ id=([A-Za-z0-9_-]+) frames=(\d+)")
         if (!$verified.Success -or [int]$verified.Groups[2].Value -lt 2 -or
-            $guestLog -notmatch "BCS_SMOKE GUEST NO REPLAY iteration=$iteration\b") {
+            ($iteration -lt 3 -and $guestLog -notmatch "BCS_SMOKE GUEST NO REPLAY iteration=$iteration\b")) {
             throw "Missing authoritative replay archive assertions for iteration $iteration"
         }
         $id = $verified.Groups[1].Value
@@ -321,7 +323,7 @@ try {
         }
         $playedIds += $id
     }
-    if (@($playedIds | Select-Object -Unique).Count -ne 2) { throw 'Duplicate host replay ID' }
+    if (@($playedIds | Select-Object -Unique).Count -ne 3) { throw 'Duplicate or missing host replay ID' }
     if ($guestLog -cnotmatch "(?m)^BCS_SMOKE UI ROOM ENTERED $escapedShareCode\r?$" -or
         $guestLog -cnotmatch "(?m)^BCS_SMOKE GUEST RECOVERABLE round=\d+ room=$escapedRoom code=$escapedShareCode\r?$" -or
         (Read-Log $hostPlayer) -cnotmatch "(?m)^BCS_SMOKE UI ROOM ENTERED $escapedRoom\r?$") {

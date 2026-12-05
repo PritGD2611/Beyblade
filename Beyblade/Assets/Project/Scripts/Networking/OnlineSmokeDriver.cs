@@ -76,12 +76,30 @@ namespace BeybladeCombat
                 rejoin >= 0 ? rejoin : protocol >= 0 ? protocol : replay >= 0 ? replay : third;
             if (index < 0 || index + 1 >= args.Length) return;
             var driver = new GameObject("Fusion integration smoke").AddComponent<OnlineSmokeDriver>();
-            driver.watchdog = Time.realtimeSinceStartup + 900;
+            driver.watchdog = Time.realtimeSinceStartup + 1500;
             string room = args[index + 1];
             if (incompatible >= 0) driver.StartCoroutine(driver.Guarded(driver.ProbeIncompatible(room)));
             else if (protocol >= 0) driver.StartCoroutine(driver.Guarded(driver.ProbeProtocol(room)));
             else if (replay >= 0) driver.StartCoroutine(driver.Guarded(driver.PlayHostArchive(room)));
             else if (third >= 0) driver.StartCoroutine(driver.Guarded(driver.ProbeFullRoom(room)));
+            else if (Args.Contains("--bcs-smoke-count") || Args.Contains("--bcs-smoke-capacity"))
+            {
+                if (!int.TryParse(Argument("--bcs-smoke-count"), out int count) ||
+                    !OnlineMatchState.ValidCapacity(count) || (host < 0 && join < 0))
+                { Fail("Invalid indexed competitor count or role"); return; }
+                int capacity = count;
+                if (Args.Contains("--bcs-smoke-capacity") &&
+                    (!int.TryParse(Argument("--bcs-smoke-capacity"), out capacity) ||
+                     !OnlineMatchState.ValidCapacity(capacity) || capacity < count))
+                { Fail("Invalid indexed room capacity"); return; }
+                if (Args.Contains("--bcs-smoke-lobby-capture") &&
+                    (host < 0 || Args.Contains("-batchmode") || Args.Contains("-nographics") ||
+                     string.IsNullOrWhiteSpace(Argument("--bcs-smoke-lobby-capture")) ||
+                     !int.TryParse(Argument("-screen-width"), out int captureWidth) || captureWidth <= 0 ||
+                     !int.TryParse(Argument("-screen-height"), out int captureHeight) || captureHeight <= 0))
+                { Fail("Indexed lobby capture requires graphical host and explicit screen dimensions"); return; }
+                driver.StartCoroutine(driver.Guarded(driver.RunIndexed(host >= 0, room, count, capacity)));
+            }
             else if (rejoin >= 0)
             {
                 if (index + 2 >= args.Length || !int.TryParse(args[index + 2], out int abandonedRound))
@@ -95,7 +113,7 @@ namespace BeybladeCombat
         void Update()
         {
             if (!finished && Time.realtimeSinceStartup > watchdog)
-            { finished = true; Fail("900-second QA watchdog"); }
+            { finished = true; Fail("1500-second QA watchdog"); }
         }
 
         IEnumerator Guarded(IEnumerator scenario)
@@ -163,6 +181,340 @@ namespace BeybladeCombat
             StringComparison.OrdinalIgnoreCase);
         static void Require(bool condition, string message)
         { if (!condition) throw new InvalidOperationException(message); }
+
+        static float LocalLaunchRpm(OnlineMatchState match, float quality)
+        {
+            Require(match.GetLoadout(match.LocalSlot).TryResolve(CombatCatalog.Load(), out var spec),
+                "Local launch catalog resolution failed");
+            return BattleTuning.LaunchRpm(spec, quality);
+        }
+
+        static void CheckEmptyIndexedSlots(OnlineMatchState match, int count)
+        {
+            for (int i = count; i < OnlineMatchState.MaxCapacity; i++)
+                Require(!match.GetPlayer(i).IsRealPlayer && !match.GetReady(i) && !match.GetLaunched(i) &&
+                    !match.GetRematch(i) && !match.IsEliminated(i) && match.GetPlacement(i) == 0 &&
+                    match.GetKnockouts(i) == 0 && match.GetLoadoutRevision(i) == 0 &&
+                    match.GetControl(i) == Vector2.zero && match.GetControlSequence(i) == 0 &&
+                    match.GetState(i).Equals(default(TopState)), "Unoccupied indexed slot contains live state: " + i);
+        }
+
+        IEnumerator RunIndexed(bool host, string code, int count, int capacity)
+        {
+            yield return Click("Multiplayer");
+            var session = FindAnyObjectByType<OnlineSession>();
+            Require(session, "OnlineSession missing");
+            var connection = host ? session.HostAsync(code, capacity) : session.JoinAsync(code);
+            float deadline = Time.realtimeSinceStartup + 60f;
+            while (!connection.IsCompleted && Time.realtimeSinceStartup < deadline) yield return null;
+            Require(connection.IsCompleted && !connection.IsFaulted && connection.Result, "Indexed connect: " + session.Status);
+            Debug.Log($"BCS_SMOKE SHARE CODE code={session.ShareCode} room={session.RoomName}");
+            bool partial = count < capacity;
+            string startGate = Argument("--bcs-smoke-start-gate");
+            if (partial && host)
+            {
+                deadline = Time.realtimeSinceStartup + 15f;
+                while (!session.Match && Time.realtimeSinceStartup < deadline) yield return null;
+                var solo = session.Match;
+                Require(solo && solo.RoomCapacity == capacity && solo.CompetitorCount == 1 &&
+                    solo.PlayerCount == 1 && solo.Phase == OnlineMatchPhase.WaitingForPlayers &&
+                    !solo.CanStart && !session.StartRound(), "Partial room allowed solo start");
+                CheckEmptyIndexedSlots(solo, 1);
+                Debug.Log($"BCS_SMOKE PARTIAL SOLO capacity={capacity} count=1 empty={capacity - 1}");
+            }
+            deadline = Time.realtimeSinceStartup + 180f;
+            while ((!session.Match || session.Match.CompetitorCount != count) && Time.realtimeSinceStartup < deadline)
+                yield return null;
+            var m = session.Match;
+            Require(m && m.RoomCapacity == capacity && m.PlayerCount == count && m.Phase == OnlineMatchPhase.Ready,
+                "Indexed roster not filled");
+            int local = m.LocalSlot, round = m.Round;
+            Require(local >= 0 && local < count && m.GetPlayer(local) == session.Runner.LocalPlayer,
+                "Local slot inconsistent");
+            var roster = Enumerable.Range(0, count).Select(m.GetPlayer).ToArray();
+            Require(roster.All(p => p.IsRealPlayer) && roster.Distinct().Count() == count, "Duplicate/missing roster");
+            Require(!session.StartRound(), "Start allowed before every competitor ready");
+            Require(session.SetReady(true), "Indexed ready rejected");
+            string lobbyCapture = host ? Argument("--bcs-smoke-lobby-capture") : null;
+            if (partial)
+            {
+                deadline = Time.realtimeSinceStartup + 45f;
+                while (m.Phase == OnlineMatchPhase.Ready &&
+                    !Enumerable.Range(0, count).All(m.GetReady) && Time.realtimeSinceStartup < deadline)
+                    yield return null;
+                Require(m.Phase == OnlineMatchPhase.Ready && m.Round == round &&
+                    Enumerable.Range(0, count).All(m.GetReady) && m.CanStart == host,
+                    "Partial room all-ready host-only start gate invalid");
+                if (!host) Require(!session.StartRound(), "Guest allowed to start all-ready partial room");
+                CheckEmptyIndexedSlots(m, count);
+                if (lobbyCapture != null)
+                    yield return CaptureIndexedLobby(session, m, roster, count, capacity, round, lobbyCapture);
+                Debug.Log($"BCS_SMOKE PARTIAL ALL READY capacity={capacity} count={count} empty={capacity - count} slot={local} round={round}");
+                if (startGate != null)
+                {
+                    deadline = Time.realtimeSinceStartup + 30f;
+                    while (!File.Exists(startGate) && Time.realtimeSinceStartup < deadline) yield return null;
+                    Require(File.Exists(startGate), "Partial room start gate timed out");
+                }
+            }
+            deadline = Time.realtimeSinceStartup + 45f;
+            while (m.Phase == OnlineMatchPhase.Ready && Time.realtimeSinceStartup < deadline)
+            {
+                Require(m.Round == round && m.CompetitorCount == count, "Roster changed before start");
+                if (host && m.CanStart)
+                {
+                    if (!partial && lobbyCapture != null)
+                    {
+                        yield return CaptureIndexedLobby(session, m, roster, count, capacity, round, lobbyCapture);
+                        lobbyCapture = null;
+                        Require(Time.realtimeSinceStartup < deadline, "Indexed lobby capture exceeded start deadline");
+                    }
+                    session.StartRound();
+                }
+                yield return null;
+            }
+            Require(m.Phase == OnlineMatchPhase.Launching && m.Round == round &&
+                Enumerable.Range(0, count).All(m.GetReady), "Indexed explicit start failed");
+            Debug.Log($"BCS_SMOKE INDEXED READY count={count} slot={local} round={round}");
+            float quality = .85f + (local % 3) * .05f;
+            var launch = new LaunchSignature { Rpm = LocalLaunchRpm(m, quality), Quality = quality,
+                Angle = 0f, Aim = 45f, Direction = m.LocalDirection };
+            Require(session.SubmitLaunch(launch), "Indexed launch rejected");
+            Require(!session.SubmitLaunch(launch), "Duplicate indexed launch accepted");
+            deadline = Time.realtimeSinceStartup + 35f;
+            while (m.Phase == OnlineMatchPhase.Launching && Time.realtimeSinceStartup < deadline) yield return null;
+            Require(m.Phase == OnlineMatchPhase.Running && m.Round == round &&
+                Enumerable.Range(0, count).All(m.GetLaunched), "Indexed battle did not start");
+            deadline = Time.realtimeSinceStartup + 10f;
+            while (m.Elapsed < .5f && m.Phase == OnlineMatchPhase.Running && Time.realtimeSinceStartup < deadline)
+                yield return null;
+            Require(m.Phase == OnlineMatchPhase.Running && m.Elapsed >= .5f && m.CompetitorCount == count,
+                "Indexed simulation did not advance");
+            if (partial) CheckEmptyIndexedSlots(m, count);
+            for (int i = 0; i < count; i++)
+            {
+                var s = m.GetState(i);
+                Require(m.GetPlayer(i) == roster[i] && OnlineLaunchRules.Finite(s.Rpm) &&
+                    OnlineLaunchRules.Finite(s.Position.x) && OnlineLaunchRules.Finite(s.Position.y) &&
+                    s.Rpm >= 0 && s.Rpm <= BattleTuning.Current.MaxExplicitRpm,
+                    "Invalid indexed authoritative snapshot");
+            }
+            // Drive every peer's own slot through the production keyboard path.
+            // Observe replicated intent and energy before releasing it.
+            var keyboard = InputSystem.AddDevice<Keyboard>();
+            try
+            {
+                keyboard.MakeCurrent();
+                var input = Field<CombatInput>(game, "_input");
+                var direction = local % 2 == 0 ? Vector2.up : Vector2.down;
+                var key = input.GetKey(local % 2 == 0 ? CombatAction.BattleUp : CombatAction.BattleDown);
+                float before = m.GetState(local).ControlEnergySpent;
+                InputSystem.QueueStateEvent(keyboard, new KeyboardState(key));
+                deadline = Time.realtimeSinceStartup + 8f;
+                while (m.Phase == OnlineMatchPhase.Running && !m.IsEliminated(local) &&
+                    (m.GetState(local).ControlEnergySpent <= before || Vector2.Dot(m.GetControl(local), direction) < .9f) &&
+                    Time.realtimeSinceStartup < deadline) yield return null;
+                Require(m.Phase == OnlineMatchPhase.Running && m.GetControlSequence(local) > 0 &&
+                    m.GetState(local).ControlEnergySpent > before && Vector2.Dot(m.GetControl(local), direction) >= .9f,
+                    "Indexed local control did not reach authoritative simulation");
+                Debug.Log($"BCS_SMOKE INDEXED CONTROL count={count} slot={local} round={round} sequence={m.GetControlSequence(local)}");
+                InputSystem.QueueStateEvent(keyboard, new KeyboardState());
+                yield return null;
+                yield return null;
+            }
+            finally { if (keyboard.added) InputSystem.RemoveDevice(keyboard); }
+            Debug.Log($"BCS_SMOKE INDEXED RUNNING count={count} slot={local} round={round} elapsed={m.Elapsed:F3}");
+            if (!host && Args.Contains("--bcs-smoke-depart"))
+            {
+                string departGate = Argument("--bcs-smoke-depart-gate");
+                if (departGate != null)
+                {
+                    deadline = Time.realtimeSinceStartup + 30;
+                    while (!File.Exists(departGate) && m.Phase == OnlineMatchPhase.Running &&
+                        Time.realtimeSinceStartup < deadline) yield return null;
+                    Require(File.Exists(departGate) && m.Phase == OnlineMatchPhase.Running && !m.IsEliminated(local),
+                        "Indexed departure gate did not open while competitor was alive");
+                }
+                CheckNoRewards();
+                var leave = session.LeaveAsync();
+                deadline = Time.realtimeSinceStartup + 30;
+                while (!leave.IsCompleted && Time.realtimeSinceStartup < deadline) yield return null;
+                Require(leave.IsCompleted && !session.IsConnected, "Indexed departure cleanup failed");
+                Debug.Log($"BCS_SMOKE INDEXED DEPARTED count={count} slot={local} round={round}");
+                Application.Quit(0); yield break;
+            }
+            bool observedDeparture = false;
+            deadline = Time.realtimeSinceStartup + BattleTuning.Current.MatchTimeoutSeconds + 45f;
+            while (m.Phase == OnlineMatchPhase.Running && Time.realtimeSinceStartup < deadline)
+            {
+                Require(m.Round == round && m.CompetitorCount == count, "Locked roster changed");
+                for (int i = 0; i < count; i++)
+                {
+                    var p = m.GetPlayer(i);
+                    Require(!p.IsRealPlayer || p == roster[i], "Stable slot reassigned mid-battle");
+                    if (!p.IsRealPlayer)
+                    {
+                        Require(m.IsEliminated(i), "Disconnected competitor was not eliminated");
+                        if (!observedDeparture) Debug.Log($"BCS_SMOKE INDEXED CONTINUED count={count} departed={i} elapsed={m.Elapsed:F3}");
+                        observedDeparture = true;
+                    }
+                }
+                yield return null;
+            }
+            Require(m.Phase == OnlineMatchPhase.Finished && m.Round == round && m.Reason != FinishReason.None &&
+                m.Winner >= -1 && m.Winner < count, "Indexed result missing");
+            if (host && Args.Contains("--bcs-smoke-expect-departure"))
+                Require(observedDeparture || Enumerable.Range(0, count).Any(i => m.GetEliminationReason(i) == FinishReason.Disconnect),
+                    "Expected departure never replicated");
+            Require(Enumerable.Range(0, count).All(i => m.GetPlacement(i) > 0 && m.GetControl(i) == Vector2.zero),
+                "Indexed placements or control cleanup invalid");
+            if (partial) CheckEmptyIndexedSlots(m, count);
+            Debug.Log($"BCS_SMOKE INDEXED RESULT count={count} slot={local} round={round} winner={m.Winner} reason={m.Reason} elapsed={m.Elapsed:F3}");
+            Debug.Log("BCS_SMOKE INDEXED TERMINAL " + string.Join(";", Enumerable.Range(0, count).Select(i =>
+            {
+                var s = m.GetState(i);
+                return FormattableString.Invariant($"{i}:{m.GetPlacement(i)}:{m.GetKnockouts(i)}:{m.GetEliminationReason(i)}:{s.Rpm:F2}:{s.Position.x:F5}:{s.Position.y:F5}:{s.Velocity.x:F5}:{s.Velocity.y:F5}:{s.Stability:F4}:{s.BurstStress:F4}:{s.Burst}:{s.Out}");
+            })));
+            if (host)
+            {
+                Require(session.CompletedHostMatch != null && session.CompletedHostMatch.Count == count, "Host indexed completion missing");
+                deadline = Time.realtimeSinceStartup + 20f;
+                while (archive.List().Length == initialReplays && Time.realtimeSinceStartup < deadline) yield return null;
+                Require(archive.List().Length == initialReplays + 1, "Indexed host replay not saved");
+                var metadata = archive.List().Single();
+                Require(metadata.HostAuthoritative && metadata.Mode == MatchMode.Online &&
+                    metadata.CompetitorCount == count && metadata.Winner == m.Winner && metadata.Reason == m.Reason,
+                    "Indexed host replay metadata mismatch");
+                var disk = new ReplayLibrary(ReplayPath, CombatCatalog.Load());
+                Require(disk.TryLoad(metadata.Id, out var saved), "Indexed host replay reload failed: " + disk.LastError);
+                var terminal = saved.Replay[saved.Replay.Count - 1];
+                Require(terminal.Count == count && terminal.Winner == m.Winner && terminal.Reason == m.Reason,
+                    "Indexed host replay terminal roster or result mismatch");
+                for (int i = 0; i < count; i++)
+                {
+                    var a = terminal.GetState(i); var b = m.GetState(i);
+                    Require(Mathf.Abs(a.Rpm - b.Rpm) < .02f && (a.Position - b.Position).sqrMagnitude < 1e-8f &&
+                        a.Burst == b.Burst && a.Out == b.Out, "Indexed host replay terminal slot mismatch");
+                }
+                Debug.Log($"BCS_SMOKE INDEXED HOST REPLAY VERIFIED count={count} round={round} id={metadata.Id} frames={metadata.FrameCount}");
+                expectedReplays++;
+            }
+            else Require(session.CompletedHostMatch == null, "Guest exposed authoritative completion");
+            CheckNoRewards();
+            if (m.PlayerCount >= OnlineMatchState.MinCapacity)
+            {
+                Require(session.RequestRematch(), "Indexed rematch rejected");
+                deadline = Time.realtimeSinceStartup + 45f;
+                while (m.Round == round && Time.realtimeSinceStartup < deadline) yield return null;
+                Require(m.Round > round && m.Phase == OnlineMatchPhase.Ready && m.Elapsed == 0f &&
+                    Enumerable.Range(0, m.CompetitorCount).All(i => !m.GetReady(i) && !m.GetLaunched(i) &&
+                        m.GetControl(i) == Vector2.zero && !m.IsEliminated(i)), "Indexed rematch did not reset");
+                if (partial)
+                {
+                    Require(m.RoomCapacity == capacity && m.CompetitorCount == count && m.PlayerCount == count &&
+                        m.Winner == -1 && m.Reason == FinishReason.None && m.ImpactSequence == 0 &&
+                        Enumerable.Range(0, count).All(i => m.GetPlayer(i) == roster[i] &&
+                            m.GetState(i).Equals(default(TopState)) && !m.GetRematch(i) &&
+                            m.GetPlacement(i) == 0 && m.GetKnockouts(i) == 0 && m.GetControlSequence(i) == 0),
+                        "Partial room rematch left stale roster or result state");
+                    CheckEmptyIndexedSlots(m, count);
+                    Debug.Log($"BCS_SMOKE PARTIAL RESET capacity={capacity} count={count} empty={capacity - count} slot={local} round={m.Round}");
+                }
+                Debug.Log($"BCS_SMOKE INDEXED REMATCH count={count} slot={local} round={m.Round}");
+            }
+            yield return new WaitForSecondsRealtime(2f);
+            string cleanupGate = Argument("--bcs-smoke-cleanup-gate");
+            if (cleanupGate != null)
+            {
+                deadline = Time.realtimeSinceStartup + 60f;
+                while (!File.Exists(cleanupGate) && Time.realtimeSinceStartup < deadline) yield return null;
+                Require(File.Exists(cleanupGate), "Indexed cleanup gate timed out");
+            }
+            var cleanup = session.LeaveAsync();
+            deadline = Time.realtimeSinceStartup + 30f;
+            while (!cleanup.IsCompleted && Time.realtimeSinceStartup < deadline) yield return null;
+            Require(cleanup.IsCompleted && !session.IsConnected, "Indexed cleanup failed");
+            Debug.Log($"BCS_SMOKE INDEXED PASSED count={count} slot={local}");
+            Application.Quit(0);
+        }
+
+        IEnumerator CaptureIndexedLobby(OnlineSession session, OnlineMatchState match, PlayerRef[] roster,
+            int count, int capacity, int round, string path)
+        {
+            Require(!Application.isBatchMode && SystemInfo.graphicsDeviceType != UnityEngine.Rendering.GraphicsDeviceType.Null,
+                "Connected lobby capture requires a real graphical player");
+            int width = int.Parse(Argument("-screen-width")), height = int.Parse(Argument("-screen-height"));
+            Require(Path.IsPathRooted(path) && !File.Exists(path) && Directory.Exists(Path.GetDirectoryName(path)),
+                "Connected lobby capture requires a new absolute PNG path in an existing directory");
+            // Read the real host authority and the real visible HUD, independently
+            // constructing the expected roster lines (not calling the formatter).
+            var lines = Enumerable.Range(0, capacity).Select(i => i < count
+                ? (i + 1) + ". Player " + roster[i].PlayerId + (i == 0 ? " [HOST] [YOU]" : "") + "  •  READY"
+                : (i + 1) + ". EMPTY").ToArray();
+            bool AuthorityReady() => session.IsConnected && session.Match == match && match.IsSpawned &&
+                match.HasStateAuthority && match.LocalSlot == 0 && match.Round == round &&
+                match.Phase == OnlineMatchPhase.Ready && match.RoomCapacity == capacity &&
+                match.CompetitorCount == count && match.PlayerCount == count && match.CanStart &&
+                Enumerable.Range(0, count).All(i => match.GetPlayer(i) == roster[i] && match.GetReady(i)) &&
+                Enumerable.Range(count, capacity - count).All(i => !match.GetPlayer(i).IsRealPlayer && !match.GetReady(i));
+            var body = Field<Text>(hud, "menuBody");
+            var title = Field<Text>(hud, "menuTitle");
+            var scroll = Field<ScrollRect>(hud, "scroll");
+            string header = $"Room: {session.ShareCode} • Round {round} • {count}/{capacity} players";
+            bool VisibleRoster() => Field<object>(game, "_screen").ToString() == "Online" &&
+                body && body.isActiveAndEnabled && title && title.isActiveAndEnabled &&
+                title.text == "ONLINE  /  FUSION" && body.text.StartsWith(header + "\nReady — ", StringComparison.Ordinal) &&
+                body.text.Contains("\n" + string.Join("\n", lines) + "\n") &&
+                FindButton("Start match") && FindButton("Not ready") && FindButton("Leave room") &&
+                !hud.DisplayConfirmationVisible && Screen.width == width && Screen.height == height;
+            float deadline = Time.realtimeSinceStartup + 8f;
+            while (!VisibleRoster() && Time.realtimeSinceStartup < deadline)
+            {
+                Require(AuthorityReady(), "Authoritative roster changed while awaiting connected lobby UI");
+                yield return null;
+            }
+            Require(AuthorityReady() && VisibleRoster(), "Connected lobby UI did not reflect authoritative all-ready roster at requested dimensions");
+            CheckEmptyIndexedSlots(match, count);
+            Require(scroll && scroll.isActiveAndEnabled && scroll.viewport, "Connected lobby scroll viewport missing");
+            // Let the final lobby refresh and its automatic action-focus scroll
+            // finish before positioning the evidence capture.
+            yield return null;
+            Require(AuthorityReady() && VisibleRoster(), "Connected lobby changed while settling layout");
+            // Show the roster itself rather than the default focus-scrolled action
+            // region. This is QA-only presentation and never mutates the match.
+            scroll.StopMovement();
+            scroll.verticalNormalizedPosition = 1f;
+            Canvas.ForceUpdateCanvases();
+            yield return new WaitForEndOfFrame();
+            Require(AuthorityReady() && VisibleRoster() && Time.realtimeSinceStartup < deadline,
+                "Connected lobby changed before screenshot");
+            // The data must be visible, not merely present in a Text hidden
+            // below the scroll mask. Verify the entire roster prefix fits.
+            string rosterText = "\n" + string.Join("\n", lines);
+            int rosterEnd = body.text.IndexOf(rosterText, StringComparison.Ordinal) + rosterText.Length;
+            var bodyBounds = RectTransformUtility.CalculateRelativeRectTransformBounds(scroll.viewport, body.rectTransform);
+            var view = scroll.viewport.rect;
+            var settings = body.GetGenerationSettings(new Vector2(body.rectTransform.rect.width, 0f));
+            settings.verticalOverflow = VerticalWrapMode.Overflow;
+            float rosterHeight = new TextGenerator().GetPreferredHeight(body.text.Substring(0, rosterEnd), settings) /
+                Mathf.Max(.001f, settings.scaleFactor);
+            Require(rosterHeight > 0 && bodyBounds.max.y <= view.yMax + 2f &&
+                bodyBounds.max.y - rosterHeight >= view.yMin - 2f &&
+                bodyBounds.min.x >= view.xMin - 2f && bodyBounds.max.x <= view.xMax + 2f,
+                "Connected lobby roster is clipped at requested dimensions; no complete capture claimed");
+            var screenshot = ScreenCapture.CaptureScreenshotAsTexture();
+            try
+            {
+                Require(screenshot && screenshot.width == width && screenshot.height == height,
+                    "Connected lobby screenshot dimensions differ from requested size");
+                var png = screenshot.EncodeToPNG();
+                Require(png != null && png.Length > 0, "Connected lobby PNG encoding failed");
+                File.WriteAllBytes(path, png);
+                Require(Time.realtimeSinceStartup < deadline && AuthorityReady(), "Connected lobby capture exceeded deadline or roster changed");
+                Debug.Log($"BCS_SMOKE INDEXED LOBBY CAPTURE count={count} capacity={capacity} empty={capacity - count} round={round} width={width} height={height} path={path}");
+            }
+            finally { if (screenshot) Destroy(screenshot); }
+        }
 
         Button FindButton(string caption) => hud.GetComponentsInChildren<Button>(false)
             .SingleOrDefault(b => b.isActiveAndEnabled && b.IsInteractable() &&
@@ -249,7 +601,7 @@ namespace BeybladeCombat
                 float quality = Mathf.Clamp01(1f - Mathf.Abs(displayedCharge - .8f) / .8f);
                 var expected = new LaunchSignature
                 {
-                    Rpm = Mathf.Lerp(650f, 1250f, quality), Quality = quality,
+                    Rpm = LocalLaunchRpm(match, quality), Quality = quality,
                     Angle = displayedTilt, Aim = displayedAim, Direction = match.LocalDirection
                 };
                 // Queue the real remapped key, never invoke the launch action or
@@ -265,7 +617,7 @@ namespace BeybladeCombat
                 Require(match.Round == round && match.LaunchedA &&
                     (match.Phase == OnlineMatchPhase.Launching || match.Phase == OnlineMatchPhase.Running),
                     "Remapped keyboard launch did not commit on authority tick");
-                var committed = Field<LaunchSignature>(match, "_launchA");
+                var committed = Field<LaunchSignature[]>(match, "_launches")[0];
                 Require(Mathf.Abs(committed.Rpm - expected.Rpm) < .01f &&
                     Mathf.Abs(committed.Quality - expected.Quality) < .0001f &&
                     Mathf.Abs(committed.Angle - expected.Angle) < .0001f &&
@@ -355,6 +707,39 @@ namespace BeybladeCombat
             Debug.Log($"BCS_SMOKE HOST REPLAY VERIFIED iteration={iteration} round={round} id={metadata.Id} frames={metadata.FrameCount}");
         }
 
+        // MatchSnapshot is a value type containing an optional array. The replay
+        // indexer deliberately clones that array, even when it is empty; default
+        // struct Equals would compare array identity rather than recorded values.
+        static bool SameRecordedFrame(MatchSnapshot a, MatchSnapshot b)
+        {
+            if (a.Time != b.Time || a.Winner != b.Winner || a.Reason != b.Reason || a.Count != b.Count)
+                return false;
+            for (int i = 0; i < a.Count; i++)
+                if (!a.GetState(i).Equals(b.GetState(i))) return false;
+            return true;
+        }
+
+        static void VerifyRecordedPlayback(MatchReplay expected, MatchReplay actual, string id)
+        {
+            Require(actual.Count == expected.Count && actual.Duration == expected.Duration &&
+                actual.CompetitorCount == expected.CompetitorCount &&
+                actual.HasVerticalState == expected.HasVerticalState &&
+                actual.HasCollisionTrack == expected.HasCollisionTrack &&
+                actual.CollisionCount == expected.CollisionCount &&
+                actual.CollisionsTruncated == expected.CollisionsTruncated,
+                "Playback recording header mismatch: " + id);
+            for (int i = 0; i < expected.Count; i++)
+                Require(SameRecordedFrame(expected[i], actual[i]),
+                    $"Playback recording frame mismatch: {id}, frame={i}");
+            for (int i = 0; i < expected.CollisionCount; i++)
+                Require(expected.GetCollision(i).Equals(actual.GetCollision(i)),
+                    $"Playback recording collision mismatch: {id}, event={i}");
+            bool expectedReport = expected.TryGetMeasuredReport(out var report);
+            bool actualReport = actual.TryGetMeasuredReport(out var playedReport);
+            Require(expectedReport == actualReport && (!expectedReport || report.Equals(playedReport)),
+                "Playback measured report mismatch: " + id);
+        }
+
         // Separate process: host has deliberately exited, so validate its exact on-disk
         // recording via a read-only source and a fresh isolated archive for playback.
         IEnumerator PlayHostArchive(string sourceRunId)
@@ -365,8 +750,9 @@ namespace BeybladeCombat
             var catalog = CombatCatalog.Load();
             var sourceArchive = new ReplayLibrary(source, catalog);
             var entries = sourceArchive.List();
-            Require(entries.Length == 2 && entries.All(e => e.Mode == MatchMode.Online && e.HostAuthoritative && e.HasVerticalState),
-                "Expected exactly two completed authoritative host recordings");
+            Require(entries.Length == 3 && entries.All(e => e.Mode == MatchMode.Online && e.HostAuthoritative && e.HasVerticalState) &&
+                entries.Count(e => e.Reason == FinishReason.Disconnect) == 1,
+                "Expected three completed authoritative host recordings, including one disconnect result");
             Directory.CreateDirectory(ReplayPath);
             foreach (var metadata in entries)
             {
@@ -378,6 +764,7 @@ namespace BeybladeCombat
             expectedReplays = entries.Length;
             Require(archive.List().Length == expectedReplays, "Copied QA replay archive is invalid");
             yield return Click("Replays");
+            var playedIds = new HashSet<string>();
             // Play each actual entry using the displayed archive action.
             for (int index = 1; index <= expectedReplays; index++)
             {
@@ -388,31 +775,41 @@ namespace BeybladeCombat
                     .Single(t => t.StartsWith(prefix, StringComparison.Ordinal));
                 yield return Click(caption);
                 string selected = Field<string>(game, "_selectedReplayId");
+                Require(entries.Any(e => e.Id == selected) && playedIds.Add(selected),
+                    "Replay UI selected an unknown or duplicate host recording: " + selected);
                 Require(archive.TryLoad(selected, out var recording), "Selected replay cannot be reloaded");
                 yield return Click("Play saved replay");
                 Require(Field<object>(game, "_screen").ToString() == "Replay" &&
                     Field<MatchReplay>(game, "_playback") != null && Field<bool>(game, "_archivePlayback"),
                     "Actual saved-replay UI did not enter playback");
                 var playback = Field<MatchReplay>(game, "_playback");
-                var expectedFinal = recording.Replay[recording.Replay.Count - 1];
-                var actualFinal = playback[playback.Count - 1];
-                Require(playback.Count == recording.Replay.Count && actualFinal.Equals(expectedFinal),
-                    "Playback does not use the authoritative recording");
+                VerifyRecordedPlayback(recording.Replay, playback, selected);
+                Debug.Log($"BCS_SMOKE HOST REPLAY CONTENT VERIFIED id={selected} frames={playback.Count} slots={playback.CompetitorCount} collisions={playback.CollisionCount}");
+                // A legitimate disconnect may occur before a quarter second.
+                float progressTarget = Mathf.Min(.25f, playback.Duration * .5f);
+                Require(progressTarget > 0f, "Host recording has no positive playback duration");
                 float deadline = Time.realtimeSinceStartup + 5;
-                while (Field<float>(game, "_replayTime") < .25f && Time.realtimeSinceStartup < deadline)
+                while (Field<float>(game, "_replayTime") < progressTarget && Time.realtimeSinceStartup < deadline)
                     yield return null;
-                Require(Field<float>(game, "_replayTime") >= .25f, "Playback clock did not advance");
+                Require(Field<float>(game, "_replayTime") >= progressTarget, "Playback clock did not advance");
                 yield return Click("Replay pause");
                 float pausedAt = Field<float>(game, "_replayTime");
                 yield return new WaitForSecondsRealtime(.2f);
                 Require(Field<bool>(game, "_replayPaused") &&
                     Mathf.Abs(Field<float>(game, "_replayTime") - pausedAt) < .01f, "Playback pause failed");
                 yield return Click("Replay restart");
-                Require(Field<float>(game, "_replayTime") < .2f, "Playback restart failed");
+                Require(Field<float>(game, "_replayTime") == 0f && Field<bool>(game, "_replayPaused"),
+                    "Paused playback restart did not seek to the initial frame");
+                var rendered = Field<TopState[]>(game, "_replayStates");
+                var initial = playback[0];
+                Require(rendered != null && rendered.Length == initial.Count &&
+                    Enumerable.Range(0, initial.Count).All(i => rendered[i].Equals(initial.GetState(i))),
+                    "Playback restart did not render the recorded initial state");
                 yield return Click("Return to archive");
                 Require(Field<object>(game, "_screen").ToString() == "ReplayLibrary", "Replay return failed");
                 Debug.Log($"BCS_SMOKE HOST REPLAY PLAYED id={selected} frames={playback.Count}");
             }
+            Require(playedIds.Count == entries.Length, "Not every authoritative host recording was played");
             CheckNoRewards();
             Debug.Log("BCS_SMOKE PASSED replay playback");
             Application.Quit(0);
@@ -698,6 +1095,7 @@ namespace BeybladeCombat
             float deadline = Time.realtimeSinceStartup + 15f;
             while (match.Phase == OnlineMatchPhase.Ready && Time.realtimeSinceStartup < deadline)
             {
+                if (slot == 0 && match.CanStart) session.StartRound();
                 Require(PairAndSelectionsIntact() && match.Round == round, "Pair changed before timeout launch");
                 yield return null;
             }
@@ -713,7 +1111,7 @@ namespace BeybladeCombat
             float started = Time.realtimeSinceStartup;
             var valid = new LaunchSignature
             {
-                Quality = .9f, Rpm = Mathf.Lerp(OnlineLaunchRules.MinRpm, OnlineLaunchRules.MaxRpm, .9f),
+                Quality = .9f, Rpm = LocalLaunchRpm(match, .9f),
                 Angle = 8f, Aim = 0f, Direction = match.LocalDirection
             };
             var wrongDirection = valid;
@@ -752,12 +1150,12 @@ namespace BeybladeCombat
                 "Expected exactly one committed launch and one withheld launch");
             if (slot == 0)
             {
-                var committed = Field<LaunchSignature>(match, "_launchA");
+                var committed = Field<LaunchSignature[]>(match, "_launches")[0];
                 Require(committed.Rpm >= OnlineLaunchRules.MinRpm &&
-                    Field<LaunchSignature>(match, "_launchB").Equals(default(LaunchSignature)),
+                    Field<LaunchSignature[]>(match, "_launches")[1].Equals(default(LaunchSignature)),
                     "Timeout preflight host signature was not committed or guest signature was present");
                 Require(!session.SubmitLaunch(valid) &&
-                    Field<LaunchSignature>(match, "_launchA").Equals(committed),
+                    Field<LaunchSignature[]>(match, "_launches")[0].Equals(committed),
                     "Duplicate host launch was accepted or replaced committed signature");
             }
             else Require(FindButton("LAUNCH"), "Withholding guest cannot use the launch UI");
@@ -780,8 +1178,8 @@ namespace BeybladeCombat
                 "Launch timeout failed to expire naturally into a clean fresh round");
             if (slot == 0)
                 Require(timer.Expired(match.Runner) &&
-                    Field<LaunchSignature>(match, "_launchA").Equals(default(LaunchSignature)) &&
-                    Field<LaunchSignature>(match, "_launchB").Equals(default(LaunchSignature)) &&
+                    Field<LaunchSignature[]>(match, "_launches")[0].Equals(default(LaunchSignature)) &&
+                    Field<LaunchSignature[]>(match, "_launches")[1].Equals(default(LaunchSignature)) &&
                     Field<BattleMatch>(match, "_match") == null && session.CompletedHostMatch == null &&
                     session.PendingCompletedHostMatches == 0 && session.DroppedCompletedHostMatches == 0,
                     "Host timeout retained a signature, simulation or completed match");
@@ -864,7 +1262,10 @@ namespace BeybladeCombat
             yield return Click("Ready");
             deadline = Time.realtimeSinceStartup + 15f;
             while (match.Phase == OnlineMatchPhase.Ready && Time.realtimeSinceStartup < deadline)
+            {
+                if (slot == 0 && match.CanStart) session.StartRound();
                 yield return null;
+            }
             Require(session.Match == match && HostSelectionIntact(match) &&
                 match.PlayerB == guestPlayer && match.Round == round && match.Phase == OnlineMatchPhase.Launching &&
                 match.ReadyA && match.ReadyB && !match.LaunchedB && NoBattle(match),
@@ -890,8 +1291,8 @@ namespace BeybladeCombat
                 "Launch leave did not arm one committed and one uncommitted launch");
             var leaveDeadline = match.LaunchDeadline;
             if (slot == 0)
-                Require(Field<LaunchSignature>(match, "_launchA").Rpm >= OnlineLaunchRules.MinRpm &&
-                    Field<LaunchSignature>(match, "_launchB").Equals(default(LaunchSignature)),
+                Require(Field<LaunchSignature[]>(match, "_launches")[0].Rpm >= OnlineLaunchRules.MinRpm &&
+                    Field<LaunchSignature[]>(match, "_launches")[1].Equals(default(LaunchSignature)),
                     "Launch leave authority did not retain exactly the host signature");
             else Require(match.CanSubmitLaunch && FindButton("LAUNCH"), "Guest cannot launch before voluntary leave");
             Debug.Log($"BCS_SMOKE LAUNCH LEAVE ARMED slot={slot} round={round} remaining={match.RemainingLaunchSeconds:F3} launchedA=1 launchedB=0");
@@ -954,14 +1355,14 @@ namespace BeybladeCombat
                     yield return null;
                 }
                 bool Abandoned() => session.IsConnected && session.Match == match &&
-                    session.Runner == originalRunner && match.Round == round &&
-                    match.Phase == OnlineMatchPhase.Disconnected && !match.PlayerB.IsRealPlayer &&
+                    session.Runner == originalRunner && match.Round == round + 1 &&
+                    match.Phase == OnlineMatchPhase.WaitingForPlayers && !match.PlayerB.IsRealPlayer &&
                     HostSelectionIntact(match) && NoLaunch(match);
                 Require(Abandoned() && !leaveDeadline.Expired(match.Runner) &&
-                    Field<LaunchSignature>(match, "_launchA").Equals(default(LaunchSignature)) &&
-                    Field<LaunchSignature>(match, "_launchB").Equals(default(LaunchSignature)) &&
-                    !Field<LaunchSignature?>(match, "_pendingLaunchA").HasValue &&
-                    !Field<LaunchSignature?>(match, "_pendingLaunchB").HasValue &&
+                    Field<LaunchSignature[]>(match, "_launches")[0].Equals(default(LaunchSignature)) &&
+                    Field<LaunchSignature[]>(match, "_launches")[1].Equals(default(LaunchSignature)) &&
+                    !Field<LaunchSignature?[]>(match, "_pendingLaunch")[0].HasValue &&
+                    !Field<LaunchSignature?[]>(match, "_pendingLaunch")[1].HasValue &&
                     Field<BattleMatch>(match, "_match") == null &&
                     session.CompletedHostMatch == null && session.PendingCompletedHostMatches == 0 &&
                     session.DroppedCompletedHostMatches == 0, "Host did not abandon the uncommitted launch");
@@ -969,7 +1370,7 @@ namespace BeybladeCombat
                 while ((!FindButton("Leave room") || !FindButton("Copy room code")) &&
                     Time.realtimeSinceStartup < deadline) yield return null;
                 Require(Abandoned() && FindButton("Leave room") && FindButton("Copy room code") &&
-                    !FindButton("LAUNCH") && Field<Text>(hud, "menuBody").text.Contains("Waiting for a fresh round"),
+                    !FindButton("LAUNCH") && match.PlayerCount == 1,
                     "Host did not restore the abandoned-room lobby");
                 CheckNoRewards();
                 Debug.Log($"BCS_SMOKE LAUNCH LEAVE HOST RESET slot=0 round={round} code={shareCode}");
@@ -987,16 +1388,16 @@ namespace BeybladeCombat
                 session.Match.Round <= round) && Time.realtimeSinceStartup < deadline) yield return null;
             match = session.Match;
             bool FreshReady() => session.IsConnected && match && session.Match == match &&
-                match.Round == round + 1 && match.Phase == OnlineMatchPhase.Ready &&
+                match.Round == round + 2 && match.Phase == OnlineMatchPhase.Ready &&
                 match.LocalSlot == slot && match.PlayerB.IsRealPlayer && HostSelectionIntact(match) &&
                 match.BladeB == stock.Blade && match.RatchetB == stock.Ratchet &&
                 match.TipB == stock.Tip && match.DirectionB == stock.Direction &&
-                match.LoadoutRevisionB == revisionB + 1 && NoLaunch(match);
+                match.LoadoutRevisionB == 1 && NoLaunch(match);
             Require(FreshReady(), "Fresh guest round did not reset flags/controls/loadout or preserve host");
             if (slot == 0)
                 Require(session.Runner == originalRunner &&
-                    Field<LaunchSignature>(match, "_launchA").Equals(default(LaunchSignature)) &&
-                    Field<LaunchSignature>(match, "_launchB").Equals(default(LaunchSignature)) &&
+                    Field<LaunchSignature[]>(match, "_launches")[0].Equals(default(LaunchSignature)) &&
+                    Field<LaunchSignature[]>(match, "_launches")[1].Equals(default(LaunchSignature)) &&
                     Field<BattleMatch>(match, "_match") == null && session.PendingCompletedHostMatches == 0 &&
                     session.DroppedCompletedHostMatches == 0,
                     "Fresh admission retained host launch signature or match");
@@ -1047,7 +1448,16 @@ namespace BeybladeCombat
             if (!host && abandonedRound < 0 && adversarialGate != null)
                 yield return MissingRoomThenRetry(session, code);
             yield return EnterRoom(code);
-            yield return Click(host ? "Host room" : "Join room");
+            if (host)
+            {
+                // The capacity selector cycles 2..8. Use the real UI for legacy
+                // recovery while keeping the room intentionally full with two peers.
+                for (int i = 0; i < 7 && Field<int>(game, "_onlineCapacity") != 2; i++)
+                    yield return Click("Room capacity: " + Field<int>(game, "_onlineCapacity"));
+                Require(Field<int>(game, "_onlineCapacity") == 2, "Two-player capacity selection failed");
+                yield return Click("Host room");
+            }
+            else yield return Click("Join room");
             float deadline = Time.realtimeSinceStartup + 40;
             while (!session.IsConnected && Time.realtimeSinceStartup < deadline) yield return null;
             if (!session.IsConnected || session.RoomName != room)
@@ -1069,6 +1479,13 @@ namespace BeybladeCombat
                 yield return ExerciseLaunchTimeout(session, adversarialGate + ".launch-reset", slot);
                 previousRound = session.Match.Round;
                 yield return ExerciseLaunchLeave(session, catalog, adversarialGate + ".launch-leave", shareCode, slot);
+                // Launch departure consumes one round for the empty waiting lobby
+                // and another for fresh admission. ExerciseLaunchLeave already
+                // verifies both transitions. The normal battle loop expects its
+                // immediately preceding round, not the abandoned launch round.
+                previousRound++;
+                Require(session.Match && session.Match.Round == previousRound + 1,
+                    "Launch leave handoff did not enter the expected fresh battle round");
             }
             for (int iteration = abandonedRound >= 0 ? 4 : 1; iteration <= (recovery ? 4 : 3); iteration++)
             {
@@ -1081,7 +1498,7 @@ namespace BeybladeCombat
                 var match = session.Match;
                 if (match == null || match.Phase != OnlineMatchPhase.Ready || match.LocalSlot != slot ||
                     match.Round <= previousRound || (previousRound >= 0 && match.Round != previousRound + 1))
-                { Fail($"Round {iteration}: ready/reset timeout or incorrect player slot"); yield break; }
+                { Fail($"Round {iteration}: ready/reset timeout or incorrect player slot; expected previous={previousRound} slot={slot}, observed round={match?.Round} phase={match?.Phase} slot={match?.LocalSlot}"); yield break; }
                 int round = match.Round;
                 // The other peer can already have requested ready in the new round.
                 // Our own ready flag and all previous-round launch/result flags must be reset.
@@ -1185,7 +1602,10 @@ namespace BeybladeCombat
                 deadline = Time.realtimeSinceStartup + 45;
                 while (session.Match != null && session.Match.Round == round &&
                        session.Match.Phase == OnlineMatchPhase.Ready && Time.realtimeSinceStartup < deadline)
+                {
+                    if (host && session.Match.CanStart) session.StartRound();
                     yield return null;
+                }
                 match = session.Match;
                 if (match == null || match.Round != round || match.Phase != OnlineMatchPhase.Launching ||
                     !match.ReadyA || !match.ReadyB)
@@ -1205,7 +1625,7 @@ namespace BeybladeCombat
                 float quality = iteration >= 3 ? 1f : (host ? .98f : .70f);
                 var launch = new LaunchSignature
                 {
-                    Quality = quality, Rpm = Mathf.Lerp(650, 1250, quality),
+                    Quality = quality, Rpm = LocalLaunchRpm(match, quality),
                     Angle = iteration >= 3 ? 0f : 8f, Aim = iteration >= 3 ? 45f : 0f,
                     Direction = match.LocalDirection
                 };
@@ -1326,19 +1746,21 @@ namespace BeybladeCombat
                            session.Match.Phase == OnlineMatchPhase.Running && Time.realtimeSinceStartup < deadline)
                         yield return null;
                     match = session.Match;
-                    if (match == null || match.Round != round || match.Phase != OnlineMatchPhase.Disconnected ||
-                        match.PlayerB.IsRealPlayer || match.Winner != -1 || match.Reason != FinishReason.None ||
-                        match.ReadyA || match.ReadyB || match.LaunchedA || match.LaunchedB ||
+                    if (match == null || match.Round != round || match.Phase != OnlineMatchPhase.Finished ||
+                        match.PlayerB.IsRealPlayer || match.Winner != 0 || match.Reason != FinishReason.Disconnect ||
+                        !match.IsEliminated(1) ||
                         match.RematchA || match.RematchB || match.Elapsed <= 0f || !session.IsConnected)
-                    { Fail($"Round 3: expected abandoned match; observed {match?.Phase.ToString() ?? "missing"}"); yield break; }
+                    { Fail($"Round 3: expected authoritative disconnect win; observed {match?.Phase.ToString() ?? "missing"}"); yield break; }
                     Require(ControlsClear(match), "Disconnected match retained tactical intent");
                     Debug.Log($"BCS_SMOKE CONTROL ABANDONED CLEARED round={round}");
                     float abandonedAt = match.Elapsed;
                     yield return new WaitForSecondsRealtime(.5f);
                     match = session.Match;
-                    if (match == null || match.Round != round || match.Phase != OnlineMatchPhase.Disconnected ||
+                    if (match == null || match.Round != round || match.Phase != OnlineMatchPhase.Finished ||
                         match.Elapsed != abandonedAt)
                     { Fail("Round 3: abandoned simulation continued or changed phase"); yield break; }
+                    yield return VerifyCompletedArchive(match, iteration, true, catalog);
+                    CheckNoRewards();
                     Debug.Log($"BCS_SMOKE DISCONNECTED iteration=3 round={round} elapsed={abandonedAt:F3} winner={match.Winner} reason={match.Reason}");
                     if (recovery)
                     {
@@ -1429,7 +1851,7 @@ namespace BeybladeCombat
                     yield break;
                 }
 
-                deadline = Time.realtimeSinceStartup + 90;
+                deadline = Time.realtimeSinceStartup + BattleTuning.Current.MatchTimeoutSeconds + 45;
                 while (session.Match != null && session.Match.Round == round &&
                        session.Match.Phase == OnlineMatchPhase.Running && Time.realtimeSinceStartup < deadline)
                     yield return null;
@@ -1455,7 +1877,7 @@ namespace BeybladeCombat
             while (!leave.IsCompleted && Time.realtimeSinceStartup < deadline) yield return null;
             if (!leave.IsCompleted || leave.IsFaulted || leave.IsCanceled || session.IsConnected)
             { Fail("Host cleanup failed"); yield break; }
-            Debug.Log("BCS_SMOKE PASSED host rounds=3 completed=2 abandoned=1");
+            Debug.Log("BCS_SMOKE PASSED host rounds=3 completed=3 abandoned=0");
             CheckNoRewards();
             Application.Quit(0);
         }

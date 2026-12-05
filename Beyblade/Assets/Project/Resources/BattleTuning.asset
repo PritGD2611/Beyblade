@@ -1,0 +1,111 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 64fe97e8b51c49f4910b54dc4d1f6d2a, type: 3}
+  m_Name: BattleTuning
+  m_EditorClassIdentifier: Assembly-CSharp::BeybladeCombat.BattleTuning
+  Attack:
+    MinRpm: 6500
+    MaxRpm: 7500
+    GroundLossRpmPerSecond: 35
+    AirLossRpmPerSecondAtReference: 12
+  Defense:
+    MinRpm: 6000
+    MaxRpm: 7000
+    GroundLossRpmPerSecond: 32
+    AirLossRpmPerSecondAtReference: 10
+  Stamina:
+    MinRpm: 7500
+    MaxRpm: 8000
+    GroundLossRpmPerSecond: 34
+    AirLossRpmPerSecondAtReference: 10
+  Balance:
+    MinRpm: 6500
+    MaxRpm: 7500
+    GroundLossRpmPerSecond: 35
+    AirLossRpmPerSecondAtReference: 10
+  ReferenceRpm: 7000
+  MaxExplicitRpm: 16000
+  MatchTimeoutSeconds: 300
+  KnockoutCreditSeconds: 3
+  GripLossExponent: 0.25
+  StaminaLossExponent: 0.35
+  AirRadiusExponent: 0.5
+  SurfaceFrictionOffset: 0.45
+  MaxLaunchTravelSpinFactor: 1.12
+  LaunchTravelReferenceRpm: 1000
+  MaxLaunchTravel: 4
+  ScrapeTorque: 0.032
+  ScrapeDrag: 2.5
+  GyroMinimumSeconds: 0.028
+  GyroSupportBandSeconds: 0.152
+  StabilityRecoveryBase: 0.12
+  StabilityRecoveryBalance: 0.16
+  UnsupportedInstability: 0.45
+  SteeringAcceleration: 1.15
+  SteeringSlipLoss: 0.12
+  SteeringStabilityLoss: 0.045
+  BurstRecoveryPerSecond: 0.16
+  AttackContact:
+    Drive: 1.55
+    KnockbackTaken: 1
+    DamageTaken: 1
+    Recoil: 0.22
+    Reflect: 0.2
+  DefenseContact:
+    Drive: 0.95
+    KnockbackTaken: 0.65
+    DamageTaken: 0.65
+    Recoil: 0.48
+    Reflect: 0.85
+  StaminaContact:
+    Drive: 0.65
+    KnockbackTaken: 1
+    DamageTaken: 0.78
+    Recoil: 0.55
+    Reflect: 0.2
+  BalanceContact:
+    Drive: 1
+    KnockbackTaken: 0.9
+    DamageTaken: 0.9
+    Recoil: 0.4
+    Reflect: 0.35
+  ContactRestitution: 0.42
+  ContactSpinKick: 0.28
+  ContactMaxSpinEnergyTransfer: 0.4
+  ContactFriction: 0.07
+  ContactCooldownSeconds: 0.085
+  ContactHeightTolerance: 0.012
+  ContactEventMinimum: 0.0005
+  ContactVisualRadiusMultiplier: 1.28
+  ContactReleaseMargin: 0.002
+  ContactPressureSpeed: 1
+  ContactUnstickSeconds: 0.65
+  ContactUnstickSpeed: 0.12
+  CleanHitShare: 0.65
+  ContactRpmLossPerShock: 38
+  ContactDamageSpinFloor: 0.65
+  ContactHighSpinBurstFactor: 0.45
+  ContactStabilityPerShock: 0.062
+  ContactBurstPerShockSquared: 0.04
+  ContactStaggerThreshold: 1.65
+  ContactStaggerPerShock: 0.065
+  ContactMaxStagger: 0.35
+  StaggerControlMultiplier: 0.2
+  ContactMomentumGain: 0.18
+  ContactMomentumDecay: 0.12
+  ContactMomentumDrive: 0.18
+  ContactHopEnergyFraction: 0.04
+  AttackThreshold: 1.22
+  DefenseThreshold: 1.22
+  StaminaThreshold: 1.12
+  StaminaAttackCeiling: 1.05
+  StaminaLowAttackThreshold: 0.95

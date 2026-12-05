@@ -6,30 +6,50 @@ using UnityEngine.InputSystem.LowLevel;
 
 namespace BeybladeCombat.Tests
 {
-    public sealed class TenthPassInputIsolationTests
+    public sealed class TenthPassInputIsolationTests : InputTestFixture
     {
         string prefix;
+        string keyboardLayout;
         Keyboard retained;
         IDisposable isolation;
 
         [SetUp]
-        public void SetUp()
+        public override void Setup()
         {
+            // Use Unity's isolated input runtime instead of the real Editor's
+            // focus-dependent keyboard routing. A temporarily background-disabled
+            // device is not an eligible input-isolation setup failure probe.
+            base.Setup();
             prefix = "CareerQA_" + Guid.NewGuid().ToString("N");
-            retained = InputSystem.AddDevice<Keyboard>(prefix + "Retained");
+            keyboardLayout = prefix + "Keyboard";
+            isolation = null;
+            InputSystem.RegisterLayout("{\"name\":\"" + keyboardLayout +
+                "\",\"extend\":\"Keyboard\",\"runInBackground\":\"enabled\"}");
+            retained = AddKeyboard("Retained");
+            Assert.That(retained.enabled && retained.canRunInBackground, Is.True);
         }
 
         [TearDown]
-        public void TearDown()
+        public override void TearDown()
         {
             try { isolation?.Dispose(); }
             finally
             {
-                foreach (var device in InputSystem.devices.ToArray().Where(InScope))
-                    InputSystem.RemoveDevice(device);
+                try
+                {
+                    foreach (var device in InputSystem.devices.ToArray().Where(InScope))
+                        InputSystem.RemoveDevice(device);
+                    if (keyboardLayout != null) InputSystem.RemoveLayout(keyboardLayout);
+                }
+                finally
+                {
+                    isolation = null;
+                    base.TearDown();
+                }
             }
         }
 
+        Keyboard AddKeyboard(string suffix) => (Keyboard)InputSystem.AddDevice(keyboardLayout, prefix + suffix);
         bool InScope(InputDevice device) => device.name.StartsWith(prefix, StringComparison.Ordinal);
         Type IsolationType => AppDomain.CurrentDomain.GetAssemblies()
             .Select(a => a.GetType("BeybladeCombat.QaInputIsolation", false)).First(t => t != null);
@@ -40,13 +60,19 @@ namespace BeybladeCombat.Tests
         [Test]
         public void IsolatesEligibleDevicesAndRestoresOnlyThoseItDisabled()
         {
-            var external = InputSystem.AddDevice<Keyboard>(prefix + "External");
+            var external = AddKeyboard("External");
             var mouse = InputSystem.AddDevice<Mouse>(prefix + "Mouse");
             var gamepad = InputSystem.AddDevice<Gamepad>(prefix + "Pad");
             var joystick = InputSystem.AddDevice<Joystick>(prefix + "Stick");
-            var alreadyDisabled = InputSystem.AddDevice<Keyboard>(prefix + "Disabled");
+            var alreadyDisabled = AddKeyboard("Disabled");
             InputSystem.DisableDevice(alreadyDisabled);
+            // The isolated test runtime starts empty, so explicitly exercise
+            // both enabled and disabled devices outside the isolation scope.
+            var outsideEnabled = InputSystem.AddDevice<Gamepad>("OutsideScopeEnabled");
+            var outsideDisabled = InputSystem.AddDevice<Mouse>("OutsideScopeDisabled");
+            InputSystem.DisableDevice(outsideDisabled);
             var outside = InputSystem.devices.Where(d => !InScope(d)).Select(d => (device:d, enabled:d.enabled)).ToArray();
+            Assert.That(outsideEnabled.enabled && !outsideDisabled.enabled, Is.True);
             var background = InputSystem.settings.backgroundBehavior;
             isolation = Create();
             Assert.That(retained.enabled, Is.True);
@@ -66,7 +92,7 @@ namespace BeybladeCombat.Tests
         public void HotPlugAndReenableRemainIsolatedUntilCleanup()
         {
             isolation = Create();
-            var external = InputSystem.AddDevice<Keyboard>(prefix + "HotPlug");
+            var external = AddKeyboard("HotPlug");
             Assert.That(external.enabled, Is.False);
             InputSystem.EnableDevice(external);
             Assert.That(external.enabled, Is.False);
@@ -81,8 +107,11 @@ namespace BeybladeCombat.Tests
         [Test]
         public void ExceptionalSetupRestoresDisabledDeviceAndUnsubscribes()
         {
-            var external = InputSystem.AddDevice<Keyboard>(prefix + "External");
-            var ex = Assert.Throws<System.Reflection.TargetInvocationException>(() => Create(_ => throw new InvalidOperationException("probe")));
+            var external = AddKeyboard("External");
+            Assert.That(external.enabled && retained.enabled, Is.True, "probe starts with eligible enabled devices");
+            // Keep ownership even if the expected exception is unexpectedly
+            // absent, so a failed assertion cannot leak a device subscription.
+            var ex = Assert.Throws<System.Reflection.TargetInvocationException>(() => isolation = Create(_ => throw new InvalidOperationException("probe")));
             Assert.That(ex.InnerException, Is.TypeOf<InvalidOperationException>());
             Assert.That(external.enabled && retained.enabled, Is.True);
             var later = InputSystem.AddDevice<Mouse>(prefix + "Later");
@@ -92,7 +121,8 @@ namespace BeybladeCombat.Tests
         [Test]
         public void ExternalEscapeCanBecomeCurrentWithoutIsolationButNotWithIt()
         {
-            var external = InputSystem.AddDevice<Keyboard>(prefix + "External");
+            var external = AddKeyboard("External");
+            Assert.That(external.enabled && retained.enabled, Is.True);
             InputSystem.QueueStateEvent(external, new KeyboardState(Key.Escape));
             InputSystem.Update();
             Assert.That(Keyboard.current, Is.SameAs(external));

@@ -1,0 +1,43 @@
+Mono path[0] = 'D:/Unity/Beyblade/Beyblade/Builds/WindowsMultiBeyCandidate/BeybladeCombatSimulator_Data/Managed'
+Mono config path = 'D:/Unity/Beyblade/Beyblade/Builds/WindowsMultiBeyCandidate/MonoBleedingEdge/etc'
+Input System module state changed to: Initialized.
+[Physics::Module] Initialized fallback backend.
+[Physics::Module] Id: 0xdecafbad
+Initialize engine version: 6000.3.8f1 (1c7db571dde0)
+[Subsystems] Discovering subsystems at path D:/Unity/Beyblade/Beyblade/Builds/WindowsMultiBeyCandidate/BeybladeCombatSimulator_Data/UnitySubsystems
+Forcing GfxDevice: Null
+GfxDevice: creating device client; kGfxThreadingModeNonThreaded
+NullGfxDevice:
+    Version:  NULL 1.0 [1.0]
+    Renderer: Null Device
+    Vendor:   Unity Technologies
+Begin MonoManager ReloadAssembly
+- Loaded All Assemblies, in  0.117 seconds
+- Finished resetting the current domain, in  0.002 seconds
+[Physics::Module] Selected backend.
+[Physics::Module] Name: PhysX
+[Physics::Module] Id: 0xf2b8ea05
+[Physics::Module] SDK Version: 4.1.2
+[Physics::Module] Integration Version: 1.0.0
+[Physics::Module] Threading Mode: Multi-Threaded
+Microsoft Media Foundation video decoding to texture disabled: graphics device is Null, only Direct3D 11 and Direct3D 12 (only on desktop) are supported for hardware-accelerated video decoding.
+UnloadTime: 0.749500 ms
+BCS_SMOKE ISOLATED root=C:/Users/Prit/AppData/LocalLow/DefaultCompany/Beyblade\OnlineQA\69134a5221a14750909a3c3513cf3a44
+BCS_SMOKE UI CLICK Multiplayer
+BCS_SMOKE UI CLICK Edit room code
+BCS_SMOKE UI ROOM ENTERED asia@BCS-7628571eab3e
+<color=#144078>[Fusion]</color> [Client] [StartGame] SDK: 2.1.4, CloudConnectionLostMode=MoveSessionToNewRoom, [StartGameArgs: GameMode=Client, SessionName=BCS-7628571eab3e, IsVisible=False, IsOpen=True, Address=, CustomPublicAddress=, SessionProperties=, CustomSTUNServer=, AuthValues=, CustomPhotonAppSettings=AppId Fusion: 94dcc712***, NameServer: True, Region: asia, AppVersion: , Server: , Port: 0, Proxy: , AuthMode: AuthOnceWss, Protocol: Udp, Enable Protocol Fallback: True, Lobby Statistics: False, Network Logging: Error, Client Logging: Error, Encryption Mode: PayloadEncryption, Empty Room TTL: 0, SessionNameGenerator=, ObjectProvider=Beyblade Online Runner (Fusion.NetworkObjectProviderDefault), SceneManager=Beyblade Online Runner (Fusion.NetworkSceneManagerDefault), PlayerCount=, Scene=, DisableNATPunchthrough=False, DisableRelayFallback=False, DisableServerOffCloudShutdown=False, CustomCallbackInterfaces=, ConnectionToken=Length: 32, CustomLobbyName=, EnableClientSessionCreation=False, HostMigrationToken=, StartGameCancellationToken=System.Threading.CancellationToken, UseCachedRegions=, MatchmakingMode=]
+BCS_SMOKE UI CLICK Join room
+OnJoinRoomFailed(32765, "Game full")
+<color=#144078>[Fusion]</color> Photon Cloud Operation failed [32765]: 'Game full'
+<color=#144078>[Fusion]</color> Photon.Realtime.OperationException: Game full (ErrorCode: 32765)
+  at Fusion.NetworkRunner.StartGameModeCloud (Fusion.StartGameArgs args) [0x005e3] in <24c122b7699c4bd5813127e9ca9f1d0b>:0
+<color=#144078>[Fusion]</color> [Client] [StartGame] StartGame Failed: [StartGameResult: Ok:False, ShutdownReason: GameIsFull, ErrorMessage=Game full (ErrorCode: 32765), StackTrace=  at Fusion.NetworkRunner.StartGameModeCloud (Fusion.StartGameArgs args) [0x005e3] in <24c122b7699c4bd5813127e9ca9f1d0b>:0 ]
+<color=#144078>[Fusion]</color> [Client] [Shutdown] Runner shut down at 2026-12-03T04:36:44.0486604Z: OnShutdown ShutdownReason=GameIsFull, CloudGivenUp=False, [DisconnectInfo: Player=[Player:Invalid(-10)], ShutdownReason=GameIsFull, NetDisconnectReason=null, Token=null, PluginDisconnectReason=null, CloudDisconnectCause=null, Message=null]
+BCS_SMOKE NO LOCAL REWARDS
+BCS_SMOKE THIRD PEER REFUSED code=asia@BCS-7628571eab3e
+[Physics::Module] Cleanup current backend.
+[Physics::Module] Id: 0xf2b8ea05
+Input System module state changed to: ShutdownInProgress.
+Input System polling thread exited.
+Input System module state changed to: Shutdown.

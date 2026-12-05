@@ -10,8 +10,24 @@ namespace BeybladeCombat
     {
         public float Time;
         public TopState A, B;
+        // Optional additive slots; legacy duel recordings omit this field.
+        public TopState[] ExtraStates;
         public FinishReason Reason;
         public int Winner;
+        public int Count => 2 + (ExtraStates?.Length ?? 0);
+        public TopState GetState(int slot)
+        {
+            if (slot == 0) return A;
+            if (slot == 1) return B;
+            if (slot < 2 || slot >= Count) throw new ArgumentOutOfRangeException(nameof(slot));
+            return ExtraStates[slot - 2];
+        }
+        internal MatchSnapshot Copy()
+        {
+            var copy = this;
+            if (ExtraStates != null) copy.ExtraStates = (TopState[])ExtraStates.Clone();
+            return copy;
+        }
     }
 
     /// <summary>Authoritative collision at the simulation tick, including wall contacts (B = -1).</summary>
@@ -21,15 +37,27 @@ namespace BeybladeCombat
         public float Time, Impulse;
         public Vector2 Point;
         public int A, B;
+        public int AttackerSlot;
+        public float NormalImpulse, RpmLossA, RpmLossB;
+        public Vector2 Normal;
+        public bool Critical;
 
-        public Impact Impact => new Impact { Point = Point, Impulse = Impulse, A = A, B = B };
+        public Impact Impact => new Impact { Point = Point, Impulse = Impulse, A = A, B = B,
+            AttackerSlot = AttackerSlot, NormalImpulse = NormalImpulse, RpmLossA = RpmLossA, RpmLossB = RpmLossB,
+            Normal = Normal, Critical = Critical };
 
-        internal bool IsValid(float duration) =>
+        internal bool IsValid(float duration, int count = 2) =>
             Time > 0f && Time <= duration &&
             Impulse >= 0f && Impulse <= 10000f &&
             Point.x >= -1000f && Point.x <= 1000f &&
             Point.y >= -1000f && Point.y <= 1000f &&
-            (A == 0 || A == 1) && (B == -1 || B == 1 - A);
+            Normal.x >= -1.001f && Normal.x <= 1.001f && Normal.y >= -1.001f && Normal.y <= 1.001f &&
+            A >= 0 && A < count && (B == -1 || (B >= 0 && B < count && B != A)) &&
+            NormalImpulse >= 0f && NormalImpulse <= Impulse + .0001f &&
+            RpmLossA >= 0f && RpmLossA <= 1000000f && RpmLossB >= 0f && RpmLossB <= 1000000f &&
+            (!Critical || B >= 0) &&
+            (NormalImpulse == 0f && RpmLossA == 0f && RpmLossB == 0f && AttackerSlot == 0 ||
+             AttackerSlot == -1 || B >= 0 && (AttackerSlot == A || AttackerSlot == B));
     }
 
     /// <summary>Read-only inspection of recorded evidence, not a rerun of the physics.
@@ -60,7 +88,8 @@ namespace BeybladeCombat
 
         public int Count => frames.Count;
         public float Duration => frames.Count == 0 ? 0f : frames[frames.Count - 1].Time;
-        public MatchSnapshot this[int index] => frames[index];
+        public MatchSnapshot this[int index] => frames[index].Copy();
+        public int CompetitorCount => frames[0].Count;
         public int CollisionCount => collisions.Count;
         public bool CollisionsTruncated { get; private set; }
         /// <summary>False for legacy recordings that predate vertical state and control expenditure.</summary>
@@ -83,7 +112,12 @@ namespace BeybladeCombat
         {
             if (recorded == null || recorded.Length == 0 || recorded.Length > Capacity)
                 throw new ArgumentException("Invalid recorded frames.", nameof(recorded));
-            frames.AddRange(recorded);
+            foreach (var frame in recorded)
+            {
+                if (frame.Count != recorded[0].Count || frame.Count > 8)
+                    throw new ArgumentException("Invalid competitor count.", nameof(recorded));
+                frames.Add(frame.Copy());
+            }
             if (recordedCollisions != null)
             {
                 if (recordedCollisions.Length > CollisionCapacity)
@@ -91,7 +125,7 @@ namespace BeybladeCombat
                 float previous = 0f;
                 foreach (var collision in recordedCollisions)
                 {
-                    if (!collision.IsValid(Duration) || collision.Time < previous)
+                    if (!collision.IsValid(Duration, CompetitorCount) || collision.Time < previous)
                         throw new ArgumentException("Invalid collision event.", nameof(recordedCollisions));
                     collisions.Add(collision);
                     previous = collision.Time;
@@ -108,7 +142,12 @@ namespace BeybladeCombat
             nextSample = double.PositiveInfinity;
         }
 
-        public MatchSnapshot[] ToArray() => frames.ToArray();
+        public MatchSnapshot[] ToArray()
+        {
+            var result = new MatchSnapshot[frames.Count];
+            for (int i = 0; i < result.Length; i++) result[i] = frames[i].Copy();
+            return result;
+        }
 
         public ReplayCollisionEvent GetCollision(int index) => collisions[index];
         public ReplayCollisionEvent[] ToCollisionArray() => collisions.ToArray();
@@ -116,7 +155,7 @@ namespace BeybladeCombat
         /// <summary>Only completed authoritative match measurements, never estimates from sampled frames.</summary>
         public bool TryGetMeasuredReport(out MatchReport report)
         {
-            report = measuredReport.GetValueOrDefault();
+            report = measuredReport.GetValueOrDefault().Copy();
             return measuredReport.HasValue;
         }
 
@@ -127,7 +166,7 @@ namespace BeybladeCombat
             if (terminal.Reason == FinishReason.None || report.Reason != terminal.Reason ||
                 report.Winner != terminal.Winner || report.Duration != terminal.Time)
                 throw new ArgumentException("Measured report does not match the terminal frame.", nameof(report));
-            measuredReport = report;
+            measuredReport = report.Copy();
         }
 
         /// <summary>Clamps to recorded time. Interpolated state is not an exact physics tick.
@@ -166,6 +205,9 @@ namespace BeybladeCombat
         {
             var terminal = frames[frames.Count - 1];
             if (terminal.Reason == FinishReason.None) return "No terminal outcome is recorded.";
+            if (terminal.Count > 2)
+                return terminal.Winner < 0 ? $"{terminal.Count}-competitor battle ended in a draw." :
+                    $"Competitor {terminal.Winner + 1} won the {terminal.Count}-competitor battle ({terminal.Reason}).";
             if (terminal.Reason == FinishReason.Draw)
             {
                 if (Eliminated(terminal.A) && Eliminated(terminal.B))
@@ -210,9 +252,11 @@ namespace BeybladeCombat
             if (!HasCollisionTrack) return;
             var collision = new ReplayCollisionEvent
             {
-                Time = time, Point = impact.Point, Impulse = impact.Impulse, A = impact.A, B = impact.B
+                Time = time, Point = impact.Point, Impulse = impact.Impulse, A = impact.A, B = impact.B,
+                AttackerSlot = impact.AttackerSlot, NormalImpulse = impact.NormalImpulse,
+                RpmLossA = impact.RpmLossA, RpmLossB = impact.RpmLossB, Normal = impact.Normal, Critical = impact.Critical
             };
-            if (!collision.IsValid(float.MaxValue) ||
+            if (!collision.IsValid(float.MaxValue, CompetitorCount) ||
                 (collisions.Count > 0 && time < collisions[collisions.Count - 1].Time)) return;
             if (collisions.Count == CollisionCapacity)
             {
@@ -239,14 +283,19 @@ namespace BeybladeCombat
             // Reserve room for the initial frame and an exact final frame, even for longer custom matches.
             sampleInterval = Math.Max(DefaultSampleInterval, (double)maxDuration / (Capacity - 2));
             nextSample = sampleInterval;
-            frames.Add(initial);
+            if (initial.Count > 8) throw new ArgumentException("Invalid competitor count.", nameof(initial));
+            frames.Add(initial.Copy());
             HasVerticalState = true;
             HasCollisionTrack = true;
         }
 
+        internal bool NeedsSample(float time, bool terminal) => terminal || time >= nextSample;
+
         internal void Record(MatchSnapshot frame, bool force)
         {
             if (!force && frame.Time < nextSample) return;
+            if (frame.Count != CompetitorCount) throw new ArgumentException("Competitor count changed.", nameof(frame));
+            frame = frame.Copy();
             int last = frames.Count - 1;
             if (frame.Time <= frames[last].Time)
             {
@@ -262,20 +311,23 @@ namespace BeybladeCombat
         }
 
         /// <summary>Returns the last recorded state at or before time; clamps to the replay endpoints.</summary>
-        public MatchSnapshot SampleRecordedAt(float seconds) => frames[FloorIndex(seconds)];
+        public MatchSnapshot SampleRecordedAt(float seconds) => frames[FloorIndex(seconds)].Copy();
 
         /// <summary>Interpolates continuous fields; discrete flags and results change only at recorded timestamps.
         /// Rotation uses the shortest arc; spins faster than the sample rate can alias visually.</summary>
         public MatchSnapshot SampleAt(float seconds)
         {
             int index = FloorIndex(seconds);
-            MatchSnapshot from = frames[index];
+            MatchSnapshot from = frames[index].Copy();
             if (seconds <= from.Time || index == frames.Count - 1) return from;
             MatchSnapshot to = frames[index + 1];
             float alpha = Mathf.Clamp01((seconds - from.Time) / (to.Time - from.Time));
             from.Time = seconds;
             from.A = Interpolate(from.A, to.A, alpha);
             from.B = Interpolate(from.B, to.B, alpha);
+            if (from.ExtraStates != null)
+                for (int i = 0; i < from.ExtraStates.Length; i++)
+                    from.ExtraStates[i] = Interpolate(from.ExtraStates[i], to.ExtraStates[i], alpha);
             return from;
         }
 
@@ -295,6 +347,10 @@ namespace BeybladeCombat
             a.VerticalVelocity = Mathf.Lerp(a.VerticalVelocity, b.VerticalVelocity, alpha);
             a.GyroSupport = Mathf.Lerp(a.GyroSupport, b.GyroSupport, alpha);
             a.ControlEnergySpent = Mathf.Lerp(a.ControlEnergySpent, b.ControlEnergySpent, alpha);
+            a.RpmDecayPerSecond = Mathf.Lerp(a.RpmDecayPerSecond, b.RpmDecayPerSecond, alpha);
+            a.TimeAlive = Mathf.Lerp(a.TimeAlive, b.TimeAlive, alpha);
+            a.StaggerSeconds = Mathf.Lerp(a.StaggerSeconds, b.StaggerSeconds, alpha);
+            a.HitMomentum = Mathf.Lerp(a.HitMomentum, b.HitMomentum, alpha);
             // Grounded, LandingCount and most-recent LandingImpulse are discrete observations.
             // Keep the lower sample until the next recorded timestamp, like Burst/Out.
             return a;

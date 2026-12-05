@@ -4,7 +4,7 @@ using UnityEngine;
 namespace BeybladeCombat
 {
     // Wire indices refer to the published catalog arrays, not a filtered inventory.
-    internal readonly struct OnlineLoadout
+    public readonly struct OnlineLoadout
     {
         public readonly int Blade, Ratchet, Tip;
         public readonly SpinDirection Direction;

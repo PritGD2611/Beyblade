@@ -1,5 +1,6 @@
 using System.Collections.Generic;
 using UnityEngine;
+using BeybladeCombat.Vfx;
 
 namespace BeybladeCombat
 {
@@ -23,7 +24,9 @@ namespace BeybladeCombat
         Effect _trail,_spinHalo,_cometWake;
         bool _reducedMotion;
         ArenaEnergyVfx _energy;
+        BurstTopMotionVfx _topMotion;
         int _localSlot;
+        VfxQualityTier _legacyTier=VfxQualityTier.High;
         // Display palettes are presentation-only, independent of loadout stats.
         public static Color SlotTint(int slot)=>slot==1?new Color(1f,.58f,.12f):new Color(.16f,.78f,1f);
         public Color TintForSlot(int slot)=>SlotTint(slot==_localSlot?0:1);
@@ -63,10 +66,13 @@ namespace BeybladeCombat
         void Emit(List<Effect> pool,Vector3 position,float size,float duration,Color color,Vector3 velocity,
             float growth=1.4f,float gravity=0f,float yaw=0f)
         {
-            if(pool.Count==0)return;
+            RefreshLegacyQuality();
+            int limit=LegacyBudget(pool);
+            if(limit==0)return;
             Effect effect=pool[0];
-            foreach(var candidate in pool)
+            for(int i=0;i<limit;i++)
             {
+                var candidate=pool[i];
                 if(!candidate.Object.activeSelf){effect=candidate;break;}
                 if(candidate.Age/candidate.Duration>effect.Age/effect.Duration)effect=candidate;
             }
@@ -76,6 +82,25 @@ namespace BeybladeCombat
             effect.Transform.rotation=Quaternion.Euler(0,yaw,0)*effect.BaseRotation;
             effect.Transform.localScale=effect.BaseScale*size;
             Tint(effect,color);effect.Object.SetActive(true);
+        }
+        int LegacyBudget(List<Effect> pool)
+        {
+            if(pool==_rings)return Mathf.Min(pool.Count,VfxQualitySettings.Budget(3,5,8,8));
+            if(pool==_sparks)return Mathf.Min(pool.Count,VfxQualitySettings.Budget(3,6,12,12));
+            if(pool==_flashes)return Mathf.Min(pool.Count,VfxQualitySettings.Budget(1,2,4,4));
+            return Mathf.Min(pool.Count,VfxQualitySettings.Budget(1,1,2,2));
+        }
+        void TrimLegacy(List<Effect> pool)
+        {
+            for(int i=LegacyBudget(pool);i<pool.Count;i++)pool[i].Object.SetActive(false);
+        }
+        void RefreshLegacyQuality()
+        {
+            if(_legacyTier==VfxQualitySettings.Tier)return;
+            _legacyTier=VfxQualitySettings.Tier;
+            TrimLegacy(_rings);TrimLegacy(_sparks);TrimLegacy(_flashes);
+            TrimLegacy(_launchPulses);TrimLegacy(_victoryCrowns);
+            TrimLegacy(_prismIgnitions);TrimLegacy(_auroraCoronations);
         }
         void Tint(Effect effect,Color color)
         {
@@ -110,7 +135,7 @@ namespace BeybladeCombat
                 Color spark=Color.Lerp(ring,Color.white,.28f);
                 Vector3 velocity=direction*(.45f+strength*1.6f)+Vector3.up*(.35f+strength*.8f);
                 Emit(_sparks,position+Vector3.up*.06f,3+strength*6,.16f+strength*.14f,spark,velocity,.3f,2.8f,yaw);
-                if(!wall&&impulse>=.075f)
+                if(!wall&&impulse>=.075f&&VfxQualitySettings.Tier!=VfxQualityTier.Low)
                     Emit(_sparks,position+Vector3.up*.06f,3+strength*5,.24f,Color.Lerp(secondary,Color.white,.28f),
                         -direction*(.55f+strength)+Vector3.up*.7f,.25f,2.8f,yaw+180);
             }
@@ -118,6 +143,27 @@ namespace BeybladeCombat
         }
         public void RenderSpinEffects(int slot,Vector3 position,float radius,float rotation,float rpm,float stability,Color tint,bool live)
             =>_energy?.Spin(slot,position,radius,rotation,rpm,stability,tint,live&&!_reducedMotion);
+        /// <summary>Presentation-only motion history sampled from an authoritative top snapshot.</summary>
+        public void RenderSpinMotion(int slot,Vector3 position,Vector3 groundPosition,float radius,float rotation,float signedRpm,float stability,Vector2 velocity,bool grounded,Color tint,bool live)
+            =>_energy?.SpinMotion(slot,position,groundPosition,radius,rotation,signedRpm,stability,velocity,grounded,tint,live&&!_reducedMotion);
+        /// <summary>Allocate the bounded motion pool for the actual arena roster at construction.</summary>
+        public void ConfigureTopMotion(int capacity)
+        {
+            if(!_topMotion)_topMotion=gameObject.AddComponent<BurstTopMotionVfx>();
+            _topMotion.Initialize(capacity);
+            _energy?.StopSpin(0);_energy?.StopSpin(1);
+        }
+        /// <summary>All-slot battle motion effects driven by the supplied snapshot, with momentum feedback.</summary>
+        public void RenderSpinMotion(int slot,Vector3 position,Vector3 groundPosition,float radius,float rotation,float signedRpm,float stability,Vector2 velocity,bool grounded,Color tint,bool live,float momentum,LineRenderer marker=null)
+        {
+            if(_topMotion)_topMotion.Observe(slot,position,groundPosition,radius,rotation,signedRpm,stability,velocity,grounded,tint,live&&!_reducedMotion,momentum,marker);
+        }
+        /// <summary>Discard motion history without interrupting contact or launch transients.</summary>
+        public void ClearSpinEffects()
+        {
+            _energy?.StopSpin(0);_energy?.StopSpin(1);
+            if(_topMotion)_topMotion.Clear();
+        }
         public void LaunchIgnition(Vector3 position,int slot,float radius)
         {
             if(_reducedMotion||float.IsNaN(radius)||float.IsInfinity(radius))return;
@@ -171,9 +217,10 @@ namespace BeybladeCombat
             Flash(position,tint);
             if(_reducedMotion)return;
             Emit(_rings,position,9,.38f,tint,Vector3.zero,1.1f);
-            for(int i=0;i<3;i++)
+            int count=VfxQualitySettings.Budget(1,2,3,3);
+            for(int i=0;i<count;i++)
             {
-                float angle=i*2*Mathf.PI/3;
+                float angle=i*2*Mathf.PI/count;
                 Vector3 direction=new Vector3(Mathf.Sin(angle),0,Mathf.Cos(angle));
                 Emit(_sparks,position+Vector3.up*.12f,8,.36f,Color.Lerp(tint,Color.white,.4f),
                     direction*1.8f+Vector3.up*1.3f,.15f,3.5f,angle*Mathf.Rad2Deg);
@@ -213,6 +260,7 @@ namespace BeybladeCombat
         public void Clear()
         {
             _energy?.Clear();
+            if(_topMotion)_topMotion.Clear();
             foreach(var e in _rings)e.Object.SetActive(false);
             foreach(var e in _sparks)e.Object.SetActive(false);
             foreach(var e in _flashes)e.Object.SetActive(false);
@@ -226,11 +274,16 @@ namespace BeybladeCombat
         }
         void Update()
         {
+            RefreshLegacyQuality();
             float dt=Time.unscaledDeltaTime;
             _energy?.Advance(dt);
             Advance(_rings,dt);Advance(_sparks,dt);Advance(_flashes,dt);
             Advance(_launchPulses,dt);Advance(_victoryCrowns,dt);
             Advance(_prismIgnitions,dt);Advance(_auroraCoronations,dt);
+        }
+        void LateUpdate()
+        {
+            if(_topMotion)_topMotion.Tick(Time.unscaledDeltaTime);
         }
         void Advance(List<Effect> pool,float dt)
         {

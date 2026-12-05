@@ -1,0 +1,36 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 50d83aa9effd44189d716d55a14af356, type: 3}
+  m_Name: CombatBalanceConfig
+  m_EditorClassIdentifier: Assembly-CSharp::BeybladeCombat.CombatBalanceConfig
+  AttackMoveMultiplier: 0.6
+  DefenseMoveMultiplier: 1.4
+  StaminaMoveMultiplier: 1.15
+  MovementStatBlendRange: 0.35
+  MovementSpeedReference: 1
+  MovementSpeedFactor: 0.5
+  MomentumMinSpeed: 0.35
+  MomentumTurnDegrees: 270
+  MomentumMinTurnRate: 15
+  MomentumMaxTurnRate: 180
+  MomentumAttackGain: 1.25
+  MomentumDefenseGain: 0.75
+  MomentumDecayPerSecond: 0.25
+  MomentumStraightDecayPerSecond: 0.08
+  MomentumHitRetention: 0.5
+  CriticalDamageMultiplier: 1.45
+  CriticalKnockbackMultiplier: 1.25
+  CriticalRecoilMultiplier: 0.6
+  ReceiverDefenseWeight: 1
+  RecoilShare: 0.55
+  AttackRecoilMultiplier: 0.8
+  OppositeSpinDamageMultiplier: 0.9

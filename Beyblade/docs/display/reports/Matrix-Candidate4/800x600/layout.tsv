@@ -1,0 +1,460 @@
+requested	actual	screen	severity	check	element	detail
+800x600	800x600	startup	INFO	display		requested=800x600 actual=800x600 mode=Windowed safe=(x:0.00, y:0.00, width:800.00, height:600.00) source=Windows standalone
+800x600	800x600	home	PASS	control-reachable	Combat Simulator[0]/Beyblade HUD[87]/Menu screen[1]/Menu safe area[0]/Home showcase[3]/Home header[1]/Action[3]	fixed
+800x600	800x600	home	PASS	control-reachable	Combat Simulator[0]/Beyblade HUD[87]/Menu screen[1]/Menu safe area[0]/Home showcase[3]/Home header[1]/Action[4]	fixed
+800x600	800x600	home	PASS	control-reachable	Combat Simulator[0]/Beyblade HUD[87]/Menu screen[1]/Menu safe area[0]/Home showcase[3]/Home header[1]/Action[5]	fixed
+800x600	800x600	home	PASS	control-reachable	Combat Simulator[0]/Beyblade HUD[87]/Menu screen[1]/Menu safe area[0]/Home showcase[3]/Home header[1]/Action[6]	fixed
+800x600	800x600	home	PASS	control-reachable	Combat Simulator[0]/Beyblade HUD[87]/Menu screen[1]/Menu safe area[0]/Home showcase[3]/Mode selection[2]/Action[2]	fixed
+800x600	800x600	home	PASS	control-reachable	Combat Simulator[0]/Beyblade HUD[87]/Menu screen[1]/Menu safe area[0]/Home showcase[3]/Mode selection[2]/Action[3]	fixed
+800x600	800x600	home	PASS	control-reachable	Combat Simulator[0]/Beyblade HUD[87]/Menu screen[1]/Menu safe area[0]/Home showcase[3]/Mode selection[2]/Action[4]	fixed
+800x600	800x600	home	PASS	control-reachable	Combat Simulator[0]/Beyblade HUD[87]/Menu screen[1]/Menu safe area[0]/Home showcase[3]/Mode selection[2]/Action[5]	fixed
+800x600	800x600	home	PASS	control-reachable	Combat Simulator[0]/Beyblade HUD[87]/Menu screen[1]/Menu safe area[0]/Home showcase[3]/Live equipment showcase[3]/Action[5]	fixed
+800x600	800x600	home	PASS	control-reachable	Combat Simulator[0]/Beyblade HUD[87]/Menu screen[1]/Menu safe area[0]/Home showcase[3]/Profile and garage[4]/Action[5]	fixed
+800x600	800x600	home	PASS	control-reachable	Combat Simulator[0]/Beyblade HUD[87]/Menu screen[1]/Menu safe area[0]/Home showcase[3]/Profile and garage[4]/Action[6]	fixed
+800x600	800x600	home	PASS	control-reachable	Combat Simulator[0]/Beyblade HUD[87]/Menu screen[1]/Menu safe area[0]/Home showcase[3]/Profile and garage[4]/Action[7]	fixed
+800x600	800x600	home	INFO	screen-complete		controls=12 texts=39 issues=0 safe=(x:0.00, y:0.00, width:800.00, height:600.00)
+800x600	800x600	settings	PASS	control-reachable	Combat Simulator[0]/Beyblade HUD[87]/Menu screen[1]/Menu safe area[0]/Menu panel[0]/Scrollable content[5]/Viewport[0]/Content[0]/Settings dashboard[1]/Settings card 0[0]/Action[3]	scrollable
+800x600	800x600	settings	PASS	control-reachable	Combat Simulator[0]/Beyblade HUD[87]/Menu screen[1]/Menu safe area[0]/Menu panel[0]/Scrollable content[5]/Viewport[0]/Content[0]/Settings dashboard[1]/Settings card 0[0]/Action[4]	scrollable
+800x600	800x600	settings	PASS	control-reachable	Combat Simulator[0]/Beyblade HUD[87]/Menu screen[1]/Menu safe area[0]/Menu panel[0]/Scrollable content[5]/Viewport[0]/Content[0]/Settings dashboard[1]/Settings card 0[0]/Action[5]	scrollable
+800x600	800x600	settings	PASS	control-reachable	Combat Simulator[0]/Beyblade HUD[87]/Menu screen[1]/Menu safe area[0]/Menu panel[0]/Scrollable content[5]/Viewport[0]/Content[0]/Settings dashboard[1]/Settings card 0[0]/Action[6]	scrollable
+800x600	800x600	settings	PASS	control-reachable	Combat Simulator[0]/Beyblade HUD[87]/Menu screen[1]/Menu safe area[0]/Menu panel[0]/Scrollable content[5]/Viewport[0]/Content[0]/Settings dashboard[1]/Settings card 0[0]/Action[7]	scrollable
+800x600	800x600	settings	PASS	control-reachable	Combat Simulator[0]/Beyblade HUD[87]/Menu screen[1]/Menu safe area[0]/Menu panel[0]/Scrollable content[5]/Viewport[0]/Content[0]/Settings dashboard[1]/Settings card 0[0]/Action[8]	scrollable
+800x600	800x600	settings	PASS	control-reachable	Combat Simulator[0]/Beyblade HUD[87]/Menu screen[1]/Menu safe area[0]/Menu panel[0]/Scrollable content[5]/Viewport[0]/Content[0]/Settings dashboard[1]/Settings card 1[1]/Action[3]	scrollable
+800x600	800x600	settings	PASS	control-reachable	Combat Simulator[0]/Beyblade HUD[87]/Menu screen[1]/Menu safe area[0]/Menu panel[0]/Scrollable content[5]/Viewport[0]/Content[0]/Settings dashboard[1]/Settings card 1[1]/Action[4]	scrollable
+800x600	800x600	settings	PASS	control-reachable	Combat Simulator[0]/Beyblade HUD[87]/Menu screen[1]/Menu safe area[0]/Menu panel[0]/Scrollable content[5]/Viewport[0]/Content[0]/Settings dashboard[1]/Settings card 1[1]/Action[5]	scrollable
+800x600	800x600	settings	PASS	control-reachable	Combat Simulator[0]/Beyblade HUD[87]/Menu screen[1]/Menu safe area[0]/Menu panel[0]/Scrollable content[5]/Viewport[0]/Content[0]/Settings dashboard[1]/Settings card 1[1]/Action[6]	scrollable
+800x600	800x600	settings	PASS	control-reachable	Combat Simulator[0]/Beyblade HUD[87]/Menu screen[1]/Menu safe area[0]/Menu panel[0]/Scrollable content[5]/Viewport[0]/Content[0]/Settings dashboard[1]/Settings card 1[1]/Action[7]	scrollable
+800x600	800x600	settings	PASS	control-reachable	Combat Simulator[0]/Beyblade HUD[87]/Menu screen[1]/Menu safe area[0]/Menu panel[0]/Scrollable content[5]/Viewport[0]/Content[0]/Settings dashboard[1]/Settings card 1[1]/Action[8]	scrollable
+800x600	800x600	settings	PASS	control-reachable	Combat Simulator[0]/Beyblade HUD[87]/Menu screen[1]/Menu safe area[0]/Menu panel[0]/Scrollable content[5]/Viewport[0]/Content[0]/Settings dashboard[1]/Settings card 2[2]/Action[3]	scrollable
+800x600	800x600	settings	PASS	control-reachable	Combat Simulator[0]/Beyblade HUD[87]/Menu screen[1]/Menu safe area[0]/Menu panel[0]/Scrollable content[5]/Viewport[0]/Content[0]/Settings dashboard[1]/Settings card 3[3]/Action[3]	scrollable
+800x600	800x600	settings	PASS	control-reachable	Combat Simulator[0]/Beyblade HUD[87]/Menu screen[1]/Menu safe area[0]/Menu panel[0]/Pinned result actions[6]/Action[0]	fixed
+800x600	800x600	settings	INFO	screen-complete		controls=15 texts=41 issues=0 safe=(x:0.00, y:0.00, width:800.00, height:600.00)
+800x600	800x600	display-settings	PASS	control-reachable	Combat Simulator[0]/Beyblade HUD[87]/Menu screen[1]/Menu safe area[0]/Menu panel[0]/Scrollable content[5]/Viewport[0]/Content[0]/Display mode stepper[1]/Action[1]	scrollable
+800x600	800x600	display-settings	PASS	control-reachable	Combat Simulator[0]/Beyblade HUD[87]/Menu screen[1]/Menu safe area[0]/Menu panel[0]/Scrollable content[5]/Viewport[0]/Content[0]/Display mode stepper[1]/Action[2]	scrollable
+800x600	800x600	display-settings	PASS	control-reachable	Combat Simulator[0]/Beyblade HUD[87]/Menu screen[1]/Menu safe area[0]/Menu panel[0]/Scrollable content[5]/Viewport[0]/Content[0]/Resolution stepper[2]/Action[1]	scrollable
+800x600	800x600	display-settings	PASS	control-reachable	Combat Simulator[0]/Beyblade HUD[87]/Menu screen[1]/Menu safe area[0]/Menu panel[0]/Scrollable content[5]/Viewport[0]/Content[0]/Resolution stepper[2]/Action[2]	scrollable
+800x600	800x600	display-settings	PASS	control-reachable	Combat Simulator[0]/Beyblade HUD[87]/Menu screen[1]/Menu safe area[0]/Menu panel[0]/Scrollable content[5]/Viewport[0]/Content[0]/Refresh rate stepper[3]/Action[1]	scrollable
+800x600	800x600	display-settings	PASS	control-reachable	Combat Simulator[0]/Beyblade HUD[87]/Menu screen[1]/Menu safe area[0]/Menu panel[0]/Scrollable content[5]/Viewport[0]/Content[0]/Refresh rate stepper[3]/Action[2]	scrollable
+800x600	800x600	display-settings	PASS	control-reachable	Combat Simulator[0]/Beyblade HUD[87]/Menu screen[1]/Menu safe area[0]/Menu panel[0]/Scrollable content[5]/Viewport[0]/Content[0]/Monitor stepper[4]/Action[1]	scrollable
+800x600	800x600	display-settings	PASS	control-reachable	Combat Simulator[0]/Beyblade HUD[87]/Menu screen[1]/Menu safe area[0]/Menu panel[0]/Scrollable content[5]/Viewport[0]/Content[0]/Monitor stepper[4]/Action[2]	scrollable
+800x600	800x600	display-settings	PASS	control-reachable	Combat Simulator[0]/Beyblade HUD[87]/Menu screen[1]/Menu safe area[0]/Menu panel[0]/Scrollable content[5]/Viewport[0]/Content[0]/VSync stepper[5]/Action[1]	scrollable
+800x600	800x600	display-settings	PASS	control-reachable	Combat Simulator[0]/Beyblade HUD[87]/Menu screen[1]/Menu safe area[0]/Menu panel[0]/Scrollable content[5]/Viewport[0]/Content[0]/VSync stepper[5]/Action[2]	scrollable
+800x600	800x600	display-settings	PASS	control-reachable	Combat Simulator[0]/Beyblade HUD[87]/Menu screen[1]/Menu safe area[0]/Menu panel[0]/Scrollable content[5]/Viewport[0]/Content[0]/FPS cap stepper[6]/Action[1]	scrollable
+800x600	800x600	display-settings	PASS	control-reachable	Combat Simulator[0]/Beyblade HUD[87]/Menu screen[1]/Menu safe area[0]/Menu panel[0]/Scrollable content[5]/Viewport[0]/Content[0]/FPS cap stepper[6]/Action[2]	scrollable
+800x600	800x600	display-settings	PASS	control-reachable	Combat Simulator[0]/Beyblade HUD[87]/Menu screen[1]/Menu safe area[0]/Menu panel[0]/Scrollable content[5]/Viewport[0]/Content[0]/Camera framing stepper[7]/Action[1]	scrollable
+800x600	800x600	display-settings	PASS	control-reachable	Combat Simulator[0]/Beyblade HUD[87]/Menu screen[1]/Menu safe area[0]/Menu panel[0]/Scrollable content[5]/Viewport[0]/Content[0]/Camera framing stepper[7]/Action[2]	scrollable
+800x600	800x600	display-settings	PASS	control-reachable	Combat Simulator[0]/Beyblade HUD[87]/Menu screen[1]/Menu safe area[0]/Menu panel[0]/Scrollable content[5]/Viewport[0]/Content[0]/Action[8]	scrollable
+800x600	800x600	display-settings	PASS	control-reachable	Combat Simulator[0]/Beyblade HUD[87]/Menu screen[1]/Menu safe area[0]/Menu panel[0]/Scrollable content[5]/Viewport[0]/Content[0]/Action[9]	scrollable
+800x600	800x600	display-settings	PASS	control-reachable	Combat Simulator[0]/Beyblade HUD[87]/Menu screen[1]/Menu safe area[0]/Menu panel[0]/Scrollable content[5]/Viewport[0]/Content[0]/Action[10]	scrollable
+800x600	800x600	display-settings	INFO	screen-complete		controls=17 texts=31 issues=0 safe=(x:0.00, y:0.00, width:800.00, height:600.00)
+800x600	800x600	keyboard-controls	PASS	control-reachable	Combat Simulator[0]/Beyblade HUD[87]/Menu screen[1]/Menu safe area[0]/Menu panel[0]/Scrollable content[5]/Viewport[0]/Content[0]/Action[1]	scrollable
+800x600	800x600	keyboard-controls	PASS	control-reachable	Combat Simulator[0]/Beyblade HUD[87]/Menu screen[1]/Menu safe area[0]/Menu panel[0]/Scrollable content[5]/Viewport[0]/Content[0]/Action[2]	scrollable
+800x600	800x600	keyboard-controls	PASS	control-reachable	Combat Simulator[0]/Beyblade HUD[87]/Menu screen[1]/Menu safe area[0]/Menu panel[0]/Scrollable content[5]/Viewport[0]/Content[0]/Action[3]	scrollable
+800x600	800x600	keyboard-controls	PASS	control-reachable	Combat Simulator[0]/Beyblade HUD[87]/Menu screen[1]/Menu safe area[0]/Menu panel[0]/Scrollable content[5]/Viewport[0]/Content[0]/Action[4]	scrollable
+800x600	800x600	keyboard-controls	PASS	control-reachable	Combat Simulator[0]/Beyblade HUD[87]/Menu screen[1]/Menu safe area[0]/Menu panel[0]/Scrollable content[5]/Viewport[0]/Content[0]/Action[5]	scrollable
+800x600	800x600	keyboard-controls	PASS	control-reachable	Combat Simulator[0]/Beyblade HUD[87]/Menu screen[1]/Menu safe area[0]/Menu panel[0]/Scrollable content[5]/Viewport[0]/Content[0]/Action[6]	scrollable
+800x600	800x600	keyboard-controls	PASS	control-reachable	Combat Simulator[0]/Beyblade HUD[87]/Menu screen[1]/Menu safe area[0]/Menu panel[0]/Scrollable content[5]/Viewport[0]/Content[0]/Action[7]	scrollable
+800x600	800x600	keyboard-controls	PASS	control-reachable	Combat Simulator[0]/Beyblade HUD[87]/Menu screen[1]/Menu safe area[0]/Menu panel[0]/Scrollable content[5]/Viewport[0]/Content[0]/Action[8]	scrollable
+800x600	800x600	keyboard-controls	PASS	control-reachable	Combat Simulator[0]/Beyblade HUD[87]/Menu screen[1]/Menu safe area[0]/Menu panel[0]/Scrollable content[5]/Viewport[0]/Content[0]/Action[9]	scrollable
+800x600	800x600	keyboard-controls	PASS	control-reachable	Combat Simulator[0]/Beyblade HUD[87]/Menu screen[1]/Menu safe area[0]/Menu panel[0]/Scrollable content[5]/Viewport[0]/Content[0]/Action[10]	scrollable
+800x600	800x600	keyboard-controls	PASS	control-reachable	Combat Simulator[0]/Beyblade HUD[87]/Menu screen[1]/Menu safe area[0]/Menu panel[0]/Scrollable content[5]/Viewport[0]/Content[0]/Action[11]	scrollable
+800x600	800x600	keyboard-controls	PASS	control-reachable	Combat Simulator[0]/Beyblade HUD[87]/Menu screen[1]/Menu safe area[0]/Menu panel[0]/Scrollable content[5]/Viewport[0]/Content[0]/Action[12]	scrollable
+800x600	800x600	keyboard-controls	PASS	control-reachable	Combat Simulator[0]/Beyblade HUD[87]/Menu screen[1]/Menu safe area[0]/Menu panel[0]/Scrollable content[5]/Viewport[0]/Content[0]/Action[13]	scrollable
+800x600	800x600	keyboard-controls	PASS	control-reachable	Combat Simulator[0]/Beyblade HUD[87]/Menu screen[1]/Menu safe area[0]/Menu panel[0]/Scrollable content[5]/Viewport[0]/Content[0]/Action[14]	scrollable
+800x600	800x600	keyboard-controls	PASS	control-reachable	Combat Simulator[0]/Beyblade HUD[87]/Menu screen[1]/Menu safe area[0]/Menu panel[0]/Scrollable content[5]/Viewport[0]/Content[0]/Action[15]	scrollable
+800x600	800x600	keyboard-controls	PASS	control-reachable	Combat Simulator[0]/Beyblade HUD[87]/Menu screen[1]/Menu safe area[0]/Menu panel[0]/Scrollable content[5]/Viewport[0]/Content[0]/Action[16]	scrollable
+800x600	800x600	keyboard-controls	PASS	control-reachable	Combat Simulator[0]/Beyblade HUD[87]/Menu screen[1]/Menu safe area[0]/Menu panel[0]/Scrollable content[5]/Viewport[0]/Content[0]/Action[17]	scrollable
+800x600	800x600	keyboard-controls	INFO	screen-complete		controls=17 texts=38 issues=0 safe=(x:0.00, y:0.00, width:800.00, height:600.00)
+800x600	800x600	vfx-settings	PASS	control-reachable	Combat Simulator[0]/Beyblade HUD[87]/Menu screen[1]/Menu safe area[0]/Menu panel[0]/Scrollable content[5]/Viewport[0]/Content[0]/Action[1]	scrollable
+800x600	800x600	vfx-settings	PASS	control-reachable	Combat Simulator[0]/Beyblade HUD[87]/Menu screen[1]/Menu safe area[0]/Menu panel[0]/Scrollable content[5]/Viewport[0]/Content[0]/Action[2]	scrollable
+800x600	800x600	vfx-settings	PASS	control-reachable	Combat Simulator[0]/Beyblade HUD[87]/Menu screen[1]/Menu safe area[0]/Menu panel[0]/Scrollable content[5]/Viewport[0]/Content[0]/Action[3]	scrollable
+800x600	800x600	vfx-settings	PASS	control-reachable	Combat Simulator[0]/Beyblade HUD[87]/Menu screen[1]/Menu safe area[0]/Menu panel[0]/Scrollable content[5]/Viewport[0]/Content[0]/Action[4]	scrollable
+800x600	800x600	vfx-settings	PASS	control-reachable	Combat Simulator[0]/Beyblade HUD[87]/Menu screen[1]/Menu safe area[0]/Menu panel[0]/Scrollable content[5]/Viewport[0]/Content[0]/Action[5]	scrollable
+800x600	800x600	vfx-settings	PASS	control-reachable	Combat Simulator[0]/Beyblade HUD[87]/Menu screen[1]/Menu safe area[0]/Menu panel[0]/Scrollable content[5]/Viewport[0]/Content[0]/Action[6]	scrollable
+800x600	800x600	vfx-settings	PASS	control-reachable	Combat Simulator[0]/Beyblade HUD[87]/Menu screen[1]/Menu safe area[0]/Menu panel[0]/Scrollable content[5]/Viewport[0]/Content[0]/Action[7]	scrollable
+800x600	800x600	vfx-settings	PASS	control-reachable	Combat Simulator[0]/Beyblade HUD[87]/Menu screen[1]/Menu safe area[0]/Menu panel[0]/Scrollable content[5]/Viewport[0]/Content[0]/Action[8]	scrollable
+800x600	800x600	vfx-settings	INFO	screen-complete		controls=8 texts=20 issues=0 safe=(x:0.00, y:0.00, width:800.00, height:600.00)
+800x600	800x600	accessibility	PASS	control-reachable	Combat Simulator[0]/Beyblade HUD[87]/Menu screen[1]/Menu safe area[0]/Menu panel[0]/Scrollable content[5]/Viewport[0]/Content[0]/Action[1]	scrollable
+800x600	800x600	accessibility	PASS	control-reachable	Combat Simulator[0]/Beyblade HUD[87]/Menu screen[1]/Menu safe area[0]/Menu panel[0]/Scrollable content[5]/Viewport[0]/Content[0]/Action[2]	scrollable
+800x600	800x600	accessibility	PASS	control-reachable	Combat Simulator[0]/Beyblade HUD[87]/Menu screen[1]/Menu safe area[0]/Menu panel[0]/Scrollable content[5]/Viewport[0]/Content[0]/Action[3]	scrollable
+800x600	800x600	accessibility	PASS	control-reachable	Combat Simulator[0]/Beyblade HUD[87]/Menu screen[1]/Menu safe area[0]/Menu panel[0]/Scrollable content[5]/Viewport[0]/Content[0]/Action[4]	scrollable
+800x600	800x600	accessibility	PASS	control-reachable	Combat Simulator[0]/Beyblade HUD[87]/Menu screen[1]/Menu safe area[0]/Menu panel[0]/Scrollable content[5]/Viewport[0]/Content[0]/Action[5]	scrollable
+800x600	800x600	accessibility	PASS	control-reachable	Combat Simulator[0]/Beyblade HUD[87]/Menu screen[1]/Menu safe area[0]/Menu panel[0]/Scrollable content[5]/Viewport[0]/Content[0]/Action[6]	scrollable
+800x600	800x600	accessibility	PASS	control-reachable	Combat Simulator[0]/Beyblade HUD[87]/Menu screen[1]/Menu safe area[0]/Menu panel[0]/Scrollable content[5]/Viewport[0]/Content[0]/Action[7]	scrollable
+800x600	800x600	accessibility	INFO	screen-complete		controls=7 texts=19 issues=0 safe=(x:0.00, y:0.00, width:800.00, height:600.00)
+800x600	800x600	shop	PASS	control-reachable	Combat Simulator[0]/Beyblade HUD[87]/Menu screen[1]/Menu safe area[0]/Menu panel[0]/Scrollable content[5]/Viewport[0]/Content[0]/Action[1]	scrollable
+800x600	800x600	shop	PASS	control-reachable	Combat Simulator[0]/Beyblade HUD[87]/Menu screen[1]/Menu safe area[0]/Menu panel[0]/Scrollable content[5]/Viewport[0]/Content[0]/Action[2]	scrollable
+800x600	800x600	shop	PASS	control-reachable	Combat Simulator[0]/Beyblade HUD[87]/Menu screen[1]/Menu safe area[0]/Menu panel[0]/Scrollable content[5]/Viewport[0]/Content[0]/Action[3]	scrollable
+800x600	800x600	shop	PASS	control-reachable	Combat Simulator[0]/Beyblade HUD[87]/Menu screen[1]/Menu safe area[0]/Menu panel[0]/Scrollable content[5]/Viewport[0]/Content[0]/Action[4]	scrollable
+800x600	800x600	shop	PASS	control-reachable	Combat Simulator[0]/Beyblade HUD[87]/Menu screen[1]/Menu safe area[0]/Menu panel[0]/Scrollable content[5]/Viewport[0]/Content[0]/Action[5]	scrollable
+800x600	800x600	shop	PASS	control-reachable	Combat Simulator[0]/Beyblade HUD[87]/Menu screen[1]/Menu safe area[0]/Menu panel[0]/Scrollable content[5]/Viewport[0]/Content[0]/Action[6]	scrollable
+800x600	800x600	shop	PASS	control-reachable	Combat Simulator[0]/Beyblade HUD[87]/Menu screen[1]/Menu safe area[0]/Menu panel[0]/Scrollable content[5]/Viewport[0]/Content[0]/Action[7]	scrollable
+800x600	800x600	shop	PASS	control-reachable	Combat Simulator[0]/Beyblade HUD[87]/Menu screen[1]/Menu safe area[0]/Menu panel[0]/Scrollable content[5]/Viewport[0]/Content[0]/Action[8]	scrollable
+800x600	800x600	shop	PASS	control-reachable	Combat Simulator[0]/Beyblade HUD[87]/Menu screen[1]/Menu safe area[0]/Menu panel[0]/Scrollable content[5]/Viewport[0]/Content[0]/Action[9]	scrollable
+800x600	800x600	shop	PASS	control-reachable	Combat Simulator[0]/Beyblade HUD[87]/Menu screen[1]/Menu safe area[0]/Menu panel[0]/Scrollable content[5]/Viewport[0]/Content[0]/Action[10]	scrollable
+800x600	800x600	shop	PASS	control-reachable	Combat Simulator[0]/Beyblade HUD[87]/Menu screen[1]/Menu safe area[0]/Menu panel[0]/Scrollable content[5]/Viewport[0]/Content[0]/Action[11]	scrollable
+800x600	800x600	shop	PASS	control-reachable	Combat Simulator[0]/Beyblade HUD[87]/Menu screen[1]/Menu safe area[0]/Menu panel[0]/Scrollable content[5]/Viewport[0]/Content[0]/Action[12]	scrollable
+800x600	800x600	shop	PASS	control-reachable	Combat Simulator[0]/Beyblade HUD[87]/Menu screen[1]/Menu safe area[0]/Menu panel[0]/Scrollable content[5]/Viewport[0]/Content[0]/Action[13]	scrollable
+800x600	800x600	shop	PASS	control-reachable	Combat Simulator[0]/Beyblade HUD[87]/Menu screen[1]/Menu safe area[0]/Menu panel[0]/Scrollable content[5]/Viewport[0]/Content[0]/Action[14]	scrollable
+800x600	800x600	shop	PASS	control-reachable	Combat Simulator[0]/Beyblade HUD[87]/Menu screen[1]/Menu safe area[0]/Menu panel[0]/Scrollable content[5]/Viewport[0]/Content[0]/Action[15]	scrollable
+800x600	800x600	shop	PASS	control-reachable	Combat Simulator[0]/Beyblade HUD[87]/Menu screen[1]/Menu safe area[0]/Menu panel[0]/Scrollable content[5]/Viewport[0]/Content[0]/Action[16]	scrollable
+800x600	800x600	shop	PASS	control-reachable	Combat Simulator[0]/Beyblade HUD[87]/Menu screen[1]/Menu safe area[0]/Menu panel[0]/Pinned result actions[6]/Action[0]	fixed
+800x600	800x600	shop	PASS	control-reachable	Combat Simulator[0]/Beyblade HUD[87]/Menu screen[1]/Menu safe area[0]/Menu panel[0]/Pinned result actions[6]/Action[1]	fixed
+800x600	800x600	shop	INFO	screen-complete		controls=18 texts=57 issues=0 safe=(x:0.00, y:0.00, width:800.00, height:600.00)
+800x600	800x600	inventory	PASS	control-reachable	Combat Simulator[0]/Beyblade HUD[87]/Menu screen[1]/Menu safe area[0]/Menu panel[0]/Scrollable content[5]/Viewport[0]/Content[0]/Action[1]	scrollable
+800x600	800x600	inventory	PASS	control-reachable	Combat Simulator[0]/Beyblade HUD[87]/Menu screen[1]/Menu safe area[0]/Menu panel[0]/Scrollable content[5]/Viewport[0]/Content[0]/Action[2]	scrollable
+800x600	800x600	inventory	PASS	control-reachable	Combat Simulator[0]/Beyblade HUD[87]/Menu screen[1]/Menu safe area[0]/Menu panel[0]/Scrollable content[5]/Viewport[0]/Content[0]/Action[3]	scrollable
+800x600	800x600	inventory	PASS	control-reachable	Combat Simulator[0]/Beyblade HUD[87]/Menu screen[1]/Menu safe area[0]/Menu panel[0]/Scrollable content[5]/Viewport[0]/Content[0]/Action[4]	scrollable
+800x600	800x600	inventory	INFO	screen-complete		controls=4 texts=12 issues=0 safe=(x:0.00, y:0.00, width:800.00, height:600.00)
+800x600	800x600	career	PASS	control-reachable	Combat Simulator[0]/Beyblade HUD[87]/Menu screen[1]/Menu safe area[0]/Career dashboard[3]/Career featured event[3]/Action[6]	fixed
+800x600	800x600	career	PASS	control-reachable	Combat Simulator[0]/Beyblade HUD[87]/Menu screen[1]/Menu safe area[0]/Career dashboard[3]/Career action center[4]/Action[2]	fixed
+800x600	800x600	career	PASS	control-reachable	Combat Simulator[0]/Beyblade HUD[87]/Menu screen[1]/Menu safe area[0]/Career dashboard[3]/Career action center[4]/Action[3]	fixed
+800x600	800x600	career	PASS	control-reachable	Combat Simulator[0]/Beyblade HUD[87]/Menu screen[1]/Menu safe area[0]/Career dashboard[3]/Career action center[4]/Action[4]	fixed
+800x600	800x600	career	PASS	control-reachable	Combat Simulator[0]/Beyblade HUD[87]/Menu screen[1]/Menu safe area[0]/Career dashboard[3]/Career action center[4]/Action[5]	fixed
+800x600	800x600	career	PASS	control-reachable	Combat Simulator[0]/Beyblade HUD[87]/Menu screen[1]/Menu safe area[0]/Career dashboard[3]/Career action center[4]/Action[6]	fixed
+800x600	800x600	career	PASS	control-reachable	Combat Simulator[0]/Beyblade HUD[87]/Menu screen[1]/Menu safe area[0]/Career dashboard[3]/Career dashboard footer[5]/Action[2]	fixed
+800x600	800x600	career	INFO	screen-complete		controls=7 texts=33 issues=0 safe=(x:0.00, y:0.00, width:800.00, height:600.00)
+800x600	800x600	tournaments	PASS	control-reachable	Combat Simulator[0]/Beyblade HUD[87]/Menu screen[1]/Menu safe area[0]/Career dashboard[3]/Tournament cup directory[2]/Cup card rookie_cup[2]/Action[1]	fixed
+800x600	800x600	tournaments	PASS	control-reachable	Combat Simulator[0]/Beyblade HUD[87]/Menu screen[1]/Menu safe area[0]/Career dashboard[3]/Tournament cup directory[2]/Cup card rift_cup[4]/Action[1]	fixed
+800x600	800x600	tournaments	PASS	control-reachable	Combat Simulator[0]/Beyblade HUD[87]/Menu screen[1]/Menu safe area[0]/Career dashboard[3]/Career dashboard footer[4]/Action[2]	fixed
+800x600	800x600	tournaments	PASS	control-reachable	Combat Simulator[0]/Beyblade HUD[87]/Menu screen[1]/Menu safe area[0]/Career dashboard[3]/Career dashboard footer[4]/Action[3]	fixed
+800x600	800x600	tournaments	INFO	screen-complete		controls=4 texts=35 issues=0 safe=(x:0.00, y:0.00, width:800.00, height:600.00)
+800x600	800x600	statistics	PASS	control-reachable	Combat Simulator[0]/Beyblade HUD[87]/Menu screen[1]/Menu safe area[0]/Menu panel[0]/Scrollable content[5]/Viewport[0]/Content[0]/Action[1]	scrollable
+800x600	800x600	statistics	PASS	control-reachable	Combat Simulator[0]/Beyblade HUD[87]/Menu screen[1]/Menu safe area[0]/Menu panel[0]/Scrollable content[5]/Viewport[0]/Content[0]/Action[2]	scrollable
+800x600	800x600	statistics	PASS	control-reachable	Combat Simulator[0]/Beyblade HUD[87]/Menu screen[1]/Menu safe area[0]/Menu panel[0]/Scrollable content[5]/Viewport[0]/Content[0]/Action[3]	scrollable
+800x600	800x600	statistics	INFO	screen-complete		controls=3 texts=10 issues=0 safe=(x:0.00, y:0.00, width:800.00, height:600.00)
+800x600	800x600	lab-setup	PASS	control-reachable	Combat Simulator[0]/Beyblade HUD[87]/Menu screen[1]/Menu safe area[0]/Menu panel[0]/Scrollable content[5]/Viewport[0]/Content[0]/Action[0]	scrollable
+800x600	800x600	lab-setup	PASS	control-reachable	Combat Simulator[0]/Beyblade HUD[87]/Menu screen[1]/Menu safe area[0]/Menu panel[0]/Scrollable content[5]/Viewport[0]/Content[0]/Action[1]	scrollable
+800x600	800x600	lab-setup	PASS	control-reachable	Combat Simulator[0]/Beyblade HUD[87]/Menu screen[1]/Menu safe area[0]/Menu panel[0]/Scrollable content[5]/Viewport[0]/Content[0]/Action[2]	scrollable
+800x600	800x600	lab-setup	PASS	control-reachable	Combat Simulator[0]/Beyblade HUD[87]/Menu screen[1]/Menu safe area[0]/Menu panel[0]/Scrollable content[5]/Viewport[0]/Content[0]/Action[3]	scrollable
+800x600	800x600	lab-setup	PASS	control-reachable	Combat Simulator[0]/Beyblade HUD[87]/Menu screen[1]/Menu safe area[0]/Menu panel[0]/Scrollable content[5]/Viewport[0]/Content[0]/Action[4]	scrollable
+800x600	800x600	lab-setup	PASS	control-reachable	Combat Simulator[0]/Beyblade HUD[87]/Menu screen[1]/Menu safe area[0]/Menu panel[0]/Scrollable content[5]/Viewport[0]/Content[0]/Action[5]	scrollable
+800x600	800x600	lab-setup	PASS	control-reachable	Combat Simulator[0]/Beyblade HUD[87]/Menu screen[1]/Menu safe area[0]/Menu panel[0]/Scrollable content[5]/Viewport[0]/Content[0]/Action[6]	scrollable
+800x600	800x600	lab-setup	PASS	control-reachable	Combat Simulator[0]/Beyblade HUD[87]/Menu screen[1]/Menu safe area[0]/Menu panel[0]/Scrollable content[5]/Viewport[0]/Content[0]/Action[7]	scrollable
+800x600	800x600	lab-setup	PASS	control-reachable	Combat Simulator[0]/Beyblade HUD[87]/Menu screen[1]/Menu safe area[0]/Menu panel[0]/Scrollable content[5]/Viewport[0]/Content[0]/Action[8]	scrollable
+800x600	800x600	lab-setup	PASS	control-reachable	Combat Simulator[0]/Beyblade HUD[87]/Menu screen[1]/Menu safe area[0]/Menu panel[0]/Scrollable content[5]/Viewport[0]/Content[0]/Action[9]	scrollable
+800x600	800x600	lab-setup	PASS	control-reachable	Combat Simulator[0]/Beyblade HUD[87]/Menu screen[1]/Menu safe area[0]/Menu panel[0]/Scrollable content[5]/Viewport[0]/Content[0]/Action[10]	scrollable
+800x600	800x600	lab-setup	PASS	control-reachable	Combat Simulator[0]/Beyblade HUD[87]/Menu screen[1]/Menu safe area[0]/Menu panel[0]/Scrollable content[5]/Viewport[0]/Content[0]/Action[11]	scrollable
+800x600	800x600	lab-setup	PASS	control-reachable	Combat Simulator[0]/Beyblade HUD[87]/Menu screen[1]/Menu safe area[0]/Menu panel[0]/Scrollable content[5]/Viewport[0]/Content[0]/Action[12]	scrollable
+800x600	800x600	lab-setup	PASS	control-reachable	Combat Simulator[0]/Beyblade HUD[87]/Menu screen[1]/Menu safe area[0]/Menu panel[0]/Scrollable content[5]/Viewport[0]/Content[0]/Action[13]	scrollable
+800x600	800x600	lab-setup	PASS	control-reachable	Combat Simulator[0]/Beyblade HUD[87]/Menu screen[1]/Menu safe area[0]/Menu panel[0]/Scrollable content[5]/Viewport[0]/Content[0]/Action[14]	scrollable
+800x600	800x600	lab-setup	PASS	control-reachable	Combat Simulator[0]/Beyblade HUD[87]/Menu screen[1]/Menu safe area[0]/Menu panel[0]/Scrollable content[5]/Viewport[0]/Content[0]/Action[15]	scrollable
+800x600	800x600	lab-setup	PASS	control-reachable	Combat Simulator[0]/Beyblade HUD[87]/Menu screen[1]/Menu safe area[0]/Menu panel[0]/Scrollable content[5]/Viewport[0]/Content[0]/Action[16]	scrollable
+800x600	800x600	lab-setup	PASS	control-reachable	Combat Simulator[0]/Beyblade HUD[87]/Menu screen[1]/Menu safe area[0]/Menu panel[0]/Scrollable content[5]/Viewport[0]/Content[0]/Action[17]	scrollable
+800x600	800x600	lab-setup	PASS	control-reachable	Combat Simulator[0]/Beyblade HUD[87]/Menu screen[1]/Menu safe area[0]/Menu panel[0]/Scrollable content[5]/Viewport[0]/Content[0]/Action[18]	scrollable
+800x600	800x600	lab-setup	PASS	control-reachable	Combat Simulator[0]/Beyblade HUD[87]/Menu screen[1]/Menu safe area[0]/Menu panel[0]/Scrollable content[5]/Viewport[0]/Content[0]/Action[19]	scrollable
+800x600	800x600	lab-setup	PASS	control-reachable	Combat Simulator[0]/Beyblade HUD[87]/Menu screen[1]/Menu safe area[0]/Menu panel[0]/Scrollable content[5]/Viewport[0]/Content[0]/Action[20]	scrollable
+800x600	800x600	lab-setup	PASS	control-reachable	Combat Simulator[0]/Beyblade HUD[87]/Menu screen[1]/Menu safe area[0]/Menu panel[0]/Scrollable content[5]/Viewport[0]/Content[0]/Action[21]	scrollable
+800x600	800x600	lab-setup	PASS	control-reachable	Combat Simulator[0]/Beyblade HUD[87]/Menu screen[1]/Menu safe area[0]/Menu panel[0]/Scrollable content[5]/Viewport[0]/Content[0]/Action[22]	scrollable
+800x600	800x600	lab-setup	PASS	control-reachable	Combat Simulator[0]/Beyblade HUD[87]/Menu screen[1]/Menu safe area[0]/Menu panel[0]/Scrollable content[5]/Viewport[0]/Content[0]/Action[23]	scrollable
+800x600	800x600	lab-setup	PASS	control-reachable	Combat Simulator[0]/Beyblade HUD[87]/Menu screen[1]/Menu safe area[0]/Menu panel[0]/Scrollable content[5]/Viewport[0]/Content[0]/Action[24]	scrollable
+800x600	800x600	lab-setup	PASS	control-reachable	Combat Simulator[0]/Beyblade HUD[87]/Menu screen[1]/Menu safe area[0]/Menu panel[0]/Scrollable content[5]/Viewport[0]/Content[0]/Action[25]	scrollable
+800x600	800x600	lab-setup	PASS	control-reachable	Combat Simulator[0]/Beyblade HUD[87]/Menu screen[1]/Menu safe area[0]/Menu panel[0]/Scrollable content[5]/Viewport[0]/Content[0]/Action[26]	scrollable
+800x600	800x600	lab-setup	PASS	control-reachable	Combat Simulator[0]/Beyblade HUD[87]/Menu screen[1]/Menu safe area[0]/Menu panel[0]/Scrollable content[5]/Viewport[0]/Content[0]/Action[27]	scrollable
+800x600	800x600	lab-setup	PASS	control-reachable	Combat Simulator[0]/Beyblade HUD[87]/Menu screen[1]/Menu safe area[0]/Menu panel[0]/Scrollable content[5]/Viewport[0]/Content[0]/Action[28]	scrollable
+800x600	800x600	lab-setup	PASS	control-reachable	Combat Simulator[0]/Beyblade HUD[87]/Menu screen[1]/Menu safe area[0]/Menu panel[0]/Pinned result actions[6]/Action[0]	fixed
+800x600	800x600	lab-setup	PASS	control-reachable	Combat Simulator[0]/Beyblade HUD[87]/Menu screen[1]/Menu safe area[0]/Menu panel[0]/Pinned result actions[6]/Action[1]	fixed
+800x600	800x600	lab-setup	PASS	control-reachable	Combat Simulator[0]/Beyblade HUD[87]/Menu screen[1]/Menu safe area[0]/Menu panel[0]/Lab navigation[9]/Lab jump[0]	fixed
+800x600	800x600	lab-setup	PASS	control-reachable	Combat Simulator[0]/Beyblade HUD[87]/Menu screen[1]/Menu safe area[0]/Menu panel[0]/Lab navigation[9]/Lab jump[1]	fixed
+800x600	800x600	lab-setup	PASS	control-reachable	Combat Simulator[0]/Beyblade HUD[87]/Menu screen[1]/Menu safe area[0]/Menu panel[0]/Lab navigation[9]/Lab jump[2]	fixed
+800x600	800x600	lab-setup	PASS	control-reachable	Combat Simulator[0]/Beyblade HUD[87]/Menu screen[1]/Menu safe area[0]/Menu panel[0]/Lab navigation[9]/Lab jump[3]	fixed
+800x600	800x600	lab-setup	INFO	screen-complete		controls=35 texts=72 issues=0 safe=(x:0.00, y:0.00, width:800.00, height:600.00)
+800x600	800x600	online-capacity-8	PASS	control-reachable	Combat Simulator[0]/Beyblade HUD[87]/Menu screen[1]/Menu safe area[0]/Menu panel[0]/Scrollable content[5]/Viewport[0]/Content[0]/Action[1]	scrollable
+800x600	800x600	online-capacity-8	PASS	control-reachable	Combat Simulator[0]/Beyblade HUD[87]/Menu screen[1]/Menu safe area[0]/Menu panel[0]/Scrollable content[5]/Viewport[0]/Content[0]/Action[2]	scrollable
+800x600	800x600	online-capacity-8	PASS	control-reachable	Combat Simulator[0]/Beyblade HUD[87]/Menu screen[1]/Menu safe area[0]/Menu panel[0]/Scrollable content[5]/Viewport[0]/Content[0]/Action[3]	scrollable
+800x600	800x600	online-capacity-8	PASS	control-reachable	Combat Simulator[0]/Beyblade HUD[87]/Menu screen[1]/Menu safe area[0]/Menu panel[0]/Scrollable content[5]/Viewport[0]/Content[0]/Action[4]	scrollable
+800x600	800x600	online-capacity-8	PASS	control-reachable	Combat Simulator[0]/Beyblade HUD[87]/Menu screen[1]/Menu safe area[0]/Menu panel[0]/Scrollable content[5]/Viewport[0]/Content[0]/Action[5]	scrollable
+800x600	800x600	online-capacity-8	PASS	control-reachable	Combat Simulator[0]/Beyblade HUD[87]/Menu screen[1]/Menu safe area[0]/Menu panel[0]/Scrollable content[5]/Viewport[0]/Content[0]/Action[6]	scrollable
+800x600	800x600	online-capacity-8	PASS	control-reachable	Combat Simulator[0]/Beyblade HUD[87]/Menu screen[1]/Menu safe area[0]/Menu panel[0]/Scrollable content[5]/Viewport[0]/Content[0]/Action[7]	scrollable
+800x600	800x600	online-capacity-8	PASS	control-reachable	Combat Simulator[0]/Beyblade HUD[87]/Menu screen[1]/Menu safe area[0]/Menu panel[0]/Scrollable content[5]/Viewport[0]/Content[0]/Action[8]	scrollable
+800x600	800x600	online-capacity-8	INFO	screen-complete		controls=8 texts=20 issues=0 safe=(x:0.00, y:0.00, width:800.00, height:600.00)
+800x600	800x600	online-capacity-8	UNVERIFIED	connected-roster		Disconnected lobby only; actual connected roster requires independent Photon clients.
+800x600	800x600	setup-2	PASS	control-reachable	Combat Simulator[0]/Beyblade HUD[87]/Menu screen[1]/Menu safe area[0]/Menu panel[0]/Scrollable content[5]/Viewport[0]/Content[0]/Action[2]	scrollable
+800x600	800x600	setup-2	PASS	control-reachable	Combat Simulator[0]/Beyblade HUD[87]/Menu screen[1]/Menu safe area[0]/Menu panel[0]/Scrollable content[5]/Viewport[0]/Content[0]/Action[3]	scrollable
+800x600	800x600	setup-2	PASS	control-reachable	Combat Simulator[0]/Beyblade HUD[87]/Menu screen[1]/Menu safe area[0]/Menu panel[0]/Scrollable content[5]/Viewport[0]/Content[0]/Action[4]	scrollable
+800x600	800x600	setup-2	PASS	control-reachable	Combat Simulator[0]/Beyblade HUD[87]/Menu screen[1]/Menu safe area[0]/Menu panel[0]/Scrollable content[5]/Viewport[0]/Content[0]/Action[5]	scrollable
+800x600	800x600	setup-2	PASS	control-reachable	Combat Simulator[0]/Beyblade HUD[87]/Menu screen[1]/Menu safe area[0]/Menu panel[0]/Scrollable content[5]/Viewport[0]/Content[0]/Action[6]	scrollable
+800x600	800x600	setup-2	PASS	control-reachable	Combat Simulator[0]/Beyblade HUD[87]/Menu screen[1]/Menu safe area[0]/Menu panel[0]/Scrollable content[5]/Viewport[0]/Content[0]/Action[7]	scrollable
+800x600	800x600	setup-2	PASS	control-reachable	Combat Simulator[0]/Beyblade HUD[87]/Menu screen[1]/Menu safe area[0]/Menu panel[0]/Scrollable content[5]/Viewport[0]/Content[0]/Action[8]	scrollable
+800x600	800x600	setup-2	PASS	control-reachable	Combat Simulator[0]/Beyblade HUD[87]/Menu screen[1]/Menu safe area[0]/Menu panel[0]/Scrollable content[5]/Viewport[0]/Content[0]/Action[9]	scrollable
+800x600	800x600	setup-2	PASS	control-reachable	Combat Simulator[0]/Beyblade HUD[87]/Menu screen[1]/Menu safe area[0]/Menu panel[0]/Pinned result actions[6]/Action[0]	fixed
+800x600	800x600	setup-2	PASS	control-reachable	Combat Simulator[0]/Beyblade HUD[87]/Menu screen[1]/Menu safe area[0]/Menu panel[0]/Pinned result actions[6]/Action[1]	fixed
+800x600	800x600	setup-2	INFO	screen-complete		controls=10 texts=26 issues=0 safe=(x:0.00, y:0.00, width:800.00, height:600.00)
+800x600	800x600	stadium	PASS	control-reachable	Combat Simulator[0]/Beyblade HUD[87]/Menu screen[1]/Menu safe area[0]/Menu panel[0]/Scrollable content[5]/Viewport[0]/Content[0]/Action[2]	scrollable
+800x600	800x600	stadium	PASS	control-reachable	Combat Simulator[0]/Beyblade HUD[87]/Menu screen[1]/Menu safe area[0]/Menu panel[0]/Scrollable content[5]/Viewport[0]/Content[0]/Action[3]	scrollable
+800x600	800x600	stadium	PASS	control-reachable	Combat Simulator[0]/Beyblade HUD[87]/Menu screen[1]/Menu safe area[0]/Menu panel[0]/Scrollable content[5]/Viewport[0]/Content[0]/Action[4]	scrollable
+800x600	800x600	stadium	PASS	control-reachable	Combat Simulator[0]/Beyblade HUD[87]/Menu screen[1]/Menu safe area[0]/Menu panel[0]/Scrollable content[5]/Viewport[0]/Content[0]/Action[5]	scrollable
+800x600	800x600	stadium	PASS	control-reachable	Combat Simulator[0]/Beyblade HUD[87]/Menu screen[1]/Menu safe area[0]/Menu panel[0]/Scrollable content[5]/Viewport[0]/Content[0]/Action[6]	scrollable
+800x600	800x600	stadium	PASS	control-reachable	Combat Simulator[0]/Beyblade HUD[87]/Menu screen[1]/Menu safe area[0]/Menu panel[0]/Pinned result actions[6]/Action[0]	fixed
+800x600	800x600	stadium	INFO	screen-complete		controls=6 texts=17 issues=0 safe=(x:0.00, y:0.00, width:800.00, height:600.00)
+800x600	800x600	intro	PASS	control-reachable	Combat Simulator[0]/Beyblade HUD[87]/Menu screen[1]/Menu safe area[0]/Menu panel[0]/Scrollable content[5]/Viewport[0]/Content[0]/Action[1]	scrollable
+800x600	800x600	intro	PASS	control-reachable	Combat Simulator[0]/Beyblade HUD[87]/Menu screen[1]/Menu safe area[0]/Menu panel[0]/Scrollable content[5]/Viewport[0]/Content[0]/Action[2]	scrollable
+800x600	800x600	intro	PASS	control-reachable	Combat Simulator[0]/Beyblade HUD[87]/Menu screen[1]/Menu safe area[0]/Menu panel[0]/Pinned result actions[6]/Action[0]	fixed
+800x600	800x600	intro	INFO	screen-complete		controls=3 texts=12 issues=0 safe=(x:0.00, y:0.00, width:800.00, height:600.00)
+800x600	800x600	launch	PASS	control-reachable	Combat Simulator[0]/Beyblade HUD[87]/Launch screen[3]/Launch console[0]/Execute launch[10]	fixed
+800x600	800x600	launch	INFO	screen-complete		controls=1 texts=9 issues=0 safe=(x:0.00, y:0.00, width:800.00, height:600.00)
+800x600	800x600	battle-2	PASS	control-reachable	Combat Simulator[0]/Beyblade HUD[87]/Battle screen[2]/Battle action dock[4]/Battle action[0]	fixed
+800x600	800x600	battle-2	PASS	control-reachable	Combat Simulator[0]/Beyblade HUD[87]/Battle screen[2]/Battle action dock[4]/Battle action[1]	fixed
+800x600	800x600	battle-2	PASS	control-reachable	Combat Simulator[0]/Beyblade HUD[87]/Battle screen[2]/Battle action dock[4]/Battle action[2]	fixed
+800x600	800x600	battle-2	INFO	screen-complete		controls=3 texts=26 issues=0 safe=(x:0.00, y:0.00, width:800.00, height:600.00)
+800x600	800x600	telemetry-2	PASS	control-reachable	Combat Simulator[0]/Beyblade HUD[87]/Battle screen[2]/Battle action dock[4]/Battle action[0]	fixed
+800x600	800x600	telemetry-2	PASS	control-reachable	Combat Simulator[0]/Beyblade HUD[87]/Battle screen[2]/Battle action dock[4]/Battle action[1]	fixed
+800x600	800x600	telemetry-2	PASS	control-reachable	Combat Simulator[0]/Beyblade HUD[87]/Battle screen[2]/Battle action dock[4]/Battle action[2]	fixed
+800x600	800x600	telemetry-2	INFO	screen-complete		controls=3 texts=21 issues=0 safe=(x:0.00, y:0.00, width:800.00, height:600.00)
+800x600	800x600	result-2	PASS	control-reachable	Combat Simulator[0]/Beyblade HUD[87]/Menu screen[1]/Menu safe area[0]/Menu panel[1]/Pinned result actions[6]/Action[0]	fixed
+800x600	800x600	result-2	PASS	control-reachable	Combat Simulator[0]/Beyblade HUD[87]/Menu screen[1]/Menu safe area[0]/Menu panel[1]/Pinned result actions[6]/Action[1]	fixed
+800x600	800x600	result-2	PASS	control-reachable	Combat Simulator[0]/Beyblade HUD[87]/Menu screen[1]/Menu safe area[0]/Menu panel[1]/Pinned result actions[6]/Action[2]	fixed
+800x600	800x600	result-2	PASS	control-reachable	Combat Simulator[0]/Beyblade HUD[87]/Menu screen[1]/Menu safe area[0]/Menu panel[1]/Pinned result actions[6]/Action[3]	fixed
+800x600	800x600	result-2	PASS	control-reachable	Combat Simulator[0]/Beyblade HUD[87]/Menu screen[1]/Menu safe area[0]/Menu panel[1]/Pinned result actions[6]/Action[4]	fixed
+800x600	800x600	result-2	PASS	control-reachable	Combat Simulator[0]/Beyblade HUD[87]/Menu screen[1]/Menu safe area[0]/Menu panel[1]/Pinned result actions[6]/Action[5]	fixed
+800x600	800x600	result-2	PASS	control-reachable	Combat Simulator[0]/Beyblade HUD[87]/Menu screen[1]/Menu safe area[0]/Menu panel[1]/Inspect arena action[8]	fixed
+800x600	800x600	result-2	INFO	screen-complete		controls=7 texts=33 issues=0 safe=(x:0.00, y:0.00, width:800.00, height:600.00)
+800x600	800x600	analytics-2	PASS	control-reachable	Combat Simulator[0]/Beyblade HUD[87]/Menu screen[1]/Menu safe area[0]/Menu panel[1]/Scrollable content[5]/Viewport[0]/Content[0]/Action[1]	scrollable
+800x600	800x600	analytics-2	PASS	control-reachable	Combat Simulator[0]/Beyblade HUD[87]/Menu screen[1]/Menu safe area[0]/Menu panel[1]/Scrollable content[5]/Viewport[0]/Content[0]/Action[2]	scrollable
+800x600	800x600	analytics-2	PASS	control-reachable	Combat Simulator[0]/Beyblade HUD[87]/Menu screen[1]/Menu safe area[0]/Menu panel[1]/Scrollable content[5]/Viewport[0]/Content[0]/Action[3]	scrollable
+800x600	800x600	analytics-2	INFO	screen-complete		controls=3 texts=12 issues=0 safe=(x:0.00, y:0.00, width:800.00, height:600.00)
+800x600	800x600	replay-paused-2	PASS	control-reachable	Combat Simulator[0]/Beyblade HUD[87]/Battle screen[2]/Battle action dock[4]/Battle action[0]	fixed
+800x600	800x600	replay-paused-2	PASS	control-reachable	Combat Simulator[0]/Beyblade HUD[87]/Battle screen[2]/Battle action dock[4]/Battle action[1]	fixed
+800x600	800x600	replay-paused-2	PASS	control-reachable	Combat Simulator[0]/Beyblade HUD[87]/Battle screen[2]/Battle action dock[4]/Battle action[2]	fixed
+800x600	800x600	replay-paused-2	PASS	control-reachable	Combat Simulator[0]/Beyblade HUD[87]/Battle screen[2]/Battle action dock[4]/Battle action[3]	fixed
+800x600	800x600	replay-paused-2	PASS	control-reachable	Combat Simulator[0]/Beyblade HUD[87]/Battle screen[2]/Battle action dock[4]/Battle action[4]	fixed
+800x600	800x600	replay-paused-2	PASS	control-reachable	Combat Simulator[0]/Beyblade HUD[87]/Battle screen[2]/Battle action dock[4]/Battle action[5]	fixed
+800x600	800x600	replay-paused-2	PASS	control-reachable	Combat Simulator[0]/Beyblade HUD[87]/Battle screen[2]/Battle action dock[4]/Battle action[6]	fixed
+800x600	800x600	replay-paused-2	PASS	control-reachable	Combat Simulator[0]/Beyblade HUD[87]/Battle screen[2]/Battle action dock[4]/Battle action[7]	fixed
+800x600	800x600	replay-paused-2	INFO	screen-complete		controls=8 texts=26 issues=0 safe=(x:0.00, y:0.00, width:800.00, height:600.00)
+800x600	800x600	setup-4	PASS	control-reachable	Combat Simulator[0]/Beyblade HUD[87]/Menu screen[1]/Menu safe area[0]/Menu panel[1]/Scrollable content[5]/Viewport[0]/Content[0]/Action[2]	scrollable
+800x600	800x600	setup-4	PASS	control-reachable	Combat Simulator[0]/Beyblade HUD[87]/Menu screen[1]/Menu safe area[0]/Menu panel[1]/Scrollable content[5]/Viewport[0]/Content[0]/Action[3]	scrollable
+800x600	800x600	setup-4	PASS	control-reachable	Combat Simulator[0]/Beyblade HUD[87]/Menu screen[1]/Menu safe area[0]/Menu panel[1]/Scrollable content[5]/Viewport[0]/Content[0]/Action[4]	scrollable
+800x600	800x600	setup-4	PASS	control-reachable	Combat Simulator[0]/Beyblade HUD[87]/Menu screen[1]/Menu safe area[0]/Menu panel[1]/Scrollable content[5]/Viewport[0]/Content[0]/Action[5]	scrollable
+800x600	800x600	setup-4	PASS	control-reachable	Combat Simulator[0]/Beyblade HUD[87]/Menu screen[1]/Menu safe area[0]/Menu panel[1]/Scrollable content[5]/Viewport[0]/Content[0]/Action[6]	scrollable
+800x600	800x600	setup-4	PASS	control-reachable	Combat Simulator[0]/Beyblade HUD[87]/Menu screen[1]/Menu safe area[0]/Menu panel[1]/Scrollable content[5]/Viewport[0]/Content[0]/Action[7]	scrollable
+800x600	800x600	setup-4	PASS	control-reachable	Combat Simulator[0]/Beyblade HUD[87]/Menu screen[1]/Menu safe area[0]/Menu panel[1]/Scrollable content[5]/Viewport[0]/Content[0]/Action[8]	scrollable
+800x600	800x600	setup-4	PASS	control-reachable	Combat Simulator[0]/Beyblade HUD[87]/Menu screen[1]/Menu safe area[0]/Menu panel[1]/Scrollable content[5]/Viewport[0]/Content[0]/Action[9]	scrollable
+800x600	800x600	setup-4	PASS	control-reachable	Combat Simulator[0]/Beyblade HUD[87]/Menu screen[1]/Menu safe area[0]/Menu panel[1]/Pinned result actions[6]/Action[0]	fixed
+800x600	800x600	setup-4	PASS	control-reachable	Combat Simulator[0]/Beyblade HUD[87]/Menu screen[1]/Menu safe area[0]/Menu panel[1]/Pinned result actions[6]/Action[1]	fixed
+800x600	800x600	setup-4	INFO	screen-complete		controls=10 texts=26 issues=0 safe=(x:0.00, y:0.00, width:800.00, height:600.00)
+800x600	800x600	battle-4	PASS	control-reachable	Combat Simulator[0]/Beyblade HUD[87]/Battle screen[2]/Battle action dock[4]/Battle action[0]	fixed
+800x600	800x600	battle-4	PASS	control-reachable	Combat Simulator[0]/Beyblade HUD[87]/Battle screen[2]/Battle action dock[4]/Battle action[1]	fixed
+800x600	800x600	battle-4	PASS	control-reachable	Combat Simulator[0]/Beyblade HUD[87]/Battle screen[2]/Battle action dock[4]/Battle action[2]	fixed
+800x600	800x600	battle-4	INFO	screen-complete		controls=3 texts=25 issues=0 safe=(x:0.00, y:0.00, width:800.00, height:600.00)
+800x600	800x600	telemetry-4	PASS	control-reachable	Combat Simulator[0]/Beyblade HUD[87]/Battle screen[2]/Battle action dock[4]/Battle action[0]	fixed
+800x600	800x600	telemetry-4	PASS	control-reachable	Combat Simulator[0]/Beyblade HUD[87]/Battle screen[2]/Battle action dock[4]/Battle action[1]	fixed
+800x600	800x600	telemetry-4	PASS	control-reachable	Combat Simulator[0]/Beyblade HUD[87]/Battle screen[2]/Battle action dock[4]/Battle action[2]	fixed
+800x600	800x600	telemetry-4	INFO	screen-complete		controls=3 texts=29 issues=0 safe=(x:0.00, y:0.00, width:800.00, height:600.00)
+800x600	800x600	result-4	PASS	control-reachable	Combat Simulator[0]/Beyblade HUD[87]/Menu screen[1]/Menu safe area[0]/Menu panel[1]/Pinned result actions[6]/Action[0]	fixed
+800x600	800x600	result-4	PASS	control-reachable	Combat Simulator[0]/Beyblade HUD[87]/Menu screen[1]/Menu safe area[0]/Menu panel[1]/Pinned result actions[6]/Action[1]	fixed
+800x600	800x600	result-4	PASS	control-reachable	Combat Simulator[0]/Beyblade HUD[87]/Menu screen[1]/Menu safe area[0]/Menu panel[1]/Pinned result actions[6]/Action[2]	fixed
+800x600	800x600	result-4	PASS	control-reachable	Combat Simulator[0]/Beyblade HUD[87]/Menu screen[1]/Menu safe area[0]/Menu panel[1]/Pinned result actions[6]/Action[3]	fixed
+800x600	800x600	result-4	PASS	control-reachable	Combat Simulator[0]/Beyblade HUD[87]/Menu screen[1]/Menu safe area[0]/Menu panel[1]/Pinned result actions[6]/Action[4]	fixed
+800x600	800x600	result-4	PASS	control-reachable	Combat Simulator[0]/Beyblade HUD[87]/Menu screen[1]/Menu safe area[0]/Menu panel[1]/Pinned result actions[6]/Action[5]	fixed
+800x600	800x600	result-4	PASS	control-reachable	Combat Simulator[0]/Beyblade HUD[87]/Menu screen[1]/Menu safe area[0]/Menu panel[1]/Inspect arena action[8]	fixed
+800x600	800x600	result-4	INFO	screen-complete		controls=7 texts=35 issues=0 safe=(x:0.00, y:0.00, width:800.00, height:600.00)
+800x600	800x600	analytics-4	PASS	control-reachable	Combat Simulator[0]/Beyblade HUD[87]/Menu screen[1]/Menu safe area[0]/Menu panel[1]/Scrollable content[5]/Viewport[0]/Content[0]/Action[1]	scrollable
+800x600	800x600	analytics-4	PASS	control-reachable	Combat Simulator[0]/Beyblade HUD[87]/Menu screen[1]/Menu safe area[0]/Menu panel[1]/Scrollable content[5]/Viewport[0]/Content[0]/Action[2]	scrollable
+800x600	800x600	analytics-4	PASS	control-reachable	Combat Simulator[0]/Beyblade HUD[87]/Menu screen[1]/Menu safe area[0]/Menu panel[1]/Scrollable content[5]/Viewport[0]/Content[0]/Action[3]	scrollable
+800x600	800x600	analytics-4	INFO	screen-complete		controls=3 texts=12 issues=0 safe=(x:0.00, y:0.00, width:800.00, height:600.00)
+800x600	800x600	replay-paused-4	PASS	control-reachable	Combat Simulator[0]/Beyblade HUD[87]/Battle screen[2]/Battle action dock[4]/Battle action[0]	fixed
+800x600	800x600	replay-paused-4	PASS	control-reachable	Combat Simulator[0]/Beyblade HUD[87]/Battle screen[2]/Battle action dock[4]/Battle action[1]	fixed
+800x600	800x600	replay-paused-4	PASS	control-reachable	Combat Simulator[0]/Beyblade HUD[87]/Battle screen[2]/Battle action dock[4]/Battle action[2]	fixed
+800x600	800x600	replay-paused-4	PASS	control-reachable	Combat Simulator[0]/Beyblade HUD[87]/Battle screen[2]/Battle action dock[4]/Battle action[3]	fixed
+800x600	800x600	replay-paused-4	PASS	control-reachable	Combat Simulator[0]/Beyblade HUD[87]/Battle screen[2]/Battle action dock[4]/Battle action[4]	fixed
+800x600	800x600	replay-paused-4	PASS	control-reachable	Combat Simulator[0]/Beyblade HUD[87]/Battle screen[2]/Battle action dock[4]/Battle action[5]	fixed
+800x600	800x600	replay-paused-4	PASS	control-reachable	Combat Simulator[0]/Beyblade HUD[87]/Battle screen[2]/Battle action dock[4]/Battle action[6]	fixed
+800x600	800x600	replay-paused-4	PASS	control-reachable	Combat Simulator[0]/Beyblade HUD[87]/Battle screen[2]/Battle action dock[4]/Battle action[7]	fixed
+800x600	800x600	replay-paused-4	INFO	screen-complete		controls=8 texts=25 issues=0 safe=(x:0.00, y:0.00, width:800.00, height:600.00)
+800x600	800x600	setup-8	PASS	control-reachable	Combat Simulator[0]/Beyblade HUD[87]/Menu screen[1]/Menu safe area[0]/Menu panel[1]/Scrollable content[5]/Viewport[0]/Content[0]/Action[2]	scrollable
+800x600	800x600	setup-8	PASS	control-reachable	Combat Simulator[0]/Beyblade HUD[87]/Menu screen[1]/Menu safe area[0]/Menu panel[1]/Scrollable content[5]/Viewport[0]/Content[0]/Action[3]	scrollable
+800x600	800x600	setup-8	PASS	control-reachable	Combat Simulator[0]/Beyblade HUD[87]/Menu screen[1]/Menu safe area[0]/Menu panel[1]/Scrollable content[5]/Viewport[0]/Content[0]/Action[4]	scrollable
+800x600	800x600	setup-8	PASS	control-reachable	Combat Simulator[0]/Beyblade HUD[87]/Menu screen[1]/Menu safe area[0]/Menu panel[1]/Scrollable content[5]/Viewport[0]/Content[0]/Action[5]	scrollable
+800x600	800x600	setup-8	PASS	control-reachable	Combat Simulator[0]/Beyblade HUD[87]/Menu screen[1]/Menu safe area[0]/Menu panel[1]/Scrollable content[5]/Viewport[0]/Content[0]/Action[6]	scrollable
+800x600	800x600	setup-8	PASS	control-reachable	Combat Simulator[0]/Beyblade HUD[87]/Menu screen[1]/Menu safe area[0]/Menu panel[1]/Scrollable content[5]/Viewport[0]/Content[0]/Action[7]	scrollable
+800x600	800x600	setup-8	PASS	control-reachable	Combat Simulator[0]/Beyblade HUD[87]/Menu screen[1]/Menu safe area[0]/Menu panel[1]/Scrollable content[5]/Viewport[0]/Content[0]/Action[8]	scrollable
+800x600	800x600	setup-8	PASS	control-reachable	Combat Simulator[0]/Beyblade HUD[87]/Menu screen[1]/Menu safe area[0]/Menu panel[1]/Scrollable content[5]/Viewport[0]/Content[0]/Action[9]	scrollable
+800x600	800x600	setup-8	PASS	control-reachable	Combat Simulator[0]/Beyblade HUD[87]/Menu screen[1]/Menu safe area[0]/Menu panel[1]/Pinned result actions[6]/Action[0]	fixed
+800x600	800x600	setup-8	PASS	control-reachable	Combat Simulator[0]/Beyblade HUD[87]/Menu screen[1]/Menu safe area[0]/Menu panel[1]/Pinned result actions[6]/Action[1]	fixed
+800x600	800x600	setup-8	INFO	screen-complete		controls=10 texts=26 issues=0 safe=(x:0.00, y:0.00, width:800.00, height:600.00)
+800x600	800x600	battle-8	PASS	control-reachable	Combat Simulator[0]/Beyblade HUD[87]/Battle screen[2]/Battle action dock[4]/Battle action[0]	fixed
+800x600	800x600	battle-8	PASS	control-reachable	Combat Simulator[0]/Beyblade HUD[87]/Battle screen[2]/Battle action dock[4]/Battle action[1]	fixed
+800x600	800x600	battle-8	PASS	control-reachable	Combat Simulator[0]/Beyblade HUD[87]/Battle screen[2]/Battle action dock[4]/Battle action[2]	fixed
+800x600	800x600	battle-8	INFO	screen-complete		controls=3 texts=37 issues=0 safe=(x:0.00, y:0.00, width:800.00, height:600.00)
+800x600	800x600	telemetry-8	PASS	control-reachable	Combat Simulator[0]/Beyblade HUD[87]/Battle screen[2]/Battle action dock[4]/Battle action[0]	fixed
+800x600	800x600	telemetry-8	PASS	control-reachable	Combat Simulator[0]/Beyblade HUD[87]/Battle screen[2]/Battle action dock[4]/Battle action[1]	fixed
+800x600	800x600	telemetry-8	PASS	control-reachable	Combat Simulator[0]/Beyblade HUD[87]/Battle screen[2]/Battle action dock[4]/Battle action[2]	fixed
+800x600	800x600	telemetry-8	INFO	screen-complete		controls=3 texts=45 issues=0 safe=(x:0.00, y:0.00, width:800.00, height:600.00)
+800x600	800x600	result-8	PASS	control-reachable	Combat Simulator[0]/Beyblade HUD[87]/Menu screen[1]/Menu safe area[0]/Menu panel[1]/Pinned result actions[6]/Action[0]	fixed
+800x600	800x600	result-8	PASS	control-reachable	Combat Simulator[0]/Beyblade HUD[87]/Menu screen[1]/Menu safe area[0]/Menu panel[1]/Pinned result actions[6]/Action[1]	fixed
+800x600	800x600	result-8	PASS	control-reachable	Combat Simulator[0]/Beyblade HUD[87]/Menu screen[1]/Menu safe area[0]/Menu panel[1]/Pinned result actions[6]/Action[2]	fixed
+800x600	800x600	result-8	PASS	control-reachable	Combat Simulator[0]/Beyblade HUD[87]/Menu screen[1]/Menu safe area[0]/Menu panel[1]/Pinned result actions[6]/Action[3]	fixed
+800x600	800x600	result-8	PASS	control-reachable	Combat Simulator[0]/Beyblade HUD[87]/Menu screen[1]/Menu safe area[0]/Menu panel[1]/Pinned result actions[6]/Action[4]	fixed
+800x600	800x600	result-8	PASS	control-reachable	Combat Simulator[0]/Beyblade HUD[87]/Menu screen[1]/Menu safe area[0]/Menu panel[1]/Pinned result actions[6]/Action[5]	fixed
+800x600	800x600	result-8	PASS	control-reachable	Combat Simulator[0]/Beyblade HUD[87]/Menu screen[1]/Menu safe area[0]/Menu panel[1]/Inspect arena action[8]	fixed
+800x600	800x600	result-8	INFO	screen-complete		controls=7 texts=39 issues=0 safe=(x:0.00, y:0.00, width:800.00, height:600.00)
+800x600	800x600	analytics-8	PASS	control-reachable	Combat Simulator[0]/Beyblade HUD[87]/Menu screen[1]/Menu safe area[0]/Menu panel[1]/Scrollable content[5]/Viewport[0]/Content[0]/Action[1]	scrollable
+800x600	800x600	analytics-8	PASS	control-reachable	Combat Simulator[0]/Beyblade HUD[87]/Menu screen[1]/Menu safe area[0]/Menu panel[1]/Scrollable content[5]/Viewport[0]/Content[0]/Action[2]	scrollable
+800x600	800x600	analytics-8	PASS	control-reachable	Combat Simulator[0]/Beyblade HUD[87]/Menu screen[1]/Menu safe area[0]/Menu panel[1]/Scrollable content[5]/Viewport[0]/Content[0]/Action[3]	scrollable
+800x600	800x600	analytics-8	INFO	screen-complete		controls=3 texts=12 issues=0 safe=(x:0.00, y:0.00, width:800.00, height:600.00)
+800x600	800x600	replay-paused-8	PASS	control-reachable	Combat Simulator[0]/Beyblade HUD[87]/Battle screen[2]/Battle action dock[4]/Battle action[0]	fixed
+800x600	800x600	replay-paused-8	PASS	control-reachable	Combat Simulator[0]/Beyblade HUD[87]/Battle screen[2]/Battle action dock[4]/Battle action[1]	fixed
+800x600	800x600	replay-paused-8	PASS	control-reachable	Combat Simulator[0]/Beyblade HUD[87]/Battle screen[2]/Battle action dock[4]/Battle action[2]	fixed
+800x600	800x600	replay-paused-8	PASS	control-reachable	Combat Simulator[0]/Beyblade HUD[87]/Battle screen[2]/Battle action dock[4]/Battle action[3]	fixed
+800x600	800x600	replay-paused-8	PASS	control-reachable	Combat Simulator[0]/Beyblade HUD[87]/Battle screen[2]/Battle action dock[4]/Battle action[4]	fixed
+800x600	800x600	replay-paused-8	PASS	control-reachable	Combat Simulator[0]/Beyblade HUD[87]/Battle screen[2]/Battle action dock[4]/Battle action[5]	fixed
+800x600	800x600	replay-paused-8	PASS	control-reachable	Combat Simulator[0]/Beyblade HUD[87]/Battle screen[2]/Battle action dock[4]/Battle action[6]	fixed
+800x600	800x600	replay-paused-8	PASS	control-reachable	Combat Simulator[0]/Beyblade HUD[87]/Battle screen[2]/Battle action dock[4]/Battle action[7]	fixed
+800x600	800x600	replay-paused-8	INFO	screen-complete		controls=8 texts=37 issues=0 safe=(x:0.00, y:0.00, width:800.00, height:600.00)
+800x600	800x600	replay-library	PASS	control-reachable	Combat Simulator[0]/Beyblade HUD[87]/Menu screen[1]/Menu safe area[0]/Menu panel[1]/Scrollable content[5]/Viewport[0]/Content[0]/Action[1]	scrollable
+800x600	800x600	replay-library	PASS	control-reachable	Combat Simulator[0]/Beyblade HUD[87]/Menu screen[1]/Menu safe area[0]/Menu panel[1]/Scrollable content[5]/Viewport[0]/Content[0]/Action[2]	scrollable
+800x600	800x600	replay-library	PASS	control-reachable	Combat Simulator[0]/Beyblade HUD[87]/Menu screen[1]/Menu safe area[0]/Menu panel[1]/Scrollable content[5]/Viewport[0]/Content[0]/Action[3]	scrollable
+800x600	800x600	replay-library	PASS	control-reachable	Combat Simulator[0]/Beyblade HUD[87]/Menu screen[1]/Menu safe area[0]/Menu panel[1]/Scrollable content[5]/Viewport[0]/Content[0]/Action[4]	scrollable
+800x600	800x600	replay-library	INFO	screen-complete		controls=4 texts=12 issues=0 safe=(x:0.00, y:0.00, width:800.00, height:600.00)
+800x600	800x600	saved-replay-details	PASS	control-reachable	Combat Simulator[0]/Beyblade HUD[87]/Menu screen[1]/Menu safe area[0]/Menu panel[1]/Pinned result actions[6]/Action[0]	fixed
+800x600	800x600	saved-replay-details	PASS	control-reachable	Combat Simulator[0]/Beyblade HUD[87]/Menu screen[1]/Menu safe area[0]/Menu panel[1]/Pinned result actions[6]/Action[1]	fixed
+800x600	800x600	saved-replay-details	PASS	control-reachable	Combat Simulator[0]/Beyblade HUD[87]/Menu screen[1]/Menu safe area[0]/Menu panel[1]/Pinned result actions[6]/Action[2]	fixed
+800x600	800x600	saved-replay-details	PASS	control-reachable	Combat Simulator[0]/Beyblade HUD[87]/Menu screen[1]/Menu safe area[0]/Menu panel[1]/Pinned result actions[6]/Action[3]	fixed
+800x600	800x600	saved-replay-details	INFO	screen-complete		controls=4 texts=32 issues=0 safe=(x:0.00, y:0.00, width:800.00, height:600.00)
+800x600	800x600	accessibility-125	PASS	control-reachable	Combat Simulator[0]/Beyblade HUD[87]/Menu screen[1]/Menu safe area[0]/Menu panel[1]/Scrollable content[5]/Viewport[0]/Content[0]/Action[1]	scrollable
+800x600	800x600	accessibility-125	PASS	control-reachable	Combat Simulator[0]/Beyblade HUD[87]/Menu screen[1]/Menu safe area[0]/Menu panel[1]/Scrollable content[5]/Viewport[0]/Content[0]/Action[2]	scrollable
+800x600	800x600	accessibility-125	PASS	control-reachable	Combat Simulator[0]/Beyblade HUD[87]/Menu screen[1]/Menu safe area[0]/Menu panel[1]/Scrollable content[5]/Viewport[0]/Content[0]/Action[3]	scrollable
+800x600	800x600	accessibility-125	PASS	control-reachable	Combat Simulator[0]/Beyblade HUD[87]/Menu screen[1]/Menu safe area[0]/Menu panel[1]/Scrollable content[5]/Viewport[0]/Content[0]/Action[4]	scrollable
+800x600	800x600	accessibility-125	PASS	control-reachable	Combat Simulator[0]/Beyblade HUD[87]/Menu screen[1]/Menu safe area[0]/Menu panel[1]/Scrollable content[5]/Viewport[0]/Content[0]/Action[5]	scrollable
+800x600	800x600	accessibility-125	PASS	control-reachable	Combat Simulator[0]/Beyblade HUD[87]/Menu screen[1]/Menu safe area[0]/Menu panel[1]/Scrollable content[5]/Viewport[0]/Content[0]/Action[6]	scrollable
+800x600	800x600	accessibility-125	PASS	control-reachable	Combat Simulator[0]/Beyblade HUD[87]/Menu screen[1]/Menu safe area[0]/Menu panel[1]/Scrollable content[5]/Viewport[0]/Content[0]/Action[7]	scrollable
+800x600	800x600	accessibility-125	INFO	screen-complete		controls=7 texts=19 issues=0 safe=(x:0.00, y:0.00, width:800.00, height:600.00)
+800x600	800x600	settings-125	PASS	control-reachable	Combat Simulator[0]/Beyblade HUD[87]/Menu screen[1]/Menu safe area[0]/Menu panel[1]/Scrollable content[5]/Viewport[0]/Content[0]/Settings dashboard[1]/Settings card 0[0]/Action[3]	scrollable
+800x600	800x600	settings-125	PASS	control-reachable	Combat Simulator[0]/Beyblade HUD[87]/Menu screen[1]/Menu safe area[0]/Menu panel[1]/Scrollable content[5]/Viewport[0]/Content[0]/Settings dashboard[1]/Settings card 0[0]/Action[4]	scrollable
+800x600	800x600	settings-125	PASS	control-reachable	Combat Simulator[0]/Beyblade HUD[87]/Menu screen[1]/Menu safe area[0]/Menu panel[1]/Scrollable content[5]/Viewport[0]/Content[0]/Settings dashboard[1]/Settings card 0[0]/Action[5]	scrollable
+800x600	800x600	settings-125	PASS	control-reachable	Combat Simulator[0]/Beyblade HUD[87]/Menu screen[1]/Menu safe area[0]/Menu panel[1]/Scrollable content[5]/Viewport[0]/Content[0]/Settings dashboard[1]/Settings card 0[0]/Action[6]	scrollable
+800x600	800x600	settings-125	PASS	control-reachable	Combat Simulator[0]/Beyblade HUD[87]/Menu screen[1]/Menu safe area[0]/Menu panel[1]/Scrollable content[5]/Viewport[0]/Content[0]/Settings dashboard[1]/Settings card 0[0]/Action[7]	scrollable
+800x600	800x600	settings-125	PASS	control-reachable	Combat Simulator[0]/Beyblade HUD[87]/Menu screen[1]/Menu safe area[0]/Menu panel[1]/Scrollable content[5]/Viewport[0]/Content[0]/Settings dashboard[1]/Settings card 0[0]/Action[8]	scrollable
+800x600	800x600	settings-125	PASS	control-reachable	Combat Simulator[0]/Beyblade HUD[87]/Menu screen[1]/Menu safe area[0]/Menu panel[1]/Scrollable content[5]/Viewport[0]/Content[0]/Settings dashboard[1]/Settings card 1[1]/Action[3]	scrollable
+800x600	800x600	settings-125	PASS	control-reachable	Combat Simulator[0]/Beyblade HUD[87]/Menu screen[1]/Menu safe area[0]/Menu panel[1]/Scrollable content[5]/Viewport[0]/Content[0]/Settings dashboard[1]/Settings card 1[1]/Action[4]	scrollable
+800x600	800x600	settings-125	PASS	control-reachable	Combat Simulator[0]/Beyblade HUD[87]/Menu screen[1]/Menu safe area[0]/Menu panel[1]/Scrollable content[5]/Viewport[0]/Content[0]/Settings dashboard[1]/Settings card 1[1]/Action[5]	scrollable
+800x600	800x600	settings-125	PASS	control-reachable	Combat Simulator[0]/Beyblade HUD[87]/Menu screen[1]/Menu safe area[0]/Menu panel[1]/Scrollable content[5]/Viewport[0]/Content[0]/Settings dashboard[1]/Settings card 1[1]/Action[6]	scrollable
+800x600	800x600	settings-125	PASS	control-reachable	Combat Simulator[0]/Beyblade HUD[87]/Menu screen[1]/Menu safe area[0]/Menu panel[1]/Scrollable content[5]/Viewport[0]/Content[0]/Settings dashboard[1]/Settings card 1[1]/Action[7]	scrollable
+800x600	800x600	settings-125	PASS	control-reachable	Combat Simulator[0]/Beyblade HUD[87]/Menu screen[1]/Menu safe area[0]/Menu panel[1]/Scrollable content[5]/Viewport[0]/Content[0]/Settings dashboard[1]/Settings card 1[1]/Action[8]	scrollable
+800x600	800x600	settings-125	PASS	control-reachable	Combat Simulator[0]/Beyblade HUD[87]/Menu screen[1]/Menu safe area[0]/Menu panel[1]/Scrollable content[5]/Viewport[0]/Content[0]/Settings dashboard[1]/Settings card 2[2]/Action[3]	scrollable
+800x600	800x600	settings-125	PASS	control-reachable	Combat Simulator[0]/Beyblade HUD[87]/Menu screen[1]/Menu safe area[0]/Menu panel[1]/Scrollable content[5]/Viewport[0]/Content[0]/Settings dashboard[1]/Settings card 3[3]/Action[3]	scrollable
+800x600	800x600	settings-125	PASS	control-reachable	Combat Simulator[0]/Beyblade HUD[87]/Menu screen[1]/Menu safe area[0]/Menu panel[1]/Pinned result actions[6]/Action[0]	fixed
+800x600	800x600	settings-125	INFO	screen-complete		controls=15 texts=41 issues=0 safe=(x:0.00, y:0.00, width:800.00, height:600.00)
+800x600	800x600	display-settings-125	PASS	control-reachable	Combat Simulator[0]/Beyblade HUD[87]/Menu screen[1]/Menu safe area[0]/Menu panel[1]/Scrollable content[5]/Viewport[0]/Content[0]/Display mode stepper[1]/Action[1]	scrollable
+800x600	800x600	display-settings-125	PASS	control-reachable	Combat Simulator[0]/Beyblade HUD[87]/Menu screen[1]/Menu safe area[0]/Menu panel[1]/Scrollable content[5]/Viewport[0]/Content[0]/Display mode stepper[1]/Action[2]	scrollable
+800x600	800x600	display-settings-125	PASS	control-reachable	Combat Simulator[0]/Beyblade HUD[87]/Menu screen[1]/Menu safe area[0]/Menu panel[1]/Scrollable content[5]/Viewport[0]/Content[0]/Resolution stepper[2]/Action[1]	scrollable
+800x600	800x600	display-settings-125	PASS	control-reachable	Combat Simulator[0]/Beyblade HUD[87]/Menu screen[1]/Menu safe area[0]/Menu panel[1]/Scrollable content[5]/Viewport[0]/Content[0]/Resolution stepper[2]/Action[2]	scrollable
+800x600	800x600	display-settings-125	PASS	control-reachable	Combat Simulator[0]/Beyblade HUD[87]/Menu screen[1]/Menu safe area[0]/Menu panel[1]/Scrollable content[5]/Viewport[0]/Content[0]/Refresh rate stepper[3]/Action[1]	scrollable
+800x600	800x600	display-settings-125	PASS	control-reachable	Combat Simulator[0]/Beyblade HUD[87]/Menu screen[1]/Menu safe area[0]/Menu panel[1]/Scrollable content[5]/Viewport[0]/Content[0]/Refresh rate stepper[3]/Action[2]	scrollable
+800x600	800x600	display-settings-125	PASS	control-reachable	Combat Simulator[0]/Beyblade HUD[87]/Menu screen[1]/Menu safe area[0]/Menu panel[1]/Scrollable content[5]/Viewport[0]/Content[0]/Monitor stepper[4]/Action[1]	scrollable
+800x600	800x600	display-settings-125	PASS	control-reachable	Combat Simulator[0]/Beyblade HUD[87]/Menu screen[1]/Menu safe area[0]/Menu panel[1]/Scrollable content[5]/Viewport[0]/Content[0]/Monitor stepper[4]/Action[2]	scrollable
+800x600	800x600	display-settings-125	PASS	control-reachable	Combat Simulator[0]/Beyblade HUD[87]/Menu screen[1]/Menu safe area[0]/Menu panel[1]/Scrollable content[5]/Viewport[0]/Content[0]/VSync stepper[5]/Action[1]	scrollable
+800x600	800x600	display-settings-125	PASS	control-reachable	Combat Simulator[0]/Beyblade HUD[87]/Menu screen[1]/Menu safe area[0]/Menu panel[1]/Scrollable content[5]/Viewport[0]/Content[0]/VSync stepper[5]/Action[2]	scrollable
+800x600	800x600	display-settings-125	PASS	control-reachable	Combat Simulator[0]/Beyblade HUD[87]/Menu screen[1]/Menu safe area[0]/Menu panel[1]/Scrollable content[5]/Viewport[0]/Content[0]/FPS cap stepper[6]/Action[1]	scrollable
+800x600	800x600	display-settings-125	PASS	control-reachable	Combat Simulator[0]/Beyblade HUD[87]/Menu screen[1]/Menu safe area[0]/Menu panel[1]/Scrollable content[5]/Viewport[0]/Content[0]/FPS cap stepper[6]/Action[2]	scrollable
+800x600	800x600	display-settings-125	PASS	control-reachable	Combat Simulator[0]/Beyblade HUD[87]/Menu screen[1]/Menu safe area[0]/Menu panel[1]/Scrollable content[5]/Viewport[0]/Content[0]/Camera framing stepper[7]/Action[1]	scrollable
+800x600	800x600	display-settings-125	PASS	control-reachable	Combat Simulator[0]/Beyblade HUD[87]/Menu screen[1]/Menu safe area[0]/Menu panel[1]/Scrollable content[5]/Viewport[0]/Content[0]/Camera framing stepper[7]/Action[2]	scrollable
+800x600	800x600	display-settings-125	PASS	control-reachable	Combat Simulator[0]/Beyblade HUD[87]/Menu screen[1]/Menu safe area[0]/Menu panel[1]/Scrollable content[5]/Viewport[0]/Content[0]/Action[8]	scrollable
+800x600	800x600	display-settings-125	PASS	control-reachable	Combat Simulator[0]/Beyblade HUD[87]/Menu screen[1]/Menu safe area[0]/Menu panel[1]/Scrollable content[5]/Viewport[0]/Content[0]/Action[9]	scrollable
+800x600	800x600	display-settings-125	PASS	control-reachable	Combat Simulator[0]/Beyblade HUD[87]/Menu screen[1]/Menu safe area[0]/Menu panel[1]/Scrollable content[5]/Viewport[0]/Content[0]/Action[10]	scrollable
+800x600	800x600	display-settings-125	INFO	screen-complete		controls=17 texts=31 issues=0 safe=(x:0.00, y:0.00, width:800.00, height:600.00)
+800x600	800x600	home-125	PASS	control-reachable	Combat Simulator[0]/Beyblade HUD[87]/Menu screen[1]/Menu safe area[0]/Home showcase[4]/Home header[1]/Action[3]	fixed
+800x600	800x600	home-125	PASS	control-reachable	Combat Simulator[0]/Beyblade HUD[87]/Menu screen[1]/Menu safe area[0]/Home showcase[4]/Home header[1]/Action[4]	fixed
+800x600	800x600	home-125	PASS	control-reachable	Combat Simulator[0]/Beyblade HUD[87]/Menu screen[1]/Menu safe area[0]/Home showcase[4]/Home header[1]/Action[5]	fixed
+800x600	800x600	home-125	PASS	control-reachable	Combat Simulator[0]/Beyblade HUD[87]/Menu screen[1]/Menu safe area[0]/Home showcase[4]/Home header[1]/Action[6]	fixed
+800x600	800x600	home-125	PASS	control-reachable	Combat Simulator[0]/Beyblade HUD[87]/Menu screen[1]/Menu safe area[0]/Home showcase[4]/Mode selection[2]/Action[2]	fixed
+800x600	800x600	home-125	PASS	control-reachable	Combat Simulator[0]/Beyblade HUD[87]/Menu screen[1]/Menu safe area[0]/Home showcase[4]/Mode selection[2]/Action[3]	fixed
+800x600	800x600	home-125	PASS	control-reachable	Combat Simulator[0]/Beyblade HUD[87]/Menu screen[1]/Menu safe area[0]/Home showcase[4]/Mode selection[2]/Action[4]	fixed
+800x600	800x600	home-125	PASS	control-reachable	Combat Simulator[0]/Beyblade HUD[87]/Menu screen[1]/Menu safe area[0]/Home showcase[4]/Mode selection[2]/Action[5]	fixed
+800x600	800x600	home-125	PASS	control-reachable	Combat Simulator[0]/Beyblade HUD[87]/Menu screen[1]/Menu safe area[0]/Home showcase[4]/Live equipment showcase[3]/Action[5]	fixed
+800x600	800x600	home-125	PASS	control-reachable	Combat Simulator[0]/Beyblade HUD[87]/Menu screen[1]/Menu safe area[0]/Home showcase[4]/Profile and garage[4]/Action[5]	fixed
+800x600	800x600	home-125	PASS	control-reachable	Combat Simulator[0]/Beyblade HUD[87]/Menu screen[1]/Menu safe area[0]/Home showcase[4]/Profile and garage[4]/Action[6]	fixed
+800x600	800x600	home-125	PASS	control-reachable	Combat Simulator[0]/Beyblade HUD[87]/Menu screen[1]/Menu safe area[0]/Home showcase[4]/Profile and garage[4]/Action[7]	fixed
+800x600	800x600	home-125	INFO	screen-complete		controls=12 texts=39 issues=0 safe=(x:0.00, y:0.00, width:800.00, height:600.00)
+800x600	800x600	setup-125	PASS	control-reachable	Combat Simulator[0]/Beyblade HUD[87]/Menu screen[1]/Menu safe area[0]/Menu panel[1]/Scrollable content[5]/Viewport[0]/Content[0]/Action[2]	scrollable
+800x600	800x600	setup-125	PASS	control-reachable	Combat Simulator[0]/Beyblade HUD[87]/Menu screen[1]/Menu safe area[0]/Menu panel[1]/Scrollable content[5]/Viewport[0]/Content[0]/Action[3]	scrollable
+800x600	800x600	setup-125	PASS	control-reachable	Combat Simulator[0]/Beyblade HUD[87]/Menu screen[1]/Menu safe area[0]/Menu panel[1]/Scrollable content[5]/Viewport[0]/Content[0]/Action[4]	scrollable
+800x600	800x600	setup-125	PASS	control-reachable	Combat Simulator[0]/Beyblade HUD[87]/Menu screen[1]/Menu safe area[0]/Menu panel[1]/Scrollable content[5]/Viewport[0]/Content[0]/Action[5]	scrollable
+800x600	800x600	setup-125	PASS	control-reachable	Combat Simulator[0]/Beyblade HUD[87]/Menu screen[1]/Menu safe area[0]/Menu panel[1]/Scrollable content[5]/Viewport[0]/Content[0]/Action[6]	scrollable
+800x600	800x600	setup-125	PASS	control-reachable	Combat Simulator[0]/Beyblade HUD[87]/Menu screen[1]/Menu safe area[0]/Menu panel[1]/Scrollable content[5]/Viewport[0]/Content[0]/Action[7]	scrollable
+800x600	800x600	setup-125	PASS	control-reachable	Combat Simulator[0]/Beyblade HUD[87]/Menu screen[1]/Menu safe area[0]/Menu panel[1]/Scrollable content[5]/Viewport[0]/Content[0]/Action[8]	scrollable
+800x600	800x600	setup-125	PASS	control-reachable	Combat Simulator[0]/Beyblade HUD[87]/Menu screen[1]/Menu safe area[0]/Menu panel[1]/Scrollable content[5]/Viewport[0]/Content[0]/Action[9]	scrollable
+800x600	800x600	setup-125	PASS	control-reachable	Combat Simulator[0]/Beyblade HUD[87]/Menu screen[1]/Menu safe area[0]/Menu panel[1]/Pinned result actions[6]/Action[0]	fixed
+800x600	800x600	setup-125	PASS	control-reachable	Combat Simulator[0]/Beyblade HUD[87]/Menu screen[1]/Menu safe area[0]/Menu panel[1]/Pinned result actions[6]/Action[1]	fixed
+800x600	800x600	setup-125	INFO	screen-complete		controls=10 texts=26 issues=0 safe=(x:0.00, y:0.00, width:800.00, height:600.00)
+800x600	800x600	extra-vfx-testbed	PASS	control-reachable	Combat Simulator[0]/Beyblade HUD[87]/Menu screen[1]/Menu safe area[0]/Menu panel[1]/Scrollable content[5]/Viewport[0]/Content[0]/Action[1]	scrollable
+800x600	800x600	extra-vfx-testbed	PASS	control-reachable	Combat Simulator[0]/Beyblade HUD[87]/Menu screen[1]/Menu safe area[0]/Menu panel[1]/Scrollable content[5]/Viewport[0]/Content[0]/Action[2]	scrollable
+800x600	800x600	extra-vfx-testbed	PASS	control-reachable	Combat Simulator[0]/Beyblade HUD[87]/Menu screen[1]/Menu safe area[0]/Menu panel[1]/Scrollable content[5]/Viewport[0]/Content[0]/Action[3]	scrollable
+800x600	800x600	extra-vfx-testbed	PASS	control-reachable	Combat Simulator[0]/Beyblade HUD[87]/Menu screen[1]/Menu safe area[0]/Menu panel[1]/Scrollable content[5]/Viewport[0]/Content[0]/Action[4]	scrollable
+800x600	800x600	extra-vfx-testbed	PASS	control-reachable	Combat Simulator[0]/Beyblade HUD[87]/Menu screen[1]/Menu safe area[0]/Menu panel[1]/Scrollable content[5]/Viewport[0]/Content[0]/Action[5]	scrollable
+800x600	800x600	extra-vfx-testbed	PASS	control-reachable	Combat Simulator[0]/Beyblade HUD[87]/Menu screen[1]/Menu safe area[0]/Menu panel[1]/Scrollable content[5]/Viewport[0]/Content[0]/Action[6]	scrollable
+800x600	800x600	extra-vfx-testbed	PASS	control-reachable	Combat Simulator[0]/Beyblade HUD[87]/Menu screen[1]/Menu safe area[0]/Menu panel[1]/Scrollable content[5]/Viewport[0]/Content[0]/Action[7]	scrollable
+800x600	800x600	extra-vfx-testbed	PASS	control-reachable	Combat Simulator[0]/Beyblade HUD[87]/Menu screen[1]/Menu safe area[0]/Menu panel[1]/Scrollable content[5]/Viewport[0]/Content[0]/Action[8]	scrollable
+800x600	800x600	extra-vfx-testbed	PASS	control-reachable	Combat Simulator[0]/Beyblade HUD[87]/Menu screen[1]/Menu safe area[0]/Menu panel[1]/Scrollable content[5]/Viewport[0]/Content[0]/Action[9]	scrollable
+800x600	800x600	extra-vfx-testbed	PASS	control-reachable	Combat Simulator[0]/Beyblade HUD[87]/Menu screen[1]/Menu safe area[0]/Menu panel[1]/Scrollable content[5]/Viewport[0]/Content[0]/Action[10]	scrollable
+800x600	800x600	extra-vfx-testbed	PASS	control-reachable	Combat Simulator[0]/Beyblade HUD[87]/Menu screen[1]/Menu safe area[0]/Menu panel[1]/Scrollable content[5]/Viewport[0]/Content[0]/Action[11]	scrollable
+800x600	800x600	extra-vfx-testbed	PASS	control-reachable	Combat Simulator[0]/Beyblade HUD[87]/Menu screen[1]/Menu safe area[0]/Menu panel[1]/Scrollable content[5]/Viewport[0]/Content[0]/Action[12]	scrollable
+800x600	800x600	extra-vfx-testbed	PASS	control-reachable	Combat Simulator[0]/Beyblade HUD[87]/Menu screen[1]/Menu safe area[0]/Menu panel[1]/Scrollable content[5]/Viewport[0]/Content[0]/Action[13]	scrollable
+800x600	800x600	extra-vfx-testbed	PASS	control-reachable	Combat Simulator[0]/Beyblade HUD[87]/Menu screen[1]/Menu safe area[0]/Menu panel[1]/Scrollable content[5]/Viewport[0]/Content[0]/Action[14]	scrollable
+800x600	800x600	extra-vfx-testbed	PASS	control-reachable	Combat Simulator[0]/Beyblade HUD[87]/Menu screen[1]/Menu safe area[0]/Menu panel[1]/Pinned result actions[6]/Action[0]	fixed
+800x600	800x600	extra-vfx-testbed	INFO	screen-complete		controls=15 texts=34 issues=0 safe=(x:0.00, y:0.00, width:800.00, height:600.00)
+800x600	800x600	extra-surge-astral-wings	PASS	control-reachable	Combat Simulator[0]/Beyblade HUD[87]/Menu screen[1]/Menu safe area[0]/Menu panel[1]/Scrollable content[5]/Viewport[0]/Content[0]/Action[1]	scrollable
+800x600	800x600	extra-surge-astral-wings	PASS	control-reachable	Combat Simulator[0]/Beyblade HUD[87]/Menu screen[1]/Menu safe area[0]/Menu panel[1]/Scrollable content[5]/Viewport[0]/Content[0]/Action[2]	scrollable
+800x600	800x600	extra-surge-astral-wings	PASS	control-reachable	Combat Simulator[0]/Beyblade HUD[87]/Menu screen[1]/Menu safe area[0]/Menu panel[1]/Scrollable content[5]/Viewport[0]/Content[0]/Action[3]	scrollable
+800x600	800x600	extra-surge-astral-wings	PASS	control-reachable	Combat Simulator[0]/Beyblade HUD[87]/Menu screen[1]/Menu safe area[0]/Menu panel[1]/Scrollable content[5]/Viewport[0]/Content[0]/Action[4]	scrollable
+800x600	800x600	extra-surge-astral-wings	PASS	control-reachable	Combat Simulator[0]/Beyblade HUD[87]/Menu screen[1]/Menu safe area[0]/Menu panel[1]/Scrollable content[5]/Viewport[0]/Content[0]/Action[5]	scrollable
+800x600	800x600	extra-surge-astral-wings	PASS	control-reachable	Combat Simulator[0]/Beyblade HUD[87]/Menu screen[1]/Menu safe area[0]/Menu panel[1]/Scrollable content[5]/Viewport[0]/Content[0]/Action[6]	scrollable
+800x600	800x600	extra-surge-astral-wings	PASS	control-reachable	Combat Simulator[0]/Beyblade HUD[87]/Menu screen[1]/Menu safe area[0]/Menu panel[1]/Scrollable content[5]/Viewport[0]/Content[0]/Action[7]	scrollable
+800x600	800x600	extra-surge-astral-wings	PASS	control-reachable	Combat Simulator[0]/Beyblade HUD[87]/Menu screen[1]/Menu safe area[0]/Menu panel[1]/Scrollable content[5]/Viewport[0]/Content[0]/Action[8]	scrollable
+800x600	800x600	extra-surge-astral-wings	PASS	control-reachable	Combat Simulator[0]/Beyblade HUD[87]/Menu screen[1]/Menu safe area[0]/Menu panel[1]/Scrollable content[5]/Viewport[0]/Content[0]/Action[9]	scrollable
+800x600	800x600	extra-surge-astral-wings	PASS	control-reachable	Combat Simulator[0]/Beyblade HUD[87]/Menu screen[1]/Menu safe area[0]/Menu panel[1]/Scrollable content[5]/Viewport[0]/Content[0]/Action[10]	scrollable
+800x600	800x600	extra-surge-astral-wings	PASS	control-reachable	Combat Simulator[0]/Beyblade HUD[87]/Menu screen[1]/Menu safe area[0]/Menu panel[1]/Scrollable content[5]/Viewport[0]/Content[0]/Action[11]	scrollable
+800x600	800x600	extra-surge-astral-wings	PASS	control-reachable	Combat Simulator[0]/Beyblade HUD[87]/Menu screen[1]/Menu safe area[0]/Menu panel[1]/Scrollable content[5]/Viewport[0]/Content[0]/Action[12]	scrollable
+800x600	800x600	extra-surge-astral-wings	PASS	control-reachable	Combat Simulator[0]/Beyblade HUD[87]/Menu screen[1]/Menu safe area[0]/Menu panel[1]/Scrollable content[5]/Viewport[0]/Content[0]/Action[13]	scrollable
+800x600	800x600	extra-surge-astral-wings	PASS	control-reachable	Combat Simulator[0]/Beyblade HUD[87]/Menu screen[1]/Menu safe area[0]/Menu panel[1]/Scrollable content[5]/Viewport[0]/Content[0]/Action[14]	scrollable
+800x600	800x600	extra-surge-astral-wings	PASS	control-reachable	Combat Simulator[0]/Beyblade HUD[87]/Menu screen[1]/Menu safe area[0]/Menu panel[1]/Pinned result actions[6]/Action[0]	fixed
+800x600	800x600	extra-surge-astral-wings	INFO	screen-complete		controls=15 texts=38 issues=0 safe=(x:0.00, y:0.00, width:800.00, height:600.00)
+800x600	800x600	extra-surge-fire-phoenix	PASS	control-reachable	Combat Simulator[0]/Beyblade HUD[87]/Menu screen[1]/Menu safe area[0]/Menu panel[1]/Scrollable content[5]/Viewport[0]/Content[0]/Action[1]	scrollable
+800x600	800x600	extra-surge-fire-phoenix	PASS	control-reachable	Combat Simulator[0]/Beyblade HUD[87]/Menu screen[1]/Menu safe area[0]/Menu panel[1]/Scrollable content[5]/Viewport[0]/Content[0]/Action[2]	scrollable
+800x600	800x600	extra-surge-fire-phoenix	PASS	control-reachable	Combat Simulator[0]/Beyblade HUD[87]/Menu screen[1]/Menu safe area[0]/Menu panel[1]/Scrollable content[5]/Viewport[0]/Content[0]/Action[3]	scrollable
+800x600	800x600	extra-surge-fire-phoenix	PASS	control-reachable	Combat Simulator[0]/Beyblade HUD[87]/Menu screen[1]/Menu safe area[0]/Menu panel[1]/Scrollable content[5]/Viewport[0]/Content[0]/Action[4]	scrollable
+800x600	800x600	extra-surge-fire-phoenix	PASS	control-reachable	Combat Simulator[0]/Beyblade HUD[87]/Menu screen[1]/Menu safe area[0]/Menu panel[1]/Scrollable content[5]/Viewport[0]/Content[0]/Action[5]	scrollable
+800x600	800x600	extra-surge-fire-phoenix	PASS	control-reachable	Combat Simulator[0]/Beyblade HUD[87]/Menu screen[1]/Menu safe area[0]/Menu panel[1]/Scrollable content[5]/Viewport[0]/Content[0]/Action[6]	scrollable
+800x600	800x600	extra-surge-fire-phoenix	PASS	control-reachable	Combat Simulator[0]/Beyblade HUD[87]/Menu screen[1]/Menu safe area[0]/Menu panel[1]/Scrollable content[5]/Viewport[0]/Content[0]/Action[7]	scrollable
+800x600	800x600	extra-surge-fire-phoenix	PASS	control-reachable	Combat Simulator[0]/Beyblade HUD[87]/Menu screen[1]/Menu safe area[0]/Menu panel[1]/Scrollable content[5]/Viewport[0]/Content[0]/Action[8]	scrollable
+800x600	800x600	extra-surge-fire-phoenix	PASS	control-reachable	Combat Simulator[0]/Beyblade HUD[87]/Menu screen[1]/Menu safe area[0]/Menu panel[1]/Scrollable content[5]/Viewport[0]/Content[0]/Action[9]	scrollable
+800x600	800x600	extra-surge-fire-phoenix	PASS	control-reachable	Combat Simulator[0]/Beyblade HUD[87]/Menu screen[1]/Menu safe area[0]/Menu panel[1]/Scrollable content[5]/Viewport[0]/Content[0]/Action[10]	scrollable
+800x600	800x600	extra-surge-fire-phoenix	PASS	control-reachable	Combat Simulator[0]/Beyblade HUD[87]/Menu screen[1]/Menu safe area[0]/Menu panel[1]/Scrollable content[5]/Viewport[0]/Content[0]/Action[11]	scrollable
+800x600	800x600	extra-surge-fire-phoenix	PASS	control-reachable	Combat Simulator[0]/Beyblade HUD[87]/Menu screen[1]/Menu safe area[0]/Menu panel[1]/Scrollable content[5]/Viewport[0]/Content[0]/Action[12]	scrollable
+800x600	800x600	extra-surge-fire-phoenix	PASS	control-reachable	Combat Simulator[0]/Beyblade HUD[87]/Menu screen[1]/Menu safe area[0]/Menu panel[1]/Scrollable content[5]/Viewport[0]/Content[0]/Action[13]	scrollable
+800x600	800x600	extra-surge-fire-phoenix	PASS	control-reachable	Combat Simulator[0]/Beyblade HUD[87]/Menu screen[1]/Menu safe area[0]/Menu panel[1]/Scrollable content[5]/Viewport[0]/Content[0]/Action[14]	scrollable
+800x600	800x600	extra-surge-fire-phoenix	PASS	control-reachable	Combat Simulator[0]/Beyblade HUD[87]/Menu screen[1]/Menu safe area[0]/Menu panel[1]/Pinned result actions[6]/Action[0]	fixed
+800x600	800x600	extra-surge-fire-phoenix	INFO	screen-complete		controls=15 texts=38 issues=0 safe=(x:0.00, y:0.00, width:800.00, height:600.00)
+800x600	800x600	extra-surge-storm-dragon	PASS	control-reachable	Combat Simulator[0]/Beyblade HUD[87]/Menu screen[1]/Menu safe area[0]/Menu panel[1]/Scrollable content[5]/Viewport[0]/Content[0]/Action[1]	scrollable
+800x600	800x600	extra-surge-storm-dragon	PASS	control-reachable	Combat Simulator[0]/Beyblade HUD[87]/Menu screen[1]/Menu safe area[0]/Menu panel[1]/Scrollable content[5]/Viewport[0]/Content[0]/Action[2]	scrollable
+800x600	800x600	extra-surge-storm-dragon	PASS	control-reachable	Combat Simulator[0]/Beyblade HUD[87]/Menu screen[1]/Menu safe area[0]/Menu panel[1]/Scrollable content[5]/Viewport[0]/Content[0]/Action[3]	scrollable
+800x600	800x600	extra-surge-storm-dragon	PASS	control-reachable	Combat Simulator[0]/Beyblade HUD[87]/Menu screen[1]/Menu safe area[0]/Menu panel[1]/Scrollable content[5]/Viewport[0]/Content[0]/Action[4]	scrollable
+800x600	800x600	extra-surge-storm-dragon	PASS	control-reachable	Combat Simulator[0]/Beyblade HUD[87]/Menu screen[1]/Menu safe area[0]/Menu panel[1]/Scrollable content[5]/Viewport[0]/Content[0]/Action[5]	scrollable
+800x600	800x600	extra-surge-storm-dragon	PASS	control-reachable	Combat Simulator[0]/Beyblade HUD[87]/Menu screen[1]/Menu safe area[0]/Menu panel[1]/Scrollable content[5]/Viewport[0]/Content[0]/Action[6]	scrollable
+800x600	800x600	extra-surge-storm-dragon	PASS	control-reachable	Combat Simulator[0]/Beyblade HUD[87]/Menu screen[1]/Menu safe area[0]/Menu panel[1]/Scrollable content[5]/Viewport[0]/Content[0]/Action[7]	scrollable
+800x600	800x600	extra-surge-storm-dragon	PASS	control-reachable	Combat Simulator[0]/Beyblade HUD[87]/Menu screen[1]/Menu safe area[0]/Menu panel[1]/Scrollable content[5]/Viewport[0]/Content[0]/Action[8]	scrollable
+800x600	800x600	extra-surge-storm-dragon	PASS	control-reachable	Combat Simulator[0]/Beyblade HUD[87]/Menu screen[1]/Menu safe area[0]/Menu panel[1]/Scrollable content[5]/Viewport[0]/Content[0]/Action[9]	scrollable
+800x600	800x600	extra-surge-storm-dragon	PASS	control-reachable	Combat Simulator[0]/Beyblade HUD[87]/Menu screen[1]/Menu safe area[0]/Menu panel[1]/Scrollable content[5]/Viewport[0]/Content[0]/Action[10]	scrollable
+800x600	800x600	extra-surge-storm-dragon	PASS	control-reachable	Combat Simulator[0]/Beyblade HUD[87]/Menu screen[1]/Menu safe area[0]/Menu panel[1]/Scrollable content[5]/Viewport[0]/Content[0]/Action[11]	scrollable
+800x600	800x600	extra-surge-storm-dragon	PASS	control-reachable	Combat Simulator[0]/Beyblade HUD[87]/Menu screen[1]/Menu safe area[0]/Menu panel[1]/Scrollable content[5]/Viewport[0]/Content[0]/Action[12]	scrollable
+800x600	800x600	extra-surge-storm-dragon	PASS	control-reachable	Combat Simulator[0]/Beyblade HUD[87]/Menu screen[1]/Menu safe area[0]/Menu panel[1]/Scrollable content[5]/Viewport[0]/Content[0]/Action[13]	scrollable
+800x600	800x600	extra-surge-storm-dragon	PASS	control-reachable	Combat Simulator[0]/Beyblade HUD[87]/Menu screen[1]/Menu safe area[0]/Menu panel[1]/Scrollable content[5]/Viewport[0]/Content[0]/Action[14]	scrollable
+800x600	800x600	extra-surge-storm-dragon	PASS	control-reachable	Combat Simulator[0]/Beyblade HUD[87]/Menu screen[1]/Menu safe area[0]/Menu panel[1]/Pinned result actions[6]/Action[0]	fixed
+800x600	800x600	extra-surge-storm-dragon	INFO	screen-complete		controls=15 texts=38 issues=0 safe=(x:0.00, y:0.00, width:800.00, height:600.00)
+800x600	800x600	extra-locked-battle	PASS	control-reachable	Combat Simulator[0]/Beyblade HUD[87]/Battle screen[2]/Battle action dock[4]/Battle action[0]	fixed
+800x600	800x600	extra-locked-battle	PASS	control-reachable	Combat Simulator[0]/Beyblade HUD[87]/Battle screen[2]/Battle action dock[4]/Battle action[1]	fixed
+800x600	800x600	extra-locked-battle	PASS	control-reachable	Combat Simulator[0]/Beyblade HUD[87]/Battle screen[2]/Battle action dock[4]/Battle action[2]	fixed
+800x600	800x600	extra-locked-battle	INFO	screen-complete		controls=3 texts=26 issues=0 safe=(x:0.00, y:0.00, width:800.00, height:600.00)
+800x600	800x600	extra-locked-battle	PASS	locked-viewport	arena camera	pixelRect=(x:0.00, y:75.00, width:800.00, height:450.00)
+800x600	800x600	extra-locked-replay	PASS	control-reachable	Combat Simulator[0]/Beyblade HUD[87]/Battle screen[2]/Battle action dock[4]/Battle action[0]	fixed
+800x600	800x600	extra-locked-replay	PASS	control-reachable	Combat Simulator[0]/Beyblade HUD[87]/Battle screen[2]/Battle action dock[4]/Battle action[1]	fixed
+800x600	800x600	extra-locked-replay	PASS	control-reachable	Combat Simulator[0]/Beyblade HUD[87]/Battle screen[2]/Battle action dock[4]/Battle action[2]	fixed
+800x600	800x600	extra-locked-replay	PASS	control-reachable	Combat Simulator[0]/Beyblade HUD[87]/Battle screen[2]/Battle action dock[4]/Battle action[3]	fixed
+800x600	800x600	extra-locked-replay	PASS	control-reachable	Combat Simulator[0]/Beyblade HUD[87]/Battle screen[2]/Battle action dock[4]/Battle action[4]	fixed
+800x600	800x600	extra-locked-replay	PASS	control-reachable	Combat Simulator[0]/Beyblade HUD[87]/Battle screen[2]/Battle action dock[4]/Battle action[5]	fixed
+800x600	800x600	extra-locked-replay	PASS	control-reachable	Combat Simulator[0]/Beyblade HUD[87]/Battle screen[2]/Battle action dock[4]/Battle action[6]	fixed
+800x600	800x600	extra-locked-replay	PASS	control-reachable	Combat Simulator[0]/Beyblade HUD[87]/Battle screen[2]/Battle action dock[4]/Battle action[7]	fixed
+800x600	800x600	extra-locked-replay	INFO	screen-complete		controls=8 texts=26 issues=0 safe=(x:0.00, y:0.00, width:800.00, height:600.00)
+800x600	800x600	extra-locked-replay	PASS	locked-viewport	arena camera	pixelRect=(x:0.00, y:75.00, width:800.00, height:450.00)
+800x600	800x600	pause	UNVERIFIED	screen-absent		No independent live Pause screen in coordinator; replay pause captured instead.

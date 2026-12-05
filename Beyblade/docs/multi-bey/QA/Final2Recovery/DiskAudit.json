@@ -1,0 +1,83 @@
+﻿{
+    "Status":  "PASS",
+    "Scope":  "Read-only disk evidence, distinct roots, no reward/ownership change, host-only authoritative records, envelope checksums and byte-identical playback copies",
+    "roles":  [
+                  {
+                      "role":  "third",
+                      "root":  "C:\\Users\\Prit\\AppData\\LocalLow\\DefaultCompany\\Beyblade\\OnlineQA\\b66a02f356e64f2da96b46b18bbeadac",
+                      "profileFiles":  [
+
+                                       ],
+                      "archives":  0
+                  },
+                  {
+                      "role":  "replay",
+                      "root":  "C:\\Users\\Prit\\AppData\\LocalLow\\DefaultCompany\\Beyblade\\OnlineQA\\4d13413f1b9c4a6d870b44234d6f639b",
+                      "profileFiles":  [
+
+                                       ],
+                      "archives":  3
+                  },
+                  {
+                      "role":  "incompatible",
+                      "root":  "C:\\Users\\Prit\\AppData\\LocalLow\\DefaultCompany\\Beyblade\\OnlineQA\\0456b8ecc57d4c96ad8ec48663e3555e",
+                      "profileFiles":  [
+
+                                       ],
+                      "archives":  0
+                  },
+                  {
+                      "role":  "host",
+                      "root":  "C:\\Users\\Prit\\AppData\\LocalLow\\DefaultCompany\\Beyblade\\OnlineQA\\e978aa66a16d4b2bbd90ddb5e53b2db1",
+                      "profileFiles":  [
+
+                                       ],
+                      "archives":  3
+                  },
+                  {
+                      "role":  "guest",
+                      "root":  "C:\\Users\\Prit\\AppData\\LocalLow\\DefaultCompany\\Beyblade\\OnlineQA\\23084f32ded94b14899d2aee3eda671e",
+                      "profileFiles":  [
+
+                                       ],
+                      "archives":  0
+                  },
+                  {
+                      "role":  "protocol",
+                      "root":  "C:\\Users\\Prit\\AppData\\LocalLow\\DefaultCompany\\Beyblade\\OnlineQA\\d13afbe154da4dd5ab93c7dfc2e6b806",
+                      "profileFiles":  [
+
+                                       ],
+                      "archives":  0
+                  }
+              ],
+    "records":  [
+                    {
+                        "id":  "3ee46bb997e54aaf90ec3097dd16947f",
+                        "frames":  507,
+                        "duration":  148.47500610351563,
+                        "winner":  0,
+                        "reason":  1,
+                        "sha256":  "437D1F19F9DF5A3B4D0AF176A69007334124F1437ADA55978089664A9210817F",
+                        "copyIdentical":  true
+                    },
+                    {
+                        "id":  "ea550dd87ace4237b57ca2195f580d4e",
+                        "frames":  653,
+                        "duration":  191.34584045410157,
+                        "winner":  0,
+                        "reason":  1,
+                        "sha256":  "B6CA5182923BDA160C5E11D3851E9E76EED5E4206485650C727AEFB4AB74BCFF",
+                        "copyIdentical":  true
+                    },
+                    {
+                        "id":  "f6d1ee2d29e44c759ad40b7ee1a1bb80",
+                        "frames":  2,
+                        "duration":  0.27916666865348818,
+                        "winner":  0,
+                        "reason":  6,
+                        "sha256":  "618EF2284C6DC39688597B660CEB3D1DC72F84915E2B457718C17EB49503B273",
+                        "copyIdentical":  true
+                    }
+                ]
+}

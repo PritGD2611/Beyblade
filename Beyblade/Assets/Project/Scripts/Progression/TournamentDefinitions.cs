@@ -24,6 +24,9 @@ namespace BeybladeCombat
         public string OpponentRatchetId, OpponentTipId;
         public SpinDirection OpponentDirection = SpinDirection.Right;
         public string Brief;
+        // Zero is the legacy serialized value: retain the original duel in saved runs.
+        [Range(2, 8)] public int CompetitorCount;
+        public int EffectiveCompetitorCount => CompetitorCount == 0 ? 2 : Mathf.Clamp(CompetitorCount, 2, 8);
         // Older run snapshots lack these fields. A zero enum value means right spin.
         public SpinDirection RivalDirection => OpponentDirection == SpinDirection.Left ? SpinDirection.Left : SpinDirection.Right;
     }
@@ -40,35 +43,35 @@ namespace BeybladeCombat
         {
             new TournamentDefinition { Id="rookie_cup", Name="Rookie Cup", MinimumTier=1,
                 RewardCoins=200, RewardExperience=150, Rounds=new[] {
-                    Round("Quarter-final", Difficulty.Easy, "standard", "blade_ember", "ratchet_standard", "tip_flat", SpinDirection.Right, "Attack rival: stay balanced through the opening clash."),
-                    Round("Semi-final", Difficulty.Easy, "attack", "blade_aegis", "ratchet_standard", "tip_ball", SpinDirection.Left, "Defensive left-spin rival: try matching spin direction with an endurance build."),
-                    Round("Final", Difficulty.Normal, "bank", "blade_nova", "ratchet_standard", "tip_ball", SpinDirection.Right, "Balanced rival: a clean, high-quality endurance launch can win the final.") }},
+                    Round("Quarter-final", Difficulty.Easy, "standard", "blade_ember", "ratchet_standard", "tip_flat", SpinDirection.Right, "Attack rival: stay balanced through the opening clash.", 4),
+                    Round("Semi-final", Difficulty.Easy, "attack", "blade_aegis", "ratchet_standard", "tip_ball", SpinDirection.Left, "Defensive left-spin rival: try matching spin direction with an endurance build.", 4),
+                    Round("Final", Difficulty.Normal, "bank", "blade_nova", "ratchet_standard", "tip_ball", SpinDirection.Right, "Balanced rival: a clean, high-quality endurance launch can win the final.", 4) }},
             new TournamentDefinition { Id="elite_cup", Name="Elite Cup", MinimumTier=2,
                 RewardCoins=400, RewardExperience=300, Rounds=new[] {
-                    Round("Quarter-final", Difficulty.Normal, "attack", "blade_nova", "ratchet_feather", "tip_ball", SpinDirection.Left, "Mobile left-spin rival."),
-                    Round("Semi-final", Difficulty.Hard, "bank", "blade_aegis", "ratchet_anchor", "tip_ball", SpinDirection.Right, "Reinforced right-spin defense: try matching spin with a low-loss endurance build."),
-                    Round("Final", Difficulty.Hard, "standard", "blade_ember", "ratchet_anchor", "tip_flat", SpinDirection.Right, "Heavy attack build.") }},
+                    Round("Quarter-final", Difficulty.Normal, "attack", "blade_nova", "ratchet_feather", "tip_ball", SpinDirection.Left, "Mobile left-spin rival.", 4),
+                    Round("Semi-final", Difficulty.Hard, "bank", "blade_aegis", "ratchet_anchor", "tip_ball", SpinDirection.Right, "Reinforced right-spin defense: try matching spin with a low-loss endurance build.", 5),
+                    Round("Final", Difficulty.Hard, "standard", "blade_ember", "ratchet_anchor", "tip_flat", SpinDirection.Right, "Heavy attack build.", 6) }},
             new TournamentDefinition { Id="rift_cup", Name="Rift Cup", MinimumTier=1,
                 RewardCoins=240, RewardExperience=180, Rounds=new[] {
-                    Round("Opening clash", Difficulty.Easy, "attack", "blade_zephyr", "ratchet_standard", "tip_ball", SpinDirection.Right, "Endurance rival with a mobile tip: try right spin and a low-loss needle tip."),
-                    Round("Rift duel", Difficulty.Normal, "attack", "blade_ember", "ratchet_standard", "tip_flat", SpinDirection.Left, "Aggressive left-spin rival."),
-                    Round("Banked showdown", Difficulty.Normal, "bank", "blade_nova", "ratchet_standard", "tip_flat", SpinDirection.Right, "Fast movement on a banked bowl.") }},
+                    Round("Opening clash", Difficulty.Easy, "attack", "blade_zephyr", "ratchet_standard", "tip_ball", SpinDirection.Right, "Endurance rival with a mobile tip: try right spin and a low-loss needle tip.", 4),
+                    Round("Rift duel", Difficulty.Normal, "attack", "blade_ember", "ratchet_standard", "tip_flat", SpinDirection.Left, "Aggressive left-spin rival.", 4),
+                    Round("Banked showdown", Difficulty.Normal, "bank", "blade_nova", "ratchet_standard", "tip_flat", SpinDirection.Right, "Fast movement on a banked bowl.", 5) }},
             new TournamentDefinition { Id="endurance_cup", Name="Endurance Cup", MinimumTier=2,
                 RewardCoins=360, RewardExperience=280, Rounds=new[] {
-                    Round("Long game", Difficulty.Normal, "bank", "blade_zephyr", "ratchet_feather", "tip_needle", SpinDirection.Left, "Low-friction endurance build."),
-                    Round("Guard test", Difficulty.Normal, "standard", "blade_aegis", "ratchet_anchor", "tip_needle", SpinDirection.Right, "Right-spin defense with a low-loss tip: match direction and preserve your spin reserve."),
-                    Round("Stamina final", Difficulty.Hard, "bank", "blade_nova", "ratchet_feather", "tip_needle", SpinDirection.Left, "High-stamina left-spin build.") }},
+                    Round("Long game", Difficulty.Normal, "bank", "blade_zephyr", "ratchet_feather", "tip_ball", SpinDirection.Left, "Light endurance rival with a mobile ball tip; a low-loss needle tip rewards careful launch timing.", 4),
+                    Round("Guard test", Difficulty.Normal, "standard", "blade_aegis", "ratchet_anchor", "tip_needle", SpinDirection.Right, "Right-spin defense with a low-loss tip: match direction and preserve your spin reserve.", 5),
+                    Round("Stamina final", Difficulty.Hard, "bank", "blade_nova", "ratchet_feather", "tip_needle", SpinDirection.Left, "High-stamina left-spin build.", 6) }},
             new TournamentDefinition { Id="masters_cup", Name="Masters Cup", MinimumTier=3,
                 RewardCoins=650, RewardExperience=450, Rounds=new[] {
-                    Round("Rift trial", Difficulty.Hard, "attack", "blade_aegis", "ratchet_anchor", "tip_ball", SpinDirection.Left, "Reinforced left-spin defense."),
-                    Round("Vortex trial", Difficulty.Hard, "bank", "blade_ember", "ratchet_feather", "tip_flat", SpinDirection.Right, "Fast, lightweight attack."),
-                    Round("Masters final", Difficulty.Hard, "standard", "blade_nova", "ratchet_anchor", "tip_needle", SpinDirection.Left, "Reinforced left-spin endurance: prioritize launch timing and avoid spending spin on unnecessary steering.") }}
+                    Round("Rift trial", Difficulty.Hard, "attack", "blade_aegis", "ratchet_anchor", "tip_ball", SpinDirection.Left, "Reinforced left-spin defense.", 6),
+                    Round("Vortex trial", Difficulty.Hard, "bank", "blade_ember", "ratchet_feather", "tip_flat", SpinDirection.Right, "Fast, lightweight attack.", 7),
+                    Round("Masters final", Difficulty.Hard, "standard", "blade_nova", "ratchet_anchor", "tip_needle", SpinDirection.Left, "Reinforced left-spin endurance: prioritize launch timing and avoid spending spin on unnecessary steering.", 8) }}
         };
 
         static TournamentRoundDefinition Round(string name, Difficulty difficulty, string stadium, string opponent,
-            string ratchet, string tip, SpinDirection direction, string brief) =>
+            string ratchet, string tip, SpinDirection direction, string brief, int count) =>
             new TournamentRoundDefinition { Name=name, Difficulty=difficulty, StadiumId=stadium, OpponentId=opponent,
-                OpponentRatchetId=ratchet, OpponentTipId=tip, OpponentDirection=direction, Brief=brief };
+                OpponentRatchetId=ratchet, OpponentTipId=tip, OpponentDirection=direction, Brief=brief, CompetitorCount=count };
     }
 
     [Serializable]

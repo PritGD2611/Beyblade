@@ -9,12 +9,12 @@ namespace BeybladeCombat
     internal sealed class CareerResultPresentation
     {
         public readonly string Outcome, Finish, Coins, Experience, SaveStatus, Level, Record, Balance;
-        public readonly string Launch, Contacts, Stability;
+        public readonly string Launch, Contacts, Stability, Placement, Knockouts;
 
         public CareerResultPresentation(MatchReport report, float quality, float rpm,
             int coins, int xp, int level, int tier, int wins, int losses, int balance, bool committed)
         {
-            Outcome = report.Winner == 0 ? "VICTORY" : report.Winner == 1 ? "DEFEAT" : "DRAW";
+            Outcome = report.Winner == 0 ? "VICTORY" : report.Winner >= 1 ? "DEFEAT" : "DRAW";
             string reason = report.Reason == FinishReason.SpinOut ? "Spin out" :
                 report.Reason == FinishReason.RingOut ? "Ring out" : report.Reason.ToString();
             Finish = $"{reason}  •  {Number(report.Duration, "F1")} s";
@@ -27,7 +27,13 @@ namespace BeybladeCombat
             Balance = Whole(balance);
             Launch = $"{Number(quality, "P0")}  /  {Number(rpm, "N0")} RPM";
             Contacts = $"{Whole(report.TopContacts)} TOP  /  {Whole(report.WallContacts)} WALL";
-            Stability = $"{Number(report.A.AverageStability, "P0")}  /  {Number(report.B.AverageStability, "P0")}";
+            float fieldStability=0;
+            for(int slot=1;slot<report.Count;slot++)fieldStability+=report.GetAnalytics(slot).AverageStability;
+            fieldStability/=report.Count-1;
+            Stability = $"{Number(report.A.AverageStability, "P0")}  /  {Number(fieldStability, "P0")}";
+            int placement=report.GetPlacement(0);
+            Placement=placement>0?$"#{Whole(placement)} OF {Whole(report.Count)}":"—";
+            Knockouts=Whole(report.GetKnockouts(0));
         }
 
         private static string Whole(int value) => value.ToString("N0", CultureInfo.InvariantCulture);
@@ -55,7 +61,7 @@ namespace BeybladeCombat
 
             var view = new CareerResultPresentation(report, quality, rpm, coins, xp, level, tier,
                 wins, losses, balance, committed);
-            Color outcomeTint = report.Winner == 0 ? Gold : report.Winner == 1 ? Orange : Cyan;
+            Color outcomeTint = report.Winner == 0 ? Gold : report.Winner >= 1 ? Orange : Cyan;
             careerResults = Region(content, "Career results debrief", Vector2.zero, Vector2.one);
             careerResults.SetSiblingIndex(menuBody.transform.GetSiblingIndex());
             var stack = careerResults.gameObject.AddComponent<VerticalLayoutGroup>();
@@ -84,7 +90,7 @@ namespace BeybladeCombat
             CareerResultText(result, "Result eyebrow", "01  /  CAREER DEBRIEF", .035f, .73f, .97f, .97f, 20, Cyan, true);
             CareerResultText(result, "Result verdict", view.Outcome, .035f, .38f, .97f, .74f, 37, outcomeTint, true);
             CareerResultText(result, "Finish", view.Finish, .035f, .18f, .97f, .39f, 22, Ink, true);
-            CareerResultText(result, "Rival and venue", $"vs {rival}  •  {arena}", .035f, .015f, .97f, .20f, 19, Muted, false);
+            CareerResultText(result, "Rival and venue", report.Count>2?$"{report.Count} competitors  •  {arena}":$"vs {rival}  •  {arena}", .035f, .015f, .97f, .20f, 19, Muted, false);
 
             var reward = CareerResultPanel(headline, "Actual rewards", .53f, 1f, Gold);
             CareerResultText(reward, "Persistence status", view.SaveStatus, .035f, .73f, .97f, .97f, 20,
@@ -101,6 +107,13 @@ namespace BeybladeCombat
             CareerResultTile(progression, "Career record", "CAREER RECORD", view.Record, .38f, .70f, Cyan);
             CareerResultTile(progression, "Current SUPI balance", "CURRENT SUPI", view.Balance, .70f, 1f, Gold);
 
+            if(report.Count>2||report.Placements!=null)
+            {
+                var placing=CareerResultRow("Free-for-all performance",91);
+                CareerResultTile(placing,"Final placement","YOUR PLACEMENT",view.Placement,0f,.5f,outcomeTint);
+                CareerResultTile(placing,"Credited knockouts","KNOCKOUTS",view.Knockouts,.5f,1f,Cyan);
+            }
+
             if (!string.IsNullOrWhiteSpace(context))
             {
                 // Use a layout-driven text row rather than a fixed-height caption:
@@ -114,7 +127,7 @@ namespace BeybladeCombat
             var telemetry = CareerResultRow("Measured performance", 91);
             CareerResultTile(telemetry, "Launch telemetry", "03  /  LAUNCH QUALITY & RPM", view.Launch, 0f, .38f, Cyan);
             CareerResultTile(telemetry, "Contact telemetry", "CONTACTS", view.Contacts, .38f, .70f, Ink);
-            CareerResultTile(telemetry, "Stability telemetry", "STABILITY  /  YOU : RIVAL", view.Stability, .70f, 1f, Cyan);
+            CareerResultTile(telemetry, "Stability telemetry", report.Count>2?"STABILITY  /  YOU : FIELD":"STABILITY  /  YOU : RIVAL", view.Stability, .70f, 1f, Cyan);
 
             LayoutRebuilder.ForceRebuildLayoutImmediate(content);
             Canvas.ForceUpdateCanvases();

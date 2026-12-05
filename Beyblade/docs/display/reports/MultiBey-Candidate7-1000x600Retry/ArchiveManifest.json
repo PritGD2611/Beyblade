@@ -1,0 +1,287 @@
+﻿{
+    "SourceRoot":  "C:\\Users\\Prit\\AppData\\LocalLow\\DefaultCompany\\Beyblade\\MultiBeyQA\\f6f83637ad4348b3818d998ac9922e24",
+    "ArchiveRelativePath":  "IsolatedData",
+    "Status":  "Passed",
+    "ExitCode":  0,
+    "Terminal":  "MULTIBEY_QA SUCCESS assertions=394 phase=indexed accessibility All assertions passed",
+    "FileCount":  46,
+    "TotalBytes":  29779853,
+    "Files":  [
+                  {
+                      "Path":  "MigrationFixtures\\future.json",
+                      "Bytes":  121,
+                      "SourceSHA256":  "342837B28AE3741708E395E5BF1E84ABC4A3175A8426E2DB4B6BC4A6464F58A3",
+                      "CopySHA256":  "342837B28AE3741708E395E5BF1E84ABC4A3175A8426E2DB4B6BC4A6464F58A3"
+                  },
+                  {
+                      "Path":  "MigrationFixtures\\v1.json",
+                      "Bytes":  1884,
+                      "SourceSHA256":  "9A41422A8F3582F3E561F111B7C5CC7A3C9A7B445EA17326B663C49EF676588D",
+                      "CopySHA256":  "9A41422A8F3582F3E561F111B7C5CC7A3C9A7B445EA17326B663C49EF676588D"
+                  },
+                  {
+                      "Path":  "MigrationFixtures\\v1.json.bak",
+                      "Bytes":  721,
+                      "SourceSHA256":  "EFAD3425725C3CDB68792B0A24EBC3302D36DF0A0370354303ACC28888FEDAC4",
+                      "CopySHA256":  "EFAD3425725C3CDB68792B0A24EBC3302D36DF0A0370354303ACC28888FEDAC4"
+                  },
+                  {
+                      "Path":  "MigrationFixtures\\v2.json",
+                      "Bytes":  1887,
+                      "SourceSHA256":  "57766BE33096057605AA170012ED72C8ED70D860564931F26800E1959BBE034A",
+                      "CopySHA256":  "57766BE33096057605AA170012ED72C8ED70D860564931F26800E1959BBE034A"
+                  },
+                  {
+                      "Path":  "MigrationFixtures\\v2.json.bak",
+                      "Bytes":  1071,
+                      "SourceSHA256":  "940986F3A25CDA81BF3244C2C6FA4409067F4E793B2786E7BCB41D5D12B28C3F",
+                      "CopySHA256":  "940986F3A25CDA81BF3244C2C6FA4409067F4E793B2786E7BCB41D5D12B28C3F"
+                  },
+                  {
+                      "Path":  "MigrationFixtures\\v3.json",
+                      "Bytes":  1887,
+                      "SourceSHA256":  "57766BE33096057605AA170012ED72C8ED70D860564931F26800E1959BBE034A",
+                      "CopySHA256":  "57766BE33096057605AA170012ED72C8ED70D860564931F26800E1959BBE034A"
+                  },
+                  {
+                      "Path":  "MigrationFixtures\\v3.json.bak",
+                      "Bytes":  1162,
+                      "SourceSHA256":  "D84D94FAD507BFCC95AB8EE1D6C5E043B62620C5206FE4435AF27E279B99DF7F",
+                      "CopySHA256":  "D84D94FAD507BFCC95AB8EE1D6C5E043B62620C5206FE4435AF27E279B99DF7F"
+                  },
+                  {
+                      "Path":  "profile.json",
+                      "Bytes":  5480,
+                      "SourceSHA256":  "17CAF8E600569C3E592D5F5F31C6DEE82A38A005B4533829B85CFFCFBE7941DD",
+                      "CopySHA256":  "17CAF8E600569C3E592D5F5F31C6DEE82A38A005B4533829B85CFFCFBE7941DD"
+                  },
+                  {
+                      "Path":  "profile.json.bak",
+                      "Bytes":  4956,
+                      "SourceSHA256":  "F998CBE341E765E3C36E5A6F56769AEE039E9FD1E168585E277ED5A992AF9B3B",
+                      "CopySHA256":  "F998CBE341E765E3C36E5A6F56769AEE039E9FD1E168585E277ED5A992AF9B3B"
+                  },
+                  {
+                      "Path":  "Replays\\replay-4eb9dbb6c36a47ac92e9cc85d170afd8.json",
+                      "Bytes":  1666734,
+                      "SourceSHA256":  "683C4F586F3FF4B5EA2E5D21EC19D8ACEF39A6BB9C903C39EFDDD4DD5BEA8D4F",
+                      "CopySHA256":  "683C4F586F3FF4B5EA2E5D21EC19D8ACEF39A6BB9C903C39EFDDD4DD5BEA8D4F"
+                  },
+                  {
+                      "Path":  "Replays\\replay-6e74779d3df047fd9e2b9cf7b36f3e39.json",
+                      "Bytes":  3356056,
+                      "SourceSHA256":  "01F7D6DFDC903EF2B441DB1A749BF946853E48C876FBE69803E0CC3639F8F10C",
+                      "CopySHA256":  "01F7D6DFDC903EF2B441DB1A749BF946853E48C876FBE69803E0CC3639F8F10C"
+                  },
+                  {
+                      "Path":  "Replays\\replay-7d9f76c556704a62b1d183397bca6f0e.json",
+                      "Bytes":  2233133,
+                      "SourceSHA256":  "E9A95981075A0CDED1B3FFF35932893A6AEB4984F5016C90529EE8665A67DDB2",
+                      "CopySHA256":  "E9A95981075A0CDED1B3FFF35932893A6AEB4984F5016C90529EE8665A67DDB2"
+                  },
+                  {
+                      "Path":  "Replays\\replay-7f8025dbc8f944de94426abda82b6bca.json",
+                      "Bytes":  2060342,
+                      "SourceSHA256":  "FD9389217525CD9172B9D0F9C0260ADF42A3B062B880B3764A60BA0F369D6207",
+                      "CopySHA256":  "FD9389217525CD9172B9D0F9C0260ADF42A3B062B880B3764A60BA0F369D6207"
+                  },
+                  {
+                      "Path":  "Replays\\replay-b80928d847ea4f34bcae135abee1977c.json",
+                      "Bytes":  2031735,
+                      "SourceSHA256":  "9A8BDC17D15CF9CA95E65CE66571948F3D929A12DAB7F8D60D6A6E83BC43830F",
+                      "CopySHA256":  "9A8BDC17D15CF9CA95E65CE66571948F3D929A12DAB7F8D60D6A6E83BC43830F"
+                  },
+                  {
+                      "Path":  "Replays\\replay-c9e0a0d779384e649e5a8d1a19ace3e4.json",
+                      "Bytes":  3396582,
+                      "SourceSHA256":  "A3AC3180B65F0594C4DD3575F4AA830CA89928164AC69D4C9F3BD4F04F5F7AF3",
+                      "CopySHA256":  "A3AC3180B65F0594C4DD3575F4AA830CA89928164AC69D4C9F3BD4F04F5F7AF3"
+                  },
+                  {
+                      "Path":  "Replays\\replay-dca7d7ce07864e6e922ddafc541cf930.json",
+                      "Bytes":  759966,
+                      "SourceSHA256":  "EA9B617586D0CFC3AE83317E77A02AF4430A04595C21019F199C7426D4FDA5D4",
+                      "CopySHA256":  "EA9B617586D0CFC3AE83317E77A02AF4430A04595C21019F199C7426D4FDA5D4"
+                  },
+                  {
+                      "Path":  "Screenshots\\accessibility-125.png",
+                      "Bytes":  61023,
+                      "SourceSHA256":  "4D107D97EF19295264BC2978FBEB629536138B92E3EC9106DD835475E071F52C",
+                      "CopySHA256":  "4D107D97EF19295264BC2978FBEB629536138B92E3EC9106DD835475E071F52C"
+                  },
+                  {
+                      "Path":  "Screenshots\\career-live.png",
+                      "Bytes":  603264,
+                      "SourceSHA256":  "C0BBDC8926340621F17AA6D6CAA8097936E9774B2DA230F8B975E43E8DD5CCE1",
+                      "CopySHA256":  "C0BBDC8926340621F17AA6D6CAA8097936E9774B2DA230F8B975E43E8DD5CCE1"
+                  },
+                  {
+                      "Path":  "Screenshots\\career-result.png",
+                      "Bytes":  231485,
+                      "SourceSHA256":  "027C5B968068DCDE71B3926E622B73074C4DE7FFA558C85164AE77E2CFAAFE09",
+                      "CopySHA256":  "027C5B968068DCDE71B3926E622B73074C4DE7FFA558C85164AE77E2CFAAFE09"
+                  },
+                  {
+                      "Path":  "Screenshots\\career-spectating-7d9f76c556704a62b1d183397bca6f0e.png",
+                      "Bytes":  635018,
+                      "SourceSHA256":  "92C18AC3E242B34DA114922F5B300C18DE898808C2327153AF18E373B4032B35",
+                      "CopySHA256":  "92C18AC3E242B34DA114922F5B300C18DE898808C2327153AF18E373B4032B35"
+                  },
+                  {
+                      "Path":  "Screenshots\\normal-2-follow.png",
+                      "Bytes":  578758,
+                      "SourceSHA256":  "CE96AD11D08A21D092D9DD036779D7FC7CB6118AAD380C85A671CD5CCC173D52",
+                      "CopySHA256":  "CE96AD11D08A21D092D9DD036779D7FC7CB6118AAD380C85A671CD5CCC173D52"
+                  },
+                  {
+                      "Path":  "Screenshots\\normal-2-live.png",
+                      "Bytes":  571503,
+                      "SourceSHA256":  "7C8BDA4BE6CC4614D74FD62DC5A66B9CE7A752716ECF9A6DE68FCAE708BF7F91",
+                      "CopySHA256":  "7C8BDA4BE6CC4614D74FD62DC5A66B9CE7A752716ECF9A6DE68FCAE708BF7F91"
+                  },
+                  {
+                      "Path":  "Screenshots\\normal-2-replay.png",
+                      "Bytes":  564766,
+                      "SourceSHA256":  "83276CBF940CE567B14D1686AB3251C41BAC3150A95F4C350F3432AF72842D18",
+                      "CopySHA256":  "83276CBF940CE567B14D1686AB3251C41BAC3150A95F4C350F3432AF72842D18"
+                  },
+                  {
+                      "Path":  "Screenshots\\normal-2-result.png",
+                      "Bytes":  248505,
+                      "SourceSHA256":  "0612E17E6EE1487EF49566B18763904A11ABFA8EC4560482646F7E5DC94C99F5",
+                      "CopySHA256":  "0612E17E6EE1487EF49566B18763904A11ABFA8EC4560482646F7E5DC94C99F5"
+                  },
+                  {
+                      "Path":  "Screenshots\\normal-2-telemetry.png",
+                      "Bytes":  628217,
+                      "SourceSHA256":  "52B60B243CBF405A0EF31BFD7E80F7AF3CA35FDED9C7BF1A345DED108C26C7F6",
+                      "CopySHA256":  "52B60B243CBF405A0EF31BFD7E80F7AF3CA35FDED9C7BF1A345DED108C26C7F6"
+                  },
+                  {
+                      "Path":  "Screenshots\\normal-4-follow.png",
+                      "Bytes":  612600,
+                      "SourceSHA256":  "39A919873DB1D0E37107A00B2288862F70137B83863E15B426BA3CC63343C9AF",
+                      "CopySHA256":  "39A919873DB1D0E37107A00B2288862F70137B83863E15B426BA3CC63343C9AF"
+                  },
+                  {
+                      "Path":  "Screenshots\\normal-4-live.png",
+                      "Bytes":  612397,
+                      "SourceSHA256":  "D0CF53F4272B5B528A1F9DA65748E056706EBD109AE42F5ADEDB696D60212C52",
+                      "CopySHA256":  "D0CF53F4272B5B528A1F9DA65748E056706EBD109AE42F5ADEDB696D60212C52"
+                  },
+                  {
+                      "Path":  "Screenshots\\normal-4-replay.png",
+                      "Bytes":  574883,
+                      "SourceSHA256":  "28314D1D3517252686FA6482BF0A5EC731AEF999F71E2B7BD17511602F3F0F82",
+                      "CopySHA256":  "28314D1D3517252686FA6482BF0A5EC731AEF999F71E2B7BD17511602F3F0F82"
+                  },
+                  {
+                      "Path":  "Screenshots\\normal-4-result.png",
+                      "Bytes":  263792,
+                      "SourceSHA256":  "ED86C99523FE7DE8F6BB8952FDFB758BFC383A1EADFF6B1DD8BBF7D571D20B55",
+                      "CopySHA256":  "ED86C99523FE7DE8F6BB8952FDFB758BFC383A1EADFF6B1DD8BBF7D571D20B55"
+                  },
+                  {
+                      "Path":  "Screenshots\\normal-4-spectating-4eb9dbb6c36a47ac92e9cc85d170afd8.png",
+                      "Bytes":  627192,
+                      "SourceSHA256":  "51BB8F9F36E3B64EB6D78C238DFA1CC8DB36E30762BDB3DFCB0CF536B6D6B214",
+                      "CopySHA256":  "51BB8F9F36E3B64EB6D78C238DFA1CC8DB36E30762BDB3DFCB0CF536B6D6B214"
+                  },
+                  {
+                      "Path":  "Screenshots\\normal-4-spectating-7f8025dbc8f944de94426abda82b6bca.png",
+                      "Bytes":  666468,
+                      "SourceSHA256":  "0C4FCAE7F833A276D6EF91EA0447948F7B5822E45E4181E3C11C2C85FB7A7295",
+                      "CopySHA256":  "0C4FCAE7F833A276D6EF91EA0447948F7B5822E45E4181E3C11C2C85FB7A7295"
+                  },
+                  {
+                      "Path":  "Screenshots\\normal-4-spectating-b80928d847ea4f34bcae135abee1977c.png",
+                      "Bytes":  665445,
+                      "SourceSHA256":  "0CFB7B119A1DD6001D33578A0130CCADCCB90FD150C2A86A3588B8DD3EFE3290",
+                      "CopySHA256":  "0CFB7B119A1DD6001D33578A0130CCADCCB90FD150C2A86A3588B8DD3EFE3290"
+                  },
+                  {
+                      "Path":  "Screenshots\\normal-4-telemetry.png",
+                      "Bytes":  630557,
+                      "SourceSHA256":  "8F88197C2D6BFBF5AC94D9368AEAED1863F5AED842F111F455FCBE8B7707E86A",
+                      "CopySHA256":  "8F88197C2D6BFBF5AC94D9368AEAED1863F5AED842F111F455FCBE8B7707E86A"
+                  },
+                  {
+                      "Path":  "Screenshots\\normal-8-accessible-inspect.png",
+                      "Bytes":  663546,
+                      "SourceSHA256":  "068BC54F632B5395ACF9F133293760703C0B289A5093DFFCEC22E89EB0AE6497",
+                      "CopySHA256":  "068BC54F632B5395ACF9F133293760703C0B289A5093DFFCEC22E89EB0AE6497"
+                  },
+                  {
+                      "Path":  "Screenshots\\normal-8-accessible-restored.png",
+                      "Bytes":  87548,
+                      "SourceSHA256":  "7A338619020B32701B6A8DB6BA7EECA0BD65A10130C2B54EF2D6D32008793775",
+                      "CopySHA256":  "7A338619020B32701B6A8DB6BA7EECA0BD65A10130C2B54EF2D6D32008793775"
+                  },
+                  {
+                      "Path":  "Screenshots\\normal-8-accessible-result.png",
+                      "Bytes":  90827,
+                      "SourceSHA256":  "D91C738BE855B1BD749E92EDD9E8EF003CCD633890BADB4914404E7BD5B95B4B",
+                      "CopySHA256":  "D91C738BE855B1BD749E92EDD9E8EF003CCD633890BADB4914404E7BD5B95B4B"
+                  },
+                  {
+                      "Path":  "Screenshots\\normal-8-accessible-setup.png",
+                      "Bytes":  83027,
+                      "SourceSHA256":  "D57465481AEAB26284999DAF1869092E29F6BDD260F56B07F913F7223A5F5640",
+                      "CopySHA256":  "D57465481AEAB26284999DAF1869092E29F6BDD260F56B07F913F7223A5F5640"
+                  },
+                  {
+                      "Path":  "Screenshots\\normal-8-accessible-telemetry.png",
+                      "Bytes":  344169,
+                      "SourceSHA256":  "C079B4D145CA2EB5D52A2E9A3C079C80BB6327DF962251D8E841F0A3F9E0137E",
+                      "CopySHA256":  "C079B4D145CA2EB5D52A2E9A3C079C80BB6327DF962251D8E841F0A3F9E0137E"
+                  },
+                  {
+                      "Path":  "Screenshots\\normal-8-follow.png",
+                      "Bytes":  568700,
+                      "SourceSHA256":  "EDB865D9705F2C56D2F79F4249381EBFDDDFE7744609655BCA69178FB16F14C1",
+                      "CopySHA256":  "EDB865D9705F2C56D2F79F4249381EBFDDDFE7744609655BCA69178FB16F14C1"
+                  },
+                  {
+                      "Path":  "Screenshots\\normal-8-launch.png",
+                      "Bytes":  608390,
+                      "SourceSHA256":  "F1C5CFA8B0FEBDA8A47DE666DCEC01E8B3702721E57A1075060B38DBB9F1A308",
+                      "CopySHA256":  "F1C5CFA8B0FEBDA8A47DE666DCEC01E8B3702721E57A1075060B38DBB9F1A308"
+                  },
+                  {
+                      "Path":  "Screenshots\\normal-8-live.png",
+                      "Bytes":  578025,
+                      "SourceSHA256":  "AF77DD7A45622273586F7D42C42BCDE7009D00FE2CFB9A07BC54FD62A986AE08",
+                      "CopySHA256":  "AF77DD7A45622273586F7D42C42BCDE7009D00FE2CFB9A07BC54FD62A986AE08"
+                  },
+                  {
+                      "Path":  "Screenshots\\normal-8-replay.png",
+                      "Bytes":  581160,
+                      "SourceSHA256":  "1BBB7FC17F9523738D394BA7AE83236C46F62F8C4B7885F88531E55D671EB67C",
+                      "CopySHA256":  "1BBB7FC17F9523738D394BA7AE83236C46F62F8C4B7885F88531E55D671EB67C"
+                  },
+                  {
+                      "Path":  "Screenshots\\normal-8-result.png",
+                      "Bytes":  284827,
+                      "SourceSHA256":  "B5D13228B6A11399A80B6F7AD6C90FBEE36B0E8C1428F423F4D1D7C479DE3D81",
+                      "CopySHA256":  "B5D13228B6A11399A80B6F7AD6C90FBEE36B0E8C1428F423F4D1D7C479DE3D81"
+                  },
+                  {
+                      "Path":  "Screenshots\\normal-8-spectating-6e74779d3df047fd9e2b9cf7b36f3e39.png",
+                      "Bytes":  369805,
+                      "SourceSHA256":  "488C681E443CE03160111111D2D1F1B9894E82349C4E250B5837DF262D9049D2",
+                      "CopySHA256":  "488C681E443CE03160111111D2D1F1B9894E82349C4E250B5837DF262D9049D2"
+                  },
+                  {
+                      "Path":  "Screenshots\\normal-8-spectating-c9e0a0d779384e649e5a8d1a19ace3e4.png",
+                      "Bytes":  621436,
+                      "SourceSHA256":  "7AC7DDDDDB4CF006417233BFB519AF8619E5B4FD09AB08EB9C9904EC9FAABC90",
+                      "CopySHA256":  "7AC7DDDDDB4CF006417233BFB519AF8619E5B4FD09AB08EB9C9904EC9FAABC90"
+                  },
+                  {
+                      "Path":  "Screenshots\\normal-8-telemetry.png",
+                      "Bytes":  598803,
+                      "SourceSHA256":  "AE22D2870C8D33D98C0323A049B9340D31D30BCD2E801400D2B50CF5A836059F",
+                      "CopySHA256":  "AE22D2870C8D33D98C0323A049B9340D31D30BCD2E801400D2B50CF5A836059F"
+                  }
+              ]
+}

@@ -1,0 +1,34 @@
+﻿{
+    "status":  "Running",
+    "qaId":  "0f8cbf8131884c4a85d2a89afdb60af5",
+    "exe":  "D:\\Unity\\Beyblade\\Beyblade\\Builds\\WindowsDisplayCandidate5\\BeybladeCombatSimulator.exe",
+    "exeSha256":  "3D2B0639CCC2E3BF326257F74AFCF6832808836A9BDB66B01473FE4D4D093889",
+    "assemblySha256":  "7AE374B5E908512972AF4E592417C5AEAA9D7045B931090A99521ED8066FFA12",
+    "startedUtc":  "2026-12-03T10:27:58.0132314Z",
+    "steps":  [
+                  {
+                      "name":  "Fresh isolated native borderless startup",
+                      "utc":  "2026-12-03T10:28:04.2092239Z",
+                      "passed":  true
+                  }
+              ],
+    "error":  null,
+    "finishedUtc":  null,
+    "productionFingerprintBefore":  "absent",
+    "isolatedFingerprintBefore":  "absent",
+    "phase":  "WaitLog: ^DISPLAY_NATIVE_QA READY id=0f8cbf8131884c4a85d2a89afdb60af5 ",
+    "phaseStartedUtc":  "2026-12-03T10:28:04.3075518Z",
+    "focusAttempts":  [
+                          {
+                              "utc":  "2026-12-03T10:28:04.2488188Z",
+                              "playerPid":  44596,
+                              "playerSession":  6,
+                              "callerSession":  6,
+                              "callerDesktop":  "Default",
+                              "inputDesktop":  "Default",
+                              "foregroundPidBefore":  39192,
+                              "method":  "attached-foreground",
+                              "focused":  true
+                          }
+                      ]
+}

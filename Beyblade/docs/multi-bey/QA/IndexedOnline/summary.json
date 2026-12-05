@@ -1,0 +1,68 @@
+﻿[
+    {
+        "Scenario":  "2-complete",
+        "Capacity":  2,
+        "Room":  "asia@BCS-N2-59c2885da40a",
+        "Round":  2,
+        "Slots":  [
+                      0,
+                      1
+                  ],
+        "Result":  "winner=1 reason=SpinOut elapsed=141.521",
+        "Terminal":  "0:2:0:SpinOut:0.00:0.03562:0.00688:0.00000:0.00000:0.0000:0.0000:False:False;1:1:0:None:198.83:-0.03791:-0.00151:-0.00156:0.02194:0.6600:0.0000:False:False",
+        "Logs":  "D:\\Unity\\Beyblade\\Beyblade\\docs\\multi-bey\\QA\\IndexedOnline\\2-complete",
+        "Exit":  0
+    },
+    {
+        "Scenario":  "4-complete",
+        "Capacity":  4,
+        "Room":  "in@BCS-N4-2f335d07a4ce",
+        "Round":  4,
+        "Slots":  [
+                      0,
+                      1,
+                      3,
+                      2
+                  ],
+        "Result":  "winner=3 reason=SpinOut elapsed=127.092",
+        "Terminal":  "0:4:0:SpinOut:0.00:-0.05833:0.01135:0.00000:0.00000:0.0000:0.0000:False:False;1:3:0:SpinOut:0.00:0.02788:-0.02971:0.00000:0.00000:0.0000:0.0000:False:False;2:2:0:SpinOut:0.00:0.04270:0.01429:0.00000:0.00000:0.0000:0.0000:False:False;3:1:0:None:204.63:-0.02702:-0.01051:-0.00174:0.00151:0.6811:0.0000:False:False",
+        "Logs":  "D:\\Unity\\Beyblade\\Beyblade\\docs\\multi-bey\\QA\\IndexedOnline\\4-complete",
+        "Exit":  0
+    },
+    {
+        "Scenario":  "8-complete",
+        "Capacity":  8,
+        "Room":  "asia@BCS-N8-cd337c5a9a2e",
+        "Round":  7,
+        "Slots":  [
+                      0,
+                      2,
+                      3,
+                      1,
+                      4,
+                      5,
+                      6,
+                      7
+                  ],
+        "Result":  "winner=4 reason=SpinOut elapsed=107.450",
+        "Terminal":  "0:2:0:SpinOut:0.00:0.03894:-0.01116:0.00000:0.00000:0.0000:0.0000:False:False;1:6:0:SpinOut:0.00:0.00334:0.06875:0.00000:0.00000:0.0000:0.0000:False:False;2:4:0:SpinOut:0.00:0.05849:-0.05034:0.00000:0.00000:0.0000:0.0000:False:False;3:8:0:SpinOut:0.00:0.01302:0.00810:0.00000:0.00000:0.0000:0.0000:False:False;4:1:0:None:311.37:-0.02235:0.03034:-0.01836:-0.05775:0.9872:0.0000:False:False;5:7:0:SpinOut:0.00:-0.00348:-0.02953:0.00000:0.00000:0.0000:0.0000:False:False;6:3:0:SpinOut:0.00:-0.02312:-0.04424:0.00000:0.00000:0.0000:0.0000:False:False;7:5:0:SpinOut:0.00:-0.05513:0.00816:0.00000:0.00000:0.0000:0.0000:False:False",
+        "Logs":  "D:\\Unity\\Beyblade\\Beyblade\\docs\\multi-bey\\QA\\IndexedOnline\\8-complete",
+        "Exit":  0
+    },
+    {
+        "Scenario":  "4-departure",
+        "Capacity":  4,
+        "Room":  "asia@BCS-N4-896d721b73c4",
+        "Round":  3,
+        "Slots":  [
+                      0,
+                      1,
+                      2,
+                      3
+                  ],
+        "Result":  "winner=2 reason=SpinOut elapsed=138.700",
+        "Terminal":  "0:3:0:SpinOut:0.00:0.04014:-0.01576:0.00000:0.00000:0.0000:0.0000:False:False;1:2:0:SpinOut:0.00:0.03248:-0.00419:0.00000:0.00000:0.0000:0.0000:False:False;2:1:0:None:151.79:-0.04059:0.00752:0.00443:0.02273:0.5478:0.0000:False:False;3:4:0:Disconnect:0.00:0.22255:-0.14664:0.00000:0.00000:0.0000:0.0000:False:False",
+        "Logs":  "D:\\Unity\\Beyblade\\Beyblade\\docs\\multi-bey\\QA\\IndexedOnline\\4-departure",
+        "Exit":  0
+    }
+]

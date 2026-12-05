@@ -1,0 +1,588 @@
+﻿{
+    "Disposition":  "TERMINAL FAILURE - not full offline acceptance",
+    "Exit":  1,
+    "PassMarkers":  2375,
+    "MatchMarkers":  19,
+    "Terminal":  "OFFLINE_QA FAILURE assertions=2375 phase=career championship endurance_cup attempt 2 System.InvalidOperationException: full legitimate championship not achieved within two actual cup attempts",
+    "SourceCommit":  "48ad8980f8985242fcbc50d53cb1dc970096f781",
+    "BuildGuid":  "e97994422f1a4c0b950297b188ecbee9",
+    "ExeSHA256":  "3D2B0639CCC2E3BF326257F74AFCF6832808836A9BDB66B01473FE4D4D093889",
+    "AssemblySHA256":  "77F16FE4879C84F1D61E8BF66F26D0F8DCD946FF515473C395781E4693A90215",
+    "SourceRoot":  "C:/Users/Prit/AppData/LocalLow/DefaultCompany/Beyblade\\OfflineQA\\2fcce5faf8d141da897a1c06fe829017",
+    "RawFiles":  48,
+    "RawBytes":  50470832,
+    "ManifestSHA256":  "AAF15320D84047969924462568A3882C77C1085526FC3B143AD4F955B9E9B412",
+    "GenericIntegrity":  "PASS",
+    "Primary":  {
+                    "Name":  "profile.json",
+                    "SHA256":  "13F071C41CBEEBDB8BBE1940783FAEBA5DE7085C79DC3392DD51E913FE2C5407",
+                    "Revision":  74,
+                    "Balance":  4720,
+                    "Experience":  3677,
+                    "Transactions":  45,
+                    "Processed":  17,
+                    "Titles":  3,
+                    "Achievements":  5,
+                    "Owned":  12
+                },
+    "Backup":  {
+                   "Name":  "profile.json.bak",
+                   "SHA256":  "BF087650BDFAD0565A51F4664DA4DC25E2C6FDF309825B5EDADB4840FB769704",
+                   "Revision":  73,
+                   "Balance":  4616,
+                   "Experience":  3593,
+                   "Transactions":  44,
+                   "Processed":  16,
+                   "Titles":  3,
+                   "Achievements":  5,
+                   "Owned":  12
+               },
+    "ReplayCount":  18,
+    "ReplayFrames":  10241,
+    "HistoryTotals":  {
+                          "Wins":  12,
+                          "Losses":  5,
+                          "CareerWins":  12,
+                          "CareerLosses":  2
+                      },
+    "Titles":  [
+                   {
+                       "RunId":  "1615ef4f05e846299bc06b811f30a63a",
+                       "TournamentId":  "rookie_cup"
+                   },
+                   {
+                       "RunId":  "58aa498ad8d543ba9c983ae95133e192",
+                       "TournamentId":  "rift_cup"
+                   },
+                   {
+                       "RunId":  "f33287e30da0488ea6be0d9dca9dad8e",
+                       "TournamentId":  "elite_cup"
+                   }
+               ],
+    "EnduranceTerminal":  {
+                              "RunId":  "16bb57941a14496caf8cf5cb195c5c91",
+                              "TournamentId":  "endurance_cup",
+                              "Status":  1,
+                              "RoundIndex":  2,
+                              "MatchIds":  [
+                                               "0761ba74e3bd4453896845fc59c6eecc",
+                                               "932a2529c1f94c098eb6cefdf86cd644"
+                                           ]
+                          },
+    "Attempts":  [
+                     {
+                         "Attempt":  1,
+                         "LongGame":  {
+                                          "Id":  "0ab01dda0b604ca5bfa89f5de205197a",
+                                          "Schema":  4,
+                                          "Winner":  0,
+                                          "Reason":  "SpinOut",
+                                          "Seconds":  175.4541778564453,
+                                          "Stadium":  "bank",
+                                          "Player":  {
+                                                         "BladeId":  "blade_zephyr",
+                                                         "RatchetId":  "ratchet_feather",
+                                                         "TipId":  "tip_needle",
+                                                         "CosmeticId":  "",
+                                                         "Direction":  -1
+                                                     },
+                                          "Rival":  {
+                                                        "BladeId":  "blade_zephyr",
+                                                        "RatchetId":  "ratchet_feather",
+                                                        "TipId":  "tip_ball",
+                                                        "CosmeticId":  "",
+                                                        "Direction":  -1
+                                                    },
+                                          "ExtraCompetitors":  [
+                                                                   {
+                                                                       "BladeId":  "blade_aegis",
+                                                                       "RatchetId":  "ratchet_standard",
+                                                                       "TipId":  "tip_flat",
+                                                                       "CosmeticId":  "",
+                                                                       "Direction":  -1
+                                                                   },
+                                                                   {
+                                                                       "BladeId":  "blade_zephyr",
+                                                                       "RatchetId":  "ratchet_standard",
+                                                                       "TipId":  "tip_ball",
+                                                                       "CosmeticId":  "",
+                                                                       "Direction":  1
+                                                                   }
+                                                               ],
+                                          "Launch":  {
+                                                         "Rpm":  7993.7548828125,
+                                                         "Angle":  0.0,
+                                                         "Aim":  0.0,
+                                                         "Quality":  0.987509548664093,
+                                                         "Direction":  -1
+                                                     },
+                                          "RivalLaunch":  {
+                                                              "Rpm":  7780.0,
+                                                              "Angle":  3.16513991355896,
+                                                              "Aim":  -4.8927998542785648,
+                                                              "Quality":  0.8118748068809509,
+                                                              "Direction":  -1
+                                                          },
+                                          "ExtraLaunches":  [
+                                                                {
+                                                                    "Rpm":  6674.8349609375,
+                                                                    "Angle":  15.552242279052735,
+                                                                    "Aim":  -21.821754455566408,
+                                                                    "Quality":  0.7976199984550476,
+                                                                    "Direction":  -1
+                                                                },
+                                                                {
+                                                                    "Rpm":  7645.64404296875,
+                                                                    "Angle":  6.521437644958496,
+                                                                    "Aim":  11.109196662902832,
+                                                                    "Quality":  0.6231200098991394,
+                                                                    "Direction":  1
+                                                                }
+                                                            ],
+                                          "Placements":  [
+                                                             1,
+                                                             3,
+                                                             4,
+                                                             2
+                                                         ],
+                                          "Knockouts":  [
+                                                            0,
+                                                            0,
+                                                            0,
+                                                            0
+                                                        ],
+                                          "FinalRPM":  [
+                                                           1432.8577880859375,
+                                                           0.0,
+                                                           0.0,
+                                                           0.0
+                                                       ],
+                                          "ControlEnergySpent":  0.0,
+                                          "Frames":  599,
+                                          "Collisions":  477,
+                                          "SHA256":  "0BF6AEC15A8C58742151078E01877AA3476477420087A28D420BD35D70B49065"
+                                      },
+                         "GuardTest":  {
+                                           "Id":  "592f4c0d0b2b466481e2181217104933",
+                                           "Schema":  4,
+                                           "Winner":  1,
+                                           "Reason":  "SpinOut",
+                                           "Seconds":  186.2375030517578,
+                                           "Stadium":  "standard",
+                                           "Player":  {
+                                                          "BladeId":  "blade_zephyr",
+                                                          "RatchetId":  "ratchet_feather",
+                                                          "TipId":  "tip_needle",
+                                                          "CosmeticId":  "",
+                                                          "Direction":  1
+                                                      },
+                                           "Rival":  {
+                                                         "BladeId":  "blade_aegis",
+                                                         "RatchetId":  "ratchet_anchor",
+                                                         "TipId":  "tip_needle",
+                                                         "CosmeticId":  "",
+                                                         "Direction":  1
+                                                     },
+                                           "ExtraCompetitors":  [
+                                                                    {
+                                                                        "BladeId":  "blade_aegis",
+                                                                        "RatchetId":  "ratchet_standard",
+                                                                        "TipId":  "tip_flat",
+                                                                        "CosmeticId":  "",
+                                                                        "Direction":  -1
+                                                                    },
+                                                                    {
+                                                                        "BladeId":  "blade_zephyr",
+                                                                        "RatchetId":  "ratchet_standard",
+                                                                        "TipId":  "tip_ball",
+                                                                        "CosmeticId":  "",
+                                                                        "Direction":  1
+                                                                    },
+                                                                    {
+                                                                        "BladeId":  "blade_ember",
+                                                                        "RatchetId":  "ratchet_standard",
+                                                                        "TipId":  "tip_needle",
+                                                                        "CosmeticId":  "",
+                                                                        "Direction":  -1
+                                                                    }
+                                                                ],
+                                           "Launch":  {
+                                                          "Rpm":  7993.85791015625,
+                                                          "Angle":  0.0,
+                                                          "Aim":  0.0,
+                                                          "Quality":  0.987716019153595,
+                                                          "Direction":  1
+                                                      },
+                                           "RivalLaunch":  {
+                                                               "Rpm":  6560.0,
+                                                               "Angle":  3.2021377086639406,
+                                                               "Aim":  4.6975998878479,
+                                                               "Quality":  0.8033162355422974,
+                                                               "Direction":  1
+                                                           },
+                                           "ExtraLaunches":  [
+                                                                 {
+                                                                     "Rpm":  6664.26171875,
+                                                                     "Angle":  13.456854820251465,
+                                                                     "Aim":  -18.482736587524415,
+                                                                     "Quality":  0.7976199984550476,
+                                                                     "Direction":  -1
+                                                                 },
+                                                                 {
+                                                                     "Rpm":  7640.6875,
+                                                                     "Angle":  5.172403812408447,
+                                                                     "Aim":  9.184322357177735,
+                                                                     "Quality":  0.6231200098991394,
+                                                                     "Direction":  1
+                                                                 },
+                                                                 {
+                                                                     "Rpm":  7155.8056640625,
+                                                                     "Angle":  12.8015718460083,
+                                                                     "Aim":  -17.364728927612306,
+                                                                     "Quality":  0.7898499965667725,
+                                                                     "Direction":  -1
+                                                                 }
+                                                             ],
+                                           "Placements":  [
+                                                              2,
+                                                              1,
+                                                              5,
+                                                              3,
+                                                              4
+                                                          ],
+                                           "Knockouts":  [
+                                                             0,
+                                                             0,
+                                                             0,
+                                                             0,
+                                                             0
+                                                         ],
+                                           "FinalRPM":  [
+                                                            0.0,
+                                                            599.3795166015625,
+                                                            0.0,
+                                                            0.0,
+                                                            0.0
+                                                        ],
+                                           "ControlEnergySpent":  0.0,
+                                           "Frames":  636,
+                                           "Collisions":  986,
+                                           "SHA256":  "7DA5F02FC678655EE85C42D98AAFBB3311978AFDA222A1E82ADCF5BCD54FCC0C"
+                                       }
+                     },
+                     {
+                         "Attempt":  2,
+                         "LongGame":  {
+                                          "Id":  "0761ba74e3bd4453896845fc59c6eecc",
+                                          "Schema":  4,
+                                          "Winner":  0,
+                                          "Reason":  "SpinOut",
+                                          "Seconds":  170.4875030517578,
+                                          "Stadium":  "bank",
+                                          "Player":  {
+                                                         "BladeId":  "blade_zephyr",
+                                                         "RatchetId":  "ratchet_feather",
+                                                         "TipId":  "tip_needle",
+                                                         "CosmeticId":  "",
+                                                         "Direction":  -1
+                                                     },
+                                          "Rival":  {
+                                                        "BladeId":  "blade_zephyr",
+                                                        "RatchetId":  "ratchet_feather",
+                                                        "TipId":  "tip_ball",
+                                                        "CosmeticId":  "",
+                                                        "Direction":  -1
+                                                    },
+                                          "ExtraCompetitors":  [
+                                                                   {
+                                                                       "BladeId":  "blade_aegis",
+                                                                       "RatchetId":  "ratchet_standard",
+                                                                       "TipId":  "tip_flat",
+                                                                       "CosmeticId":  "",
+                                                                       "Direction":  -1
+                                                                   },
+                                                                   {
+                                                                       "BladeId":  "blade_zephyr",
+                                                                       "RatchetId":  "ratchet_standard",
+                                                                       "TipId":  "tip_ball",
+                                                                       "CosmeticId":  "",
+                                                                       "Direction":  1
+                                                                   }
+                                                               ],
+                                          "Launch":  {
+                                                         "Rpm":  7994.15869140625,
+                                                         "Angle":  0.0,
+                                                         "Aim":  0.0,
+                                                         "Quality":  0.98831707239151,
+                                                         "Direction":  -1
+                                                     },
+                                          "RivalLaunch":  {
+                                                              "Rpm":  7780.0,
+                                                              "Angle":  3.16513991355896,
+                                                              "Aim":  -4.8927998542785648,
+                                                              "Quality":  0.8118748068809509,
+                                                              "Direction":  -1
+                                                          },
+                                          "ExtraLaunches":  [
+                                                                {
+                                                                    "Rpm":  6674.8349609375,
+                                                                    "Angle":  15.552242279052735,
+                                                                    "Aim":  -21.821754455566408,
+                                                                    "Quality":  0.7976199984550476,
+                                                                    "Direction":  -1
+                                                                },
+                                                                {
+                                                                    "Rpm":  7645.64404296875,
+                                                                    "Angle":  6.521437644958496,
+                                                                    "Aim":  11.109196662902832,
+                                                                    "Quality":  0.6231200098991394,
+                                                                    "Direction":  1
+                                                                }
+                                                            ],
+                                          "Placements":  [
+                                                             1,
+                                                             3,
+                                                             4,
+                                                             2
+                                                         ],
+                                          "Knockouts":  [
+                                                            0,
+                                                            0,
+                                                            0,
+                                                            0
+                                                        ],
+                                          "FinalRPM":  [
+                                                           1660.377685546875,
+                                                           0.0,
+                                                           0.0,
+                                                           0.0
+                                                       ],
+                                          "ControlEnergySpent":  0.0,
+                                          "Frames":  582,
+                                          "Collisions":  453,
+                                          "SHA256":  "65D598EB06A83E66098B25FA9B33CFDAB63D0445A61086197CE9F1D44AAB9D0E"
+                                      },
+                         "GuardTest":  {
+                                           "Id":  "932a2529c1f94c098eb6cefdf86cd644",
+                                           "Schema":  4,
+                                           "Winner":  1,
+                                           "Reason":  "SpinOut",
+                                           "Seconds":  177.52500915527345,
+                                           "Stadium":  "standard",
+                                           "Player":  {
+                                                          "BladeId":  "blade_zephyr",
+                                                          "RatchetId":  "ratchet_feather",
+                                                          "TipId":  "tip_needle",
+                                                          "CosmeticId":  "",
+                                                          "Direction":  1
+                                                      },
+                                           "Rival":  {
+                                                         "BladeId":  "blade_aegis",
+                                                         "RatchetId":  "ratchet_anchor",
+                                                         "TipId":  "tip_needle",
+                                                         "CosmeticId":  "",
+                                                         "Direction":  1
+                                                     },
+                                           "ExtraCompetitors":  [
+                                                                    {
+                                                                        "BladeId":  "blade_aegis",
+                                                                        "RatchetId":  "ratchet_standard",
+                                                                        "TipId":  "tip_flat",
+                                                                        "CosmeticId":  "",
+                                                                        "Direction":  -1
+                                                                    },
+                                                                    {
+                                                                        "BladeId":  "blade_zephyr",
+                                                                        "RatchetId":  "ratchet_standard",
+                                                                        "TipId":  "tip_ball",
+                                                                        "CosmeticId":  "",
+                                                                        "Direction":  1
+                                                                    },
+                                                                    {
+                                                                        "BladeId":  "blade_ember",
+                                                                        "RatchetId":  "ratchet_standard",
+                                                                        "TipId":  "tip_needle",
+                                                                        "CosmeticId":  "",
+                                                                        "Direction":  -1
+                                                                    }
+                                                                ],
+                                           "Launch":  {
+                                                          "Rpm":  7994.275390625,
+                                                          "Angle":  0.0,
+                                                          "Aim":  0.0,
+                                                          "Quality":  0.988551139831543,
+                                                          "Direction":  1
+                                                      },
+                                           "RivalLaunch":  {
+                                                               "Rpm":  6560.0,
+                                                               "Angle":  3.2021377086639406,
+                                                               "Aim":  4.6975998878479,
+                                                               "Quality":  0.8033162355422974,
+                                                               "Direction":  1
+                                                           },
+                                           "ExtraLaunches":  [
+                                                                 {
+                                                                     "Rpm":  6664.26171875,
+                                                                     "Angle":  13.456854820251465,
+                                                                     "Aim":  -18.482736587524415,
+                                                                     "Quality":  0.7976199984550476,
+                                                                     "Direction":  -1
+                                                                 },
+                                                                 {
+                                                                     "Rpm":  7640.6875,
+                                                                     "Angle":  5.172403812408447,
+                                                                     "Aim":  9.184322357177735,
+                                                                     "Quality":  0.6231200098991394,
+                                                                     "Direction":  1
+                                                                 },
+                                                                 {
+                                                                     "Rpm":  7155.8056640625,
+                                                                     "Angle":  12.8015718460083,
+                                                                     "Aim":  -17.364728927612306,
+                                                                     "Quality":  0.7898499965667725,
+                                                                     "Direction":  -1
+                                                                 }
+                                                             ],
+                                           "Placements":  [
+                                                              2,
+                                                              1,
+                                                              5,
+                                                              3,
+                                                              4
+                                                          ],
+                                           "Knockouts":  [
+                                                             0,
+                                                             0,
+                                                             0,
+                                                             0,
+                                                             0
+                                                         ],
+                                           "FinalRPM":  [
+                                                            0.0,
+                                                            754.1144409179688,
+                                                            0.0,
+                                                            0.0,
+                                                            0.0
+                                                        ],
+                                           "ControlEnergySpent":  0.0,
+                                           "Frames":  606,
+                                           "Collisions":  866,
+                                           "SHA256":  "510F7A6363F74D5699493A0288BCF3E1895D65D8DEA99A03B06652EC9E725549"
+                                       }
+                     }
+                 ],
+    "C5GuardTest":  {
+                        "Id":  "9f422d29e8a74c4b9135369a49652dd6",
+                        "Schema":  4,
+                        "Winner":  0,
+                        "Reason":  "SpinOut",
+                        "Seconds":  203.53334045410157,
+                        "Stadium":  "standard",
+                        "Player":  {
+                                       "BladeId":  "blade_zephyr",
+                                       "RatchetId":  "ratchet_feather",
+                                       "TipId":  "tip_needle",
+                                       "CosmeticId":  "",
+                                       "Direction":  1
+                                   },
+                        "Rival":  {
+                                      "BladeId":  "blade_aegis",
+                                      "RatchetId":  "ratchet_anchor",
+                                      "TipId":  "tip_needle",
+                                      "CosmeticId":  "",
+                                      "Direction":  1
+                                  },
+                        "ExtraCompetitors":  [
+                                                 {
+                                                     "BladeId":  "blade_aegis",
+                                                     "RatchetId":  "ratchet_standard",
+                                                     "TipId":  "tip_flat",
+                                                     "CosmeticId":  "",
+                                                     "Direction":  -1
+                                                 },
+                                                 {
+                                                     "BladeId":  "blade_zephyr",
+                                                     "RatchetId":  "ratchet_standard",
+                                                     "TipId":  "tip_ball",
+                                                     "CosmeticId":  "",
+                                                     "Direction":  1
+                                                 },
+                                                 {
+                                                     "BladeId":  "blade_ember",
+                                                     "RatchetId":  "ratchet_standard",
+                                                     "TipId":  "tip_needle",
+                                                     "CosmeticId":  "",
+                                                     "Direction":  -1
+                                                 }
+                                             ],
+                        "Launch":  {
+                                       "Rpm":  7994.1689453125,
+                                       "Angle":  0.0,
+                                       "Aim":  0.0,
+                                       "Quality":  0.9883379936218262,
+                                       "Direction":  1
+                                   },
+                        "RivalLaunch":  {
+                                            "Rpm":  6560.0,
+                                            "Angle":  3.2021377086639406,
+                                            "Aim":  4.6975998878479,
+                                            "Quality":  0.8033162355422974,
+                                            "Direction":  1
+                                        },
+                        "ExtraLaunches":  [
+                                              {
+                                                  "Rpm":  6664.26171875,
+                                                  "Angle":  13.456854820251465,
+                                                  "Aim":  -18.482736587524415,
+                                                  "Quality":  0.7976199984550476,
+                                                  "Direction":  -1
+                                              },
+                                              {
+                                                  "Rpm":  7640.6875,
+                                                  "Angle":  5.172403812408447,
+                                                  "Aim":  9.184322357177735,
+                                                  "Quality":  0.6231200098991394,
+                                                  "Direction":  1
+                                              },
+                                              {
+                                                  "Rpm":  7155.8056640625,
+                                                  "Angle":  12.8015718460083,
+                                                  "Aim":  -17.364728927612306,
+                                                  "Quality":  0.7898499965667725,
+                                                  "Direction":  -1
+                                              }
+                                          ],
+                        "Placements":  [
+                                           1,
+                                           3,
+                                           5,
+                                           2,
+                                           4
+                                       ],
+                        "Knockouts":  [
+                                          0,
+                                          0,
+                                          0,
+                                          0,
+                                          0
+                                      ],
+                        "FinalRPM":  [
+                                         1784.73486328125,
+                                         0.0,
+                                         0.0,
+                                         0.0,
+                                         0.0
+                                     ],
+                        "ControlEnergySpent":  0.0,
+                        "Frames":  695,
+                        "Collisions":  263,
+                        "SHA256":  "630ADE1AE94B932773A839F2E4055B3282A6260DAA8203110229AD610A535BB1"
+                    },
+    "PriorAccepted":  [
+                          "Windows10CareerOutcomeCandidate2/FinalOffline: 3145 PASS; Guard test win, q=.98875 RPM1243.25 tilt8, 14.37s, pre-indexed route and distinct loadout; not like-for-like.",
+                          "Phase8Offline: 3145 PASS, same older duel route; Guard test win q=.98830 RPM1242.98 tilt8 14.37s.",
+                          "Final1Standalone1920: 362 PASS; C7 MultiBey 1000x600Retry: 394 PASS; indexed focused routes include ordinary Career only, not Guard test."
+                      ],
+    "PolicyFinding":  "QA forecast only evaluates qualities .96 and 1.0 at zero tilt/aim and neutral steering. Real launch targets charge .79 and accepts up to .82, producing roughly .9875-1.0 quality; endpoint forecasts cannot prove the interior. Retry expands top rated candidates from 3 to 6 but selected the same plan. Both actual Guard losses confirmed committed UI launch, rival slot1 victory, local second place, no steering energy and no championship reward. C5 same plan won at an interior quality between the two C7 losses. This indicates matchup sensitivity and incomplete forecast sampling; a keyboard delivery or pose mismatch is not evidenced. Exact causal replay at identical launch input not tested.",
+    "Recommendation":  "QA-only forecast actual achievable launch band and choose robust legal input/loadout; use a distinct retry plan if feasible. Keep real UI input, actual simulation, max two attempts, no reward on elimination and terminal failure gate."
+}

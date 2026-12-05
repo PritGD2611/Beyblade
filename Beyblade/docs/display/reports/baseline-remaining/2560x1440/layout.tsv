@@ -1,0 +1,3 @@
+requested	actual	screen	severity	check	element	detail
+2560x1440	2560x1207	startup	INFO	display		requested=2560x1440 actual=2560x1207 mode=Windowed safe=(x:0.00, y:0.00, width:2560.00, height:1207.00)
+2560x1440	2560x1207	startup	UNVERIFIED	engine-size		Engine did not apply requested dimensions; no substitute resolution counted.

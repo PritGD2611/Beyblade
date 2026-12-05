@@ -1,0 +1,177 @@
+Mono path[0] = 'D:/Unity/Beyblade/Beyblade/Builds/WindowsDisplayCandidate2/BeybladeCombatSimulator_Data/Managed'
+Mono config path = 'D:/Unity/Beyblade/Beyblade/Builds/WindowsDisplayCandidate2/MonoBleedingEdge/etc'
+Input System module state changed to: Initialized.
+[Physics::Module] Initialized fallback backend.
+[Physics::Module] Id: 0xdecafbad
+Initialize engine version: 6000.3.8f1 (1c7db571dde0)
+[Subsystems] Discovering subsystems at path D:/Unity/Beyblade/Beyblade/Builds/WindowsDisplayCandidate2/BeybladeCombatSimulator_Data/UnitySubsystems
+[D3D12 Device Filter] Vendor Name: NVIDIA
+[D3D12 Device Filter] Device Name: NVIDIA GeForce RTX 5060 Laptop GPU
+[D3D12 Device Filter] Driver Version: 32.0.16.1692
+[D3D12 Device Filter] Feature Level: 12.2
+[D3D12 Device Filter] Graphics Memory: 7899 MB
+[D3D12 Device Filter] Processor Count: 24
+[D3D12 Device Filter] Device Type: Discrete
+GfxDevice: creating device client; kGfxThreadingModeSplitJobs
+d3d12: failed to query info queue interface (0x80004002).
+Direct3D:
+    Version:         Direct3D 12 [level 12.2]
+    Renderer:        NVIDIA GeForce RTX 5060 Laptop GPU (ID=0x2d59)
+    Vendor:          NVIDIA
+    VRAM:            7899 MB
+    App VRAM Budget: 7131 MB
+    Driver:          32.0.16.1692
+Begin MonoManager ReloadAssembly
+- Loaded All Assemblies, in  0.266 seconds
+- Finished resetting the current domain, in  0.005 seconds
+[Physics::Module] Selected backend.
+[Physics::Module] Name: PhysX
+[Physics::Module] Id: 0xf2b8ea05
+[Physics::Module] SDK Version: 4.1.2
+[Physics::Module] Integration Version: 1.0.0
+[Physics::Module] Threading Mode: Multi-Threaded
+<RI> Initializing input.
+Using Windows.Gaming.Input
+UnloadTime: 3.670800 ms
+DISPLAY_STATE_QA FOCUS focused=True frame=0 phase=startup
+DISPLAY native QA persistence key=display.v2.qa.02b7881f2ec64d25a968814b7b2bc384
+DISPLAY Launch display preserved; using isolated QA preferences.
+DISPLAY_STATE_QA BEGIN root=C:/Users/Prit/AppData/LocalLow/DefaultCompany/Beyblade\DisplayStateQA\cb45f70886914c33b71193f43d4d1520
+DISPLAY_STATE_QA PASS isolated profile path
+DISPLAY_STATE_QA PASS isolated replay path
+DISPLAY_STATE_QA PASS isolated input preference key
+DISPLAY_STATE_QA HARDWARE screen=1280x720 displayMode=Windowed desktop=1920x1080 refreshHz=180.00 quality=PC targetFps=-1 vsync=0 cpu=Intel(R) Core(TM) i7-14650HX logicalCores=24 ramMB=15986 gpu=NVIDIA GeForce RTX 5060 Laptop GPU vramMB=7899 graphicsApi=Direct3D12 os=Windows 11  (10.0.26200) unity=6000.3.8f1
+DISPLAY_STATE_QA PASS fresh isolated state
+DISPLAY_STATE_QA PASS starter inventory and balance
+DISPLAY_STATE_QA INPUT isolated device=1 layout=Keyboard
+DISPLAY_STATE_QA INPUT isolated device=2 layout=Mouse
+DISPLAY_STATE_QA PASS external input devices isolated for unattended QA
+DISPLAY_STATE_QA PASS QA keyboard layout supports background delivery
+DISPLAY_STATE_QA INPUT configuration focus=True updateMode=ProcessEventsInDynamicUpdate backgroundBehavior=ResetAndDisableNonBackgroundDevices virtualDevice=15 enabled=True
+DISPLAY_STATE_QA PASS fresh isolated native QA preference key
+DISPLAY_STATE_QA PASS real initialized manager preserves explicit launch geometry
+DISPLAY_STATE_QA PASS startup transaction settled
+DISPLAY_STATE_QA PASS launch state is actual Windowed mode
+DISPLAY_STATE_QA PASS launch window large enough for controls
+DISPLAY_STATE_QA PASS initial actual Unity mode and dimensions: Windowed 1280x720
+DISPLAY_STATE_QA PASS initial actual monitor identity
+DISPLAY_STATE_QA PASS initial actual engine pacing
+DISPLAY_STATE_QA PASS UI action available: Settings
+DISPLAY_STATE_QA PASS UI action available: Display settings
+DISPLAY_STATE_QA PASS display submenu constructed
+DISPLAY_STATE_QA PASS display submenu shows actual engine dimensions
+DISPLAY_STATE_QA PASS UI action available: Display mode +
+DISPLAY_STATE_QA PASS stepping a draft does not mutate engine or confirmed state
+DISPLAY_STATE_QA PASS draft only actual Unity mode and dimensions: Windowed 1280x720
+DISPLAY_STATE_QA PASS draft only actual monitor identity
+DISPLAY_STATE_QA PASS draft only actual engine pacing
+DISPLAY_STATE_QA PASS native borderless resolution control disabled
+DISPLAY_STATE_QA PASS UI action available: Apply display settings
+DISPLAY Applying display settings.
+DISPLAY request FullScreenWindow 1920x1080 @ 179999/1000 monitor=12:MSI G244F E2:0
+DISPLAY verified FullScreenWindow 1920x1080 @ 179999/1000 monitor=12:MSI G244F E2:0
+DISPLAY Keep these settings? Reverting in 15 s.
+DISPLAY_STATE_QA PASS verified candidate waits for confirmation: FullScreenWindow
+DISPLAY_STATE_QA PASS actual Keep/Revert modal visible
+DISPLAY_STATE_QA PASS requested mode applied to real Unity screen: FullScreenWindow
+DISPLAY_STATE_QA PASS 15-second confirmation countdown active
+DISPLAY_STATE_QA PASS verified risky candidate retains prior confirmed settings
+DISPLAY_STATE_QA PASS pending candidate has not been persisted
+DISPLAY_STATE_QA PASS borderless candidate actual Unity mode and dimensions: FullScreenWindow 1920x1080
+DISPLAY_STATE_QA PASS borderless candidate actual monitor identity
+DISPLAY_STATE_QA PASS borderless candidate actual engine pacing
+DISPLAY_STATE_QA PASS borderless uses desktop native dimensions
+DISPLAY_STATE_QA PASS display submenu shows actual engine dimensions
+DISPLAY_STATE_QA SCREENSHOT requested C:/Users/Prit/AppData/LocalLow/DefaultCompany/Beyblade\DisplayStateQA\cb45f70886914c33b71193f43d4d1520\Screenshots\state-01-borderless-confirmation.png
+DISPLAY_STATE_QA PASS UI action available: Revert
+DISPLAY Reverting to previously confirmed display settings.
+DISPLAY request Windowed 1280x720 @ 179999/1000 monitor=12:MSI G244F E2:0
+DISPLAY native outer window (x:0, y:0, width:1296, height:759) within (x:0, y:0, width:1920, height:1032)
+DISPLAY verified Windowed 1280x720 @ 179999/1000 monitor=12:MSI G244F E2:0
+DISPLAY Previous display settings restored.
+DISPLAY_STATE_QA PASS display transaction settled and modal dismissed
+DISPLAY_STATE_QA PASS explicit revert actual Unity mode and dimensions: Windowed 1280x720
+DISPLAY_STATE_QA PASS explicit revert actual monitor identity
+DISPLAY_STATE_QA PASS explicit revert actual engine pacing
+DISPLAY_STATE_QA PASS explicit Revert restores original confirmed geometry
+DISPLAY_STATE_QA PASS reverted confirmed record verified isolated committed configuration
+DISPLAY Toggling display mode.
+DISPLAY request FullScreenWindow 1920x1080 @ 179999/1000 monitor=12:MSI G244F E2:0
+DISPLAY verified FullScreenWindow 1920x1080 @ 179999/1000 monitor=12:MSI G244F E2:0
+DISPLAY Keep these settings? Reverting in 15 s.
+DISPLAY_STATE_QA INPUT key=F11 edgeFrame=21 before=frame=20 focus=True virtualEnabled=True current=15 expected=15 held=False screen=Settings replayPaused=False inputSuppressed=False selected=Back to settings//› down=frame=22 focus=True virtualEnabled=True current=15 expected=15 held=True screen=Settings replayPaused=False inputSuppressed=False selected=Back to settings//› after=frame=25 focus=True virtualEnabled=True current=15 expected=15 held=False screen=Settings replayPaused=False inputSuppressed=False selected=Revert
+DISPLAY_STATE_QA PASS verified candidate waits for confirmation: FullScreenWindow
+DISPLAY_STATE_QA PASS actual Keep/Revert modal visible
+DISPLAY_STATE_QA PASS requested mode applied to real Unity screen: FullScreenWindow
+DISPLAY_STATE_QA PASS 15-second confirmation countdown active
+DISPLAY_STATE_QA PASS F11 fullscreen actual Unity mode and dimensions: FullScreenWindow 1920x1080
+DISPLAY_STATE_QA PASS F11 fullscreen actual monitor identity
+DISPLAY_STATE_QA PASS F11 fullscreen actual engine pacing
+DISPLAY_STATE_QA PASS previous record during F11 confirmation verified isolated committed configuration
+DISPLAY_STATE_QA PASS UI action available: Keep
+DISPLAY Display settings kept.
+DISPLAY_STATE_QA PASS display transaction settled and modal dismissed
+DISPLAY_STATE_QA PASS kept borderless actual Unity mode and dimensions: FullScreenWindow 1920x1080
+DISPLAY_STATE_QA PASS kept borderless actual monitor identity
+DISPLAY_STATE_QA PASS kept borderless actual engine pacing
+DISPLAY_STATE_QA PASS kept borderless persisted verified isolated committed configuration
+DISPLAY_STATE_QA PASS display submenu shows actual engine dimensions
+DISPLAY_STATE_QA SCREENSHOT requested C:/Users/Prit/AppData/LocalLow/DefaultCompany/Beyblade\DisplayStateQA\cb45f70886914c33b71193f43d4d1520\Screenshots\state-02-kept-borderless.png
+DISPLAY Toggling display mode.
+DISPLAY request Windowed 1280x720 @ 179999/1000 monitor=12:MSI G244F E2:0
+DISPLAY_STATE_QA INPUT key=F11 edgeFrame=30 before=frame=29 focus=True virtualEnabled=True current=15 expected=15 held=False screen=Settings replayPaused=False inputSuppressed=False selected=Back to settings//› down=frame=31 focus=True virtualEnabled=True current=15 expected=15 held=True screen=Settings replayPaused=False inputSuppressed=False selected=Back to settings//› after=frame=34 focus=True virtualEnabled=True current=15 expected=15 held=False screen=Settings replayPaused=False inputSuppressed=False selected=Back to settings//›
+DISPLAY native outer window (x:0, y:0, width:1296, height:759) within (x:0, y:0, width:1920, height:1032)
+DISPLAY verified Windowed 1280x720 @ 179999/1000 monitor=12:MSI G244F E2:0
+DISPLAY Keep these settings? Reverting in 15 s.
+DISPLAY_STATE_QA PASS verified candidate waits for confirmation: Windowed
+DISPLAY_STATE_QA PASS actual Keep/Revert modal visible
+DISPLAY_STATE_QA PASS requested mode applied to real Unity screen: Windowed
+DISPLAY_STATE_QA PASS 15-second confirmation countdown active
+DISPLAY_STATE_QA PASS F11 restores remembered window dimensions
+DISPLAY_STATE_QA PASS windowed candidate actual Unity mode and dimensions: Windowed 1280x720
+DISPLAY_STATE_QA PASS windowed candidate actual monitor identity
+DISPLAY_STATE_QA PASS windowed candidate actual engine pacing
+DISPLAY_STATE_QA PASS unconfirmed window leaves borderless record intact verified isolated committed configuration
+DISPLAY_STATE_QA SCREENSHOT requested C:/Users/Prit/AppData/LocalLow/DefaultCompany/Beyblade\DisplayStateQA\cb45f70886914c33b71193f43d4d1520\Screenshots\state-03-windowed-confirmation.png
+DISPLAY Reverting to previously confirmed display settings.
+DISPLAY request FullScreenWindow 1920x1080 @ 179999/1000 monitor=12:MSI G244F E2:0
+DISPLAY verified FullScreenWindow 1920x1080 @ 179999/1000 monitor=12:MSI G244F E2:0
+DISPLAY Previous display settings restored.
+DISPLAY_STATE_QA PASS real unscaled confirmation timer finished and rollback settled
+DISPLAY_STATE_QA PASS timeout did not roll back prematurely
+DISPLAY_STATE_QA PASS automatic timeout rollback actual Unity mode and dimensions: FullScreenWindow 1920x1080
+DISPLAY_STATE_QA PASS automatic timeout rollback actual monitor identity
+DISPLAY_STATE_QA PASS automatic timeout rollback actual engine pacing
+DISPLAY_STATE_QA PASS timeout retained confirmed record verified isolated committed configuration
+DISPLAY_STATE_QA SCREENSHOT requested C:/Users/Prit/AppData/LocalLow/DefaultCompany/Beyblade\DisplayStateQA\cb45f70886914c33b71193f43d4d1520\Screenshots\state-04-auto-reverted-borderless.png
+DISPLAY_STATE_QA PASS UI action available: Display mode +
+DISPLAY_STATE_QA PASS UI chose exclusive mode from actual enumerated options
+DISPLAY_STATE_QA PASS actual supported resolution exposes alternate refresh options
+DISPLAY_STATE_QA PASS UI action available: Refresh rate +
+DISPLAY_STATE_QA PASS real UI selected a different rational refresh rate
+DISPLAY_STATE_QA PASS selected refresh is an enumerated mode
+DISPLAY_STATE_QA PASS UI action available: Apply display settings
+DISPLAY Applying display settings.
+DISPLAY request ExclusiveFullScreen 1920x1080 @ 50/1 monitor=12:MSI G244F E2:0
+dxgi: swapchain SetFullscreenState failed (887a0022).
+Failed to change display to ExclusiveFullscreen...reverting to FullscreenWindow
+DISPLAY request failed: Requested ExclusiveFullScreen 1920x1080 @ 50/1 monitor=12:MSI G244F E2:0, actual FullScreenWindow 1920x1080 @ 179999/1000 monitor=12:MSI G244F E2:0
+DISPLAY Display request failed. Restoring previous settings.
+DISPLAY request FullScreenWindow 1920x1080 @ 179999/1000 monitor=12:MSI G244F E2:0
+DISPLAY verified FullScreenWindow 1920x1080 @ 179999/1000 monitor=12:MSI G244F E2:0
+DISPLAY Display request failed: Requested ExclusiveFullScreen 1920x1080 @ 50/1 monitor=12:MSI G244F E2:0, actual FullScreenWindow 1920x1080 @ 179999/1000 monitor=12:MSI G244F E2:0. Previous settings restored.
+DISPLAY_STATE_QA PASS unapplied exclusive request honestly reports failure
+DISPLAY_STATE_QA PASS failed exclusive recovered previous mode actual Unity mode and dimensions: FullScreenWindow 1920x1080
+DISPLAY_STATE_QA PASS failed exclusive recovered previous mode actual monitor identity
+DISPLAY_STATE_QA PASS failed exclusive recovered previous mode actual engine pacing
+DISPLAY_STATE_QA PASS failed exclusive retained previous record verified isolated committed configuration
+DISPLAY_STATE_QA UNVERIFIED exclusive fullscreen: Display request failed: Requested ExclusiveFullScreen 1920x1080 @ 50/1 monitor=12:MSI G244F E2:0, actual FullScreenWindow 1920x1080 @ 179999/1000 monitor=12:MSI G244F E2:0. Previous settings restored.
+DISPLAY_STATE_QA FAILURE assertions=86 phase=actual monitor selection System.InvalidOperationException: monitor stepper enabled on multiple connected monitors
+  at BeybladeCombat.OfflineRegression.Check (System.Boolean condition, System.String description) [0x0002a] in <e006e097efa84b798bfec68b6952c374>:0 
+  at BeybladeCombat.OfflineRegression+<DisplayStateScenario>d__46.MoveNext () [0x00e9f] in <e006e097efa84b798bfec68b6952c374>:0 
+  at BeybladeCombat.OfflineRegression+<RunGuarded>d__115.MoveNext () [0x00054] in <e006e097efa84b798bfec68b6952c374>:0 
+[Physics::Module] Cleanup current backend.
+[Physics::Module] Id: 0xf2b8ea05
+Input System module state changed to: ShutdownInProgress.
+Input System polling thread exited.
+Input System module state changed to: Shutdown.

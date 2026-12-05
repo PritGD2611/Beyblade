@@ -60,6 +60,39 @@ namespace BeybladeCombat.Tests
         }
 
         [Test]
+        public void FullscreenReservationRemapsOnlyLegacyF11BindingsAndPersists()
+        {
+            // Launch's default Space is already assigned to AimLeft, while
+            // Pause and BattleRight have free defaults in their own contexts.
+            string old = "Launch=F11;AimLeft=Space;AimRight=D;TiltUp=W;TiltDown=S;" +
+                "Pause=F11;SpeedUp=UpArrow;SpeedDown=DownArrow;Restart=R;Return=Enter;" +
+                "BattleLeft=A;BattleRight=F11;BattleUp=W;BattleDown=S";
+            PlayerPrefs.SetString(storage, old);
+            Load();
+            foreach (var entry in old.Split(';'))
+            {
+                var pair = entry.Split('=');
+                if (pair[1] != "F11") Assert.That(Binding(pair[0]), Is.EqualTo(pair[1]), pair[0]);
+                else Assert.That(Binding(pair[0]), Is.Not.EqualTo("F11"), pair[0]);
+            }
+            Assert.That(Binding("Launch"), Is.Not.EqualTo("Space"));
+            Assert.That(Binding("Pause"), Is.EqualTo("Space"));
+            Assert.That(Binding("BattleRight"), Is.EqualTo("RightArrow"));
+            string migrated = PlayerPrefs.GetString(storage);
+            Assert.That(migrated, Does.Not.Contain("=F11"));
+            Assert.That(GameApi.Get<string>(input, "BindingMigrationNotice"), Does.Contain("F11"));
+            Load();
+            Assert.That(PlayerPrefs.GetString(storage), Is.EqualTo(migrated));
+            foreach (var entry in migrated.Split(';'))
+            {
+                var pair = entry.Split('=');
+                Assert.That(Binding(pair[0]), Is.EqualTo(pair[1]), pair[0]);
+            }
+            Assert.That(Bind("Launch", "F11"), Is.False);
+            Assert.That(PlayerPrefs.GetString(storage), Is.EqualTo(migrated));
+        }
+
+        [Test]
         public void BattleContextRejectsConflictsButDoesNotReserveLegacyGameplayKeys()
         {
             Load();

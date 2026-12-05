@@ -1,0 +1,80 @@
+Mono path[0] = 'D:/Unity/Beyblade/Beyblade/Builds/WindowsMultiBeyCandidate/BeybladeCombatSimulator_Data/Managed'
+Mono config path = 'D:/Unity/Beyblade/Beyblade/Builds/WindowsMultiBeyCandidate/MonoBleedingEdge/etc'
+Input System module state changed to: Initialized.
+[Physics::Module] Initialized fallback backend.
+[Physics::Module] Id: 0xdecafbad
+Initialize engine version: 6000.3.8f1 (1c7db571dde0)
+[Subsystems] Discovering subsystems at path D:/Unity/Beyblade/Beyblade/Builds/WindowsMultiBeyCandidate/BeybladeCombatSimulator_Data/UnitySubsystems
+Forcing GfxDevice: Null
+GfxDevice: creating device client; kGfxThreadingModeNonThreaded
+NullGfxDevice:
+    Version:  NULL 1.0 [1.0]
+    Renderer: Null Device
+    Vendor:   Unity Technologies
+Begin MonoManager ReloadAssembly
+- Loaded All Assemblies, in  0.107 seconds
+- Finished resetting the current domain, in  0.002 seconds
+[Physics::Module] Selected backend.
+[Physics::Module] Name: PhysX
+[Physics::Module] Id: 0xf2b8ea05
+[Physics::Module] SDK Version: 4.1.2
+[Physics::Module] Integration Version: 1.0.0
+[Physics::Module] Threading Mode: Multi-Threaded
+Microsoft Media Foundation video decoding to texture disabled: graphics device is Null, only Direct3D 11 and Direct3D 12 (only on desktop) are supported for hardware-accelerated video decoding.
+UnloadTime: 0.679200 ms
+BCS_SMOKE ISOLATED root=C:/Users/Prit/AppData/LocalLow/DefaultCompany/Beyblade\OnlineQA\725914535e8641c499f0afeb274a9832
+BCS_SMOKE UI CLICK Multiplayer
+BCS_SMOKE UI CLICK Edit room code
+BCS_SMOKE UI ROOM ENTERED asia@QA-missing-e7d4fc7ea3d14db485b4
+<color=#144078>[Fusion]</color> [Client] [StartGame] SDK: 2.1.4, CloudConnectionLostMode=MoveSessionToNewRoom, [StartGameArgs: GameMode=Client, SessionName=QA-missing-e7d4fc7ea3d14db485b4, IsVisible=False, IsOpen=True, Address=, CustomPublicAddress=, SessionProperties=, CustomSTUNServer=, AuthValues=, CustomPhotonAppSettings=AppId Fusion: 94dcc712***, NameServer: True, Region: asia, AppVersion: , Server: , Port: 0, Proxy: , AuthMode: AuthOnceWss, Protocol: Udp, Enable Protocol Fallback: True, Lobby Statistics: False, Network Logging: Error, Client Logging: Error, Encryption Mode: PayloadEncryption, Empty Room TTL: 0, SessionNameGenerator=, ObjectProvider=Beyblade Online Runner (Fusion.NetworkObjectProviderDefault), SceneManager=Beyblade Online Runner (Fusion.NetworkSceneManagerDefault), PlayerCount=, Scene=, DisableNATPunchthrough=False, DisableRelayFallback=False, DisableServerOffCloudShutdown=False, CustomCallbackInterfaces=, ConnectionToken=Length: 32, CustomLobbyName=, EnableClientSessionCreation=False, HostMigrationToken=, StartGameCancellationToken=System.Threading.CancellationToken, UseCachedRegions=, MatchmakingMode=]
+BCS_SMOKE UI CLICK Join room
+OnJoinRoomFailed(32758, "Game does not exist")
+<color=#144078>[Fusion]</color> Photon Cloud Operation failed [32758]: 'Game does not exist'
+<color=#144078>[Fusion]</color> Photon.Realtime.OperationException: Game does not exist (ErrorCode: 32758)
+  at Fusion.NetworkRunner.StartGameModeCloud (Fusion.StartGameArgs args) [0x005e3] in <24c122b7699c4bd5813127e9ca9f1d0b>:0
+<color=#144078>[Fusion]</color> [Client] [StartGame] StartGame Failed: [StartGameResult: Ok:False, ShutdownReason: GameNotFound, ErrorMessage=Game does not exist (ErrorCode: 32758), StackTrace=  at Fusion.NetworkRunner.StartGameModeCloud (Fusion.StartGameArgs args) [0x005e3] in <24c122b7699c4bd5813127e9ca9f1d0b>:0 ]
+<color=#144078>[Fusion]</color> [Client] [Shutdown] Runner shut down at 2026-12-03T04:36:39.4868659Z: OnShutdown ShutdownReason=GameNotFound, CloudGivenUp=False, [DisconnectInfo: Player=[Player:Invalid(-10)], ShutdownReason=GameNotFound, NetDisconnectReason=null, Token=null, PluginDisconnectReason=null, CloudDisconnectCause=null, Message=null]
+BCS_SMOKE NO LOCAL REWARDS
+BCS_SMOKE MISSING ROOM REJECTED code=asia@QA-missing-e7d4fc7ea3d14db485b4
+BCS_SMOKE UI CLICK Edit room code
+BCS_SMOKE UI ROOM ENTERED asia@BCS-7628571eab3e
+<color=#144078>[Fusion]</color> [Client] [StartGame] SDK: 2.1.4, CloudConnectionLostMode=MoveSessionToNewRoom, [StartGameArgs: GameMode=Client, SessionName=BCS-7628571eab3e, IsVisible=False, IsOpen=True, Address=, CustomPublicAddress=, SessionProperties=, CustomSTUNServer=, AuthValues=, CustomPhotonAppSettings=AppId Fusion: 94dcc712***, NameServer: True, Region: asia, AppVersion: , Server: , Port: 0, Proxy: , AuthMode: AuthOnceWss, Protocol: Udp, Enable Protocol Fallback: True, Lobby Statistics: False, Network Logging: Error, Client Logging: Error, Encryption Mode: PayloadEncryption, Empty Room TTL: 0, SessionNameGenerator=, ObjectProvider=Beyblade Online Runner (Fusion.NetworkObjectProviderDefault), SceneManager=Beyblade Online Runner (Fusion.NetworkSceneManagerDefault), PlayerCount=, Scene=, DisableNATPunchthrough=False, DisableRelayFallback=False, DisableServerOffCloudShutdown=False, CustomCallbackInterfaces=, ConnectionToken=Length: 32, CustomLobbyName=, EnableClientSessionCreation=False, HostMigrationToken=, StartGameCancellationToken=System.Threading.CancellationToken, UseCachedRegions=, MatchmakingMode=]
+BCS_SMOKE UI CLICK Join room
+<color=#144078>[Fusion]</color> [Client] [Session] Joined Session=BCS-7628571eab3e at 2026-12-03T04:36:40.7418530Z: Region=asia, Actor=4, PlayerCount=2, Protocol=Udp, CloudDisconnectTimeout=5000ms
+<color=#144078>[Fusion]</color> NetworkRunner started with no scene in StartGameArgs.Scene. No network scene will be loaded and no scene NetworkObjects will be spawned.
+<color=#144078>[Fusion]</color> adding player [Player:4]
+<color=#144078>[Fusion]</color> [Client] [Connect] Connected to server as [Player:4]: Direct, LocalPort=56566, ServerPort=58920
+BCS_SMOKE CONNECTED client
+BCS_SMOKE SHARE CODE code=asia@BCS-7628571eab3e room=BCS-7628571eab3e
+BCS_SMOKE MISSING ROOM RETRY SUCCEEDED code=asia@BCS-7628571eab3e
+BCS_SMOKE THIRD PEER GATE READY slot=1 round=2
+BCS_SMOKE THIRD PEER PAIR INTACT slot=1 round=2
+BCS_SMOKE NO LOCAL REWARDS
+BCS_SMOKE UI CLICK Ready
+BCS_SMOKE LAUNCH TIMEOUT ARMED slot=1 round=2 remaining=29.063 launchedA=1 launchedB=0
+BCS_SMOKE NO LOCAL REWARDS
+BCS_SMOKE LAUNCH TIMEOUT RESET slot=1 round=3 previous=2 waited=29.970
+BCS_SMOKE LAUNCH TIMEOUT NEGATIVES slot=1 round=3 previous=2
+BCS_SMOKE LAUNCH TIMEOUT UI READY slot=1 round=3
+BCS_SMOKE UI CLICK Online spin direction
+BCS_SMOKE NO LOCAL REWARDS
+BCS_SMOKE UI CLICK Ready
+BCS_SMOKE LAUNCH LEAVE ARMED slot=1 round=3 remaining=29.047 launchedA=1 launchedB=0
+<color=#144078>[Fusion]</color> [Client] [Shutdown] Runner shut down at 2026-12-03T04:37:17.0249433Z: OnShutdown ShutdownReason=Ok, CloudGivenUp=False, [DisconnectInfo: Player=[Player:Invalid(-10)], ShutdownReason=Ok, NetDisconnectReason=null, Token=null, PluginDisconnectReason=null, CloudDisconnectCause=null, Message=null]
+BCS_SMOKE NO LOCAL REWARDS
+BCS_SMOKE LAUNCH LEAVE CLEAN slot=1 round=3 code=asia@BCS-7628571eab3e
+BCS_SMOKE UI CLICK Multiplayer
+BCS_SMOKE UI CLICK Edit room code
+BCS_SMOKE UI ROOM ENTERED asia@BCS-7628571eab3e
+<color=#144078>[Fusion]</color> [Client] [StartGame] SDK: 2.1.4, CloudConnectionLostMode=MoveSessionToNewRoom, [StartGameArgs: GameMode=Client, SessionName=BCS-7628571eab3e, IsVisible=False, IsOpen=True, Address=, CustomPublicAddress=, SessionProperties=, CustomSTUNServer=, AuthValues=, CustomPhotonAppSettings=AppId Fusion: 94dcc712***, NameServer: True, Region: asia, AppVersion: , Server: , Port: 0, Proxy: , AuthMode: AuthOnceWss, Protocol: Udp, Enable Protocol Fallback: True, Lobby Statistics: False, Network Logging: Error, Client Logging: Error, Encryption Mode: PayloadEncryption, Empty Room TTL: 0, SessionNameGenerator=, ObjectProvider=Beyblade Online Runner (Fusion.NetworkObjectProviderDefault), SceneManager=Beyblade Online Runner (Fusion.NetworkSceneManagerDefault), PlayerCount=, Scene=, DisableNATPunchthrough=False, DisableRelayFallback=False, DisableServerOffCloudShutdown=False, CustomCallbackInterfaces=, ConnectionToken=Length: 32, CustomLobbyName=, EnableClientSessionCreation=False, HostMigrationToken=, StartGameCancellationToken=System.Threading.CancellationToken, UseCachedRegions=, MatchmakingMode=]
+BCS_SMOKE UI CLICK Join room
+<color=#144078>[Fusion]</color> [Client] [Session] Joined Session=BCS-7628571eab3e at 2026-12-03T04:37:41.6057066Z: Region=asia, Actor=5, PlayerCount=2, Protocol=Udp, CloudDisconnectTimeout=5000ms
+<color=#144078>[Fusion]</color> NetworkRunner started with no scene in StartGameArgs.Scene. No network scene will be loaded and no scene NetworkObjects will be spawned.
+<color=#144078>[Fusion]</color> adding player [Player:5]
+<color=#144078>[Fusion]</color> [Client] [Connect] Connected to server as [Player:5]: Direct, LocalPort=50404, ServerPort=58920
+BCS_SMOKE LAUNCH LEAVE FRESH JOIN slot=1 previous=3 code=asia@BCS-7628571eab3e
+BCS_SMOKE NO LOCAL REWARDS
+BCS_SMOKE LAUNCH LEAVE REJOIN READY slot=1 round=5 previous=3
+BCS_SMOKE LAUNCH LEAVE UI READY slot=1 round=5
+BCS_SMOKE FAILED Round 1: ready/reset timeout or incorrect player slot
+<color=#144078>[Fusion]</color> [Client] [Shutdown] Runner shut down at 2026-12-03T04:37:41.8494319Z: OnShutdown ShutdownReason=Ok, CloudGivenUp=False, [DisconnectInfo: Player=[Player:Invalid(-10)], ShutdownReason=Ok, NetDisconnectReason=null, Token=null, PluginDisconnectReason=null, CloudDisconnectCause=null, Message=null]
